@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Porta dos Fundos</title></head><body>
+<title>Porta dos Fundos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -906,6 +905,12 @@ textarea.bk-in{resize:vertical}
 .pro-b.team{color:#fff;background:linear-gradient(135deg,#6d5efc,#3b2fc9);box-shadow:0 0 0 1.5px #fff5}
 .pf-ban .pro-b{position:absolute;left:14px;bottom:14px;margin:0}
 
+/* carrossel de anúncios: setas à esquerda e à direita, pontos, faixa fina no topo do jogo */
+.ad-car{display:flex;align-items:center;gap:6px}.ad-slot{flex:1;min-width:0}.ad-slot .ad{animation:adIn .35s ease}@keyframes adIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.ad-ar{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--linha);background:var(--painel);color:var(--texto);font:800 20px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.ad-ar:active{transform:scale(.92)}
+.ad-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}.ad-dots i{width:6px;height:6px;border-radius:50%;background:var(--linha)}.ad-dots i.on{background:var(--luz);width:16px;border-radius:4px}
+.adbar{flex:none;padding:6px 10px 2px;background:transparent}.adbar[hidden]{display:none}.adbar .ad{padding:6px 10px;gap:10px;border-radius:12px;border-style:solid}.adbar .ad-l{top:-8px}.adbar .ad-i{width:38px;height:38px;border-radius:9px}.adbar .ad-b{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.adbar .ad-b b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.adbar .ad-b p{display:none}.adbar .ad-cta{margin:0;padding:4px 10px;font-size:12px;border-bottom-width:2px}.adbar .ad-ar{width:26px;height:26px;font-size:17px}.adbar .ad-dots{display:none}
+
 </style>
 <div id="vaultApp"></div>
 <script id="palandus-config">
@@ -953,7 +958,7 @@ const Vault = (() => {
     ['app', 'calls', 'Telemóvel · Chamadas'], ['app', 'msgs', 'Telemóvel · Mensagens'], ['app', 'calc', 'Telemóvel · Calculadora'], ['app', 'notes', 'Telemóvel · Notas'],
     ['app', 'map', 'Telemóvel · Mapa'], ['app', 'cam', 'Telemóvel · Câmara'], ['app', 'clock', 'Telemóvel · Relógio'], ['app', 'habb', 'Telemóvel · Habbo'],
     ['app', 'shop', 'Telemóvel · Loja'], ['app', 'fin', 'Telemóvel · Minhas Finanças'], ['app', 'duel', 'Telemóvel · Desafio'], ['app', 'ptube', 'Telemóvel · Palantube'],
-    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário']
+    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário'], ['app', 'bankpro', 'Telemóvel · BankPro'], ['app', 'fast', 'Telemóvel · FastEntrega'], ['app', 'lyrics', 'Telemóvel · Letras'], ['app', 'book', 'Telemóvel · Livro']
   ].map(([kind, id, name]) => ({ key: kind + ':' + id, kind, id, name }));
   const FKEYS = new Set(FIELDS.map(f => f.key));
   const PLANS = [{ id: 'm', name: 'Mensal', days: 30, price: 2500, on: true }, { id: 's', name: 'Semestral', days: 182, price: 12000, on: true }, { id: 'a', name: 'Anual', days: 365, price: 20000, on: true }];
@@ -1004,7 +1009,9 @@ const Vault = (() => {
   async function anon(fn, args) {
     let r; try { r = await fetch(U + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign({ apikey: CFG.anonKey, 'Content-Type': 'application/json' }, /^sb_/.test(CFG.anonKey) ? {} : { Authorization: 'Bearer ' + CFG.anonKey }), body: JSON.stringify(args || {}) }); } catch (e) { throw new Error('Sem ligação ao servidor.'); }
     const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = tx; }
-    if (!r.ok) fail((j && (j.message || j.msg)) || 'Erro ' + r.status); return j;
+    if (!r.ok) fail((j && (j.message || j.msg)) || 'Erro ' + r.status);
+    if (j && typeof j === 'object' && j.__err) fail(j.__err);
+    return j;
   }
   const userRpc = (fn, args) => { try { return Auth.rpc(fn, args || {}); } catch (e) { return Promise.reject(new Error('Sessão indisponível.')); } };
   const mapPub = j => { const s = defState(); j = j && typeof j === 'object' ? j : {}; return { maint: Object.assign(s.maint, j.maint || {}), locks: j.locks && typeof j.locks === 'object' ? j.locks : {}, plans: Array.isArray(j.plans) && j.plans.length ? j.plans : s.plans, methods: Array.isArray(j.methods) ? j.methods : [] }; };
@@ -1058,14 +1065,14 @@ const Vault = (() => {
   }
   let timer = 0, n = 0;
   async function poll() { try { await refresh(++n % 4 === 1); } catch (e) { /* mantém o último estado */ } paint(); }
-  function start() { if (timer || (MODE !== 'site' && MODE !== 'mod')) return; poll(); timer = setInterval(poll, 15000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); window.addEventListener('storage', e => { if (e.key === K) poll(); }); }
+  function start() { if (timer || (MODE !== 'site' && MODE !== 'mod')) return; poll(); timer = setInterval(poll, 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); window.addEventListener('storage', e => { if (e.key === K) poll(); }); }
 
   /* ---------- utilizador: pedir pagamento, ver pedidos, usar código ---------- */
   const fl = (key, lim, win) => { const a = ls.get(key, []).filter(x => now() - x < win); if (a.length >= lim) fail('Demasiadas tentativas. Espera uns minutos.'); return a; };
   async function redeem(code) {
     const c = normCode(code); const a = fl(RK, 6, 600000); if (!c) { a.push(now()); ls.set(RK, a); fail('Código inválido. Confere os 20 caracteres (PAL-XXXXX-XXXXX-XXXXX-XXXXX).'); }
     const s = sess(); if (!s) fail('Entra na tua conta primeiro.');
-    if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); await refresh(); return { until: Date.parse(r.until) }; }
+    if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); if (r && r.__err) fail(r.__err); await refresh(); return { until: Date.parse(r.until) }; }
     const d = db(), x = d.serials.find(z => z.code === c);
     if (!x || x.used) { a.push(now()); ls.set(RK, a); fail(x ? 'Este código já foi usado.' : 'Código não encontrado.'); }
     x.used = true; x.by = s.id; x.byName = s.name || ''; x.usedAt = now(); const sub = extend(d, s.id, s.name, x.days, x.plan); save(d); M = sub; fire(); return { until: sub.until };
@@ -1117,17 +1124,21 @@ const Vault = (() => {
         x.note2 = t(a.note, 200); x.decidedAt = now(); return x;
       }
       case 'payDel': { const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status === 'pendente') fail('Decide o pedido antes de apagar.'); d.pays = d.pays.filter(z => z.id !== a.id); ls.del(K + '.p.' + a.id); return true; }
+      case 'logs': return ls.get(LK, []).filter(x => (!a.src || x.src === a.src) && (!a.q || (x.ev + ' ' + x.who + ' ' + x.detail).toLowerCase().includes(String(a.q).toLowerCase()))).slice(0, Math.min(1000, Math.max(1, +a.lim || 300)));
+      case 'logsPurge': { const lim = now() - Math.max(0, +a.days || 0) * DAY; ls.set(LK, ls.get(LK, []).filter(x => x.at >= lim)); return true; }
       case 'keys': { if (!keysOk(a.keys)) fail('As 3 chaves têm de ter 12+ caracteres e ser diferentes entre si.'); return 'keys'; }
       default: fail('Operação desconhecida.');
     }
   }
+  const LK = 'sqlverse.syslog';
+  const llog = (ev, detail, lvl) => { const a = ls.get(LK, []); a.unshift({ id: rid(), at: now(), src: 'porta', ev, lvl: lvl || 'info', who: '', detail: String(detail || '').slice(0, 200), ip: '', ua: '' }); ls.set(LK, a.slice(0, 500)); };
   const fails = () => ls.get(FK, { n: 0, until: 0 });
   async function checkKeys(ks) {
     const f = fails(); if (f.until > now()) fail('Demasiadas tentativas. Espera ' + Math.ceil((f.until - now()) / 1000) + ' s.');
     const d = db(); if (!d.cfg) fail('As chaves ainda não foram definidas.');
     const hs = await Promise.all(ks.map((k, i) => keyHash(String(k).trim(), d.cfg.s[i])));
     let ok = true; hs.forEach((h, i) => { if (!same(h, d.cfg.h[i])) ok = false; });
-    if (!ok) { f.n++; if (f.n >= 5) f.until = now() + Math.min(3600e3, 30e3 * Math.pow(2, f.n - 5)); ls.set(FK, f); fail('Chaves incorretas.'); }
+    if (!ok) { llog('acesso_falhou', 'Chaves incorretas', 'alert'); f.n++; if (f.n >= 5) f.until = now() + Math.min(3600e3, 30e3 * Math.pow(2, f.n - 5)); ls.set(FK, f); fail('Chaves incorretas.'); }
     ls.set(FK, { n: 0, until: 0 });
   }
   async function setupKeys(ks) {
@@ -1138,14 +1149,14 @@ const Vault = (() => {
   async function open(ks) {
     ks = (ks || []).map(k => String(k || '')); if (ks.some(k => !k.trim())) fail('Escreve as 3 chaves.');
     if (SERVER) { await anon('vault_do', { k1: ks[0], k2: ks[1], k3: ks[2], op: 'state', a: {} }); }
-    else await checkKeys(ks);
+    else { await checkKeys(ks); llog('acesso_ok', 'Porta aberta com as 3 chaves'); }
     let cur = ks.slice();
     return {
       async do(op, a) {
         if (SERVER) return anon('vault_do', { k1: cur[0], k2: cur[1], k3: cur[2], op, a: a || {} });
         await checkKeys(cur); const d = db(), r = lop(d, op, a);
         if (op === 'keys') { const s = [rid(), rid(), rid()], h = await Promise.all(a.keys.map((k, i) => keyHash(k.trim(), s[i]))); d.cfg = { s, h, at: now() }; cur = a.keys.slice(); }
-        if (op !== 'state' && op !== 'serials' && op !== 'users' && op !== 'subs' && op !== 'pays' && op !== 'proof') save(d); return r;
+        if (!['state', 'serials', 'users', 'subs', 'pays', 'proof', 'logs'].includes(op)) { save(d); llog('op:' + op, op === 'keys' ? 'Chaves alteradas' : JSON.stringify(a || {}).slice(0, 160), ['maint', 'lock', 'lockAll', 'keys'].includes(op) ? 'warn' : 'info'); } return r;
       }
     };
   }
@@ -1174,6 +1185,56 @@ const Vault = (() => {
   return api;
 })();
 
+/* ===== Registos do sistema: quem entrou, tentativas falhadas, alterações de papéis, pagamentos, ações na Porta dos Fundos… =====
+   Usado na Porta dos Fundos (tudo), no painel admin (tudo) e no painel do moderador (só site e moderador).
+   SysLogs.open(box, { load({src,q,lim}) → Promise<linhas>, sources:[[valor,rótulo]…], purge?: dias → Promise })
+   Linha: { id, at (ms), src, ev, lvl ('info'|'warn'|'alert'), who, detail, ip, ua }                                     */
+const SysLogs = (() => {
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const q1 = (s, r) => (r || document).querySelector(s);
+  const SRC = { site: 'Site', painel: 'Painel admin', moderador: 'Moderador', porta: 'Porta dos Fundos', servidor: 'Servidor' };
+  const EV = {
+    login_ok: 'Entrou', login_fail: 'Falha ao entrar', logout: 'Saiu', signup: 'Conta criada (registo)', denied: 'Acesso negado', open: 'Página aberta',
+    acesso_ok: 'Porta aberta', acesso_falhou: 'Tentativa falhada (chaves)', codigo_falhou: 'Código inválido',
+    'op:maint': 'Suspensão / manutenção', 'op:lock': 'Bloqueio de função', 'op:lockAll': 'Bloqueio de todas as funções', 'op:keys': 'Chaves trocadas', 'op:plans': 'Planos alterados',
+    'op:gen': 'Códigos gerados', 'op:subAdd': 'Assinatura adicionada', 'op:subSet': 'Assinatura ajustada', 'op:subEnd': 'Assinatura terminada', 'op:payDecide': 'Pagamento decidido',
+    'op:payDel': 'Pagamento apagado', 'op:serialDel': 'Código apagado', 'op:methodAdd': 'Método de pagamento criado', 'op:methodSet': 'Método de pagamento alterado', 'op:methodDel': 'Método de pagamento removido', 'op:logsPurge': 'Registos antigos apagados',
+    conta_criada: 'Conta criada', papel_alterado: 'Papel alterado', conta_desativada: 'Conta bloqueada', conta_reativada: 'Conta reativada', conta_apagada: 'Conta apagada', suspensao_alterada: 'Suspensão alterada',
+    assinatura: 'Assinatura', pagamento_pedido: 'Pedido de pagamento', pagamento_aprovado: 'Pagamento aprovado', pagamento_recusado: 'Pagamento recusado', codigo_criado: 'Código criado', codigo_usado: 'Código usado', codigo_apagado: 'Código apagado',
+    conteudo_publicado: 'Conteúdo publicado', catalogo_insert: 'Catálogo: item novo', catalogo_delete: 'Catálogo: item apagado', suggestions_insert: 'Sugestão enviada', phone_reports_insert: 'Denúncia enviada', lyric_reports_insert: 'Letra denunciada', mod_requests_insert: 'Pedido do moderador', mod_requests_update: 'Pedido do moderador decidido'
+  };
+  const label = ev => EV[ev] || String(ev).replace(/^op:/, '').replace(/_/g, ' ');
+  const two = n => String(n).padStart(2, '0');
+  const fmt = t => { const d = new Date(t); return two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()); };
+  function open(box, o) {
+    let src = '', q = '', lvl = '', rows = [], err = '', timer = 0, arm = false, busy = false;
+    const draw = () => {
+      const view = rows.filter(r => !lvl || (lvl === 'warn' ? r.lvl !== 'info' : r.lvl === 'alert'));
+      const bad = rows.filter(r => r.lvl === 'alert').length, warn = rows.filter(r => r.lvl === 'warn').length;
+      box.innerHTML = '<p class="lead">Tudo o que acontece fica registado aqui: entradas, tentativas falhadas, mudanças de papéis, pagamentos e ações na Porta dos Fundos. Atualiza sozinho a cada 10 segundos.</p>' +
+        '<div class="grid adm-stats"><div class="box"><b>' + rows.length + '</b><span>eventos carregados</span></div><div class="box"><b>' + bad + '</b><span>alertas (tentativas falhadas)</span></div><div class="box"><b>' + warn + '</b><span>avisos</span></div></div>' +
+        '<div class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0">' + o.sources.map(([v, n]) => '<button class="chip' + (src === v ? ' on' : '') + '" data-s="' + E(v) + '">' + E(n) + '</button>').join('') +
+        '<button class="chip' + (lvl === 'warn' ? ' on' : '') + '" data-l="warn">Só avisos e alertas</button><button class="chip' + (lvl === 'alert' ? ' on' : '') + '" data-l="alert">Só alertas</button></div>' +
+        '<label class="f"><span>Pesquisar (nome, e-mail, IP, evento)</span><input type="text" id="slQ" placeholder="ex.: falhou, Maria, 41.12" value="' + E(q) + '"></label>' +
+        (err ? '<p class="ga-bad">' + E(err) + '</p>' : '') +
+        '<div class="logs">' + (view.map(r => '<div class="lg lg-' + (r.lvl === 'alert' ? 'bad' : r.lvl === 'warn' ? 'adm' : 'ok') + '"><time>' + fmt(r.at) + '</time><span class="bd">' + E(SRC[r.src] || r.src) + '</span><span class="tx"><b>' + E(label(r.ev)) + '</b>' + (r.who ? ' · ' + E(r.who) : '') + (r.detail ? ' · ' + E(r.detail) : '') + '</span>' + (r.ip ? '<small>IP ' + E(r.ip) + '</small>' : '') + '</div>').join('') || '<p class="lead">Nenhum evento com este filtro.</p>') + '</div>' +
+        (o.purge ? '<div class="row" style="margin-top:12px"><button class="btn sm red" id="slPurge">' + (arm ? 'Confirmar: apagar registos com mais de 30 dias' : 'Apagar registos com mais de 30 dias') + '</button></div>' : '');
+      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { src = b.dataset.s; load(); });
+      box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lvl = lvl === b.dataset.l ? '' : b.dataset.l; draw(); });
+      const qi = q1('#slQ', box); qi.oninput = () => { q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(async () => { await load(true); const n = q1('#slQ', box); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 350); };
+      const pg = q1('#slPurge', box); if (pg) pg.onclick = async () => { if (!arm) { arm = true; draw(); setTimeout(() => { if (arm) { arm = false; if (box.isConnected) draw(); } }, 4000); return; } arm = false; try { await o.purge(30); } catch (e) { err = e.message || 'Falhou.'; } load(); };
+    };
+    async function load(keepFocus) {
+      if (busy) return; busy = true;
+      try { rows = (await o.load({ src, q, lim: 300 })) || []; err = ''; } catch (e) { err = e.message || 'Não foi possível carregar os registos.'; }
+      busy = false; if (!box.isConnected) return; if (keepFocus) { const f = document.activeElement; if (f && f.id === 'slQ') { draw(); return; } } draw();
+    }
+    load();
+    clearInterval(box._slT); box._slT = timer = setInterval(() => { if (!box.isConnected) return clearInterval(timer); const f = document.activeElement; if (f && f.id === 'slQ') return; load(); }, 10000);
+  }
+  return { open, label };
+})();
+
 /* ===== Página PORTA DOS FUNDOS (APP_MODE 'vault'): 3 chaves → suspensão geral, bloqueios, assinaturas, códigos, pagamentos ===== */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1182,7 +1243,7 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
 (function () {
   document.documentElement.setAttribute('data-theme', 'dark'); document.body.classList.add('vlmode');
   const root = $('#vaultApp'), V = Vault; let H = null, tab = 'resumo', idle = 0, st = null, q = '', sf = 'todos', timer = 0;
-  const TABS = [['resumo', 'Resumo'], ['bloqueios', 'Bloqueios'], ['assinaturas', 'Assinaturas'], ['codigos', 'Códigos'], ['pagamentos', 'Pagamentos'], ['seguranca', 'Segurança']];
+  const TABS = [['resumo', 'Resumo'], ['bloqueios', 'Bloqueios'], ['assinaturas', 'Assinaturas'], ['codigos', 'Códigos'], ['pagamentos', 'Pagamentos'], ['registos', 'Registos'], ['seguranca', 'Segurança']];
   const rnd = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', b = new Uint8Array(n); crypto.getRandomValues(b); return [...b].map(x => A[x % A.length]).join(''); };
   const key3 = () => [1, 2, 3].map(i => '<label class="gt-f"><span>Chave ' + ['I', 'II', 'III'][i - 1] + '</span><input type="password" id="vk' + i + '" autocomplete="off" spellcheck="false" maxlength="128"></label>').join('');
   const icon = '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M13 10l2 2"/></svg>';
@@ -1208,7 +1269,7 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
       (V.SERVER ? '' : '<div class="au-warn"><b>Modo local, sem servidor.</b> Tudo fica neste navegador e só afeta o site/moderador abertos no mesmo navegador. Para o lançamento liga o servidor (supabase.sql).</div>') +
       '<div class="chips vl-tabs">' + TABS.map(([k, n]) => '<button class="chip' + (tab === k ? ' on' : '') + '" data-t="' + k + '">' + n + (k === 'pagamentos' && st.stats.pend ? ' <i class="vl-n">' + st.stats.pend + '</i>' : '') + '</button>').join('') + '</div><div id="vlC"></div></div>';
     $('#vlLock').onclick = () => lock(); $$('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; q = ''; main(); });
-    clearInterval(timer); ({ resumo, bloqueios, assinaturas, codigos, pagamentos, seguranca })[tab]($('#vlC'));
+    clearInterval(timer); ({ resumo, bloqueios, assinaturas, codigos, pagamentos, registos, seguranca })[tab]($('#vlC'));
   }
   const pill = (on, a, b) => '<span class="vl-pill ' + (on ? 'red' : 'ok') + '">' + (on ? a : b) + '</span>';
   /* ---- Resumo + suspensão ---- */
@@ -1279,6 +1340,10 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
     $$('[data-md]', box).forEach(b => b.onclick = async () => { if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Confirmar'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Remover'; }, 3500); return; } await go('methodDel', { id: b.dataset.md }, 'Removido.'); main(); });
     timer = setInterval(async () => { if (!H || tab !== 'pagamentos' || document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; try { const s = await H.do('state'); if (s.stats.pend !== st.stats.pend) { st = s; main(); } } catch (e) { /* ok */ } }, 15000);
   }
+  /* ---- Registos de tudo o que acontece (inclui as tentativas de acesso a esta página) ---- */
+  function registos(box) {
+    SysLogs.open(box, { sources: [['', 'Tudo'], ['porta', 'Porta dos Fundos'], ['site', 'Site'], ['painel', 'Painel admin'], ['moderador', 'Moderador'], ['servidor', 'Servidor']], load: q => H.do('logs', q), purge: d => H.do('logsPurge', { days: d }) });
+  }
   /* ---- Segurança ---- */
   function seguranca(box) {
     box.innerHTML = '<div class="box"><h3>Trocar as 3 chaves</h3><p class="lead">12+ caracteres cada, todas diferentes. Guardadas só como hash.</p><form id="kcF" autocomplete="off" novalidate>' + key3() + '<p class="gt-err" id="kcE"></p><div class="row"><button type="button" class="btn sec sm" id="kcGen">Gerar fortes</button><button class="btn sm" type="submit">Trocar chaves</button></div></form></div>' +
@@ -1290,4 +1355,3 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
 })();
 
 </script>
-</body></html>

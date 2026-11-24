@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Palandus Painel</title></head><body>
+<title>Palandus Painel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -906,6 +905,12 @@ textarea.bk-in{resize:vertical}
 .pro-b.team{color:#fff;background:linear-gradient(135deg,#6d5efc,#3b2fc9);box-shadow:0 0 0 1.5px #fff5}
 .pf-ban .pro-b{position:absolute;left:14px;bottom:14px;margin:0}
 
+/* carrossel de anúncios: setas à esquerda e à direita, pontos, faixa fina no topo do jogo */
+.ad-car{display:flex;align-items:center;gap:6px}.ad-slot{flex:1;min-width:0}.ad-slot .ad{animation:adIn .35s ease}@keyframes adIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.ad-ar{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--linha);background:var(--painel);color:var(--texto);font:800 20px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.ad-ar:active{transform:scale(.92)}
+.ad-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}.ad-dots i{width:6px;height:6px;border-radius:50%;background:var(--linha)}.ad-dots i.on{background:var(--luz);width:16px;border-radius:4px}
+.adbar{flex:none;padding:6px 10px 2px;background:transparent}.adbar[hidden]{display:none}.adbar .ad{padding:6px 10px;gap:10px;border-radius:12px;border-style:solid}.adbar .ad-l{top:-8px}.adbar .ad-i{width:38px;height:38px;border-radius:9px}.adbar .ad-b{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.adbar .ad-b b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.adbar .ad-b p{display:none}.adbar .ad-cta{margin:0;padding:4px 10px;font-size:12px;border-bottom-width:2px}.adbar .ad-ar{width:26px;height:26px;font-size:17px}.adbar .ad-dots{display:none}
+
 </style>
 <div id="app">
   <header id="top">
@@ -917,6 +922,8 @@ textarea.bk-in{resize:vertical}
     <button class="tbtn" id="notesBtn" aria-label="Notas e bases guardadas" title="Notas e bases guardadas" style="width:38px;height:38px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></button>
     <div class="score" id="score" title="Pontos"><i id="lvl">1</i><div><b id="pts">0 pts</b><span class="bar"><u id="bar"></u></span></div></div>
   </header>
+
+  <div id="adBar" class="adbar" hidden></div>
 
   <main id="stage">
     <button class="tbtn" id="themeBtn" aria-label="Alternar tema claro ou escuro" title="Tema claro / escuro"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
@@ -1590,7 +1597,7 @@ const Vault = (() => {
     ['app', 'calls', 'Telemóvel · Chamadas'], ['app', 'msgs', 'Telemóvel · Mensagens'], ['app', 'calc', 'Telemóvel · Calculadora'], ['app', 'notes', 'Telemóvel · Notas'],
     ['app', 'map', 'Telemóvel · Mapa'], ['app', 'cam', 'Telemóvel · Câmara'], ['app', 'clock', 'Telemóvel · Relógio'], ['app', 'habb', 'Telemóvel · Habbo'],
     ['app', 'shop', 'Telemóvel · Loja'], ['app', 'fin', 'Telemóvel · Minhas Finanças'], ['app', 'duel', 'Telemóvel · Desafio'], ['app', 'ptube', 'Telemóvel · Palantube'],
-    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário']
+    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário'], ['app', 'bankpro', 'Telemóvel · BankPro'], ['app', 'fast', 'Telemóvel · FastEntrega'], ['app', 'lyrics', 'Telemóvel · Letras'], ['app', 'book', 'Telemóvel · Livro']
   ].map(([kind, id, name]) => ({ key: kind + ':' + id, kind, id, name }));
   const FKEYS = new Set(FIELDS.map(f => f.key));
   const PLANS = [{ id: 'm', name: 'Mensal', days: 30, price: 2500, on: true }, { id: 's', name: 'Semestral', days: 182, price: 12000, on: true }, { id: 'a', name: 'Anual', days: 365, price: 20000, on: true }];
@@ -1641,7 +1648,9 @@ const Vault = (() => {
   async function anon(fn, args) {
     let r; try { r = await fetch(U + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign({ apikey: CFG.anonKey, 'Content-Type': 'application/json' }, /^sb_/.test(CFG.anonKey) ? {} : { Authorization: 'Bearer ' + CFG.anonKey }), body: JSON.stringify(args || {}) }); } catch (e) { throw new Error('Sem ligação ao servidor.'); }
     const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = tx; }
-    if (!r.ok) fail((j && (j.message || j.msg)) || 'Erro ' + r.status); return j;
+    if (!r.ok) fail((j && (j.message || j.msg)) || 'Erro ' + r.status);
+    if (j && typeof j === 'object' && j.__err) fail(j.__err);
+    return j;
   }
   const userRpc = (fn, args) => { try { return Auth.rpc(fn, args || {}); } catch (e) { return Promise.reject(new Error('Sessão indisponível.')); } };
   const mapPub = j => { const s = defState(); j = j && typeof j === 'object' ? j : {}; return { maint: Object.assign(s.maint, j.maint || {}), locks: j.locks && typeof j.locks === 'object' ? j.locks : {}, plans: Array.isArray(j.plans) && j.plans.length ? j.plans : s.plans, methods: Array.isArray(j.methods) ? j.methods : [] }; };
@@ -1695,14 +1704,14 @@ const Vault = (() => {
   }
   let timer = 0, n = 0;
   async function poll() { try { await refresh(++n % 4 === 1); } catch (e) { /* mantém o último estado */ } paint(); }
-  function start() { if (timer || (MODE !== 'site' && MODE !== 'mod')) return; poll(); timer = setInterval(poll, 15000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); window.addEventListener('storage', e => { if (e.key === K) poll(); }); }
+  function start() { if (timer || (MODE !== 'site' && MODE !== 'mod')) return; poll(); timer = setInterval(poll, 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); window.addEventListener('storage', e => { if (e.key === K) poll(); }); }
 
   /* ---------- utilizador: pedir pagamento, ver pedidos, usar código ---------- */
   const fl = (key, lim, win) => { const a = ls.get(key, []).filter(x => now() - x < win); if (a.length >= lim) fail('Demasiadas tentativas. Espera uns minutos.'); return a; };
   async function redeem(code) {
     const c = normCode(code); const a = fl(RK, 6, 600000); if (!c) { a.push(now()); ls.set(RK, a); fail('Código inválido. Confere os 20 caracteres (PAL-XXXXX-XXXXX-XXXXX-XXXXX).'); }
     const s = sess(); if (!s) fail('Entra na tua conta primeiro.');
-    if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); await refresh(); return { until: Date.parse(r.until) }; }
+    if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); if (r && r.__err) fail(r.__err); await refresh(); return { until: Date.parse(r.until) }; }
     const d = db(), x = d.serials.find(z => z.code === c);
     if (!x || x.used) { a.push(now()); ls.set(RK, a); fail(x ? 'Este código já foi usado.' : 'Código não encontrado.'); }
     x.used = true; x.by = s.id; x.byName = s.name || ''; x.usedAt = now(); const sub = extend(d, s.id, s.name, x.days, x.plan); save(d); M = sub; fire(); return { until: sub.until };
@@ -1754,17 +1763,21 @@ const Vault = (() => {
         x.note2 = t(a.note, 200); x.decidedAt = now(); return x;
       }
       case 'payDel': { const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status === 'pendente') fail('Decide o pedido antes de apagar.'); d.pays = d.pays.filter(z => z.id !== a.id); ls.del(K + '.p.' + a.id); return true; }
+      case 'logs': return ls.get(LK, []).filter(x => (!a.src || x.src === a.src) && (!a.q || (x.ev + ' ' + x.who + ' ' + x.detail).toLowerCase().includes(String(a.q).toLowerCase()))).slice(0, Math.min(1000, Math.max(1, +a.lim || 300)));
+      case 'logsPurge': { const lim = now() - Math.max(0, +a.days || 0) * DAY; ls.set(LK, ls.get(LK, []).filter(x => x.at >= lim)); return true; }
       case 'keys': { if (!keysOk(a.keys)) fail('As 3 chaves têm de ter 12+ caracteres e ser diferentes entre si.'); return 'keys'; }
       default: fail('Operação desconhecida.');
     }
   }
+  const LK = 'sqlverse.syslog';
+  const llog = (ev, detail, lvl) => { const a = ls.get(LK, []); a.unshift({ id: rid(), at: now(), src: 'porta', ev, lvl: lvl || 'info', who: '', detail: String(detail || '').slice(0, 200), ip: '', ua: '' }); ls.set(LK, a.slice(0, 500)); };
   const fails = () => ls.get(FK, { n: 0, until: 0 });
   async function checkKeys(ks) {
     const f = fails(); if (f.until > now()) fail('Demasiadas tentativas. Espera ' + Math.ceil((f.until - now()) / 1000) + ' s.');
     const d = db(); if (!d.cfg) fail('As chaves ainda não foram definidas.');
     const hs = await Promise.all(ks.map((k, i) => keyHash(String(k).trim(), d.cfg.s[i])));
     let ok = true; hs.forEach((h, i) => { if (!same(h, d.cfg.h[i])) ok = false; });
-    if (!ok) { f.n++; if (f.n >= 5) f.until = now() + Math.min(3600e3, 30e3 * Math.pow(2, f.n - 5)); ls.set(FK, f); fail('Chaves incorretas.'); }
+    if (!ok) { llog('acesso_falhou', 'Chaves incorretas', 'alert'); f.n++; if (f.n >= 5) f.until = now() + Math.min(3600e3, 30e3 * Math.pow(2, f.n - 5)); ls.set(FK, f); fail('Chaves incorretas.'); }
     ls.set(FK, { n: 0, until: 0 });
   }
   async function setupKeys(ks) {
@@ -1775,14 +1788,14 @@ const Vault = (() => {
   async function open(ks) {
     ks = (ks || []).map(k => String(k || '')); if (ks.some(k => !k.trim())) fail('Escreve as 3 chaves.');
     if (SERVER) { await anon('vault_do', { k1: ks[0], k2: ks[1], k3: ks[2], op: 'state', a: {} }); }
-    else await checkKeys(ks);
+    else { await checkKeys(ks); llog('acesso_ok', 'Porta aberta com as 3 chaves'); }
     let cur = ks.slice();
     return {
       async do(op, a) {
         if (SERVER) return anon('vault_do', { k1: cur[0], k2: cur[1], k3: cur[2], op, a: a || {} });
         await checkKeys(cur); const d = db(), r = lop(d, op, a);
         if (op === 'keys') { const s = [rid(), rid(), rid()], h = await Promise.all(a.keys.map((k, i) => keyHash(k.trim(), s[i]))); d.cfg = { s, h, at: now() }; cur = a.keys.slice(); }
-        if (op !== 'state' && op !== 'serials' && op !== 'users' && op !== 'subs' && op !== 'pays' && op !== 'proof') save(d); return r;
+        if (!['state', 'serials', 'users', 'subs', 'pays', 'proof', 'logs'].includes(op)) { save(d); llog('op:' + op, op === 'keys' ? 'Chaves alteradas' : JSON.stringify(a || {}).slice(0, 160), ['maint', 'lock', 'lockAll', 'keys'].includes(op) ? 'warn' : 'info'); } return r;
       }
     };
   }
@@ -1858,8 +1871,16 @@ const EduNet = (() => {
      pull() · push(data) · getContent() · putContent(pack)
      sendSuggestion({cat,text}) · track(adId,'view'|'click')
      admin: stats() · users() · setDisabled(id,flag) · setRole(id,role) · remove(id) · suggestions() · setSuggestion(id,status) · delSuggestion(id) · adStats()                                      */
-const PACK = { content: {}, gameUnits: [], ads: [] };
-try { const p = window.PALANDUS_PACK; if (p && typeof p === 'object') { if (p.content && typeof p.content === 'object') PACK.content = p.content; if (Array.isArray(p.gameUnits)) PACK.gameUnits = p.gameUnits; if (Array.isArray(p.ads)) PACK.ads = p.ads; } } catch (e) { /* ok */ }
+const PACK = { content: {}, gameUnits: [], ads: [], places: {}, terms: {} };
+/* textos legais por omissão (o administrador pode substituí-los no painel: separador “Termos e serviços”) */
+const TERMS_DEF = {
+  signup: 'Guardamos o teu nome, e-mail e o teu progresso no jogo para manteres a tua conta. Não vendemos os teus dados. Podes pedir a eliminação da conta a qualquer momento. A palavra-passe nunca é guardada em texto simples.',
+  terms: 'Guardamos o teu nome, e-mail e o teu progresso no jogo para manteres a tua conta. Não vendemos os teus dados. A palavra-passe nunca é guardada em texto simples. Podes pedir a eliminação da conta a qualquer momento (em baixo, “Zona de perigo”).',
+  use: 'Usa a plataforma com respeito: sem assédio, burlas ou conteúdo ilegal. A equipa pode ocultar conteúdos e suspender contas que violem estas regras.\n\nAs funcionalidades Premium são pagas e ficam ativas pelo tempo do plano escolhido. Os preços e métodos de pagamento estão na aplicação e podem mudar.',
+  data: 'Conta (nome, e-mail), progresso do jogo, contactos e favoritos do telemóvel, artigos e pedidos do marketplace e mensagens. Em modo local ficam só neste aparelho; com servidor ficam na tua conta.'
+};
+const termsPara = k => { const v = PACK.terms && typeof PACK.terms[k] === 'string' && PACK.terms[k].trim() ? PACK.terms[k] : TERMS_DEF[k]; return String(v).split(/\n{2,}/).map(x => '<p>' + x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>') + '</p>').join(''); };
+try { const p = window.PALANDUS_PACK; if (p && typeof p === 'object') { if (p.content && typeof p.content === 'object') PACK.content = p.content; if (Array.isArray(p.gameUnits)) PACK.gameUnits = p.gameUnits; if (Array.isArray(p.ads)) PACK.ads = p.ads; if (p.places && typeof p.places === 'object') PACK.places = p.places; if (p.terms && typeof p.terms === 'object') PACK.terms = p.terms; } } catch (e) { /* ok */ }
 
 const Auth = (() => {
   const CFG = Object.assign({ backend: 'local', url: '', anonKey: '' }, window.PALANDUS_CONFIG || {});
@@ -1872,6 +1893,7 @@ const Auth = (() => {
   };
   const NEED = { admin: 'admin', mod: 'moderator' }[APP_MODE] || null, PANEL = APP_MODE !== 'site', PTITLE = APP_MODE === 'mod' ? 'Painel do moderador' : 'Painel do criador';
   const now = () => Date.now();
+  const LOGSRC = { site: 'site', admin: 'painel', mod: 'moderador' }[APP_MODE] || 'site';
   const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'u' + Math.random().toString(36).slice(2) + now().toString(36));
   const emailOk = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e);
   const pwOk = p => p.length >= 8 && p.length <= 72 && /[A-Za-z]/.test(p) && /\d/.test(p);
@@ -1954,7 +1976,10 @@ const Auth = (() => {
     async logout(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (u) { u.signedIn = false; this.put(a); } },
     async heartbeat(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (!u) return { disabled: true }; u.lastSeen = now(); u.signedIn = true; this.put(a); return { disabled: !!u.disabled || (u.suspendedUntil && u.suspendedUntil > now()), role: u.role }; },
     async pull() { return null; }, async push() { /* sem servidor */ },
-    async getContent() { return null; }, async putContent() { need('admin'); return false; },
+    async getContent() { return null; }, async putContent() { need('admin'); return false; }, async contentStamp() { return 0; },
+    /* --- registo do sistema (em modo local fica só neste navegador) --- */
+    async logEvent(ev, detail) { const a = ls.get('sqlverse.syslog', []), s = session() || {}; a.unshift({ id: uuid(), at: now(), src: LOGSRC, ev, lvl: ev === 'login_fail' || ev === 'denied' ? 'warn' : 'info', who: s.name || '', detail: String(detail || '').slice(0, 200), ip: '', ua: '' }); ls.set('sqlverse.syslog', a.slice(0, 500)); },
+    async logs(q) { q = q || {}; const m = role() === 'moderator'; need('admin', 'moderator'); return ls.get('sqlverse.syslog', []).filter(x => (!m || x.src === 'site' || x.src === 'moderador') && (!q.src || x.src === q.src) && (!q.q || (x.ev + ' ' + x.who + ' ' + x.detail).toLowerCase().includes(String(q.q).toLowerCase()))).slice(0, q.lim || 300); },
     /* --- sugestões e anúncios --- */
     async sendSuggestion({ cat, text }) { const s = session() || {}, a = ls.get('sqlverse.suggestions', []), d = now() - 864e5; if (a.filter(x => x.uid === s.id && x.at > d).length >= 5) throw new Error('Já enviaste 5 sugestões hoje. Tenta amanhã.'); a.push({ id: uuid(), uid: s.id, name: s.name, email: s.email, cat, text, status: 'nova', at: now() }); ls.set('sqlverse.suggestions', a); },
     async suggestions() { need('admin', 'moderator'); const m = role() === 'moderator'; return ls.get('sqlverse.suggestions', []).slice().sort((x, y) => y.at - x.at).map(x => m ? Object.assign({}, x, { email: '' }) : x); },
@@ -2139,6 +2164,9 @@ const Auth = (() => {
       async callState() { const c = await rpc('phone_call_state'); return c ? { id: String(c.id), status: c.status, incoming: !!c.incoming, peer: c.peer, peer_name: c.peer_name, at: Date.parse(c.created_at), answered_at: c.answered_at ? Date.parse(c.answered_at) : 0 } : null; },
       async callAnswer(id, accept) { await rpc('phone_call_answer', { cid: +id, accept: !!accept }); }, async callEnd(id) { await rpc('phone_call_end', { cid: +id }); },
       async callLog() { return ((await rpc('phone_call_log')) || []).map(c => ({ id: String(c.id), peer: c.peer, peer_name: c.peer_name, dir: c.dir, status: c.status, at: Date.parse(c.created_at), dur: c.dur || 0 })); },
+      async contentStamp() { return req('/rest/v1/rpc/get_content_stamp', { method: 'POST', body: {} }); },
+      async logEvent(ev, detail, tk) { try { let t = tk; if (!t && ls.get(SK, null)) t = await tok(); await req('/rest/v1/rpc/log_event', { method: 'POST', body: { p_src: LOGSRC, p_ev: ev, p_detail: String(detail || '').slice(0, 200) }, tok: t }); } catch (e) { /* o registo nunca atrapalha */ } },
+      async logs(q) { q = q || {}; return (await (role() === 'moderator' ? rpc('mod_logs', { p_lim: q.lim || 200 }) : rpc('admin_logs', { p_lim: q.lim || 300, p_src: q.src || '', p_q: q.q || '' }))) || []; },
       async stats() { return rpc(role() === 'moderator' ? 'mod_stats' : 'admin_stats'); },
       async users() { const r = await rpc(role() === 'moderator' ? 'mod_users' : 'admin_users'); return (r || []).map(u => Object.assign({}, u, { suspended_until: u.suspended_until ? Date.parse(u.suspended_until) : null, created_at: Date.parse(u.created_at) || 0, last_seen: Date.parse(u.last_seen) || 0 })); },
       async setSuspension(id, until) { await rpc('admin_set_suspension', { uid: id, until_ts: until ? new Date(until).toISOString() : null }); },
@@ -2181,13 +2209,13 @@ const Auth = (() => {
         '<label class="gt-f"><span>E-mail</span><input id="gtE" type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nome@exemplo.com" value="' + E(keep && keep.e || '') + '"></label>' +
         '<label class="gt-f"><span>Palavra-passe</span><span class="gt-pw"><input id="gtP" type="password" maxlength="72" autocomplete="' + (up ? 'new-password' : 'current-password') + '" placeholder="' + (up ? 'Mínimo 8, com letras e números' : 'A tua palavra-passe') + '"><button type="button" id="gtShow" aria-label="Mostrar palavra-passe">Ver</button></span></label>' +
         (up ? '<div class="gt-str" id="gtStr" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label class="gt-f"><span>Repete a palavra-passe</span><input id="gtP2" type="password" maxlength="72" autocomplete="new-password"></label>' : '') +
-        (up && !admin ? '<label class="gt-chk"><input type="checkbox" id="gtT"> <span>Li e aceito os <a href="#" id="gtTerms">Termos e a Política de Privacidade</a>.</span></label><div id="gtTx" class="gt-terms" hidden><b>Resumo</b><p>Guardamos o teu nome, e-mail e o teu progresso no jogo para manteres a tua conta. Não vendemos os teus dados. Podes pedir a eliminação da conta a qualquer momento. A palavra-passe nunca é guardada em texto simples.</p></div>' : '') +
+        (up && !admin ? '<label class="gt-chk"><input type="checkbox" id="gtT"> <span>Li e aceito os <a href="#" id="gtTerms">Termos e a Política de Privacidade</a>.</span></label><div id="gtTx" class="gt-terms" hidden><b>Resumo</b>' + termsPara('signup') + '</div>' : '') +
         '<p class="gt-err" id="gtErr" role="alert">' + E(msg || '') + '</p><button class="gt-go" id="gtGo" type="submit">' + (up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar') + '</button></form>' + (!admin ? '<div class="gt-or"><span>ou</span></div><button type="button" class="gt-guest" id="gtGuest">Entrar como convidado</button><p class="gt-gn">Como convidado só podes ver o cenário. Não dá para jogar, escrever nem usar o telemóvel.</p>' : '') + '</div>';
       el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
       const gg = el.querySelector('#gtGuest'); if (gg) gg.onclick = () => { const L = ls.get('sqlverse.guest.t', null), COOL = 36e5; if (L && L.ended && now() - L.start < COOL) { const m = Math.max(1, Math.ceil((COOL - (now() - L.start)) / 6e4)); return fail('O acesso de convidado (5 min) já foi usado. Cria conta ou entra' + (m < 60 ? '; ou espera ' + m + ' min para ver outra vez' : '') + '.'); } ls.set('sqlverse.guest.t', { start: now(), ended: false }); GF.set(true); location.reload(); };
       const s = el.querySelector('#gtShow'); if (s) s.onclick = () => { const p = el.querySelector('#gtP'), h = p.type === 'password'; p.type = h ? 'text' : 'password'; s.textContent = h ? 'Ocultar' : 'Ver'; };
       const st = el.querySelector('#gtStr'), p = el.querySelector('#gtP'); if (st) p.oninput = () => { const n = strength(p.value); st.querySelectorAll('i').forEach((i, k) => { i.className = k < n ? 'on' + n : ''; }); };
-      const tl = el.querySelector('#gtTerms'); if (tl) tl.onclick = e => { e.preventDefault(); const t = el.querySelector('#gtTx'); t.hidden = !t.hidden; };
+      const tl = el.querySelector('#gtTerms'); if (tl) { tl.onclick = e => { e.preventDefault(); const t = el.querySelector('#gtTx'); t.hidden = !t.hidden; }; if (backend.server && !draw.fetched) { draw.fetched = true; backend.getContent().then(p => { if (p && p.terms && typeof p.terms === 'object') { PACK.terms = p.terms; const x = el.querySelector('#gtTx'); if (x) x.innerHTML = '<b>Resumo</b>' + termsPara('signup'); } }).catch(() => {}); } }
       el.querySelector('#gtF').onsubmit = submit;
       const f = el.querySelector(up ? '#gtN' : '#gtE'); if (f && !keep) setTimeout(() => { try { f.focus(); } catch (e) { /* ok */ } }, 50);
     }
@@ -2202,29 +2230,42 @@ const Auth = (() => {
       busy = true; const go = el.querySelector('#gtGo'); go.disabled = true; go.textContent = 'A verificar…';
       try {
         const u = up ? await backend.register({ name, email, password: pw, role: first ? 'admin' : 'user' }) : await backend.login({ email, password: pw });
-        if (NEED && u.role !== NEED) { try { await backend.logout(u); } catch (e) { /* ok */ } throw new Error('Esta conta não tem permissão para este painel.'); }
+        if (NEED && u.role !== NEED) { try { await backend.logEvent('denied', email + ' (papel: ' + u.role + ')', u.access); } catch (e) { /* ok */ } try { await backend.logout(u); } catch (e) { /* ok */ } throw new Error('Esta conta não tem permissão para este painel.'); }
         const s = Object.assign({ t: now() }, u); ls.set(SK, s);
+        try { await backend.logEvent(up ? 'signup' : 'login_ok', email, u.access); } catch (e) { /* ok */ }
         if (backend.server) { try { const p = await backend.pull(); if (p && typeof p === 'object') { const k = 'sqlverse.v2.' + u.id, cur = ls.get(k, null); if (!cur || (p._t || 0) > (cur._t || 0)) ls.set(k, p); } } catch (e) { /* ok */ } }
         location.reload();
-      } catch (e) { busy = false; go.disabled = false; go.textContent = up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar'; fail(e.message || 'Não foi possível continuar.'); }
+      } catch (e) { busy = false; go.disabled = false; go.textContent = up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar'; if (!up && !(e && e.message && /permiss/.test(e.message))) { try { backend.logEvent('login_fail', email + ' · ' + String(e && e.message || '').slice(0, 80)); } catch (x) { /* ok */ } } fail(e.message || 'Não foi possível continuar.'); }
     }
     draw();
   }
 
   /* ---------- presença e sincronização (só depois de entrar) ---------- */
   let hb = 0, lastPush = 0;
-  function out(reload) { if (GUEST) { GF.set(false); if (reload !== false) location.reload(); return; } try { backend.logout(session() || {}); } catch (e) { /* ok */ } ls.del(SK); if (reload !== false) location.reload(); }
+  function out(reload) { if (GUEST) { GF.set(false); if (reload !== false) location.reload(); return; } try { backend.logEvent('logout', (session() || {}).email || ''); } catch (e) { /* ok */ } try { backend.logout(session() || {}); } catch (e) { /* ok */ } ls.del(SK); if (reload !== false) location.reload(); }
   async function beat() {
     const s = session(); if (!s) return;
     try { const r = await backend.heartbeat(s); if (r && r.disabled) { ls.del(SK); location.reload(); return; } if (r && r.role && r.role !== s.role) { s.role = r.role; ls.set(SK, s); if (NEED && r.role !== NEED) { ls.del(SK); location.reload(); return; } } } catch (e) { if (e && e.status === 401) { ls.del(SK); location.reload(); return; } }
     if (backend.server && !PANEL) { try { const d = JSON.parse(localStorage.getItem('sqlverse.v2.' + s.id) || 'null'); if (d && d._t && d._t > lastPush) { await backend.push(d); lastPush = d._t; } } catch (e) { /* tenta na próxima */ } }
   }
+  /* conteúdo publicado (anúncios, termos, lugares, lições): confere de poucos em poucos segundos e só descarrega se mudou */
+  let stamp = null, sigC = '';
+  function applyPack(p) {
+    if (!p || typeof p !== 'object') return;
+    PACK.content = p.content && typeof p.content === 'object' ? p.content : PACK.content; PACK.gameUnits = Array.isArray(p.gameUnits) ? p.gameUnits : PACK.gameUnits; PACK.ads = Array.isArray(p.ads) ? p.ads : PACK.ads;
+    PACK.places = p.places && typeof p.places === 'object' ? p.places : PACK.places; PACK.terms = p.terms && typeof p.terms === 'object' ? p.terms : PACK.terms;
+    const sg = JSON.stringify([PACK.content, PACK.gameUnits, PACK.places, PACK.terms]);
+    try { applyContent(); } catch (e) { /* ok */ } try { if (typeof applyPlaces === 'function') applyPlaces(); } catch (e) { /* ok */ }
+    try { if (typeof Ads !== 'undefined') Ads.refresh(); } catch (e) { /* ok */ }
+    if (sg !== sigC) { const first = sigC === ''; sigC = sg; if (!first) { try { if (typeof Game !== 'undefined') Game.render(); if (typeof renderPlaces === 'function' && document.getElementById('tab-places') && !document.getElementById('tab-places').hidden) renderPlaces(); } catch (e) { /* ok */ } } else { try { if (typeof Game !== 'undefined') Game.render(); } catch (e) { /* ok */ } } }
+  }
+  async function pollContent() { try { const s = await backend.contentStamp(); if (stamp !== null && s === stamp) return; const p = await backend.getContent(); stamp = s; applyPack(p); } catch (e) { /* tenta na próxima */ } }
   function start() {
     beat(); hb = setInterval(beat, 45000); document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
-    if (!PANEL) setTimeout(() => { backend.getContent().then(p => { if (p && typeof p === 'object') { PACK.content = p.content && typeof p.content === 'object' ? p.content : PACK.content; PACK.gameUnits = Array.isArray(p.gameUnits) ? p.gameUnits : PACK.gameUnits; PACK.ads = Array.isArray(p.ads) ? p.ads : PACK.ads; try { applyContent(); if (typeof Game !== 'undefined') Game.render(); } catch (e) { /* ok */ } } }).catch(() => {}); }, 0);
+    if (!PANEL) { pollContent(); setInterval(pollContent, 12000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pollContent(); }); }
   }
 
-  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls };
+  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls, log: (ev, d) => { try { return backend.logEvent(ev, d); } catch (e) { return Promise.resolve(); } }, logs: q => backend.logs(q), pollContent };
   if (!allowed && !GUEST) { gate(); throw new Error('palandus:gate'); }
   if (!GUEST) start();
   return api;
@@ -2567,7 +2608,8 @@ const TEMPLATES = [
   { theme: 'mercado', nome: 'Mercado do Roque', desc: 'Vendedores e produtos à venda.', script: "CREATE TABLE vendedores (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  salario INTEGER\n);\nCREATE TABLE produtos (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  preco INTEGER,\n  vendedor_id INTEGER REFERENCES vendedores(id)\n);\nINSERT INTO vendedores VALUES (1, 'Mama Zefa', 150000), (2, 'Tio Bento', 140000);\nINSERT INTO produtos VALUES (1, 'Banana', 500, 1), (2, 'Peixe seco', 3500, 2), (3, 'Ginguba', 800, 1);" }
 ].concat(PLACES.map(p => ({ theme: p.theme, nome: p.nome, desc: p.desc, script: p.script })));
 const dbPlace = d => ({ id: 'db_' + d.id, nome: d.nome, desc: 'Base guardada por ti', theme: d.theme || 'generico', script: d.script, saved: d.id });
-const allPlaces = () => PLACES.concat(S.places, S.dbs.map(dbPlace));
+const EXTRA_PLACES = [];   // lugares padrão acrescentados pelo administrador (ver legal.js)
+const allPlaces = () => PLACES.concat(EXTRA_PLACES, S.places, S.dbs.map(dbPlace));
 const curPlace = () => { const p = allPlaces().find(p => p.id === S.placeId) || PLACES[0]; if (!p.theme) p.theme = 'generico'; return p; };
 const theme = () => THEMES[curPlace().theme] || THEMES.generico;
 
@@ -3944,7 +3986,7 @@ let admOK = true;
 const LOGT = { sql: 'SQL', erro: 'Erro SQL', 'sistema': 'Sistema', lugar: 'Lugar', nav: 'Navegação', 'missão': 'Missão', conquista: 'Conquista', 'nível': 'Nível', criar: 'Criação', admin: 'Admin', 'sessão': 'Sessão' };
 let admTimer = 0; let admTab = 'users', admFilter = 'todos', admQ = '', admConfirm = '';
 const fmtT = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
-const ADM_TABS = [['users', 'Utilizadores'], ['pedidos', 'Pedidos'], ['denuncias', 'Denúncias'], ['sugestoes', 'Sugestões'], ['publicidade', 'Publicidade'], ['telemovel', 'Telemóvel'], ['pagamentos', 'Pagamentos'], ['escolas', 'Escolas'], ['marketplace', 'Marketplace'], ['ingles', 'Inglês TI'], ['roleta', 'Roleta'], ['lojas', 'Lojas FastEntrega'], ['letras', 'Letras denunciadas'], ['registo', 'Registo'], ['conteudo', 'Conteúdo'], ['jogo', 'Jogo'], ['publicar', 'Publicar'], ['ajuda', 'Como funciona']];
+const ADM_TABS = [['users', 'Utilizadores'], ['pedidos', 'Pedidos'], ['denuncias', 'Denúncias'], ['sugestoes', 'Sugestões'], ['publicidade', 'Publicidade'], ['telemovel', 'Telemóvel'], ['pagamentos', 'Pagamentos'], ['escolas', 'Escolas'], ['marketplace', 'Marketplace'], ['ingles', 'Inglês TI'], ['roleta', 'Roleta'], ['lojas', 'Lojas FastEntrega'], ['letras', 'Letras denunciadas'], ['registo', 'Registo local'], ['sistema', 'Registos do sistema'], ['conteudo', 'Conteúdo'], ['jogo', 'Jogo'], ['termos', 'Termos e serviços'], ['lugares', 'Lugares padrão'], ['publicar', 'Publicar'], ['ajuda', 'Como funciona']];
 const admHead = () => '<div class="row" style="justify-content:space-between;align-items:center"><h2>Painel do criador</h2><button class="btn sec sm" id="admOut">Terminar sessão</button></div>';
 const admTabs = () => '<div class="chips" style="margin:6px 0;flex-wrap:wrap;overflow:visible">' + ADM_TABS.map(([k, n]) => '<button class="chip' + (admTab === k ? ' on' : '') + '" data-at="' + k + '">' + n + (k === 'pedidos' && admPend ? ' (' + admPend + ')' : '') + '</button>').join('') + '</div>';
 const bindAdmTabs = pg => { $$('[data-at]', pg).forEach(b => b.onclick = () => { admTab = b.dataset.at; renderAdmin(); }); const o = $('#admOut'); if (o) o.onclick = () => { log('admin', 'Sessão do painel terminada'); Auth.out(); }; };
@@ -3960,6 +4002,7 @@ function renderAdmin() {
   if (admTab === 'marketplace') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmMarket.open($('#admContent'), true); return; }
   if (admTab === 'ingles') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmEng.open($('#admContent')); return; }
   if (admTab === 'letras') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmLyr.open($('#admContent')); return; }
+  if (admTab === 'sistema' || admTab === 'termos' || admTab === 'lugares') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmSite[{ sistema: 'logs', termos: 'terms', lugares: 'places' }[admTab]]($('#admContent')); return; }
   if (admTab === 'lojas') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmFast.open($('#admContent')); return; }
   if (admTab === 'roleta') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmWheel.open($('#admContent')); return; }
   if (admTab === 'escolas') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmEdu.open($('#admContent')); return; }
@@ -4064,6 +4107,28 @@ function renderContent(pg) {
   if ($('#ct_ok', box)) $('#ct_ok', box).onclick = () => { const ls = g('ct_t').split('\n').map(s => s.trim()).filter(Boolean); if (!ls.length) { cMsg = 'Escreve pelo menos uma dica.'; return re(); } ls.forEach(text => c.tips.push({ id: nid(), text, on: true, u: Date.now() })); done(ls.length + ' dica(s) adicionada(s).'); };
 }
 applyContent();
+
+/* ===== Termos e lugares padrão: o administrador edita (separadores “Termos e serviços” e “Lugares padrão”), o site mostra ===== */
+const Legal = (() => {
+  const H = () => APP_MODE === 'admin' ? S : PACK;
+  const cur = () => { const h = H(); return h.terms && typeof h.terms === 'object' ? h.terms : {}; };
+  const get = k => { const v = cur()[k]; return typeof v === 'string' && v.trim() ? v : TERMS_DEF[k]; };
+  const when = () => { const u = cur().upd; return u ? new Date(u).toLocaleDateString('pt-PT') : ''; };
+  const html = k => richText(get(k));
+  return { get, html, when, def: k => TERMS_DEF[k], store: () => { const h = H(); if (!h.terms || typeof h.terms !== 'object') h.terms = {}; return h.terms; } };
+})();
+
+/* ---- lugares padrão (os que vêm com o jogo): nome, descrição e SQL podem ser alterados; podem juntar-se outros ---- */
+const PLACE_ORIG = {}; PLACES.forEach(p => { PLACE_ORIG[p.id] = { nome: p.nome, desc: p.desc, script: p.script, theme: p.theme }; });
+const placeData = () => { const d = APP_MODE === 'admin' ? S.dplaces : PACK.places; return d && typeof d === 'object' ? d : {}; };
+function applyPlaces() {
+  const d = placeData(), over = d.over && typeof d.over === 'object' ? d.over : {}, str = (v, n) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : '';
+  PLACES.forEach(p => { const o = PLACE_ORIG[p.id] || {}, v = over[p.id] || {}; p.nome = str(v.nome, 34) || o.nome; p.desc = str(v.desc, 70) || o.desc; p.script = typeof v.script === 'string' && v.script.trim() ? v.script : o.script; });
+  EXTRA_PLACES.length = 0;
+  (Array.isArray(d.extra) ? d.extra : []).forEach(x => { if (x && x.id && str(x.nome, 34) && typeof x.script === 'string' && x.script.trim()) EXTRA_PLACES.push({ id: String(x.id).slice(0, 24), theme: THEMES[x.theme] ? x.theme : 'generico', nome: str(x.nome, 34), desc: str(x.desc, 70), script: x.script, dflt: true }); });
+  try { const pn = document.getElementById('placeName'); if (pn) pn.textContent = curPlace().nome; } catch (e) { /* ok */ }
+}
+applyPlaces();
 
 /* ---------- Editor de Modelo: as tabelas desenhadas como nas aplicações de bases de dados ---------- */
 const MD = { s: 1, del: false, sheet: null, drag: null };
@@ -4750,7 +4815,7 @@ let pdraft = null;
 const newPDraft = () => ({ nome: '', desc: '', theme: 'generico', script: '' });
 function renderPlaces() {
   if (!pdraft) pdraft = newPDraft(); const pg = $('#pagePlaces');
-  const cards = PLACES.concat(S.places).map(p => '<div class="box"><h3>' + esc(p.nome) + (p.id === S.placeId ? '<span class="tag">aqui</span>' : '') + '</h3><p class="lead" style="margin:0 0 8px">' + esc(p.desc || '') + '</p><p style="margin:0 0 8px"><span class="tag" style="margin:0">' + esc((THEMES[p.theme] || THEMES.generico).nome) + '</span></p><div class="row"><button class="btn sm" data-go="' + p.id + '">Entrar</button>' + (p.custom ? '<button class="btn sm red" data-pdel="' + p.id + '">Apagar</button>' : '') + '</div></div>').join('');
+  const cards = PLACES.concat(EXTRA_PLACES, S.places).map(p => '<div class="box"><h3>' + esc(p.nome) + (p.id === S.placeId ? '<span class="tag">aqui</span>' : '') + '</h3><p class="lead" style="margin:0 0 8px">' + esc(p.desc || '') + '</p><p style="margin:0 0 8px"><span class="tag" style="margin:0">' + esc((THEMES[p.theme] || THEMES.generico).nome) + '</span></p><div class="row"><button class="btn sm" data-go="' + p.id + '">Entrar</button>' + (p.custom ? '<button class="btn sm red" data-pdel="' + p.id + '">Apagar</button>' : '') + '</div></div>').join('');
   pg.innerHTML = '<h2>Lugares</h2><p class="lead">Cada lugar é uma base de dados com o seu próprio complexo. Entra num cenário ou cria o teu escrevendo o SQL: cada tabela vira uma sala.</p><div class="grid">' + cards + '</div><div class="sep"></div>' +
     '<div class="box"><h3>Criar um lugar novo</h3><label class="f"><span>Começar por um modelo</span><select id="p_tpl"><option value="">Em branco</option>' + TEMPLATES.map((t, i) => '<option value="' + i + '">' + esc(t.nome) + '</option>').join('') + '</select></label>' +
     '<label class="f"><span>Tipo de cenário (muda o ambiente e a zona exterior)</span><select id="p_theme">' + opt(Object.entries(THEMES).map(([k, v]) => [k, v.nome]), pdraft.theme) + '</select></label>' +
@@ -4808,6 +4873,7 @@ function setTab(name) {
   if (name === '3d') Universe.start(); else Universe.stop();
   if (name === 'chars') renderChars(); if (name === 'places') renderPlaces(); if (name === 'learn') renderLearn(); if (name === 'game') Game.render(); if (name === 'admin' && typeof renderAdmin === 'function') renderAdmin(); if (name === 'notes') renderNotes(); if (name === 'settings') Settings.render(); if (name === 'lab') renderLab(); if (name === 'model') renderModel();
   if (typeof Vault !== 'undefined') Vault.tabGate(name);
+  try { Ads.bar(name); } catch (e) { /* ok */ }
   if (setTab.last !== name) log('nav', 'Separador: ' + name); setTab.last = name;
   try { history.replaceState(null, '', '#' + HASH[name]); } catch (e) { /* ignora */ }
 }
@@ -6037,15 +6103,39 @@ const Ads = (() => {
   const list = (src) => (src || (APP_MODE === 'admin' ? S.ads : PACK.ads) || []).filter(live);
   const card = a => '<aside class="ad" data-ad="' + esc(a.id) + '" aria-label="Publicidade"><small class="ad-l">Publicidade</small>' + (okImg(a.img) ? '<img class="ad-i" alt="" src="' + a.img + '">' : '') +
     '<div class="ad-b"><b>' + esc(String(a.title).slice(0, 60)) + '</b>' + (a.text ? '<p>' + esc(String(a.text).slice(0, 160)) + '</p>' : '') + (a.url && okUrl(a.url) ? '<a class="ad-cta" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(String(a.cta || 'Saber mais').slice(0, 24)) + '</a>' : '') + '</div></aside>';
-  let rot = Math.floor(Math.random() * 1000); const seen = new Set();
-  function mount(el, opt) {
-    if (!el) return; const L = (opt && opt.all) || list(); if (!L.length) { el.innerHTML = ''; return; }
-    const a = (opt && opt.ad) || L[rot % L.length]; el.innerHTML = card(a);
-    if (opt && opt.preview) return;
+  /* carrossel: roda sozinho a cada 6 s, tem setas para voltar/avançar, pausa quando o utilizador toca ou passa o rato,
+     e atualiza em tempo real quando o admin publica (Auth.pollContent → Ads.refresh) */
+  const EVERY = 6000; let cur = Math.floor(Math.random() * 1000), tick = 0; const seen = new Set(), slots = new Map();
+  function paint(el, st, keepId) {
+    const L = list(); if (keepId) { const k = L.findIndex(a => a.id === keepId); if (k >= 0) st.i = k; }
+    if (!L.length) { el.innerHTML = ''; st.id = ''; return 0; }
+    const n = L.length; st.i = ((st.i % n) + n) % n; cur = st.i; const a = L[st.i]; st.id = a.id;
+    el.innerHTML = '<div class="ad-car' + (st.bar ? ' bar' : '') + '">' + (n > 1 ? '<button class="ad-ar" data-d="-1" type="button" aria-label="Anúncio anterior">‹</button>' : '') + '<div class="ad-slot">' + card(a) + '</div>' + (n > 1 ? '<button class="ad-ar" data-d="1" type="button" aria-label="Anúncio seguinte">›</button>' : '') + '</div>' +
+      (n > 1 ? '<div class="ad-dots" aria-hidden="true">' + L.map((x, k) => '<i' + (k === st.i ? ' class="on"' : '') + '></i>').join('') + '</div>' : '');
     if (!seen.has(a.id)) { seen.add(a.id); try { Auth.backend().track(a.id, 'view'); } catch (e) { /* ok */ } }
     const c = el.querySelector('.ad-cta'); if (c) c.onclick = () => { try { Auth.backend().track(a.id, 'click'); } catch (e) { /* ok */ } };
+    el.querySelectorAll('.ad-ar').forEach(b => b.onclick = ev => { ev.preventDefault(); st.i += +b.dataset.d; st.pause = Date.now() + 9000; paint(el, st); });
+    return n;
   }
-  return { mount, card, list, okUrl, okImg, today, next: () => { rot++; } };
+  function ticker() { if (tick) return; tick = setInterval(() => { slots.forEach((st, el) => { if (!el.isConnected) { slots.delete(el); return; } if (document.hidden || el.hidden || Date.now() < st.pause) return; st.i++; paint(el, st); }); }, EVERY); }
+  function carousel(el, bar) {
+    if (!el) return; let st = slots.get(el);
+    if (!st) { st = { i: cur, pause: 0, id: '', bar: !!bar }; slots.set(el, st); el.addEventListener('pointerenter', () => { st.pause = Date.now() + 36e5; }); el.addEventListener('pointerleave', () => { st.pause = Date.now() + 2000; }); el.addEventListener('pointerdown', () => { st.pause = Date.now() + 9000; }); }
+    paint(el, st, st.id); ticker();
+  }
+  function mount(el, opt) {
+    if (!el) return; if (opt && opt.preview) { const L = opt.all || list(); if (!L.length) { el.innerHTML = ''; return; } el.innerHTML = card(opt.ad || L[0]); return; }
+    carousel(el);
+  }
+  /* faixa fina no topo da página inicial do jogo (Mundo e Maquete 3D): fica no fluxo da página, nunca por cima do conteúdo */
+  function bar(tab) {
+    if (typeof APP_MODE !== 'undefined' && APP_MODE !== 'site') return; const el = document.getElementById('adBar'); if (!el) return;
+    const t = tab || (typeof setTab !== 'undefined' && setTab.last) || 'mundo', show = (t === 'mundo' || t === '3d') && list().length > 0, was = !el.hidden;
+    el.hidden = !show; if (show) carousel(el, true); else el.innerHTML = '';
+    if (was !== show) setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) { /* ok */ } }, 40);
+  }
+  function refresh() { slots.forEach((st, el) => { if (!el.isConnected) { slots.delete(el); return; } if (!el.hidden) paint(el, st, st.id); }); bar(); }
+  return { mount, card, list, okUrl, okImg, today, bar, refresh, next: () => { cur++; } };
 })();
 
 /* ===== Cópia de segurança do progresso da conta (Perfil): exportar e importar =====
@@ -6202,18 +6292,21 @@ const AdmUsers = (() => {
   }
 
   /* ---- publicar conteúdo para o site ---- */
-  const pack = () => ({ v: 1, t: Date.now(), content: S.content || {}, gameUnits: Array.isArray(S.gameUnits) ? S.gameUnits : [], ads: Array.isArray(S.ads) ? S.ads : [] });
+  const pack = () => ({ v: 1, t: Date.now(), content: S.content || {}, gameUnits: Array.isArray(S.gameUnits) ? S.gameUnits : [], ads: Array.isArray(S.ads) ? S.ads : [], places: S.dplaces || {}, terms: S.terms || {} });
+  /* publica sozinho (com servidor): anúncios, termos e lugares ficam no ar logo ao guardar; o site vê a mudança em segundos */
+  let ptm = 0;
+  function auto(msg) { if (!Auth.server) return Promise.resolve(false); clearTimeout(ptm); return new Promise(res => { ptm = setTimeout(async () => { try { await be().putContent(pack()); log('admin', 'Conteúdo publicado'); toast(msg || 'Publicado: os utilizadores veem em segundos.'); res(true); } catch (e) { toast((e.message || 'Falhou') + ' — vai a “Publicar” e tenta de novo.', true); res(false); } }, 400); }); }
   function publish(el) {
     clearInterval(admTimer); const p = pack(), c = p.content, n = x => (Array.isArray(x) ? x.length : 0);
     el.innerHTML = '<p class="lead">O que crias nos separadores <b>Conteúdo</b> e <b>Jogo</b> fica só neste painel. Para chegar aos utilizadores do site, tens de o <b>publicar</b>.</p>' +
-      '<div class="grid adm-stats"><div class="box"><b>' + n(c.lessons) + '</b><span>lições</span></div><div class="box"><b>' + n(c.lines) + '</b><span>falas</span></div><div class="box"><b>' + n(c.tips) + '</b><span>dicas</span></div><div class="box"><b>' + n(p.gameUnits) + '</b><span>unidades do jogo</span></div><div class="box"><b>' + n(p.ads) + '</b><span>anúncios</span></div></div>' +
+      '<div class="grid adm-stats"><div class="box"><b>' + n(c.lessons) + '</b><span>lições</span></div><div class="box"><b>' + n(c.lines) + '</b><span>falas</span></div><div class="box"><b>' + n(c.tips) + '</b><span>dicas</span></div><div class="box"><b>' + n(p.gameUnits) + '</b><span>unidades do jogo</span></div><div class="box"><b>' + n(p.ads) + '</b><span>anúncios</span></div><div class="box"><b>' + (Object.keys((p.places || {}).over || {}).length + n((p.places || {}).extra)) + '</b><span>lugares padrão alterados</span></div></div>' +
       (Auth.server ? '<div class="row" style="margin-top:10px"><button class="btn" id="apPub">Publicar no site agora</button></div><p class="lead">Os utilizadores veem as mudanças da próxima vez que abrirem a aplicação.</p>' : '<div class="au-warn"><b>Sem servidor.</b> Copia o pacote e guarda-o num ficheiro <code>pack.json</code> junto do projeto; na próxima compilação do site ele entra incluído. Com servidor, o botão “Publicar no site agora” faz isto sozinho.</div>') +
       '<div class="row" style="margin-top:10px"><button class="btn sec sm" id="apCopy">Copiar pacote (JSON)</button></div><details class="ga-det"><summary>Carregar um pacote</summary><textarea class="in" id="apIn" rows="4" placeholder="Cola aqui um pacote JSON"></textarea><div class="row"><button class="btn sec sm" id="apLoad">Carregar neste painel</button></div><p class="ga-bad" id="apErr"></p></details><textarea class="in" id="apOut" hidden readonly rows="5"></textarea>';
     const pb = $('#apPub', el); if (pb) pb.onclick = async () => { pb.disabled = true; try { await be().putContent(pack()); log('admin', 'Conteúdo publicado'); toast('Publicado!'); } catch (e) { toast(e.message || 'Falhou.', true); } pb.disabled = false; };
     $('#apCopy', el).onclick = () => { const t = JSON.stringify(pack()), o = $('#apOut', el); o.hidden = false; o.value = t; o.select(); try { navigator.clipboard.writeText(t).then(() => toast('Copiado.'), () => toast('Seleciona e copia.')); } catch (e) { toast('Seleciona e copia.'); } };
-    $('#apLoad', el).onclick = () => { const er = $('#apErr', el); er.textContent = ''; try { const j = JSON.parse($('#apIn', el).value); if (!j || typeof j !== 'object' || (!j.content && !j.gameUnits && !j.ads)) throw 0; if (j.content && typeof j.content === 'object') S.content = j.content; if (Array.isArray(j.gameUnits)) S.gameUnits = j.gameUnits; if (Array.isArray(j.ads)) S.ads = j.ads; save(); applyContent(); log('admin', 'Pacote carregado'); toast('Pacote carregado.'); publish(el); } catch (e) { er.textContent = 'Pacote inválido.'; } };
+    $('#apLoad', el).onclick = () => { const er = $('#apErr', el); er.textContent = ''; try { const j = JSON.parse($('#apIn', el).value); if (!j || typeof j !== 'object' || (!j.content && !j.gameUnits && !j.ads)) throw 0; if (j.content && typeof j.content === 'object') S.content = j.content; if (Array.isArray(j.gameUnits)) S.gameUnits = j.gameUnits; if (Array.isArray(j.ads)) S.ads = j.ads; if (j.places && typeof j.places === 'object') S.dplaces = j.places; if (j.terms && typeof j.terms === 'object') S.terms = j.terms; save(); applyContent(); applyPlaces(); log('admin', 'Pacote carregado'); toast('Pacote carregado.'); publish(el); } catch (e) { er.textContent = 'Pacote inválido.'; } };
   }
-  return { open, publish };
+  return { open, publish, auto, pack };
 })();
 
 /* ===== Painel do criador: sugestões dos utilizadores e publicidade ===== */
@@ -6244,14 +6337,14 @@ const AdmMore = (() => {
     if (ED) return form(box);
     let st = {}; try { st = (await be().adStats()) || {}; } catch (e) { /* ok */ }
     const L = store();
-    box.innerHTML = '<p class="lead">Cria anúncios que aparecem na aba <b>Jogar</b> a todos os utilizadores com sessão iniciada, sempre marcados como “Publicidade”. Depois de criar ou mudar, vai a <b>Publicar</b> para os enviares.</p><div class="row"><button class="btn sm" id="adNew">+ Novo anúncio</button></div>' +
+    box.innerHTML = '<p class="lead">Cria anúncios que aparecem no topo da página inicial do jogo e na aba <b>Jogar</b>, a todos os utilizadores com sessão iniciada, sempre marcados como “Publicidade”. Rodam sozinhos a cada 6 segundos, com setas para voltar atrás.' + (Auth.server ? ' Ao guardar, pausar ou apagar, a mudança fica no ar logo.' : ' Sem servidor, vai a <b>Publicar</b> depois de mudar.') + '</p><div class="row"><button class="btn sm" id="adNew">+ Novo anúncio</button></div>' +
       (L.length ? '<div class="au-list">' + L.map((a, i) => { const s = st[a.id] || {}, live = Ads.list([a]).length; return '<div class="box au-u"><div class="au-top"><b>' + esc(a.title) + '</b><span class="au-b' + (live ? '' : ' red') + '">' + (a.on === false ? 'pausado' : live ? 'no ar' : 'fora de datas') + '</span></div><div class="au-m">' + esc(a.from || 'sem início') + ' → ' + esc(a.to || 'sem fim') + ' · ' + (s.v || 0) + ' vistas · ' + (s.c || 0) + ' cliques' + ((s.v || 0) ? ' (' + (100 * (s.c || 0) / s.v).toFixed(1) + '%)' : '') + '</div><div id="adP' + i + '" class="gm-ad" style="margin:4px 0"></div><div class="row"><button class="btn sec sm" data-ae="' + i + '">Editar</button><button class="btn sec sm" data-ap="' + i + '">' + (a.on === false ? 'Reativar' : 'Pausar') + '</button><button class="btn red sm" data-ad="' + i + '">' + (conf === 'a' + i ? 'Confirmar: apagar' : 'Apagar') + '</button></div></div>'; }).join('') + '</div>' : '<p class="lead">Ainda não criaste nenhum anúncio.</p>') +
       (Auth.server ? '' : '<p class="lead">Sem servidor, as vistas e os cliques só contam neste navegador.</p>');
     L.forEach((a, i) => Ads.mount($('#adP' + i, box), { ad: a, all: [a], preview: true }));
     $('#adNew', box).onclick = () => { ED = { i: -1, a: { id: nid(), title: '', text: '', img: '', url: '', cta: 'Saber mais', on: true, from: '', to: '' } }; ads(box); };
     $$('[data-ae]', box).forEach(b => b.onclick = () => { ED = { i: +b.dataset.ae, a: Object.assign({}, L[+b.dataset.ae]) }; ads(box); });
-    $$('[data-ap]', box).forEach(b => b.onclick = () => { const a = L[+b.dataset.ap]; a.on = a.on === false; save(); log('admin', 'Anúncio ' + (a.on ? 'reativado' : 'pausado') + ': ' + a.title); ads(box); });
-    $$('[data-ad]', box).forEach(b => b.onclick = () => { const i = +b.dataset.ad; if (conf !== 'a' + i) { conf = 'a' + i; setTimeout(() => { if (conf === 'a' + i) { conf = ''; if (box.isConnected && !ED) ads(box); } }, 4000); return ads(box); } conf = ''; const t = L.splice(i, 1)[0]; save(); log('admin', 'Anúncio apagado: ' + t.title); ads(box); });
+    $$('[data-ap]', box).forEach(b => b.onclick = () => { const a = L[+b.dataset.ap]; a.on = a.on === false; save(); log('admin', 'Anúncio ' + (a.on ? 'reativado' : 'pausado') + ': ' + a.title); if (Auth.server) AdmUsers.auto(a.on ? 'Anúncio reativado e publicado.' : 'Anúncio pausado e publicado.'); ads(box); });
+    $$('[data-ad]', box).forEach(b => b.onclick = () => { const i = +b.dataset.ad; if (conf !== 'a' + i) { conf = 'a' + i; setTimeout(() => { if (conf === 'a' + i) { conf = ''; if (box.isConnected && !ED) ads(box); } }, 4000); return ads(box); } conf = ''; const t = L.splice(i, 1)[0]; save(); log('admin', 'Anúncio apagado: ' + t.title); if (Auth.server) AdmUsers.auto('Anúncio apagado para todos.'); ads(box); });
   }
   function resize(file) {
     return new Promise((ok, no) => { const fr = new FileReader(); fr.onerror = () => no(new Error('Não consegui ler a imagem.')); fr.onload = () => { const im = new Image(); im.onerror = () => no(new Error('Ficheiro de imagem inválido.')); im.onload = () => { const m = 360, k = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); let q = .8, d = c.toDataURL('image/jpeg', q); while (d.length > 120000 && q > .3) { q -= .1; d = c.toDataURL('image/jpeg', q); } ok(d); }; im.src = fr.result; }; fr.readAsDataURL(file); });
@@ -6275,7 +6368,7 @@ const AdmMore = (() => {
       if (!a.title) return void (er.textContent = 'Dá um título ao anúncio.');
       if (a.url && !Ads.okUrl(a.url)) return void (er.textContent = 'A ligação tem de começar por https://');
       if (a.from && a.to && a.to < a.from) return void (er.textContent = 'A data de fim é anterior à de início.');
-      const L = store(); if (ED.i < 0) L.push(a); else L[ED.i] = a; save(); log('admin', 'Anúncio guardado: ' + a.title); toast('Guardado. Vai a “Publicar” para o enviares.'); ED = null; ads(box);
+      const L = store(); if (ED.i < 0) L.push(a); else L[ED.i] = a; save(); log('admin', 'Anúncio guardado: ' + a.title); if (Auth.server) AdmUsers.auto('Anúncio no ar: os utilizadores veem em segundos.'); else toast('Guardado. Vai a “Publicar” para o enviares.'); ED = null; ads(box);
     };
     prev();
   }
@@ -6537,6 +6630,125 @@ const Theme = (() => {
   return { get: () => cur, set: v => apply(v, true) };
 })();
 
+/* ===== Registos do sistema: quem entrou, tentativas falhadas, alterações de papéis, pagamentos, ações na Porta dos Fundos… =====
+   Usado na Porta dos Fundos (tudo), no painel admin (tudo) e no painel do moderador (só site e moderador).
+   SysLogs.open(box, { load({src,q,lim}) → Promise<linhas>, sources:[[valor,rótulo]…], purge?: dias → Promise })
+   Linha: { id, at (ms), src, ev, lvl ('info'|'warn'|'alert'), who, detail, ip, ua }                                     */
+const SysLogs = (() => {
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const q1 = (s, r) => (r || document).querySelector(s);
+  const SRC = { site: 'Site', painel: 'Painel admin', moderador: 'Moderador', porta: 'Porta dos Fundos', servidor: 'Servidor' };
+  const EV = {
+    login_ok: 'Entrou', login_fail: 'Falha ao entrar', logout: 'Saiu', signup: 'Conta criada (registo)', denied: 'Acesso negado', open: 'Página aberta',
+    acesso_ok: 'Porta aberta', acesso_falhou: 'Tentativa falhada (chaves)', codigo_falhou: 'Código inválido',
+    'op:maint': 'Suspensão / manutenção', 'op:lock': 'Bloqueio de função', 'op:lockAll': 'Bloqueio de todas as funções', 'op:keys': 'Chaves trocadas', 'op:plans': 'Planos alterados',
+    'op:gen': 'Códigos gerados', 'op:subAdd': 'Assinatura adicionada', 'op:subSet': 'Assinatura ajustada', 'op:subEnd': 'Assinatura terminada', 'op:payDecide': 'Pagamento decidido',
+    'op:payDel': 'Pagamento apagado', 'op:serialDel': 'Código apagado', 'op:methodAdd': 'Método de pagamento criado', 'op:methodSet': 'Método de pagamento alterado', 'op:methodDel': 'Método de pagamento removido', 'op:logsPurge': 'Registos antigos apagados',
+    conta_criada: 'Conta criada', papel_alterado: 'Papel alterado', conta_desativada: 'Conta bloqueada', conta_reativada: 'Conta reativada', conta_apagada: 'Conta apagada', suspensao_alterada: 'Suspensão alterada',
+    assinatura: 'Assinatura', pagamento_pedido: 'Pedido de pagamento', pagamento_aprovado: 'Pagamento aprovado', pagamento_recusado: 'Pagamento recusado', codigo_criado: 'Código criado', codigo_usado: 'Código usado', codigo_apagado: 'Código apagado',
+    conteudo_publicado: 'Conteúdo publicado', catalogo_insert: 'Catálogo: item novo', catalogo_delete: 'Catálogo: item apagado', suggestions_insert: 'Sugestão enviada', phone_reports_insert: 'Denúncia enviada', lyric_reports_insert: 'Letra denunciada', mod_requests_insert: 'Pedido do moderador', mod_requests_update: 'Pedido do moderador decidido'
+  };
+  const label = ev => EV[ev] || String(ev).replace(/^op:/, '').replace(/_/g, ' ');
+  const two = n => String(n).padStart(2, '0');
+  const fmt = t => { const d = new Date(t); return two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()); };
+  function open(box, o) {
+    let src = '', q = '', lvl = '', rows = [], err = '', timer = 0, arm = false, busy = false;
+    const draw = () => {
+      const view = rows.filter(r => !lvl || (lvl === 'warn' ? r.lvl !== 'info' : r.lvl === 'alert'));
+      const bad = rows.filter(r => r.lvl === 'alert').length, warn = rows.filter(r => r.lvl === 'warn').length;
+      box.innerHTML = '<p class="lead">Tudo o que acontece fica registado aqui: entradas, tentativas falhadas, mudanças de papéis, pagamentos e ações na Porta dos Fundos. Atualiza sozinho a cada 10 segundos.</p>' +
+        '<div class="grid adm-stats"><div class="box"><b>' + rows.length + '</b><span>eventos carregados</span></div><div class="box"><b>' + bad + '</b><span>alertas (tentativas falhadas)</span></div><div class="box"><b>' + warn + '</b><span>avisos</span></div></div>' +
+        '<div class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0">' + o.sources.map(([v, n]) => '<button class="chip' + (src === v ? ' on' : '') + '" data-s="' + E(v) + '">' + E(n) + '</button>').join('') +
+        '<button class="chip' + (lvl === 'warn' ? ' on' : '') + '" data-l="warn">Só avisos e alertas</button><button class="chip' + (lvl === 'alert' ? ' on' : '') + '" data-l="alert">Só alertas</button></div>' +
+        '<label class="f"><span>Pesquisar (nome, e-mail, IP, evento)</span><input type="text" id="slQ" placeholder="ex.: falhou, Maria, 41.12" value="' + E(q) + '"></label>' +
+        (err ? '<p class="ga-bad">' + E(err) + '</p>' : '') +
+        '<div class="logs">' + (view.map(r => '<div class="lg lg-' + (r.lvl === 'alert' ? 'bad' : r.lvl === 'warn' ? 'adm' : 'ok') + '"><time>' + fmt(r.at) + '</time><span class="bd">' + E(SRC[r.src] || r.src) + '</span><span class="tx"><b>' + E(label(r.ev)) + '</b>' + (r.who ? ' · ' + E(r.who) : '') + (r.detail ? ' · ' + E(r.detail) : '') + '</span>' + (r.ip ? '<small>IP ' + E(r.ip) + '</small>' : '') + '</div>').join('') || '<p class="lead">Nenhum evento com este filtro.</p>') + '</div>' +
+        (o.purge ? '<div class="row" style="margin-top:12px"><button class="btn sm red" id="slPurge">' + (arm ? 'Confirmar: apagar registos com mais de 30 dias' : 'Apagar registos com mais de 30 dias') + '</button></div>' : '');
+      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { src = b.dataset.s; load(); });
+      box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lvl = lvl === b.dataset.l ? '' : b.dataset.l; draw(); });
+      const qi = q1('#slQ', box); qi.oninput = () => { q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(async () => { await load(true); const n = q1('#slQ', box); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 350); };
+      const pg = q1('#slPurge', box); if (pg) pg.onclick = async () => { if (!arm) { arm = true; draw(); setTimeout(() => { if (arm) { arm = false; if (box.isConnected) draw(); } }, 4000); return; } arm = false; try { await o.purge(30); } catch (e) { err = e.message || 'Falhou.'; } load(); };
+    };
+    async function load(keepFocus) {
+      if (busy) return; busy = true;
+      try { rows = (await o.load({ src, q, lim: 300 })) || []; err = ''; } catch (e) { err = e.message || 'Não foi possível carregar os registos.'; }
+      busy = false; if (!box.isConnected) return; if (keepFocus) { const f = document.activeElement; if (f && f.id === 'slQ') { draw(); return; } } draw();
+    }
+    load();
+    clearInterval(box._slT); box._slT = timer = setInterval(() => { if (!box.isConnected) return clearInterval(timer); const f = document.activeElement; if (f && f.id === 'slQ') return; load(); }, 10000);
+  }
+  return { open, label };
+})();
+
+/* ===== Painel do criador: termos e serviços, lugares padrão do jogo e registos do sistema ===== */
+const AdmSite = (() => {
+  const KEYS = [['signup', 'Resumo mostrado no registo (curto)'], ['terms', 'Termos e Política de Privacidade'], ['use', 'Termos de uso dos serviços'], ['data', 'Que dados são guardados?']];
+  let conf = '', open_ = '';
+  const pub = msg => { try { return AdmUsers.auto(msg); } catch (e) { return false; } };
+  const after = (msg, ok) => { if (Auth.server) pub(ok); else toast(msg); };
+  /* ---------- termos ---------- */
+  function terms(box) {
+    const T = Legal.store();
+    box.innerHTML = '<p class="lead">Estes textos aparecem às pessoas no ecrã de registo e em <b>Definições → Privacidade e termos</b>. Uma linha em branco separa parágrafos.' + (Auth.server ? ' Ao guardar, ficam no ar logo.' : ' Sem servidor, vai a <b>Publicar</b> depois de guardar.') + '</p>' +
+      (T.upd ? '<p class="lead">Última atualização: <b>' + new Date(T.upd).toLocaleString('pt-PT') + '</b></p>' : '') +
+      KEYS.map(([k, n]) => '<div class="box"><h3>' + esc(n) + '</h3><textarea class="in" id="tm_' + k + '" rows="' + (k === 'signup' ? 4 : 7) + '" maxlength="4000" spellcheck="true">' + esc(Legal.get(k)) + '</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-tsave="' + k + '">Guardar</button><button class="btn sec sm" data-tdef="' + k + '">Repor texto original</button></div></div>').join('');
+    $$('[data-tsave]', box).forEach(b => b.onclick = () => {
+      const k = b.dataset.tsave, v = $('#tm_' + k, box).value.trim(); if (!v) return toast('O texto não pode ficar vazio. Usa “Repor texto original”.', true);
+      if (v === Legal.def(k)) delete T[k]; else T[k] = v; T.upd = Date.now(); save(); log('admin', 'Termos atualizados: ' + k); after('Guardado. Vai a “Publicar” para enviares.', 'Texto publicado: já está no ar.'); terms(box);
+    });
+    $$('[data-tdef]', box).forEach(b => b.onclick = () => { const k = b.dataset.tdef; delete T[k]; T.upd = Date.now(); save(); log('admin', 'Termos repostos: ' + k); after('Reposto. Vai a “Publicar” para enviares.', 'Texto original reposto e publicado.'); terms(box); });
+  }
+  /* ---------- lugares padrão ---------- */
+  const D = () => { if (!S.dplaces || typeof S.dplaces !== 'object') S.dplaces = {}; if (!S.dplaces.over || typeof S.dplaces.over !== 'object') S.dplaces.over = {}; if (!Array.isArray(S.dplaces.extra)) S.dplaces.extra = []; return S.dplaces; };
+  const check = script => {
+    const tmp = new SQLV.DB(); let n = 0;
+    for (const s of SQLV.splitStatements(script)) { try { tmp.run(s); n++; } catch (e) { return 'Erro no comando ' + (n + 1) + ': ' + e.message; } }
+    return tmp.tables.size ? '' : 'O SQL precisa de pelo menos um CREATE TABLE.';
+  };
+  let nd = { theme: 'generico', nome: '', desc: '', script: '' };
+  function places(box) {
+    const d = D(), rows = PLACES.concat(d.extra.map(x => EXTRA_PLACES.find(p => p.id === x.id) || x));
+    const card = p => {
+      const x = !!(p.dflt), o = PLACE_ORIG[p.id], ch = !x && d.over[p.id], isH = p.id === 'hospital';
+      return '<div class="box" data-pid="' + esc(p.id) + '"><h3>' + esc(p.nome) + (x ? ' <span class="tag">novo</span>' : ch ? ' <span class="tag">alterado</span>' : '') + '</h3>' +
+        '<label class="f"><span>Nome (até 34)</span><input type="text" data-k="nome" maxlength="34" value="' + esc(p.nome) + '"></label>' +
+        '<label class="f"><span>Descrição curta (até 70)</span><input type="text" data-k="desc" maxlength="70" value="' + esc(p.desc || '') + '"></label>' +
+        '<details' + (open_ === p.id ? ' open' : '') + ' data-det="' + esc(p.id) + '"><summary>Base de dados (SQL) deste lugar</summary>' + (isH ? '<p class="ga-bad">As missões do Aprender usam as tabelas do Hospital. Se mudares o SQL, as missões podem deixar de funcionar.</p>' : '') +
+        '<textarea class="in" data-k="script" rows="9" spellcheck="false">' + esc(p.script) + '</textarea></details>' +
+        '<p class="ga-bad" data-err></p><div class="row" style="margin-top:8px"><button class="btn sm" data-psave>Guardar</button>' + (x ? '<button class="btn red sm" data-pdel>' + (conf === p.id ? 'Confirmar: apagar' : 'Apagar') + '</button>' : ch ? '<button class="btn sec sm" data-prst>Repor original</button>' : '') + '</div></div>';
+    };
+    box.innerHTML = '<p class="lead">Aqui mudas os lugares que vêm com o jogo (o que todos veem em <b>Lugares</b>) ou acrescentas lugares novos para todos. O SQL é testado antes de guardar.' + (Auth.server ? ' Ao guardar, fica no ar logo.' : ' Sem servidor, vai a <b>Publicar</b> depois de guardar.') + '</p>' +
+      '<div class="grid">' + rows.map(card).join('') + '</div><div class="sep"></div>' +
+      '<div class="box"><h3>Novo lugar padrão</h3><label class="f"><span>Tipo de cenário</span><select id="ndT">' + opt(Object.entries(THEMES).map(([k, v]) => [k, v.nome]), nd.theme) + '</select></label>' +
+      '<label class="f"><span>Nome do lugar (até 34)</span><input type="text" id="ndN" maxlength="34" value="' + esc(nd.nome) + '" placeholder="Ex.: Banco Central"></label><label class="f"><span>Descrição curta (até 70)</span><input type="text" id="ndD" maxlength="70" value="' + esc(nd.desc) + '"></label>' +
+      '<label class="f"><span>SQL (CREATE TABLE e INSERT)</span><textarea class="in" id="ndS" rows="8" spellcheck="false" placeholder="CREATE TABLE ...;\nINSERT INTO ... VALUES (...);">' + esc(nd.script) + '</textarea></label><p class="ga-bad" id="ndE"></p><div class="row"><button class="btn" id="ndGo">Testar e adicionar para todos</button></div></div>';
+    $$('[data-det]', box).forEach(el => el.addEventListener('toggle', () => { if (el.open) open_ = el.dataset.det; else if (open_ === el.dataset.det) open_ = ''; }));
+    $$('[data-pid]', box).forEach(c => {
+      const id = c.dataset.pid, g = k => $('[data-k=' + k + ']', c), er = $('[data-err]', c);
+      $('[data-psave]', c).onclick = () => {
+        const v = { nome: g('nome').value.trim(), desc: g('desc').value.trim(), script: g('script').value }; er.textContent = '';
+        if (!v.nome) return void (er.textContent = 'O nome não pode ficar vazio.'); const bad = check(v.script); if (bad) { open_ = id; return void (er.textContent = bad); }
+        const x = d.extra.find(e => e.id === id);
+        if (x) Object.assign(x, v); else { const o = PLACE_ORIG[id]; if (v.nome === o.nome && v.desc === o.desc && v.script === o.script) delete d.over[id]; else d.over[id] = v; }
+        save(); applyPlaces(); log('admin', 'Lugar padrão guardado: ' + v.nome); after('Guardado. Vai a “Publicar” para enviares.', 'Lugar publicado: já está no ar.'); places(box);
+      };
+      const rs = $('[data-prst]', c); if (rs) rs.onclick = () => { delete d.over[id]; save(); applyPlaces(); log('admin', 'Lugar padrão reposto: ' + id); after('Reposto. Vai a “Publicar”.', 'Lugar reposto e publicado.'); places(box); };
+      const dl = $('[data-pdel]', c); if (dl) dl.onclick = () => { if (conf !== id) { conf = id; setTimeout(() => { if (conf === id) { conf = ''; if (box.isConnected) places(box); } }, 4000); return places(box); } conf = ''; d.extra = d.extra.filter(e => e.id !== id); save(); applyPlaces(); log('admin', 'Lugar padrão apagado: ' + id); after('Apagado. Vai a “Publicar”.', 'Lugar apagado para todos.'); places(box); };
+    });
+    [['#ndT', 'theme'], ['#ndN', 'nome'], ['#ndD', 'desc'], ['#ndS', 'script']].forEach(([s, k]) => { $(s, box).oninput = e => { nd[k] = e.target.value; }; });
+    $('#ndGo', box).onclick = () => {
+      const er = $('#ndE', box); er.textContent = ''; if (!nd.nome.trim()) return void (er.textContent = 'Dá um nome ao lugar.'); const bad = check(nd.script); if (bad) return void (er.textContent = bad);
+      d.extra.push({ id: 'x' + Date.now().toString(36), theme: nd.theme, nome: nd.nome.trim(), desc: nd.desc.trim(), script: nd.script }); nd = { theme: 'generico', nome: '', desc: '', script: '' };
+      save(); applyPlaces(); log('admin', 'Lugar padrão criado'); after('Criado. Vai a “Publicar”.', 'Lugar novo publicado: já está no ar.'); places(box);
+    };
+  }
+  /* ---------- registos do sistema ---------- */
+  function logs(box) {
+    SysLogs.open(box, { sources: [['', 'Tudo'], ['site', 'Site'], ['painel', 'Painel admin'], ['moderador', 'Moderador'], ['servidor', 'Servidor']], load: q => Auth.logs(q).then(r => r.filter(x => x.src !== 'porta')) });
+  }
+  return { terms, places, logs };
+})();
+
 /* ===== arranque do painel do criador (só na compilação do painel) ===== */
 (function () {
   document.body.classList.add('admmode');
@@ -6545,4 +6757,3 @@ const Theme = (() => {
 })();
 
 </script>
-</body></html>
