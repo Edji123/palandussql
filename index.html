@@ -1698,7 +1698,7 @@ const Vault = (() => {
     ['app', 'calls', 'Telemóvel · Chamadas'], ['app', 'msgs', 'Telemóvel · Mensagens'], ['app', 'calc', 'Telemóvel · Calculadora'], ['app', 'notes', 'Telemóvel · Notas'],
     ['app', 'map', 'Telemóvel · Mapa'], ['app', 'cam', 'Telemóvel · Câmara'], ['app', 'clock', 'Telemóvel · Relógio'], ['app', 'habb', 'Telemóvel · Habbo'],
     ['app', 'shop', 'Telemóvel · Loja'], ['app', 'fin', 'Telemóvel · Minhas Finanças'], ['app', 'duel', 'Telemóvel · Desafio'], ['app', 'ptube', 'Telemóvel · Palantube'],
-    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário'], ['app', 'bankpro', 'Telemóvel · BankPro'], ['app', 'fast', 'Telemóvel · FastEntrega'], ['app', 'lyrics', 'Telemóvel · Letras'], ['app', 'book', 'Telemóvel · Livro']
+    ['app', 'tunes', 'Telemóvel · Música'], ['app', 'rec', 'Telemóvel · Gravador'], ['app', 'contacts', 'Telemóvel · Contactos'], ['app', 'market', 'Telemóvel · Marketplace'], ['app', 'tutor', 'Telemóvel · Aulas'], ['app', 'english', 'Telemóvel · Inglês TI'], ['app', 'bonus', 'Telemóvel · Bónus diário'], ['app', 'bankpro', 'Telemóvel · BankPro'], ['app', 'fast', 'Telemóvel · FastEntrega'], ['app', 'lyrics', 'Telemóvel · Letras'], ['app', 'book', 'Telemóvel · Livro'], ['app', 'edu', 'Telemóvel · Palandus Virtual'], ['app', 'edu', 'Telemóvel · Palandus Virtual']
   ].map(([kind, id, name]) => ({ key: kind + ':' + id, kind, id, name }));
   const FKEYS = new Set(FIELDS.map(f => f.key));
   const PLANS = [{ id: 'm', name: 'Mensal', days: 30, price: 2500, on: true }, { id: 's', name: 'Semestral', days: 182, price: 12000, on: true }, { id: 'a', name: 'Anual', days: 365, price: 20000, on: true }];
@@ -6450,7 +6450,7 @@ const Phone = (() => {
   }
 
   /* ---- arranque ---- */
-  const API = { render: () => render(), callTo: (id, n) => startCall(id, n), chatWith: (id, n) => { addContact(id, n); app = apps.find(x => x.id === 'msgs'); peer = { id, name: n }; view = 'chat'; render(); }, util: { D, saveD, beep, I, uid: () => me().id, addContact }, register(a) { if (!apps.find(x => x.id === a.id)) apps.push(a); }, open: () => show(true), close: () => show(false), tick, calc };
+  const API = { render: () => render(), callTo: (id, n) => startCall(id, n), chatWith: (id, n) => { addContact(id, n); app = apps.find(x => x.id === 'msgs'); peer = { id, name: n }; view = 'chat'; render(); }, util: { D, saveD, beep, I, uid: () => me().id, addContact }, register(a) { if (!apps.find(x => x.id === a.id)) apps.push(a); }, openApp: id => { app = apps.find(x => x.id === id) || null; view = 'list'; peer = null; render(); }, open: () => show(true), close: () => show(false), tick, calc };
   apps.push({ id: 'calls', name: 'Chamadas', color: '#2fbf71', icon: I(PHONE), open: Calls.open, back: Calls.back });
   apps.push({ id: 'msgs', name: 'Mensagens', color: '#1f9bff', icon: I('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), open: Msgs.open, back: Msgs.back });
   apps.push({ id: 'calc', name: 'Calculadora', color: '#ff8a1f', icon: I('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/>'), open: calc.open, back: () => false });
@@ -6585,22 +6585,24 @@ const Phone = (() => {
         c.fired[a.id] = key; if (!a.days || !a.days.length) a.on = false; save(c); ring(a); return;
       }
     }, 1000);
-    function draw(B) {
+    function draw(B, only) {
       const c = cfg(), L = c.list.filter(a => !a.snooze).sort((x, y) => x.h * 60 + x.m - (y.h * 60 + y.m)); let edit = null, days = [];
-      B.innerHTML = '<div class="al-l">' + (L.length ? L.map(a => '<div class="al-i' + (a.on ? '' : ' off') + '"><div class="al-m"><b class="al-h">' + two(a.h) + ':' + two(a.m) + '</b><small class="notrans">' + esc(a.label || 'Alarme') + ' · ' + dayTxt(a) + '</small></div><label class="al-sw" aria-label="Ativar"><input type="checkbox" data-t="' + a.id + '"' + (a.on ? ' checked' : '') + '><i></i></label><button class="ph-ib" data-x="' + a.id + '" aria-label="Apagar alarme">🗑</button></div>').join('') : '<p class="ph-e">Sem alarmes. Cria um abaixo.</p>') + '</div>' +
-        '<form class="al-f" id="alF"><b>Novo alarme</b><div class="row"><input id="alT" type="time" value="07:00" required><input id="alN" type="text" maxlength="30" placeholder="Nome (ex.: Acordar)"></div><div class="al-d" id="alD">' + DAYS.map((d, i) => '<button type="button" data-d="' + i + '" aria-label="' + DN[i] + '">' + d + '</button>').join('') + '</div><button class="btn" type="submit">Adicionar</button></form>' +
+      B.innerHTML = (only ? '' : '<div class="al-l">' + (L.length ? L.map(a => '<div class="al-i' + (a.on ? '' : ' off') + '"><div class="al-m"><b class="al-h">' + two(a.h) + ':' + two(a.m) + '</b><small class="notrans">' + esc(a.label || 'Alarme') + ' · ' + dayTxt(a) + '</small></div><label class="al-sw" aria-label="Ativar"><input type="checkbox" data-t="' + a.id + '"' + (a.on ? ' checked' : '') + '><i></i></label><button class="ph-ib" data-x="' + a.id + '" aria-label="Apagar alarme">🗑</button></div>').join('') : '<p class="ph-e">Sem alarmes. Cria um abaixo.</p>') + '</div>' +
+        '<form class="al-f" id="alF"><b>Novo alarme</b><div class="row"><input id="alT" type="time" value="07:00" required><input id="alN" type="text" maxlength="30" placeholder="Nome (ex.: Acordar)"></div><div class="al-d" id="alD">' + DAYS.map((d, i) => '<button type="button" data-d="' + i + '" aria-label="' + DN[i] + '">' + d + '</button>').join('') + '</div><button class="btn" type="submit">Adicionar</button></form>') +
         '<div class="al-s"><b>Definições do alarme</b><label class="f"><span>Som</span><select id="alTone">' + Object.entries(TONES).map(([k, v]) => '<option value="' + k + '"' + (c.tone === k ? ' selected' : '') + '>' + v[0] + '</option>').join('') + '</select></label>' +
         '<label class="f"><span>Soneca</span><select id="alSn">' + [5, 10, 15].map(m => '<option value="' + m + '"' + (c.snooze === m ? ' selected' : '') + '>' + m + ' minutos</option>').join('') + '</select></label><label class="f"><span>Duração do toque</span><select id="alRg">' + [15, 30, 60].map(m => '<option value="' + m + '"' + (c.ring === m ? ' selected' : '') + '>' + m + ' segundos</option>').join('') + '</select></label>' +
         '<label class="al-c"><input type="checkbox" id="alVb"' + (c.vib ? ' checked' : '') + '> Vibrar (se o aparelho permitir)</label><button class="btn sec" id="alTs" type="button">Testar som</button><p class="ph-note">O alarme toca enquanto o site estiver aberto, mesmo com o telemóvel fechado.</p></div>';
-      B.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = +b.dataset.d; days = days.includes(d) ? days.filter(x => x !== d) : days.concat(d); b.classList.toggle('on', days.includes(d)); });
-      $('#alF', B).onsubmit = e => { e.preventDefault(); const [h, m] = $('#alT', B).value.split(':').map(Number); if (isNaN(h) || isNaN(m)) return; if (c.list.filter(a => !a.snooze).length >= 12) { toast('Máximo de 12 alarmes.', true); return; } c.list.push({ id: 'a' + Date.now(), h, m, label: $('#alN', B).value.trim(), days: days.slice().sort(), on: true }); save(c); toast('Alarme criado para ' + two(h) + ':' + two(m) + '.'); draw(B); };
-      B.querySelectorAll('[data-t]').forEach(i => i.onchange = () => { const a = c.list.find(x => x.id === i.dataset.t); if (a) { a.on = i.checked; save(c); draw(B); } });
-      B.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { c.list = c.list.filter(x => x.id !== b.dataset.x); save(c); draw(B); });
+      if (!only) B.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const d = +b.dataset.d; days = days.includes(d) ? days.filter(x => x !== d) : days.concat(d); b.classList.toggle('on', days.includes(d)); });
+      if (!only) $('#alF', B).onsubmit = e => { e.preventDefault(); const [h, m] = $('#alT', B).value.split(':').map(Number); if (isNaN(h) || isNaN(m)) return; if (c.list.filter(a => !a.snooze).length >= 12) { toast('Máximo de 12 alarmes.', true); return; } c.list.push({ id: 'a' + Date.now(), h, m, label: $('#alN', B).value.trim(), days: days.slice().sort(), on: true }); save(c); toast('Alarme criado para ' + two(h) + ':' + two(m) + '.'); draw(B); };
+      if (!only) B.querySelectorAll('[data-t]').forEach(i => i.onchange = () => { const a = c.list.find(x => x.id === i.dataset.t); if (a) { a.on = i.checked; save(c); draw(B); } });
+      if (!only) B.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { c.list = c.list.filter(x => x.id !== b.dataset.x); save(c); draw(B); });
       $('#alTone', B).onchange = e => { c.tone = e.target.value; save(c); }; $('#alSn', B).onchange = e => { c.snooze = +e.target.value; save(c); }; $('#alRg', B).onchange = e => { c.ring = +e.target.value; save(c); }; $('#alVb', B).onchange = e => { c.vib = e.target.checked; save(c); };
       $('#alTs', B).onclick = () => (TONES[c.tone] || TONES.classico)[1].forEach((f, i) => { if (f) setTimeout(() => U.beep(f, 180), i * 230); });
     }
-    return { draw };
+    return { draw, count: () => cfg().list.filter(a => a.on && !a.snooze).length };
   })();
+  window.PhoneAlarm = Alarmes;
+  window.PhoneClockTab = t => { ctab = t; };
   const Relogio = {
     open(el) {
       clearInterval(clk);
@@ -6677,7 +6679,7 @@ const PalanTube = (() => {
   function home(el) {
     view = view === 'intro' ? 'home' : view; cur = null;
     el.innerHTML = '<div class="pt-top"><div class="pt-logo sm"><span class="pt-lg">▶</span><b>Palan<i>tube</i></b></div></div><label class="pt-s"><input id="ptQ" type="search" maxlength="40" placeholder="Pesquisar vídeos" autocomplete="off"></label><div class="pt-chs" id="ptCh"></div>' +
-      '<div class="ph-l pt-feed" id="ptFeed">' + (items === null ? '<p class="ph-e">A carregar…</p>' : '') + '</div>' + (demo() ? '<p class="ph-note pt-demo">Estes são vídeos de <b>teste</b>. Quando o administrador publicar vídeos reais, aparecem aqui no lugar deles.</p>' : '');
+      '<div class="ph-l pt-feed" id="ptFeed">' + (items === null ? '<p class="ph-e">A carregar…</p>' : '') + '</div>' + (demo() ? '<p class="ph-note pt-demo">Estes são vídeos de <b>teste</b>. O conteúdo definitivo será disponibilizado em breve.</p>' : '');
     const inp = $('#ptQ', el); inp.value = q; inp.oninput = e => { q = e.target.value; feed(el); };
     if (items !== null) feed(el);
   }
@@ -6711,7 +6713,7 @@ const PalanTube = (() => {
   function watch(el) {
     const x = find(cur); if (!x) { view = 'home'; return home(el); }
     const L = list().filter(y => String(y.id) !== String(cur));
-    const player = x.yt ? '<iframe class="ph-yt" src="https://www.youtube-nocookie.com/embed/' + esc(x.yt) + '?rel=0&playsinline=1" title="' + esc(x.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="pt-fake" style="background:linear-gradient(150deg,' + (x.c ? x.c[0] + ',' + x.c[1] : '#333,#111') + ')"><span>' + esc(x.ico || '▶') + '</span><b>Vídeo de teste</b><small>O administrador publica os vídeos reais no painel.</small></div>';
+    const player = x.yt ? '<iframe class="ph-yt" src="https://www.youtube-nocookie.com/embed/' + esc(x.yt) + '?rel=0&playsinline=1" title="' + esc(x.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '<div class="pt-fake" style="background:linear-gradient(150deg,' + (x.c ? x.c[0] + ',' + x.c[1] : '#333,#111') + ')"><span>' + esc(x.ico || '▶') + '</span><b>Vídeo de teste</b><small>Conteúdo de demonstração.</small></div>';
     el.innerHTML = '<div class="pt-top">' + BACK('ptBk') + '<div class="pt-logo sm"><span class="pt-lg">▶</span><b>Palan<i>tube</i></b></div></div><div class="ph-l pt-watch"><div class="tb-pv">' + player + '</div>' +
       '<h3 class="pt-t notrans">' + esc(x.title) + '</h3><p class="pt-sub notrans">' + (x.at ? ago(x.at) : x.cat ? esc(x.cat) : '') + '</p>' +
       '<div class="pt-chn"><i class="pt-av lg notrans">' + init(x) + '</i><div><b class="notrans">' + esc(x.by || 'Palantube') + '</b><small>Canal</small></div>' + (x.yt ? '<a class="pt-yt" href="https://www.youtube.com/watch?v=' + esc(x.yt) + '" target="_blank" rel="noopener noreferrer">YouTube</a>' : '') + '</div>' +
@@ -6749,7 +6751,7 @@ const PalanTube = (() => {
       cur = null; const all = items || [], cats = [...new Set(all.map(x => x.cat))].sort(), L = all.filter(x => (!cat || x.cat === cat) && (!q || (x.title + ' ' + x.seller + ' ' + x.desc).toLowerCase().includes(q.toLowerCase())));
       el.innerHTML = '<div class="ph-h"><b>Loja</b></div><label class="ph-s"><input id="stQ" type="search" maxlength="30" placeholder="Procurar serviços e produtos" autocomplete="off"></label>' +
         (cats.length ? '<div class="st-ch"><button class="chip' + (cat ? '' : ' on') + '" data-c="">Tudo</button>' + cats.map(c => '<button class="chip notrans' + (cat === c ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '') +
-        '<div class="ph-l">' + (items === null ? '<p class="ph-e">A carregar…</p>' : L.length ? L.map(card).join('') : '<p class="ph-e">' + (all.length ? 'Nada encontrado.' : 'A loja ainda está vazia. O administrador publica aqui os serviços e produtos.') + '</p>') + '</div>';
+        '<div class="ph-l">' + (items === null ? '<p class="ph-e">A carregar…</p>' : L.length ? L.map(card).join('') : '<p class="ph-e">' + (all.length ? 'Nada encontrado.' : 'De momento não há serviços ou produtos disponíveis. Volte em breve para ver as novidades.') + '</p>') + '</div>';
       const inp = $('#stQ', el); inp.value = q; inp.oninput = e => { q = e.target.value; list(el); const n = $('#stQ', el); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
       el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; list(el); });
       el.querySelectorAll('.st-c').forEach(b => b.onclick = () => { cur = b.dataset.i; detail(el); }); el.querySelectorAll('.st-im img').forEach(i => i.onerror = () => i.remove());
@@ -6817,7 +6819,7 @@ const PalanTube = (() => {
         '<div class="fn-bud"><label>Orçamento de saídas do mês <input id="fnBud" type="number" inputmode="numeric" min="0" max="999999999" value="' + (bud || '') + '" placeholder="Kz"></label>' + (bud ? '<div class="fn-bar"><i style="width:' + Math.min(100, Math.round(eout / bud * 100)) + '%" class="' + (eout > bud ? 'over' : '') + '"></i></div><small>' + (eout > bud ? 'Passaste o orçamento em ' + kz(eout - bud) : 'Ainda podes gastar ' + kz(bud - eout)) + '</small>' : '') + '</div>' +
         (rows.length ? '<p class="ph-sec">Saídas por categoria</p>' + rows.map(([c, v]) => '<div class="fn-ct"><span>' + esc(c) + '</span><div class="fn-bar"><i style="width:' + Math.round(v / mx * 100) + '%"></i></div><b>' + kz(v) + '</b></div>').join('') : '') +
         '<p class="ph-sec">Movimentos</p>' + (L.length ? L.map(t => '<div class="fn-r"><div><b class="notrans">' + esc(t.cat) + (t.who ? ' · ' + esc(t.who) : '') + '</b><small class="notrans">' + esc(t.d.split('-').reverse().join('/')) + (t.note ? ' · ' + esc(t.note) : '') + '</small></div><span class="' + (t.t === 'in' ? 'pos' : 'neg') + '">' + (t.t === 'in' ? '+' : '−') + kz(t.v).slice(3) + '</span><button class="fn-x" data-x="' + esc(t.id) + '" aria-label="Apagar" title="Apagar">✕</button></div>').join('') : '<p class="ph-e">Sem movimentos neste mês. Toca em + para registar.</p>') +
-        '<p class="ph-note">Os teus dados ficam guardados só neste navegador/conta do telemóvel.</p></div>';
+        '<p class="ph-note">As suas informações financeiras são privadas e visíveis apenas para si.</p></div>';
       el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; main(el); });
       $('#fnPv', el).onclick = () => { ym = ym[1] ? [ym[0], ym[1] - 1] : [ym[0] - 1, 11]; main(el); }; $('#fnNx', el).onclick = () => { ym = ym[1] < 11 ? [ym[0], ym[1] + 1] : [ym[0] + 1, 0]; main(el); };
       $('#fnBud', el).onchange = e => { const dd = F(); dd.fin.budget[mode] = Math.max(0, Math.min(999999999, Math.round(+e.target.value || 0))); U.saveD(dd); main(el); };
@@ -7024,7 +7026,7 @@ const PhoneMusic = (() => {
       $('#muBk', el).onclick = () => { view = 'list'; draw(); }; $('#muLy', el).onclick = () => { lyr = !lyr; draw(); };
       const sk = $('#muSeek', el); sk.oninput = () => { seeking = true; $('#muCur', el).textContent = mm(sk.value); }; sk.onchange = () => { au.currentTime = +sk.value; seeking = false; };
     } else {
-      el.innerHTML = '<div class="ph-h"><b>Música</b></div><div class="ph-l">' + (items === null ? '<p class="ph-e">A carregar…</p>' : L.length ? L.map((y, i) => '<button class="mu-row' + (i === idx ? ' on' : '') + '" data-i="' + i + '"><div class="mu-th">' + icon('♪') + cover(y) + '</div><span class="st-tx"><b class="notrans">' + esc(y.title) + '</b><small class="notrans">' + esc(y.by || '—') + (has(y) ? '' : ' · link YouTube') + '</small></span><em>' + (y.dur ? mm(y.dur) : '') + '</em><span class="mu-eq"><i></i><i></i><i></i></span></button>').join('') : '<p class="ph-e">Ainda sem músicas. O administrador publica aqui os ficheiros MP3.</p>') + (msg ? '<p class="ds-fb">' + esc(msg) + '</p>' : '') + '</div>' +
+      el.innerHTML = '<div class="ph-h"><b>Música</b></div><div class="ph-l">' + (items === null ? '<p class="ph-e">A carregar…</p>' : L.length ? L.map((y, i) => '<button class="mu-row' + (i === idx ? ' on' : '') + '" data-i="' + i + '"><div class="mu-th">' + icon('♪') + cover(y) + '</div><span class="st-tx"><b class="notrans">' + esc(y.title) + '</b><small class="notrans">' + esc(y.by || '—') + (has(y) ? '' : ' · link YouTube') + '</small></span><em>' + (y.dur ? mm(y.dur) : '') + '</em><span class="mu-eq"><i></i><i></i><i></i></span></button>').join('') : '<p class="ph-e">Ainda não há músicas disponíveis. Novos temas serão adicionados em breve.</p>') + (msg ? '<p class="ds-fb">' + esc(msg) + '</p>' : '') + '</div>' +
         (x ? '<div class="mu-mini"><button class="mu-mt" id="muOpen"><div class="mu-th sm">' + icon('♪') + cover(x) + '</div><b class="notrans">' + esc(x.title) + '</b></button><button class="mu-b" data-mu="pp" aria-label="Reproduzir">▶</button><button class="mu-b" data-mu="nx" aria-label="Seguinte">⏭</button></div>' : '');
       el.querySelectorAll('.mu-row').forEach(b => b.onclick = async () => { const i = +b.dataset.i; if (i === idx && has(items[i])) { view = 'now'; draw(); sync(); return; } await play(i); if (has(items[i])) { view = 'now'; draw(); sync(); } else draw(); });
       const op = $('#muOpen', el); if (op) op.onclick = () => { view = 'now'; draw(); sync(); };
@@ -8404,7 +8406,7 @@ const PhoneLock = (() => {
     const f = scr.querySelector('#lkF'); if (f) f.onclick = () => { forgot = true; Phone.render(); };
   }
   function forgotView(scr) {
-    scr.innerHTML = '<div class="lk lk-fg"><div class="lk-b"><p class="lk-m"><b>Esqueci o código</b></p><p class="ph-note">Escreve a palavra-passe da tua conta para repor o código inicial (' + DEF + ').</p><form id="lkFF" class="ct-f" novalidate><label class="f"><span>Palavra-passe da conta</span><input id="lkPw" type="password" autocomplete="current-password"></label><p class="ga-bad" id="lkE"></p><button class="ms-go" type="submit">Repor código</button><button class="ph-ghost" type="button" id="lkBk">Voltar</button></form></div></div>';
+    scr.innerHTML = '<div class="lk lk-fg"><div class="lk-b"><p class="lk-m"><b>Esqueci o código</b></p><p class="ph-note">Para sua segurança, confirme a palavra-passe da sua conta. Após a confirmação, o código de bloqueio do telemóvel será reposto.</p><form id="lkFF" class="ct-f" novalidate><label class="f"><span>Palavra-passe da conta</span><input id="lkPw" type="password" autocomplete="current-password"></label><p class="ga-bad" id="lkE"></p><button class="ms-go" type="submit">Repor código</button><button class="ph-ghost" type="button" id="lkBk">Voltar</button></form></div></div>';
     scr.querySelector('#lkBk').onclick = () => { forgot = false; Phone.render(); };
     scr.querySelector('#lkFF').onsubmit = async ev => {
       ev.preventDefault(); const e = scr.querySelector('#lkE'), pw = scr.querySelector('#lkPw').value; if (!pw) { e.textContent = 'Escreve a palavra-passe.'; return; }
@@ -8419,7 +8421,12 @@ const PhoneLock = (() => {
   const sw = on => '<span class="cf-sw' + (on ? ' on' : '') + '" aria-hidden="true"><i></i></span>';
   function open(el) {
     const c = cfg(), d = U.D(), cnt = Array.isArray(d.recent) ? d.recent.length : 0, snd = !d.nosound;
-    const back = () => { view = 'main'; Phone.render(); };
+    const back = () => { view = 'main'; Phone.render(); }, $0 = s => el.querySelector(s);
+    if (view === 'alarm') {
+      el.innerHTML = '<div class="ct"><div class="ph-h"><button class="ph-ib" id="cfBk" aria-label="Voltar">‹</button><b>Alarme</b></div><div id="cfAlB"></div><button class="btn" id="cfAlG" style="margin:0 12px 12px;width:calc(100% - 24px)">Gerir alarmes no Relógio</button></div>';
+      $0('#cfBk').onclick = back; PhoneAlarm.draw($0('#cfAlB'), true); $0('#cfAlG').onclick = () => { PhoneClockTab('al'); view = 'main'; Phone.openApp('clock'); };
+      return;
+    }
     if (view === 'pin' || view === 'off') {
       const off = view === 'off';
       el.innerHTML = '<div class="ct"><div class="ph-h"><button class="ph-ib" id="cfBk" aria-label="Voltar">‹</button><b>' + (off ? 'Desativar bloqueio' : 'Alterar código') + '</b></div><form class="ct-f" id="cfF" novalidate>' +
@@ -8446,13 +8453,14 @@ const PhoneLock = (() => {
     el.innerHTML = '<div class="ct"><div class="ph-h"><b>Configurações</b></div><div class="cf-l">' + (flash ? '<p class="cf-fl" role="status">' + ESC(flash) + '</p>' : '') +
       '<p class="cf-s">Segurança</p>' + row('cfOn', 'Ecrã de bloqueio', c.on ? 'Ativo' + (isDef() ? ' · código inicial ' + DEF : '') : 'Desativado', sw(c.on)) +
       (c.on ? row('cfPin', 'Alterar código de bloqueio', c.n + ' números') + row('cfMode', 'Bloquear automaticamente', MODES[c.mode]) + row('cfNow', 'Bloquear agora', '') : '') +
-      '<p class="cf-s">Geral</p>' + row('cfSnd', 'Sons do telemóvel', 'Toques e teclas', sw(snd)) + row('cfRc', 'Limpar apps recentes', cnt ? cnt + ' na lista' : 'Lista vazia') +
+      '<p class="cf-s">Geral</p>' + row('cfSnd', 'Sons do telemóvel', 'Toques e teclas', sw(snd)) + row('cfRc', 'Limpar apps recentes', cnt ? cnt + ' na lista' : 'Lista vazia') + row('cfAl', 'Alarme', (window.PhoneAlarm ? PhoneAlarm.count() : 0) + ' ativo(s) · som, soneca, vibração') +
       '<p class="cf-s">Sobre</p><div class="cf-ab"><b class="notrans">' + ESC(me().name || 'Utilizador') + '</b> ' + (Vault.badge ? Vault.badge() : '') + '<small>Telemóvel Palandus · versão 1.0</small></div></div></div>';
     const $ = s => el.querySelector(s), go = (v) => { view = v; flash = ''; Phone.render(); };
     $('#cfOn').onclick = () => { if (c.on) go('off'); else { save({ on: true }); unl = me().id; flash = 'Bloqueio ativado.'; Phone.render(); } };
     const p = $('#cfPin'); if (p) p.onclick = () => go('pin'); const m = $('#cfMode'); if (m) m.onclick = () => go('mode');
     const n = $('#cfNow'); if (n) n.onclick = () => { lockNow(); Phone.render(); };
     $('#cfSnd').onclick = () => { const dd = U.D(); dd.nosound = snd; U.saveD(dd); flash = snd ? 'Sons desligados.' : 'Sons ligados.'; Phone.render(); };
+    $('#cfAl').onclick = () => go('alarm');
     $('#cfRc').onclick = () => { const dd = U.D(); dd.recent = []; U.saveD(dd); flash = 'Apps recentes limpas.'; Phone.render(); };
   }
   Phone.register({ id: 'settings', name: 'Configurações', color: '#6b7a86', icon: I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'), open: el => { open(el); }, back: () => { if (view !== 'main') { view = 'main'; flash = ''; Phone.render(); return true; } return false; } });
