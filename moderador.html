@@ -1,4 +1,5 @@
-<title>Palandus Moderador</title>
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Palandus Moderador</title></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -912,7 +913,8 @@ textarea.bk-in{resize:vertical}
 .adbar{flex:none;padding:6px 10px 2px;background:transparent}.adbar[hidden]{display:none}.adbar .ad{padding:6px 10px;gap:10px;border-radius:12px;border-style:solid}.adbar .ad-l{top:-8px}.adbar .ad-i{width:38px;height:38px;border-radius:9px}.adbar .ad-b{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.adbar .ad-b b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.adbar .ad-b p{display:none}.adbar .ad-cta{margin:0;padding:4px 10px;font-size:12px;border-bottom-width:2px}.adbar .ad-ar{width:26px;height:26px;font-size:17px}.adbar .ad-dots{display:none}
 
 /* ===== Responsivo (telemóvel, tablet, portátil, paisagem) ===== */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%}
+#home{overflow-x:hidden}
 #gmStats{min-height:52px;box-sizing:border-box}
 .page>*{min-width:0}
 .page img,.page video,.page canvas,.page svg{max-width:100%}
@@ -966,6 +968,50 @@ html,body{max-width:100%;overflow-x:hidden}
 .login-card button,.login-card .btn{max-width:100%;box-sizing:border-box;white-space:normal}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
 .gm-page{padding-top:52px!important}#gmStats{min-height:0!important;padding-left:0!important}#gmStats:empty{display:none}
+.ad-cta.wait{opacity:.5;pointer-events:auto;cursor:not-allowed;filter:grayscale(.6)}
+
+/* ===== Palantube (visual tipo YouTube) ===== */
+.pt-intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(100% 70% at 50% 30%,#3a0d12 0,#0c0809 70%);z-index:2;animation:ptfade .5s}
+@keyframes ptfade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.pt-logo{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff}.pt-logo i{font-style:normal;color:#ff3b4a}
+.pt-lg{display:grid;place-items:center;width:44px;height:32px;border-radius:9px;background:#e11d2e;color:#fff;font-size:15px;font-weight:400}
+.pt-logo.sm{font-size:19px;gap:6px}.pt-logo.sm .pt-lg{width:30px;height:22px;font-size:11px;border-radius:7px}
+.pt-tag{margin:0;color:#e9c9cc;font-size:15px}.pt-ft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pt-ft span{background:#ffffff14;border-radius:99px;padding:5px 11px;font-size:12.5px;color:#f5dfe1}
+.pt-bar{width:60%;max-width:200px;height:4px;border-radius:9px;background:#ffffff22;overflow:hidden}.pt-bar i{display:block;height:100%;width:0;background:#e11d2e;animation:ptbar 3.1s linear forwards}@keyframes ptbar{to{width:100%}}
+.pt-go{background:#e11d2e;color:#fff;border:0;border-radius:99px;padding:11px 30px;font:inherit;font-weight:600;cursor:pointer}.pt-go:hover{background:#ff2b3d}
+.pt-top{display:flex;align-items:center;gap:6px;padding:8px 12px 4px}
+.pt-s{display:block;margin:2px 12px 6px}.pt-s input{width:100%;box-sizing:border-box;background:#1a1a1d;border:1px solid #38383d;color:#fff;border-radius:99px;padding:9px 16px;font:inherit;font-size:14px}
+.pt-chs{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 8px;scrollbar-width:none;flex:none}.pt-chs::-webkit-scrollbar{display:none}
+.pt-c{flex:none;background:#2a2a2e;color:#f1f1f1;border:0;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.pt-c.on{background:#f1f1f1;color:#111}
+.pt-feed{padding:0 0 10px;gap:14px}
+.pt-v{display:flex;flex-direction:column;gap:8px;background:none;border:0;color:var(--pt);font:inherit;text-align:left;cursor:pointer;padding:0;width:100%}
+.pt-th{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:linear-gradient(150deg,#2a3a44,#101c24);display:grid;place-items:center}.pt-v .pt-th{border-radius:0}
+.pt-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pt-ico{font-size:44px;filter:drop-shadow(0 3px 6px #0008)}
+.pt-du{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-style:normal;font-size:11.5px;font-weight:600;padding:1px 5px;border-radius:5px}
+.pt-test{position:absolute;left:6px;top:6px;background:#ffcb2f;color:#221a00;font-style:normal;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;letter-spacing:.05em}
+.pt-m{display:flex;gap:10px;padding:0 12px;align-items:flex-start}.pt-m b{display:block;font-size:14.5px;line-height:1.25;font-weight:600}.pt-m small,.pt-rm small,.pt-sub,.pt-cb small{color:#aaa;font-size:12px}.pt-m>div{min-width:0}
+.pt-av{flex:none;width:34px;height:34px;border-radius:50%;background:#7c3aed;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}.pt-av.lg{width:40px;height:40px}.pt-av.me{background:#0ea5a4}
+.pt-r{display:flex;gap:10px;background:none;border:0;color:var(--pt);font:inherit;text-align:left;cursor:pointer;padding:0 12px;width:100%}.pt-rs{width:44%;flex:none}.pt-rs .pt-th{border-radius:9px}.pt-rm{min-width:0}.pt-rm b{display:block;font-size:13px;line-height:1.25}
+.pt-demo{margin:0 12px 8px}
+.pt-watch{padding:0 0 18px;gap:0}.pt-watch .tb-pv{margin:0;border-radius:0}.pt-fake{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-align:center;padding:10px}.pt-fake span{font-size:44px}.pt-fake small{opacity:.8;font-size:11.5px}
+.pt-t{margin:10px 12px 2px;font-size:17px;line-height:1.25}.pt-sub{margin:0 12px 8px}
+.pt-chn{display:flex;align-items:center;gap:10px;padding:4px 12px 8px}.pt-chn>div{flex:1;min-width:0}.pt-chn small{display:block;color:#aaa}.pt-yt{color:#fff;background:#e11d2e;border-radius:99px;padding:6px 13px;font-size:12.5px;text-decoration:none}
+.pt-act{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none}.pt-act::-webkit-scrollbar{display:none}
+.pt-b{flex:none;background:#2a2a2e;color:#f1f1f1;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.pt-b.on{background:#f1f1f1;color:#111}
+.pt-desc{margin:0 12px 10px;background:#1c1c20;border-radius:12px;padding:10px 12px;font-size:13px;color:#ddd}
+.pt-ch{margin:10px 12px 6px;font-size:15px}
+.pt-cf{display:flex;align-items:center;gap:8px;margin:0 12px 10px}.pt-cf input{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid #555;color:#fff;font:inherit;font-size:14px;padding:6px 2px}.pt-send{background:#e11d2e;color:#fff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.pt-cl{display:flex;flex-direction:column;gap:12px;padding:0 12px}.pt-cm{display:flex;gap:10px}.pt-cb{min-width:0}.pt-cb p{margin:2px 0;font-size:13.5px;overflow-wrap:anywhere}.pt-ca button{background:none;border:0;color:#9aa;font:inherit;font-size:12px;cursor:pointer;padding:0}
+.pt-more{display:flex;flex-direction:column;gap:12px}
+.pt-rep{position:absolute;inset:0;background:#000b;display:grid;place-items:center;z-index:5;padding:14px}.pt-rb{background:#1c1c20;border-radius:16px;padding:16px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}.pt-rb h4{margin:0 0 4px}.pt-rd{display:flex;gap:8px;align-items:center;font-size:14px}.pt-rb textarea{background:#101012;color:#fff;border:1px solid #444;border-radius:10px;padding:8px;font:inherit;resize:none}
+
+/* ===== Alarmes ===== */
+.al-l{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.al-i{display:flex;align-items:center;gap:8px;background:var(--pc);border-radius:14px;padding:10px 12px}.al-i.off .al-m{opacity:.5}.al-m{flex:1;min-width:0}.al-h{font-size:26px;font-weight:500;display:block}.al-m small{color:var(--pm)}
+.al-sw{position:relative;width:46px;height:26px;flex:none}.al-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}.al-sw i{position:absolute;inset:0;border-radius:99px;background:#44575b;transition:.2s}.al-sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.al-sw input:checked+i{background:#2fbf71}.al-sw input:checked+i::after{transform:translateX(20px)}
+.al-f,.al-s{display:flex;flex-direction:column;gap:8px;background:var(--pc);border-radius:14px;padding:12px;margin-bottom:12px}.al-f input[type=time],.al-f input[type=text]{min-width:0;flex:1;background:#0c1a1f;color:var(--pt);border:1px solid #2c4248;border-radius:10px;padding:8px;font:inherit}
+.al-d{display:flex;gap:5px}.al-d button{flex:1;height:32px;border-radius:50%;border:1px solid #2c4248;background:none;color:var(--pt);font:inherit;font-size:12px;cursor:pointer;min-width:0;padding:0}.al-d button.on{background:#2fbf71;color:#04210f;border-color:#2fbf71}.al-c{display:flex;gap:8px;align-items:center;font-size:13px}
+.al-ring{position:fixed;inset:0;z-index:2000;background:#000c;display:grid;place-items:center;padding:16px}.al-rb{background:#12313b;color:#fff;border-radius:22px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(320px,100%);box-sizing:border-box;animation:alshake .6s infinite}.al-ic{font-size:48px}.al-t{font-size:44px;font-weight:600}.al-rb p{margin:0 0 6px;font-size:16px}
+@keyframes alshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 
 </style>
 <div id="app">
@@ -2101,6 +2147,16 @@ const Auth = (() => {
     },
     async reports() { need('admin', 'moderator'); return ls.get(RPK, []).slice().sort((x, y) => (x.status === 'nova' ? 0 : 1) - (y.status === 'nova' ? 0 : 1) || y.at - x.at); },
     async setReport(id, st) { need('admin', 'moderator'); if (!['nova', 'analisada', 'arquivada'].includes(st)) throw new Error('Estado inválido.'); const R = ls.get(RPK, []), r = R.find(x => x.id === id); if (r) { r.status = st; ls.set(RPK, R); } },
+    /* --- Palantube: gostos, comentários e denúncias --- */
+    _tube() { return ls.get('sqlverse.tube', { votes: {}, comments: [], reports: [] }); },
+    _tinfo(T, vid) { const s = session() || {}, V = T.votes[vid] || {}, vs = Object.values(V), C = T.comments.filter(c => c.vid === vid).sort((a, b) => b.at - a.at); return { likes: vs.filter(x => x === 1).length, dislikes: vs.filter(x => x === -1).length, mine: V[s.id] || 0, n: C.length, comments: C.slice(0, 100).map(c => ({ id: c.id, name: c.name, body: c.body, at: c.at, mine: c.uid === s.id })) }; },
+    async tubeInfo(vid) { return this._tinfo(this._tube(), String(vid)); },
+    async tubeVote(vid, v) { const s = session(); if (!s) throw new Error('Inicia sessão.'); vid = String(vid); const T = this._tube(), V = T.votes[vid] || (T.votes[vid] = {}); if (v !== 1 && v !== -1 || V[s.id] === v) delete V[s.id]; else V[s.id] = v; ls.set('sqlverse.tube', T); return this._tinfo(T, vid); },
+    async tubeComment(vid, body) { const s = session(); if (!s) throw new Error('Inicia sessão.'); vid = String(vid); body = String(body || '').trim(); if (!body || body.length > 300) throw new Error('Comentário inválido (1 a 300 letras).'); const T = this._tube(); if (T.comments.filter(c => c.uid === s.id && c.at > now() - 60000).length >= 4) throw new Error('Calma! Espera um minuto antes de comentar outra vez.'); T.comments.push({ id: uuid(), vid, uid: s.id, name: String(s.name || 'Jogador').slice(0, 40), body, at: now() }); if (T.comments.length > 2000) T.comments.shift(); ls.set('sqlverse.tube', T); return this._tinfo(T, vid); },
+    async tubeCommentDel(cid) { const s = session() || {}, T = this._tube(), c = T.comments.find(x => x.id === cid); if (!c || (c.uid !== s.id && role() !== 'admin')) throw new Error('Sem permissão.'); T.comments = T.comments.filter(x => x.id !== cid); ls.set('sqlverse.tube', T); return this._tinfo(T, c.vid); },
+    async tubeReport(vid, title, cid, reason, note) { const s = session(); if (!s) throw new Error('Inicia sessão.'); if (!['improprio', 'spam', 'enganoso', 'direitos', 'outro'].includes(reason)) throw new Error('Denúncia inválida.'); const T = this._tube(), R = T.reports; if (R.filter(r => r.uid === s.id && r.at > now() - 864e5).length >= 10) throw new Error('Já enviaste muitas denúncias hoje. Tenta amanhã.'); vid = String(vid); if (R.some(r => r.uid === s.id && r.vid === vid && (r.cid || null) === (cid || null) && r.status === 'nova')) return; const c = cid ? T.comments.find(x => x.id === cid) : null; R.push({ id: uuid(), vid, title: String(title || '').slice(0, 120), cid: cid || null, ctext: c ? c.body.slice(0, 300) : '', uid: s.id, by: String(s.name || '').slice(0, 40), reason, note: String(note || '').slice(0, 300), status: 'nova', at: now() }); ls.set('sqlverse.tube', T); },
+    async tubeReports() { need('admin'); return this._tube().reports.slice().sort((a, b) => b.at - a.at); },
+    async tubeReportSet(id, st) { need('admin'); if (!['nova', 'analisada', 'arquivada'].includes(st)) throw new Error('Estado inválido.'); const T = this._tube(), r = T.reports.find(x => x.id === id); if (r) { r.status = st; ls.set('sqlverse.tube', T); } },
     /* --- catálogo do telemóvel: o administrador publica, todos leem --- */
     async catList(kind) { if (!CATK.includes(kind)) return []; return ls.get('sqlverse.cat.' + kind, []).slice().sort((x, y) => y.at - x.at); },
     async catSave(kind, d) {
@@ -2198,6 +2254,13 @@ const Auth = (() => {
       async report(peer, reason, text) { await rpc('phone_report', { peer, reason, body: text || '' }); },
       async reports() { return ((await rpc('staff_reports')) || []).map(r => ({ id: String(r.id), by: r.by_id, by_name: r.by_name, target: r.target_id, target_name: r.target_name, reason: r.reason, text: r.body || '', evidence: (r.evidence || []).map(e => ({ from_name: e.from_name, text: e.body, at: Date.parse(e.created_at) })), status: r.status, at: Date.parse(r.created_at) })); },
       async setReport(id, st) { await rpc('staff_set_report', { rid: +id, new_status: st }); },
+      async tubeInfo(vid) { return await rpc('tube_info', { p_vid: String(vid) }); },
+      async tubeVote(vid, v) { return await rpc('tube_vote', { p_vid: String(vid), p_v: v }); },
+      async tubeComment(vid, body) { return await rpc('tube_comment', { p_vid: String(vid), p_body: body }); },
+      async tubeCommentDel(cid) { return await rpc('tube_comment_del', { p_cid: +cid }); },
+      async tubeReport(vid, title, cid, reason, note) { await rpc('tube_report', { p_vid: String(vid), p_title: title || '', p_cid: cid ? +cid : null, p_reason: reason, p_note: note || '' }); },
+      async tubeReports() { return ((await rpc('admin_tube_reports')) || []).map(r => Object.assign({}, r, { id: String(r.id), cid: r.cid ? String(r.cid) : null })); },
+      async tubeReportSet(id, st) { await rpc('admin_tube_report_set', { p_id: +id, p_status: st }); },
       async catList(kind) { return ((await rpc('cat_list', { k: kind })) || []).map(r => Object.assign({ id: String(r.id), at: Date.parse(r.created_at) }, r.data || {})); },
       async catSave(kind, d) {
         if (kind !== 'music') { await rpc('admin_cat_save', { k: kind, d: cleanCat(kind, d) }); return; }
@@ -3172,7 +3235,7 @@ const Sim = (() => {
     if (e.veh) { e.path = [{ x: e.x, y: D.H - .9 }, { x: D.gateX, y: D.H - .9 }, { x: D.gateX, y: D.roadY + 1.9 }, { x: -20, y: D.roadY + 1.9 }]; e.state = 'drive'; return; }
     e.state = 'dying'; e.path = []; e.fx = e.item ? 'puff' : (hash(e.key) % 2 ? 'beam' : 'puff');
     if (e.cur && e.cur.bench) e.cur.bench.by = null; if (e.cur && e.cur.p) e.cur.p.hold = 0;
-    if (!e.item) say(e, pick(['Adeus!', 'Fui apagado!', 'Até logo…', 'Ai, o DELETE!']), 1300);
+    if (!e.item) say(e, ctxPick(e, 'despedida', ['Adeus!', 'Fui apagado!', 'Até logo…', 'Ai, o DELETE!']), 1300);
   }
 
   /* ---------- rotas ---------- */
@@ -3192,8 +3255,8 @@ const Sim = (() => {
   function stopVisit(from, p, dur, lines) { const q = sim.rooms.get(p.room); if (!q) return null; const m = meetFor(p); return { path: route(from, q, p.lx, m), at: { room: p.room, lx: p.lx }, dur, pose: 'talk', say: pick(lines), with: p.key }; }
   function courtStop(from, e, dur, forceStand) {
     const b = !forceStand && Math.random() < .5 && sim.benches.find(b => !b.by || !sim.ents.has(b.by));
-    if (b) { b.by = e.key; return { path: leave(from).concat([{ x: b.x, y: b.y + .9 }, { x: b.x, y: b.y }]), at: null, dur, pose: 'sit', bench: b, say: Math.random() < .35 ? pick(e.role.lines) : null }; }
-    return { path: leave(from).concat([courtPoint()]), at: null, dur, pose: pick(['talk', 'wait', 'wave', 'talk']), say: Math.random() < .55 ? pick(e.role.lines) : null };
+    if (b) { b.by = e.key; return { path: leave(from).concat([{ x: b.x, y: b.y + .9 }, { x: b.x, y: b.y }]), at: null, dur, pose: 'sit', bench: b, say: Math.random() < .35 ? pick(roleLines(e)) : null }; }
+    return { path: leave(from).concat([courtPoint()]), at: null, dur, pose: pick(['talk', 'wait', 'wave', 'talk']), say: Math.random() < .55 ? pick(roleLines(e)) : null };
   }
   function startStops(e, stops) { e.stops = stops; nextStop(e); }
   function nextStop(e) {
@@ -3205,7 +3268,7 @@ const Sim = (() => {
   function arrive(e, now) {
     const c = e.cur; if (!c) { e.state = 'idle'; return; }
     if ('at' in c) e.at = c.at;
-    if (c.home) { e.state = 'idle'; e.cur = null; e.timer = rnd(7, 16); e.working = false; e.wt = rnd(.5, 2.5); e.vx = 0; e.vy = 1; if (e.arrived) { e.arrived = false; say(e, pick(['Bom dia!', 'Cheguei!', 'Olá a todos!']), 2200); } return; }
+    if (c.home) { e.state = 'idle'; e.cur = null; e.timer = rnd(7, 16); e.working = false; e.wt = rnd(.5, 2.5); e.vx = 0; e.vy = 1; if (e.arrived) { e.arrived = false; say(e, ctxPick(e, 'chegada', ['Bom dia!', 'Cheguei!', 'Olá a todos!']), 2200); } return; }
     e.state = 'act'; e.timer = c.dur; e.pose = c.pose || 'wait'; if (c.say) say(e, c.say);
     if (c.with) { const p = sim.ents.get(c.with); if (p && !p.dying && p.state === 'idle') { p.hold = now + c.dur * 1000 + 600; p.pose = 'talk'; c.p = p; face(e, p); face(p, e); } }
   }
@@ -3219,8 +3282,8 @@ const Sim = (() => {
     if (duty === 'kids') { const ks = cand(e.kids); if (ks.length) { const p = pick(ks); reserve(p); push(stopVisit(from, p, rnd(4, 6.5), e.role.visit)); const rest = ks.filter(x => x !== p); if (rest.length && Math.random() < .5) { const p2 = pick(rest); reserve(p2); push(stopVisit(from, p2, rnd(4, 6), e.role.visit)); } } }
     else if (duty === 'parent') { const ps = cand(e.pars); if (ps.length) { const p = pick(ps); reserve(p); push(stopVisit(from, p, rnd(4, 6), ['Bom dia!', 'Posso falar consigo?', 'Preciso de ajuda.'].concat(e.role.visit || []))); } }
     else if (duty === 'others') { const ps = cand([...sim.ents.values()].filter(x => x !== e && x.room !== e.room && !x.item && !x.veh).map(x => x.key)); if (ps.length) { const p = pick(ps); reserve(p); push(stopVisit(from, p, rnd(3, 5), e.role.visit)); } }
-    else if (duty === 'patrol') { push({ path: leave(from).concat([{ x: D.gateX, y: D.H - 1.9 }]), at: null, dur: rnd(3, 5), pose: 'point', say: pick(e.role.lines) }); push(courtStop(from, e, rnd(2.5, 4), true)); }
-    else if (duty === 'pace') { const q = r; push({ path: [{ x: e.lx, y: e.y }, { x: e.lx, y: q.aisleY }, { x: e.lx - 1.6, y: q.aisleY }, { x: e.lx, y: q.aisleY }], at: { room: e.room, lx: e.lx }, dur: rnd(2, 4), pose: 'wait', say: Math.random() < .6 ? pick(e.role.lines) : null }); }
+    else if (duty === 'patrol') { push({ path: leave(from).concat([{ x: D.gateX, y: D.H - 1.9 }]), at: null, dur: rnd(3, 5), pose: 'point', say: pick(roleLines(e)) }); push(courtStop(from, e, rnd(2.5, 4), true)); }
+    else if (duty === 'pace') { const q = r; push({ path: [{ x: e.lx, y: e.y }, { x: e.lx, y: q.aisleY }, { x: e.lx - 1.6, y: q.aisleY }, { x: e.lx, y: q.aisleY }], at: { room: e.room, lx: e.lx }, dur: rnd(2, 4), pose: 'wait', say: Math.random() < .6 ? pick(roleLines(e)) : null }); }
     if (duty === 'court' || !stops.length) { stops.length = 0; from = { at: e.at, y: e.y }; push(courtStop(from, e, rnd(5, 10))); }
     if (e.role.walk === 'carry') e.walkPose = 'carry'; startStops(e, stops);
   }
@@ -3461,7 +3524,7 @@ const Sim = (() => {
         e.v = 0; e.wt -= dt;
         if (e.hold > now) e.pose = 'talk';
         else {
-          if (e.wt <= 0) { e.working = !e.working; e.wt = e.working ? rnd(5, 10) : rnd(1.5, 3.5); if (e.working) { const P = e.role.pose; e.workPose = Array.isArray(P) ? pick(P) : P; if (Math.random() < .4 && !(e.say && e.say.until > now)) say(e, pick(e.role.lines)); } }
+          if (e.wt <= 0) { e.working = !e.working; e.wt = e.working ? rnd(5, 10) : rnd(1.5, 3.5); if (e.working) { const P = e.role.pose; e.workPose = Array.isArray(P) ? pick(P) : P; if (Math.random() < .4 && !(e.say && e.say.until > now)) say(e, pick(roleLines(e))); } }
           e.pose = e.working ? e.workPose : 'idle';
           e.timer -= dt; if (e.timer <= 0) { if (sim.loading || !sim.rooms.get(e.room)) e.timer = 4; else plan(e, now); }
           if (Math.hypot(e.hx - e.x, e.hy - e.y) > .05 && e.state === 'idle') { const k = Math.min(1, dt * 6); e.x += (e.hx - e.x) * k; e.y += (e.hy - e.y) * k; }
@@ -4040,7 +4103,14 @@ const Universe = (() => {
 const ROLE_ORIG = {}; for (const k of Object.keys(ROLE)) ROLE_ORIG[k] = { lines: (ROLE[k].lines || []).slice(), visit: (ROLE[k].visit || []).slice(), reply: (ROLE[k].reply || []).slice(), had: { lines: !!ROLE[k].lines, visit: !!ROLE[k].visit, reply: !!ROLE[k].reply } };
 const DEF_ORIG = { lines: ROLE_DEF.lines.slice(), visit: ROLE_DEF.visit.slice(), reply: ROLE_DEF.reply.slice() };
 const STREET_NAMES = { frutas: 'Rua: vendedora de frutas', roupa: 'Rua: vendedora de roupa', bebidas: 'Rua: vendedora de bebidas', 'carvão': 'Rua: vendedor de carvão', clientes: 'Rua: clientes das bancas', passantes: 'Rua: pessoas a passar e passageiros', agente_siga: 'Agente de trânsito: manda seguir', agente_pare: 'Agente de trânsito: manda esperar', agente_apito: 'Agente de trânsito: quando não há problemas' };
-const KIND_FALA = { lines: 'Fala solta (no posto)', visit: 'Ao visitar alguém', reply: 'Resposta a uma visita' };
+const KIND_FALA = { lines: 'Fala solta (no posto)', visit: 'Ao visitar alguém', reply: 'Resposta a uma visita', chegada: 'Ao chegar ao posto', despedida: 'Ao ser apagado (despedida)', manha: 'Fala solta: de manhã (até às 12h)', tarde: 'Fala solta: de tarde (12h–18h)', noite: 'Fala solta: à noite (depois das 18h)' };
+const CTX_KINDS = ['chegada', 'despedida', 'manha', 'tarde', 'noite'];
+let CTX = {};
+const roleKey = e => { if (e._rk === undefined) e._rk = Object.keys(ROLE).find(k => ROLE[k] === e.role) || ''; return e._rk; };
+const ctxExtra = (e, kind) => ((CTX[roleKey(e)] || {})[kind] || []).concat((CTX['*'] || {})[kind] || []);
+const ctxPick = (e, kind, base) => { const x = ctxExtra(e, kind); return x.length && Math.random() < .6 ? pick(x) : pick(base); };
+const periodNow = () => { const h = ((typeof Sim !== 'undefined' && Sim && isFinite(Sim.clock) ? Sim.clock : 12) % 24 + 24) % 24; return h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite'; };
+const roleLines = e => { const x = ctxExtra(e, periodNow()); return x.length ? e.role.lines.concat(x, x) : e.role.lines; };
 const BASE_LESSONS = [
   { id: 'b1', lvl: 'básico', t: 'O que é uma chave primária?', body: 'A chave primária (PRIMARY KEY) é o “bilhete de identidade” de cada linha. Nunca se repete e nunca fica vazia.\n- No mundo, é a estrela ★ ao lado do nome da coluna.\n- Sem ela, não sabes qual linha mudar ou apagar.\n- Costuma chamar-se `id` e crescer sozinha com AUTO_INCREMENT.', sql: 'SELECT id, nome FROM pacientes;' },
   { id: 'b2', lvl: 'médio', t: 'JOIN em palavras simples', body: 'Uma tabela guarda só um assunto. Para juntar dois assuntos, usas JOIN e dizes que coluna liga as duas.\n- `medico_id` em pacientes aponta para `id` em medicos.\n- JOIN mostra só quem tem par; LEFT JOIN mostra todos da esquerda, mesmo sem par.\n- No mundo, os fios dourados desenham essa ligação.', sql: 'SELECT p.nome, m.nome FROM pacientes p JOIN medicos m ON p.medico_id = m.id;' },
@@ -4054,6 +4124,7 @@ function applyContent() {
   const c = cdata();
   for (const k of Object.keys(ROLE)) { const o = ROLE_ORIG[k]; if (!o) continue; for (const f of ['lines', 'visit', 'reply']) { const base = o[f], extra = c.lines.filter(x => x.on !== false && x.role === k && x.kind === f).map(x => x.text); if (o.had[f] || extra.length) ROLE[k][f] = base.concat(extra); } }
   for (const k of Object.keys(STREET_BASE)) STREET[k] = STREET_BASE[k].concat(c.lines.filter(x => x.on !== false && x.role === 's:' + k).map(x => x.text));
+  CTX = {}; for (const x of c.lines) if (x.on !== false && CTX_KINDS.includes(x.kind) && !String(x.role).startsWith('s:')) ((CTX[x.role] = CTX[x.role] || {})[x.kind] = CTX[x.role][x.kind] || []).push(x.text);
   for (const f of ['lines', 'visit', 'reply']) ROLE_DEF[f] = DEF_ORIG[f].concat(c.lines.filter(x => x.on !== false && x.role === '*' && x.kind === f).map(x => x.text));
 }
 const richText = t => esc(t).split(/\n{2,}/).map(par => { const ls = par.split('\n'); if (ls.every(l => /^- /.test(l))) return '<ul>' + ls.map(l => '<li>' + l.slice(2) + '</li>').join('') + '</ul>'; let out = '', ul = false; for (const l of ls) { if (/^- /.test(l)) { if (!ul) { out += '<ul>'; ul = true; } out += '<li>' + l.slice(2) + '</li>'; } else { if (ul) { out += '</ul>'; ul = false; } out += '<p>' + l + '</p>'; } } return out + (ul ? '</ul>' : ''); }).join('').replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -4079,9 +4150,25 @@ const tipHtml = () => { const t = tipOfDay(); return '<div class="box tipbox' + 
 let cTab = 'lessons', cEdit = null, cMsg = '', cSure = '';
 const cOpt = (id, arr, cur) => '<select class="in" id="' + id + '">' + arr.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>';
 const roleName = k => k.startsWith('s:') ? STREET_NAMES[k.slice(2)] || k : k === '*' ? 'Todos os outros (geral)' : (S.chars.find(c => c.id === k) || {}).nome || k.charAt(0).toUpperCase() + k.slice(1);
+let cJson = '';
+const JSON_EX = '{"falas":[{"quem":"medico","quando":"manha","texto":"Bom dia, já tomou o pequeno-almoço?"},{"quem":"*","quando":"chegada","texto":"Cheguei, vamos trabalhar!"}],"licoes":[{"titulo":"Usar LIMIT","nivel":"básico","texto":"LIMIT mostra só as primeiras linhas.","sql":"SELECT * FROM pacientes LIMIT 3;"}],"dicas":["Usa LIMIT para ver só as primeiras linhas."]}';
+const KALIAS = { solta: 'lines', fala: 'lines', visita: 'visit', resposta: 'reply', 'manhã': 'manha', 'chegar': 'chegada', 'sair': 'despedida' };
+function importJson(txt) {
+  let d; try { d = JSON.parse(txt); } catch (e) { return 'JSON inválido: ' + (e.message || '').slice(0, 80); }
+  if (Array.isArray(d)) d = { falas: d }; if (!d || typeof d !== 'object') return 'O JSON tem de ser um objeto com falas, licoes e/ou dicas.';
+  const c = cdata(), errs = [], roles = Object.keys(ROLE).concat('*', Object.keys(STREET_BASE).map(k => 's:' + k)); let nf = 0, nl = 0, nt = 0;
+  const byName = n => { n = String(n || '').trim(); if (/^(\*|geral|todos)$/i.test(n)) return '*'; if (roles.includes(n)) return n; const l = n.toLowerCase(); return roles.find(r => r.toLowerCase() === l) || roles.find(r => roleName(r).toLowerCase() === l) || ''; };
+  (d.falas || []).slice(0, 300).forEach((x, i) => { x = x || {}; const r = byName(x.quem || x.role), kk = String(x.quando || x.kind || 'lines').trim(), k = KIND_FALA[kk] ? kk : KALIAS[kk.toLowerCase()], t = String(x.texto || x.text || '').trim().slice(0, 60);
+    if (!r) errs.push('fala #' + (i + 1) + ': “quem” desconhecido'); else if (!k) errs.push('fala #' + (i + 1) + ': “quando” inválido'); else if (!t) errs.push('fala #' + (i + 1) + ': sem texto'); else { c.lines.push({ id: nid(), role: r, kind: k, text: t, on: true, u: Date.now() }); nf++; } });
+  (d.licoes || d.lessons || []).slice(0, 50).forEach((x, i) => { x = x || {}; const t = String(x.titulo || x.t || '').trim().slice(0, 120), b = String(x.texto || x.body || '').trim().slice(0, 4000), lv = String(x.nivel || x.lvl || 'básico').toLowerCase();
+    if (!t || !b) errs.push('lição #' + (i + 1) + ': falta título ou texto'); else { c.lessons.push({ id: nid(), t, lvl: ['básico', 'médio', 'avançado'].includes(lv) ? lv : 'básico', body: b, sql: String(x.sql || '').trim().slice(0, 600), on: true, u: Date.now() }); nl++; } });
+  (d.dicas || d.tips || []).slice(0, 100).forEach((x, i) => { const t = String(x && x.texto || x && x.text || x || '').trim().slice(0, 200); if (!t) errs.push('dica #' + (i + 1) + ': vazia'); else { c.tips.push({ id: nid(), text: t, on: true, u: Date.now() }); nt++; } });
+  if (!nf && !nl && !nt) return 'Nada para importar. ' + errs.slice(0, 4).join(' · ');
+  return 'Importado: ' + nf + ' fala(s), ' + nl + ' lição(ões), ' + nt + ' dica(s).' + (errs.length ? ' Ignorados: ' + errs.slice(0, 4).join(' · ') + (errs.length > 4 ? ' …' : '') : '');
+}
 function renderContent(pg) {
-  const c = cdata(), segs = [['lessons', 'Lições'], ['lines', 'Falas dos bonecos'], ['tips', 'Dicas']];
-  const head = '<p class="lead">Acrescenta conteúdo que os utilizadores vão ver no aplicativo. Fica guardado neste navegador e entra na cópia de segurança.</p><div class="chips" style="flex-wrap:wrap;overflow:visible;margin:6px 0">' + segs.map(([k, n]) => '<button class="chip' + (cTab === k ? ' on' : '') + '" data-ct="' + k + '">' + n + ' ' + c[k].length + '</button>').join('') + '</div>' + (cMsg ? '<div class="lg lg-ok" style="margin:6px 0"><span class="tx">' + esc(cMsg) + '</span></div>' : '');
+  const c = cdata(), segs = [['lessons', 'Lições'], ['lines', 'Falas dos bonecos'], ['tips', 'Dicas'], ['json', 'Importar / exportar JSON']];
+  const head = '<p class="lead">Acrescenta conteúdo que os utilizadores vão ver no aplicativo. Fica guardado neste navegador e entra na cópia de segurança.</p><div class="chips" style="flex-wrap:wrap;overflow:visible;margin:6px 0">' + segs.map(([k, n]) => '<button class="chip' + (cTab === k ? ' on' : '') + '" data-ct="' + k + '">' + n + (c[k] ? ' ' + c[k].length : '') + '</button>').join('') + '</div>' + (cMsg ? '<div class="lg lg-ok" style="margin:6px 0"><span class="tx">' + esc(cMsg) + '</span></div>' : '');
   let body = '';
   if (cTab === 'lessons') { const e = cEdit && cEdit.k === 'lessons' ? cEdit.v : null;
     body = '<div class="box"><h3>' + (e && e.id ? 'Editar lição' : 'Nova lição') + '</h3><label class="f"><span>Título</span><input type="text" id="cl_t" value="' + esc(e ? e.t : '') + '" placeholder="ex.: Como funciona o INNER JOIN"></label>' +
@@ -4093,6 +4180,8 @@ function renderContent(pg) {
     body = '<div class="box"><h3>Novas falas</h3><div class="row2"><label class="f"><span>Quem fala</span>' + cOpt('cf_r', roles, cEdit && cEdit.k === 'lines' ? cEdit.v.role : '*') + '</label><label class="f"><span>Quando (só para os bonecos do cenário; na rua não conta)</span>' + cOpt('cf_k', Object.entries(KIND_FALA), cEdit && cEdit.k === 'lines' ? cEdit.v.kind : 'lines') + '</label></div>' +
       '<label class="f"><span>Falas (uma por linha, curtas)</span><textarea class="in" id="cf_t" rows="5" placeholder="Bom dia, como está?&#10;Hoje há muito movimento."></textarea></label><div class="row"><button class="btn sm" id="cf_ok">Adicionar falas</button></div></div><div class="sep"></div>' +
       (c.lines.length ? Object.entries(c.lines.reduce((m, x) => ((m[x.role] = m[x.role] || []).push(x), m), {})).map(([r, a]) => '<div class="box"><h3>' + esc(roleName(r)) + '</h3>' + a.map(x => '<div class="lg lg-ok"><span class="bd">' + esc(KIND_FALA[x.kind].split(' (')[0]) + '</span><span class="tx notrans">' + esc(x.text) + '</span><button class="chip sm red" data-cd="lines,' + x.id + '">' + (cSure === 'lines,' + x.id ? 'Confirmar' : '✕') + '</button></div>').join('') + '</div>').join('') : '<p class="lead">Ainda não adicionaste falas. As falas novas juntam-se às que cada profissão já tem e passam a aparecer nos balões dos bonecos.</p>'); }
+  if (cTab === 'json') body = '<div class="box"><h3>Importar / exportar em JSON</h3><p class="lead">Cola aqui conteúdo em lote. Podes juntar <b>falas</b>, <b>lições</b> e <b>dicas</b> no mesmo JSON. <b>quem</b> = id do boneco (ex.: medico), <code>*</code> para todos, ou <code>s:frutas</code> para a rua. <b>quando</b> = ' + Object.keys(KIND_FALA).join(', ') + '. Máximo 60 letras por fala. Ids disponíveis: <code>' + Object.keys(ROLE).join(', ') + '</code>.</p>' +
+    '<label class="f"><span>JSON</span><textarea class="in" id="cj_t" rows="12" spellcheck="false" placeholder=\'' + esc(JSON_EX) + '\'>' + esc(cJson) + '</textarea></label><div class="row"><button class="btn sm sec" id="cj_ex">Exemplo</button><button class="btn sm sec" id="cj_out">Exportar o que já existe</button><button class="btn sm" id="cj_ok">Importar</button></div></div>';
   if (cTab === 'tips') body = '<div class="box"><h3>Novas dicas</h3><label class="f"><span>Dicas (uma por linha). Uma delas aparece por dia na aba Aprender.</span><textarea class="in" id="ct_t" rows="4" placeholder="Usa LIMIT para ver só as primeiras linhas."></textarea></label><div class="row"><button class="btn sm" id="ct_ok">Adicionar dicas</button></div></div><div class="sep"></div>' +
     (c.tips.map(x => '<div class="lg lg-ok"><span class="tx notrans">' + esc(x.text) + '</span><button class="chip sm red" data-cd="tips,' + x.id + '">' + (cSure === 'tips,' + x.id ? 'Confirmar' : '✕') + '</button></div>').join('') || '<p class="lead">Ainda não adicionaste dicas.</p>');
   pg.querySelector('#admContent').innerHTML = head + body;
@@ -4106,6 +4195,8 @@ function renderContent(pg) {
   $$('[data-cd]', box).forEach(b => b.onclick = () => { if (cSure !== b.dataset.cd) { cSure = b.dataset.cd; re(); return; } const [k, id] = b.dataset.cd.split(','); c[k] = c[k].filter(x => x.id !== id); log('admin', 'Conteúdo apagado (' + k + ')'); done('Apagado.'); });
   if ($('#cf_ok', box)) $('#cf_ok', box).onclick = () => { const ls = g('cf_t').split('\n').map(s => s.trim()).filter(Boolean); if (!ls.length) { cMsg = 'Escreve pelo menos uma fala.'; return re(); } ls.forEach(text => c.lines.push({ id: nid(), role: g('cf_r'), kind: g('cf_k'), text: text.slice(0, 60), on: true, u: Date.now() })); log('admin', ls.length + ' falas novas'); done(ls.length + ' fala(s) adicionada(s). Os bonecos já as podem dizer.'); };
   if ($('#ct_ok', box)) $('#ct_ok', box).onclick = () => { const ls = g('ct_t').split('\n').map(s => s.trim()).filter(Boolean); if (!ls.length) { cMsg = 'Escreve pelo menos uma dica.'; return re(); } ls.forEach(text => c.tips.push({ id: nid(), text, on: true, u: Date.now() })); done(ls.length + ' dica(s) adicionada(s).'); };
+  if ($('#cj_ex', box)) { const ta = $('#cj_t', box); $('#cj_ex', box).onclick = () => { cJson = JSON_EX; re(); }; $('#cj_out', box).onclick = () => { cJson = JSON.stringify({ falas: c.lines.map(x => ({ quem: x.role, quando: x.kind, texto: x.text })), licoes: c.lessons.map(x => ({ titulo: x.t, nivel: x.lvl, texto: x.body, sql: x.sql || '' })), dicas: c.tips.map(x => x.text) }, null, 1); re(); };
+    $('#cj_ok', box).onclick = () => { cJson = ta.value; const r = importJson(cJson); cMsg = r; if (/^Importado/.test(r)) { cJson = ''; done(r); } else re(); }; }
 }
 applyContent();
 
@@ -6106,7 +6197,7 @@ const Ads = (() => {
     '<div class="ad-b"><b>' + esc(String(a.title).slice(0, 60)) + '</b>' + (a.text ? '<p>' + esc(String(a.text).slice(0, 160)) + '</p>' : '') + (a.url && okUrl(a.url) ? '<a class="ad-cta" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(String(a.cta || 'Saber mais').slice(0, 24)) + '</a>' : '') + '</div></aside>';
   /* carrossel: roda sozinho a cada 6 s, tem setas para voltar/avançar, pausa quando o utilizador toca ou passa o rato,
      e atualiza em tempo real quando o admin publica (Auth.pollContent → Ads.refresh) */
-  const EVERY = 6000; let cur = Math.floor(Math.random() * 1000), tick = 0; const seen = new Set(), slots = new Map();
+  const EVERY = 6000, CLICK_GAP = 3000; let lastClk = 0; let cur = Math.floor(Math.random() * 1000), tick = 0; const seen = new Set(), slots = new Map();
   function paint(el, st, keepId) {
     const L = list(); if (keepId) { const k = L.findIndex(a => a.id === keepId); if (k >= 0) st.i = k; }
     if (!L.length) { el.innerHTML = ''; st.id = ''; return 0; }
@@ -6114,7 +6205,8 @@ const Ads = (() => {
     el.innerHTML = '<div class="ad-car' + (st.bar ? ' bar' : '') + '">' + (n > 1 ? '<button class="ad-ar" data-d="-1" type="button" aria-label="Anúncio anterior">‹</button>' : '') + '<div class="ad-slot">' + card(a) + '</div>' + (n > 1 ? '<button class="ad-ar" data-d="1" type="button" aria-label="Anúncio seguinte">›</button>' : '') + '</div>' +
       (n > 1 ? '<div class="ad-dots" aria-hidden="true">' + L.map((x, k) => '<i' + (k === st.i ? ' class="on"' : '') + '></i>').join('') + '</div>' : '');
     if (!seen.has(a.id)) { seen.add(a.id); try { Auth.backend().track(a.id, 'view'); } catch (e) { /* ok */ } }
-    const c = el.querySelector('.ad-cta'); if (c) c.onclick = () => { try { Auth.backend().track(a.id, 'click'); } catch (e) { /* ok */ } };
+    const c = el.querySelector('.ad-cta'); if (c) { const left = () => lastClk + CLICK_GAP - Date.now(); if (left() > 0) { c.classList.add('wait'); setTimeout(() => c.classList.remove('wait'), left()); }
+      c.onclick = ev => { if (left() > 0) { ev.preventDefault(); return; } lastClk = Date.now(); c.classList.add('wait'); setTimeout(() => c.classList.remove('wait'), CLICK_GAP); try { Auth.backend().track(a.id, 'click'); } catch (e) { /* ok */ } }; }
     el.querySelectorAll('.ad-ar').forEach(b => b.onclick = ev => { ev.preventDefault(); st.i += +b.dataset.d; st.pause = Date.now() + 9000; paint(el, st); });
     return n;
   }
@@ -6350,3 +6442,4 @@ const Theme = (() => {
 })();
 
 </script>
+</body></html>
