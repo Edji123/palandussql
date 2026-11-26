@@ -1013,6 +1013,29 @@ html,body{max-width:100%}
 .al-ring{position:fixed;inset:0;z-index:2000;background:#000c;display:grid;place-items:center;padding:16px}.al-rb{background:#12313b;color:#fff;border-radius:22px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(320px,100%);box-sizing:border-box;animation:alshake .6s infinite}.al-ic{font-size:48px}.al-t{font-size:44px;font-weight:600}.al-rb p{margin:0 0 6px;font-size:16px}
 @keyframes alshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 
+/* ===== Palandus Virtual: porteiro, visitante, sala de aula, recreio fechado ===== */
+.ev-entry[style],.ev-gate[style]{background-size:cover;background-position:center}
+.ev-por{align-items:flex-end;gap:10px}.ev-dm{flex:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ev-wave{transform-origin:96px 112px;animation:evWave 1.6s ease-in-out infinite}@keyframes evWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.ev-bub{position:relative;margin-bottom:46px;max-width:60%;line-height:1.3}.ev-bub:before{content:"";position:absolute;left:-7px;bottom:12px;border:7px solid transparent;border-right-color:#274a9a;border-left:0}
+.ev-opt.on{border-color:#f59e0b;background:#163577}.ev-err{color:#fca5a5;font-size:.78rem;margin:4px 2px}.ev-gate code,.ev-card code{background:#0a1733;padding:1px 6px;border-radius:6px;letter-spacing:.06em;color:#fde68a}
+.ev-vt{background:linear-gradient(90deg,#b45309,#d97706);color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.8rem;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.ev-vt b{font-size:1.1rem}.ev-vt small{opacity:.85;font-size:.65rem}
+.ev-rec.closed .ev-clock b{font-size:2.6rem}.ev-rmh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ev-rmh b{flex:1}.ev-rmh em{font-style:normal;font-size:.62rem;background:#1e3a8a;border-radius:999px;padding:1px 8px}.ev-rmh em.on{background:#15803d}
+.ev-class{display:flex;flex-direction:column;gap:8px}
+.ev-wall{background:linear-gradient(#cdb48a,#b79a68);border-radius:14px;padding:12px 10px 6px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.ev-bdw{background:#17453a;border:6px solid #7c4a1e;border-radius:8px;box-shadow:inset 0 0 22px rgba(0,0,0,.45),0 3px 0 #5a3512;min-height:104px}
+.ev-chalk{padding:10px}.ev-chalk pre,.ev-chalk textarea{margin:0;width:100%;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.45;color:#f0fff7;white-space:pre-wrap;background:transparent;border:0;text-shadow:0 0 1px rgba(255,255,255,.4);resize:none}
+.ev-tray{display:flex;gap:6px;justify-content:center;padding:4px 0 2px}.ev-tray i{width:22px;height:5px;border-radius:3px;background:#f5f0e6}.ev-tray i:nth-child(2){background:#f4c20d;width:16px}.ev-tray i:nth-child(3){background:#ef4444;width:12px}
+.ev-info{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0f2250;border-radius:12px;padding:8px 10px}.ev-tc{display:flex;gap:8px;align-items:center}.ev-tc small{display:block;color:#9db4ee;font-size:.68rem}
+.ev-st.run,.ev-st.end,.ev-info .ev-st{display:block;overflow:visible;padding:4px 10px;border-radius:999px;background:#1e3a8a;font-size:.72rem;text-align:center}.ev-info .ev-st small{display:block;font-size:.6rem;opacity:.8}.ev-info .ev-st.run{background:#15803d}.ev-info .ev-st.end{background:#7f1d1d}
+.ev-ctl .ev-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ev-ctl label{font-size:.75rem;display:flex;gap:6px;align-items:center}.ev-ctl select{width:auto}
+.ev-desks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ev-dk{position:relative;background:linear-gradient(#a9753a,#8a5a28);border-radius:10px 10px 4px 4px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.66rem;color:#fff;box-shadow:0 3px 0 #5a3512}.ev-dk.me{outline:2px solid #fbbf24}.ev-dk span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-dk u{position:absolute;top:-6px;right:-4px;text-decoration:none;font-size:1rem}
+.ev-tools .on{background:#15803d}
+/* mensagens admin ↔ moderador */
+.sc-th{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sc-msgs{height:320px;max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;background:rgba(127,127,127,.1);margin:8px 0}
+.sc-m{max-width:82%;align-self:flex-start;background:rgba(127,127,127,.2);border-radius:12px 12px 12px 3px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;word-break:break-word}.sc-m.me{align-self:flex-end;background:#2563eb;color:#fff;border-radius:12px 12px 3px 12px}.sc-m b{font-size:.68rem;opacity:.8}.sc-m small{font-size:.6rem;opacity:.7;align-self:flex-end}
+.sc-in{gap:6px}.sc-in input{flex:1;min-width:0}
+
 </style>
 <div id="vaultApp"></div>
 <script id="palandus-config">
@@ -1254,6 +1277,7 @@ const Vault = (() => {
     else { await checkKeys(ks); llog('acesso_ok', 'Porta aberta com as 3 chaves'); }
     let cur = ks.slice();
     return {
+      async edu(op, a) { if (!SERVER) fail('As escolas só funcionam com o servidor ligado.'); return anon('edu_vault', { k1: cur[0], k2: cur[1], k3: cur[2], op, a: a || {} }); },
       async do(op, a) {
         if (SERVER) return anon('vault_do', { k1: cur[0], k2: cur[1], k3: cur[2], op, a: a || {} });
         await checkKeys(cur); const d = db(), r = lop(d, op, a);
@@ -1345,7 +1369,7 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
 (function () {
   document.documentElement.setAttribute('data-theme', 'dark'); document.body.classList.add('vlmode');
   const root = $('#vaultApp'), V = Vault; let H = null, tab = 'resumo', idle = 0, st = null, q = '', sf = 'todos', timer = 0;
-  const TABS = [['resumo', 'Resumo'], ['bloqueios', 'Bloqueios'], ['assinaturas', 'Assinaturas'], ['codigos', 'Códigos'], ['pagamentos', 'Pagamentos'], ['registos', 'Registos'], ['seguranca', 'Segurança']];
+  const TABS = [['resumo', 'Resumo'], ['bloqueios', 'Bloqueios'], ['assinaturas', 'Assinaturas'], ['codigos', 'Códigos'], ['escolas', 'Escolas'], ['pagamentos', 'Pagamentos'], ['registos', 'Registos'], ['seguranca', 'Segurança']];
   const rnd = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', b = new Uint8Array(n); crypto.getRandomValues(b); return [...b].map(x => A[x % A.length]).join(''); };
   const key3 = () => [1, 2, 3].map(i => '<label class="gt-f"><span>Chave ' + ['I', 'II', 'III'][i - 1] + '</span><input type="password" id="vk' + i + '" autocomplete="off" spellcheck="false" maxlength="128"></label>').join('');
   const icon = '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M13 10l2 2"/></svg>';
@@ -1371,7 +1395,7 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
       (V.SERVER ? '' : '<div class="au-warn"><b>Modo local, sem servidor.</b> Tudo fica neste navegador e só afeta o site/moderador abertos no mesmo navegador. Para o lançamento liga o servidor (supabase.sql).</div>') +
       '<div class="chips vl-tabs">' + TABS.map(([k, n]) => '<button class="chip' + (tab === k ? ' on' : '') + '" data-t="' + k + '">' + n + (k === 'pagamentos' && st.stats.pend ? ' <i class="vl-n">' + st.stats.pend + '</i>' : '') + '</button>').join('') + '</div><div id="vlC"></div></div>';
     $('#vlLock').onclick = () => lock(); $$('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; q = ''; main(); });
-    clearInterval(timer); ({ resumo, bloqueios, assinaturas, codigos, pagamentos, registos, seguranca })[tab]($('#vlC'));
+    clearInterval(timer); ({ resumo, bloqueios, assinaturas, codigos, escolas, pagamentos, registos, seguranca })[tab]($('#vlC'));
   }
   const pill = (on, a, b) => '<span class="vl-pill ' + (on ? 'red' : 'ok') + '">' + (on ? a : b) + '</span>';
   /* ---- Resumo + suspensão ---- */
@@ -1422,6 +1446,20 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
     $('#vgCp', box).onclick = () => { const f = all.filter(x => !x.used).map(x => x.code); f.length ? copy(f.join('\n'), f.length + ' códigos copiados.') : toast('Não há códigos livres.', true); };
     $$('[data-c]', box).forEach(b => b.onclick = () => copy(b.dataset.c));
     $$('[data-d]', box).forEach(b => b.onclick = async () => { await go('serialDel', { id: b.dataset.d }, 'Apagado.'); main(); });
+  }
+  /* ---- Escolas: códigos de uso único por escola e por cargo ---- */
+  let esSel = '';
+  const ROLE_N = { aluno: 'Aluno (código da escola)', professor: 'Professor', secretaria: 'Secretaria', financeiro: 'Setor Financeiro', direcao: 'Direção / Coordenação' };
+  async function escolas(box) {
+    let L = [], C = []; try { L = await H.edu('schools'); if (!esSel && L.length) esSel = L[0].id; if (esSel) C = await H.edu('codes', { school: esSel }); } catch (e) { box.innerHTML = '<div class="box"><h3>Escolas</h3><p class="lead">' + esc(e.message) + '</p></div>'; return; }
+    box.innerHTML = '<div class="box"><h3>Códigos das escolas</h3><p class="lead">Cada código é aleatório e serve <b>uma só vez</b>. O código define o cargo de quem o usar nessa escola. Os alunos entram com o código da escola; os outros cargos têm o seu próprio código.</p>' +
+      (L.length ? '<label class="f"><span>Escola</span><select id="esS">' + L.map(x => '<option value="' + esc(x.id) + '"' + (x.id === esSel ? ' selected' : '') + '>' + esc(x.name) + ' · ' + x.members + ' membros · ' + x.free + ' livres</option>').join('') + '</select></label>' +
+        '<div class="vl-two"><label class="f"><span>Cargo</span><select id="esR">' + Object.keys(ROLE_N).map(k => '<option value="' + k + '">' + ROLE_N[k] + '</option>').join('') + '</select></label><label class="f"><span>Quantidade</span><input id="esN" type="number" min="1" max="20" value="1"></label></div><button class="btn" id="esGo">Gerar código(s)</button>' : '<p class="lead">Ainda não há escolas. O administrador cadastra-as no painel.</p>') + '</div>' +
+      (L.length ? '<h3>Códigos desta escola</h3><div class="au-list">' + (C.length ? C.map(x => '<div class="box au-u vl-code-row' + (x.used ? ' off' : '') + '"><code class="vl-code-t">' + esc(x.code) + '</code><div class="au-m">' + esc(ROLE_N[x.role] || x.role) + ' · ' + V.fmtDT(Date.parse(x.at)) + (x.used ? ' · usado por ' + esc(x.used_name || 'utilizador') : ' · livre') + '</div>' + (x.used ? '' : '<div class="row"><button class="btn sec sm" data-c="' + esc(x.code) + '">Copiar</button><button class="btn sec sm" data-rv="' + esc(x.code) + '">Anular</button></div>') + '</div>').join('') : '<p class="lead">Sem códigos.</p>') + '</div>' : '');
+    const sel = $('#esS', box); if (sel) sel.onchange = () => { esSel = sel.value; main(); };
+    const go2 = $('#esGo', box); if (go2) go2.onclick = async () => { try { const r = await H.edu('codenew', { school: esSel, role: $('#esR').value, n: +$('#esN').value || 1 }); copy(r.join('\n'), r.length + ' código(s) gerado(s) e copiado(s).'); main(); } catch (e) { toast(e.message, true); } };
+    $$('[data-c]', box).forEach(b => b.onclick = () => copy(b.dataset.c));
+    $$('[data-rv]', box).forEach(b => b.onclick = async () => { try { await H.edu('coderevoke', { code: b.dataset.rv }); main(); } catch (e) { toast(e.message, true); } });
   }
   /* ---- Pagamentos: pedidos + métodos ---- */
   async function pagamentos(box) {
