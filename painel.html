@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Palandus Painel</title></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap">
 <style>
 /* Conceito: maquete viva de uma cidade angolana. Papel creme, contornos pretos grossos, amarelo-sinal, verde-lagoa. */
 :root{
@@ -1061,6 +1061,26 @@ html,body{max-width:100%}
 .ev-li:nth-of-type(2n) i{background:linear-gradient(135deg,#0d9488,#0891b2)}.ev-li:nth-of-type(3n) i{background:linear-gradient(135deg,#d97706,#ea580c)}.ev-li:nth-of-type(4n) i{background:linear-gradient(135deg,#be185d,#9333ea)}
 .ev-li>div{flex:1;min-width:0}.ev-li b{display:block;font-size:.88rem}.ev-li small{display:block;color:#9db4ee;font-size:.7rem;margin-top:1px}
 
+/* ===== Palandus Virtual: início, notificações, portaria (visual novo) ===== */
+.ev-tb button{position:relative}.ev-nb{position:absolute;top:1px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:#ef4444;color:#fff;font:700 .6rem/16px system-ui;text-align:center;text-decoration:none;padding:0 4px;box-shadow:0 0 0 2px #0c1f47}
+.ev-nb2{background:#ef4444;color:#fff;border-radius:999px;padding:0 7px;font-size:.7rem;text-decoration:none;font-weight:700}
+.ev-topb{display:flex;align-items:center;justify-content:space-between;padding:2px 0 8px}.ev-topb b{font-size:1rem}
+.ev-bell{position:relative;width:40px;height:40px;border-radius:14px;border:1px solid #274a9a;background:linear-gradient(145deg,#16347a,#0f2250);display:grid;place-items:center;color:#fff;flex:none}.ev-bell svg{width:20px;height:20px}
+.ev-bell u{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font:700 .65rem/18px system-ui;text-align:center;text-decoration:none;padding:0 4px;box-shadow:0 0 0 2px #0a1733}
+.ev-hh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 10px}.ev-hhl{display:flex;gap:10px;align-items:center;min-width:0}.ev-hhl small{display:block;color:#9db4ee;font-size:.72rem}.ev-hhl b{display:block;font-size:1.15rem;line-height:1.1}
+.ev-bn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 14px;min-height:96px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#1e3a8a 60%,#312e81);box-shadow:0 8px 20px #0006;position:relative;overflow:hidden}
+.ev-bn::after{content:"🏫";position:absolute;right:46px;bottom:-14px;font-size:70px;opacity:.18}.ev-bn div{flex:1;z-index:1}.ev-bn b{display:block;font-size:1rem}.ev-bn small{display:block;margin-top:3px;font-size:.72rem;color:#dbe7ff}.ev-bn>span{z-index:1;width:30px;height:30px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:1.2rem}
+.ev-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ev-dp{background:#0f2250;border:1px solid #1d3a7a;border-radius:16px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#e8eefc;transition:transform .12s}.ev-dp:active{transform:scale(.95)}
+.ev-dp i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;font-style:normal;box-shadow:inset 0 1px 0 #ffffff44,0 4px 10px #0005}.ev-dp span{font-size:.68rem;text-align:center;line-height:1.15}
+.ev-ac2{display:flex;align-items:center;gap:10px;background:#0f2250;border:1px solid #1d3a7a;border-radius:14px;padding:9px 10px;margin:6px 0}.ev-ac2>i{font-size:1.4rem;font-style:normal}.ev-ac2 div{flex:1;min-width:0}.ev-ac2 b{display:block;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-ac2 small{color:#9db4ee;font-size:.7rem}.ev-ac2 .ev-b{margin:0}
+.ev-nt{display:flex;gap:10px;align-items:flex-start;background:#0f2250;border:1px solid #1d3a7a;border-radius:16px;padding:11px;margin:8px 0;position:relative}.ev-nt.un{border-color:#f59e0b;background:linear-gradient(145deg,#142a63,#0f2250)}.ev-nt.un::before{content:"";position:absolute;top:10px;right:34px;width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.ev-nti{width:40px;height:40px;border-radius:13px;background:#12295a;display:grid;place-items:center;font-size:1.3rem;font-style:normal;flex:none}.ev-ntb{flex:1;min-width:0}.ev-ntb b{display:block;font-size:.9rem}.ev-ntb p{margin:3px 0;font-size:.78rem;color:#c3d3f7}.ev-ntb small{color:#8fa6dc;font-size:.68rem}.ev-ok{color:#34d399!important;display:block}
+.ev-ncode{background:#0a1733;border:1px dashed #f59e0b;border-radius:12px;padding:8px;margin:6px 0}.ev-ncode code{display:block;text-align:center;font-family:'JetBrains Mono',monospace;font-size:1.25rem;letter-spacing:.12em;color:#fbbf24;user-select:all;margin-bottom:6px;background:none}.ev-ncode .ev-row{display:flex;gap:6px}.ev-ncode .ev-b{flex:1;margin:0}.ev-b3{background:linear-gradient(90deg,#f59e0b,#d97706)!important;color:#2a1a00!important}
+.ev-x{background:none;border:0;color:#8fa6dc;font-size:1.3rem;line-height:1;padding:0 2px}.ev-empty{text-align:center;padding:36px 14px;color:#9db4ee}.ev-empty b{display:block;color:#fff;margin:6px 0 4px}.ev-empty p{font-size:.78rem;margin:0}
+.ev-bld{width:78%;max-width:260px;margin:0 auto -4px;display:block}.ev-ft{color:#9db4ee;font-size:.72rem;margin-top:2px}
+.ev-entry h1{font-size:1.6rem}.ev-entry p{letter-spacing:.04em}
+.ev-go{background:linear-gradient(90deg,#2563eb,#1d4ed8);box-shadow:0 6px 16px #1d4ed866}
+
 </style>
 <div id="app">
   <header id="top">
@@ -2049,6 +2069,9 @@ const EduNet = (() => {
   const visit = id => rpc('edu_visit_start', { p_school: id });
   const request = (school, role, note) => rpc('edu_request_send', { p_school_name: school, p_role: role, p_note: note || '' });
   const people = id => rpc('edu_staff_list', { p_school: id });
+  const notifs = () => rpc('edu_notifs_list');
+  const notifRead = id => rpc('edu_notif_read', id ? { p_id: id } : {});
+  const notifDel = id => rpc('edu_notif_del', id ? { p_id: id } : {});
   const livePush = (id, tid, seq, data) => rpc('edu_live_push', { p_school: id, p_turma: tid, p_seq: seq, p_data: data });
   const livePull = (id, tid, after) => rpc('edu_live_pull', { p_school: id, p_turma: tid, p_after: after });
 
@@ -2056,7 +2079,7 @@ const EduNet = (() => {
   const idb = () => new Promise((res, rej) => { const q = indexedDB.open('palandus.edu', 1); q.onupgradeneeded = () => q.result.createObjectStore('a'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   const aput = async (id, blob) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('a', 'readwrite'); t.objectStore('a').put(blob, id); t.oncomplete = () => { d.close(); res(); }; t.onerror = () => rej(t.error); }); };
   const aget = async id => { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction('a').objectStore('a').get(id); r.onsuccess = () => { d.close(); res(r.result); }; r.onerror = () => rej(r.error); }); };
-  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, rid, aput, aget, mine: () => ME, NET };
+  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, notifRead, notifDel, rid, aput, aget, mine: () => ME, NET };
 })();
 
 /* ===== Imagens das telas dos aplicativos (definidas pelo administrador) ===== */
@@ -6840,7 +6863,7 @@ const AdmEdu = (() => {
     const pend = R.filter(a => a.status === 'pendente'), done = R.filter(a => a.status !== 'pendente').slice(0, 15), isAdmin = Auth.user() && Auth.user().role === 'admin';
     const card = a => '<div class="box au-u" data-r="' + a.id + '"><div class="au-top"><b class="notrans">' + esc(a.name || 'Utilizador') + '</b><span class="au-b">' + esc(ROLES[a.role] || a.role) + '</span></div><div class="au-m notrans">Escola pedida: <b>' + esc(a.school_name) + '</b> · ' + when(a.at) + (a.note ? '<br>“' + esc(a.note) + '”' : '') + '</div>' +
       '<div class="vl-two"><label class="f"><span>Escola</span><select data-sc>' + S.map(s => '<option value="' + esc(s.id) + '"' + (s.name.toLowerCase() === String(a.school_name).toLowerCase() ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></label><label class="f"><span>Cargo do código</span><select data-rl>' + Object.keys(ROLES).map(k => '<option value="' + k + '"' + (k === a.role ? ' selected' : '') + '>' + ROLES[k] + '</option>').join('') + '</select></label></div><div class="row"><button class="btn" data-ok="' + a.id + '"' + (S.length ? '' : ' disabled') + '>Gerar código e enviar</button><button class="btn sec" data-no="' + a.id + '">Recusar</button></div></div>';
-    box.innerHTML = '<div class="box"><h3>Pedidos do porteiro (' + pend.length + ')</h3><p class="lead">Quem pede adesão no Palandus Virtual aparece aqui. Ao aprovares, é gerado um código de <b>uso único</b> que aparece no ecrã do utilizador.</p><div class="au-list">' + (pend.length ? pend.map(card).join('') : '<p class="lead">Sem pedidos à espera.</p>') + '</div></div>' +
+    box.innerHTML = '<div class="box"><h3>Pedidos do porteiro (' + pend.length + ')</h3><p class="lead">Quem pede adesão no Palandus Virtual aparece aqui. Ao aprovares, é gerado um código <b>pessoal e de uso único</b> que chega ao utilizador como <b>notificação</b> (só ele o consegue usar).</p><div class="au-list">' + (pend.length ? pend.map(card).join('') : '<p class="lead">Sem pedidos à espera.</p>') + '</div></div>' +
       (done.length ? '<div class="box"><h3>Respondidos</h3>' + done.map(a => '<div class="au-m notrans"><b>' + esc(a.name) + '</b> · ' + esc(a.school_name) + ' · ' + esc(ROLES[a.role] || a.role) + ' · ' + esc(a.status) + (a.code ? ' · <code>' + esc(a.code) + '</code>' : '') + '</div>').join('') + '</div>' : '') +
       '<div class="box"><h3>Escolas (' + S.length + ')</h3>' + (S.length ? S.map(s => '<div class="au-u box"><div class="au-top"><b class="notrans">' + esc(s.name) + '</b><span class="au-b">' + s.members + ' membros · ' + s.free + ' códigos livres · ' + s.turmas + ' salas</span></div><div class="au-m notrans">' + esc(s.city) + ' · Diretor: ' + esc(s.dir) + '</div><div class="row"><button class="btn sm" data-cd="' + esc(s.id) + '">' + (openS === s.id ? 'Fechar' : 'Códigos e membros') + '</button>' + (isAdmin ? '<button class="btn sec sm" data-del="' + esc(s.id) + '">Remover</button>' : '') + '</div>' +
         (openS === s.id && D ? '<div class="box"><h4>Gerar códigos (uso único)</h4><div class="vl-two"><label class="f"><span>Cargo</span><select id="cgR">' + Object.keys(ROLES).map(k => '<option value="' + k + '">' + ROLES[k] + '</option>').join('') + '</select></label><label class="f"><span>Quantidade</span><input id="cgN" type="number" min="1" max="20" value="1"></label></div><button class="btn" id="cgGo">Gerar</button>' +
@@ -6849,7 +6872,7 @@ const AdmEdu = (() => {
           '<h4>Membros (' + D.members.length + ')</h4>' + (D.members.length ? D.members.map(m => '<div class="au-m notrans">' + esc(m.name || 'Utilizador') + ' · ' + esc(ROLES[m.role] || m.role) + ' <button class="btn sec sm" data-mr="' + esc(m.uid) + '">Remover</button></div>').join('') : '<p class="lead">Sem membros.</p>') + '</div>' : '') + '</div>').join('') : '<p class="lead">Ainda não há escolas.</p>') +
       '<h4>Cadastrar escola</h4><label class="f"><span>Nome</span><input id="edN" maxlength="60"></label><label class="f"><span>Cidade</span><input id="edC" maxlength="40"></label><label class="f"><span>Diretor</span><input id="edD" maxlength="50"></label><button class="btn" id="edAdd">Cadastrar</button><p class="ga-bad" id="edE"></p></div>';
     const redo = () => open(box), bad = e => toast(e.message || 'Falhou.', true);
-    box.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => { const c = b.closest('[data-r]'); try { const code = await rpc('edu_admin_request_decide', { p_id: +b.dataset.ok, p_ok: true, p_school: c.querySelector('[data-sc]').value, p_role: c.querySelector('[data-rl]').value }); cp(code, 'Código ' + code + ' gerado e copiado. Já aparece no ecrã do utilizador.'); redo(); } catch (e) { bad(e); } });
+    box.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => { const c = b.closest('[data-r]'); try { const code = await rpc('edu_admin_request_decide', { p_id: +b.dataset.ok, p_ok: true, p_school: c.querySelector('[data-sc]').value, p_role: c.querySelector('[data-rl]').value }); cp(code, 'Código ' + code + ' gerado e copiado. Foi enviado ao utilizador como notificação.'); redo(); } catch (e) { bad(e); } });
     box.querySelectorAll('[data-no]').forEach(b => b.onclick = async () => { try { await rpc('edu_admin_request_decide', { p_id: +b.dataset.no, p_ok: false, p_school: '', p_role: '' }); redo(); } catch (e) { bad(e); } });
     box.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { openS = openS === b.dataset.cd ? '' : b.dataset.cd; redo(); });
     box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Confirmar remoção'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Remover'; }, 3500); return; } try { await rpc('edu_admin_school_del', { p_id: b.dataset.del }); openS = ''; redo(); } catch (e) { bad(e); } });
