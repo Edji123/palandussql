@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07061a"><style>html,body{margin:0;height:100%;background:#07061a}</style><meta name="robots" content="noindex,nofollow"><title>Palandus Server Core</title></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07061a;--bg2:#0d0b26;--pn:#12103a;--pn2:#1a1750;--ln:#2d2870;--tx:#e8e6ff;--mu:#8f8ccf;--bl:#38bdf8;--pu:#8b5cf6;--go:#f5b301;--ok:#34d399;--bad:#ff5d73}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 "Space Grotesk",system-ui,sans-serif}
+body{padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* ---------- portas (login, chaves, configuração) ---------- */
+.sc-gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 0,#241a6b 0,transparent 60%),radial-gradient(ellipse at 90% 100%,#3a2a05 0,transparent 45%),var(--bg)}
+.sc-card{width:min(440px,100%);background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:14px;padding:26px 22px;box-shadow:0 0 0 1px #000,0 18px 60px #000a,0 0 40px #8b5cf622}
+.sc-logo{display:block;margin:0 auto 10px;image-rendering:pixelated;width:96px;height:96px}
+.sc-card h1{font:400 15px/1.4 "Press Start 2P",monospace;text-align:center;margin:6px 0 4px;color:var(--go);letter-spacing:.5px}
+.sc-card .sub{text-align:center;color:var(--mu);margin:0 0 18px}
+.sc-steps{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
+.sc-steps i{width:34px;height:5px;border-radius:3px;background:var(--ln)}
+.sc-steps i.on{background:linear-gradient(90deg,var(--bl),var(--pu))}
+.sc-steps i.now{background:var(--go)}
+.sc-f{display:block;margin:0 0 12px}
+.sc-f span{display:block;font-size:12px;color:var(--mu);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+.sc-f input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--ln);background:#0a0924;color:var(--tx);font:inherit;outline:none}
+.sc-f input:focus{border-color:var(--bl);box-shadow:0 0 0 3px #38bdf833}
+.sc-f input.otp{text-align:center;letter-spacing:.45em;font:600 22px "JetBrains Mono",monospace}
+.sc-btn{width:100%;padding:12px;border:0;border-radius:8px;font-weight:700;background:linear-gradient(90deg,var(--go),#ffd75e);color:#1a1300;margin-top:4px}
+.sc-btn:disabled{opacity:.55;cursor:wait}
+.sc-btn.sec{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:500}
+.sc-err{min-height:20px;margin:4px 0 8px;color:var(--bad);font-size:13px}
+.sc-note{font-size:12.5px;color:var(--mu);margin:0 0 12px}
+.sc-note b{color:var(--tx)}
+.sc-qr{display:grid;place-items:center;margin:0 auto 10px;background:#fff;border-radius:8px;padding:8px;width:max-content;max-width:100%}
+.sc-sec{display:block;word-break:break-all;text-align:center;padding:8px;border-radius:8px;background:#0a0924;border:1px dashed var(--ln);color:var(--go);margin-bottom:10px;user-select:all}
+/* ---------- aplicação ---------- */
+.sc-app{display:flex;flex-direction:column;min-height:100vh}
+.sc-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(14px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,#14114a,#0c0a2c);border-bottom:1px solid var(--ln)}
+.sc-top h1{font:400 12px/1.3 "Press Start 2P",monospace;margin:0;color:var(--go);white-space:nowrap}
+.sc-top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--ln);background:#0a0924;font-size:12px;color:var(--mu);white-space:nowrap}
+.pill b{color:var(--tx);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mu);display:inline-block}
+.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.bad{background:var(--bad);box-shadow:0 0 8px var(--bad)}.dot.wait{background:var(--go)}
+.tbtn{padding:6px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);font-size:13px}
+.tbtn:hover{border-color:var(--bl)}
+.sc-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:12px max(12px,env(safe-area-inset-left,0px));align-items:start}
+.sc-stage{position:relative;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#050414;box-shadow:0 0 0 1px #000,0 0 50px #8b5cf61f}
+.sc-stage canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;image-rendering:pixelated;cursor:default;touch-action:manipulation}
+.sc-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#02010f99 100%)}
+.sc-tip{position:absolute;z-index:3;pointer-events:none;background:#0a0924ee;border:1px solid var(--go);border-radius:8px;padding:6px 9px;font-size:12px;max-width:260px;display:none}
+.sc-leg{position:absolute;left:8px;bottom:8px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+.sc-leg span{display:inline-flex;gap:5px;align-items:center;font-size:11px;padding:2px 7px;border-radius:99px;background:#0a0924cc;border:1px solid var(--ln);color:var(--mu)}
+.sc-leg i{width:8px;height:8px;display:inline-block}
+.sc-side{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.card{background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:10px;padding:10px 11px;min-width:0}
+.card.w2{grid-column:1/-1}
+.card h3{margin:0 0 3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.card h3 small{font-size:10px;color:#6a67b0;text-transform:none;letter-spacing:0;font-weight:400}
+.card .v{font:600 22px/1.15 "JetBrains Mono",monospace;color:var(--tx)}
+.card .v small{font-size:12px;color:var(--mu);font-weight:400}
+.card .s{font-size:12px;color:var(--mu);margin-top:2px}
+.card svg.sp{display:block;width:100%;height:30px;margin-top:4px}
+.card.na{opacity:.8;border-style:dashed}
+.card.na .v{color:#6a67b0;font-size:16px}
+.bar{height:6px;border-radius:3px;background:#0a0924;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bl),var(--pu))}
+.bar i.hi{background:linear-gradient(90deg,var(--go),var(--bad))}
+.sc-drawer{margin:0 max(12px,env(safe-area-inset-left,0px)) 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.tabs button{padding:6px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--mu);white-space:nowrap}
+.tabs button.on{background:#0a0924;border-color:var(--ln);color:var(--go)}
+.pane{padding:10px 12px;max-height:340px;overflow:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{padding:3px 9px;border-radius:99px;border:1px solid var(--ln);background:#0a0924;font-size:12px;color:var(--mu)}
+.chip.on{color:var(--tx);border-color:var(--bl)}
+.chip i{display:inline-block;width:8px;height:8px;margin-right:5px}
+.ev{display:grid;grid-template-columns:62px 12px minmax(0,1fr);gap:8px;padding:6px 4px;border-bottom:1px solid #1d1a55;cursor:pointer;align-items:baseline}
+.ev:hover{background:#1a1750}
+.ev time{font:12px "JetBrains Mono",monospace;color:var(--mu)}
+.ev i{width:10px;height:10px;align-self:center}
+.ev p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev small{color:var(--mu)}
+.kv{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:4px 12px;font-size:13px}
+.kv dt{color:var(--mu)}.kv dd{margin:0;word-break:break-word}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th,.tb td{padding:5px 8px;text-align:left;border-bottom:1px solid #1d1a55;white-space:nowrap}
+.tb th{color:var(--mu);font-weight:500;position:sticky;top:0;background:var(--pn)}
+.tb tr.k{cursor:pointer}.tb tr.k:hover{background:#1a1750}
+.tb td.r,.tb th.r{text-align:right}
+.tb td.q{white-space:normal;max-width:520px;font:12px "JetBrains Mono",monospace;word-break:break-word}
+.empty{padding:14px;color:var(--mu);border:1px dashed var(--ln);border-radius:8px}
+.na-tag{font-size:10px;padding:1px 6px;border-radius:99px;border:1px solid var(--ln);color:#8f8ccf}
+.ok{color:var(--ok)}.bd{color:var(--bad)}
+@media (max-width:980px){.sc-main{grid-template-columns:minmax(0,1fr)}.sc-side{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sc-side{grid-template-columns:1fr}.sc-top h1{font-size:10px}.kv{grid-template-columns:1fr}.sc-leg{display:none}}
+
+</style>
+<div id="coreApp"></div>
+<script id="palandus-config">
+/* Configuração do servidor. Em modo local (teste) deixa assim.
+   Para o lançamento: backend:"supabase", url:"https://O-TEU-PROJETO.supabase.co", anonKey:"a chave pública (anon). Nunca a chave de serviço". */
+window.PALANDUS_CONFIG = {"backend":"supabase","url":"https://dsqpbkulsexbjcjcwoba.supabase.co","anonKey":"sb_publishable_cRxavGVk934G4yw5gbKatg_jEO_W4KO","siteUrl":""};
+</script>
+<script>window.PALANDUS_PACK = null;</script>
+
+<script>
+const APP_MODE = "core";
+/* ===== Gerador de QR code (norma ISO/IEC 18004, modo byte, correção de erros M, versões 1 a 20). ===== */
+const QR = (() => {
+  const RS = [[1, 26, 16], [1, 44, 28], [1, 70, 44], [2, 50, 32], [2, 67, 43], [4, 43, 27], [4, 49, 31], [2, 60, 38, 2, 61, 39], [3, 58, 36, 2, 59, 37], [4, 69, 43, 1, 70, 44], [1, 80, 50, 4, 81, 51], [6, 58, 36, 2, 59, 37], [8, 59, 37, 1, 60, 38], [4, 64, 40, 5, 65, 41], [5, 65, 41, 5, 66, 42], [7, 73, 45, 3, 74, 46], [10, 74, 46, 1, 75, 47], [9, 69, 43, 4, 70, 44], [3, 70, 44, 11, 71, 45], [3, 67, 41, 13, 68, 42]];
+  const AL = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]];
+  const EXP = new Array(256), LOG = new Array(256);
+  for (let i = 0, x = 1; i < 256; i++) { EXP[i] = x; x <<= 1; if (x & 256) x ^= 0x11d; } for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+  const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  function ecc(data, n) { // resto da divisão de data·x^n pelo polinómio gerador
+    let g = [1]; for (let i = 0; i < n; i++) { const h = new Array(g.length + 1).fill(0); for (let j = 0; j < g.length; j++) { h[j] ^= g[j]; h[j + 1] ^= mul(g[j], EXP[i]); } g = h; }
+    const r = data.concat(new Array(n).fill(0)); for (let i = 0; i < data.length; i++) { const c = r[i]; if (c) for (let j = 0; j < g.length; j++) r[i + j] ^= mul(g[j], c); } return r.slice(data.length);
+  }
+  const bch = (d, g, hb) => { const dig = x => { let k = 0; while (x) { k++; x >>>= 1; } return k; }; let r = d << (dig(g) - 1); while (dig(r) >= dig(g)) r ^= g << (dig(r) - dig(g)); return (d << (dig(g) - 1)) | r; };
+  const utf8 = s => Array.from(new TextEncoder().encode(String(s)));
+  const MASK = [(i, j) => (i + j) % 2 === 0, (i) => i % 2 === 0, (i, j) => j % 3 === 0, (i, j) => (i + j) % 3 === 0, (i, j) => (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0, (i, j) => (i * j) % 2 + (i * j) % 3 === 0, (i, j) => ((i * j) % 2 + (i * j) % 3) % 2 === 0, (i, j) => ((i * j) % 3 + (i + j) % 2) % 2 === 0];
+  function build(text) {
+    const B = utf8(text); let v = 0, blocks;
+    for (let k = 1; k <= 20; k++) { const t = RS[k - 1], dc = t.length === 3 ? t[0] * t[2] : t[0] * t[2] + t[3] * t[5]; if (4 + (k < 10 ? 8 : 16) + 8 * B.length <= dc * 8) { v = k; break; } }
+    if (!v) throw new Error('Texto demasiado grande para o QR code.');
+    const t = RS[v - 1]; blocks = []; for (let i = 0; i < t.length; i += 3) for (let j = 0; j < t[i]; j++) blocks.push({ total: t[i + 1], data: t[i + 2] });
+    const dcw = blocks.reduce((a, b) => a + b.data, 0), bits = []; const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(B.length, v < 10 ? 8 : 16); B.forEach(b => put(b, 8)); for (let i = 0; i < 4 && bits.length < dcw * 8; i++) bits.push(0); while (bits.length % 8) bits.push(0);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) { let x = 0; for (let j = 0; j < 8; j++) x = (x << 1) | bits[i + j]; cw.push(x); } for (let p = 0; cw.length < dcw; p++) cw.push(p % 2 ? 0x11 : 0xec);
+    let off = 0; const D = [], E = []; for (const b of blocks) { const d = cw.slice(off, off + b.data); off += b.data; D.push(d); E.push(ecc(d, b.total - b.data)); }
+    const out = []; const maxD = Math.max(...D.map(d => d.length)), maxE = Math.max(...E.map(e => e.length));
+    for (let i = 0; i < maxD; i++) for (const d of D) if (i < d.length) out.push(d[i]); for (let i = 0; i < maxE; i++) for (const e of E) if (i < e.length) out.push(e[i]);
+    return { v, data: out };
+  }
+  function matrix(text) {
+    const { v, data } = build(text), n = 17 + 4 * v; let best = null, bestP = 1e9;
+    for (let mask = 0; mask < 8; mask++) { const m = layout(v, n, data, mask), p = penalty(m, n); if (p < bestP) { bestP = p; best = m; } }
+    return { n, v, get: (r, c) => !!best[r][c] };
+  }
+  function layout(v, n, data, mask) {
+    const m = Array.from({ length: n }, () => new Array(n).fill(null));
+    const finder = (r, c) => { for (let i = -1; i <= 7; i++) for (let j = -1; j <= 7; j++) { const y = r + i, x = c + j; if (y < 0 || y >= n || x < 0 || x >= n) continue; m[y][x] = (i >= 0 && i <= 6 && (j === 0 || j === 6)) || (j >= 0 && j <= 6 && (i === 0 || i === 6)) || (i >= 2 && i <= 4 && j >= 2 && j <= 4); } };
+    finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+    const pos = AL[v - 1]; for (const r of pos) for (const c of pos) { if (m[r][c] !== null) continue; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) m[r + i][c + j] = Math.max(Math.abs(i), Math.abs(j)) !== 1; }
+    for (let i = 8; i < n - 8; i++) { if (m[i][6] === null) m[i][6] = i % 2 === 0; if (m[6][i] === null) m[6][i] = i % 2 === 0; }
+    const fmt = bch(mask, 0x537) ^ 0x5412; // nível M = 00
+    for (let i = 0; i < 15; i++) { const b = ((fmt >> i) & 1) === 1; if (i < 6) m[i][8] = b; else if (i < 8) m[i + 1][8] = b; else m[n - 15 + i][8] = b; if (i < 8) m[8][n - i - 1] = b; else if (i < 9) m[8][15 - i - 1 + 1] = b; else m[8][15 - i - 1] = b; }
+    m[n - 8][8] = true;
+    if (v >= 7) { const vi = bch(v, 0x1f25); for (let i = 0; i < 18; i++) { const b = ((vi >> i) & 1) === 1; m[Math.floor(i / 3)][i % 3 + n - 8 - 3] = b; m[i % 3 + n - 8 - 3][Math.floor(i / 3)] = b; } }
+    let inc = -1, row = n - 1, bi = 7, by = 0;
+    for (let col = n - 1; col > 0; col -= 2) { if (col === 6) col--; for (;;) { for (let c = 0; c < 2; c++) { if (m[row][col - c] === null) { let d = false; if (by < data.length) d = ((data[by] >>> bi) & 1) === 1; if (MASK[mask](row, col - c)) d = !d; m[row][col - c] = d; if (--bi === -1) { by++; bi = 7; } } } row += inc; if (row < 0 || n <= row) { row -= inc; inc = -inc; break; } } }
+    return m;
+  }
+  function penalty(m, n) {
+    let p = 0; const line = (get) => { for (let a = 0; a < n; a++) { let run = 1; for (let b = 1; b < n; b++) { if (get(a, b) === get(a, b - 1)) run++; else { if (run >= 5) p += run - 2; run = 1; } } if (run >= 5) p += run - 2; } };
+    line((a, b) => m[a][b]); line((a, b) => m[b][a]);
+    for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) { const s = m[r][c]; if (s === m[r][c + 1] && s === m[r + 1][c] && s === m[r + 1][c + 1]) p += 3; }
+    const pat = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], pat2 = pat.slice().reverse();
+    const chk = (get) => { for (let a = 0; a < n; a++) for (let b = 0; b <= n - 11; b++) { let f = true, g = true; for (let k = 0; k < 11; k++) { const x = get(a, b + k) ? 1 : 0; if (x !== pat[k]) f = false; if (x !== pat2[k]) g = false; if (!f && !g) break; } if (f) p += 40; if (g) p += 40; } };
+    chk((a, b) => m[a][b]); chk((a, b) => m[b][a]);
+    let dark = 0; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) dark++; p += Math.floor(Math.abs(dark * 100 / (n * n) - 50) / 5) * 10;
+    return p;
+  }
+  /* desenha num <canvas>: devolve o tamanho em pixéis */
+  function draw(cv, text, o) {
+    o = o || {}; const q = matrix(text), mg = o.margin == null ? 4 : o.margin, sc = Math.max(2, Math.floor((o.size || 240) / (q.n + 2 * mg))), px = (q.n + 2 * mg) * sc;
+    cv.width = cv.height = px; const c = cv.getContext('2d'); c.fillStyle = o.bg || '#fff'; c.fillRect(0, 0, px, px); c.fillStyle = o.fg || '#000';
+    for (let r = 0; r < q.n; r++) for (let k = 0; k < q.n; k++) if (q.get(r, k)) c.fillRect((k + mg) * sc, (r + mg) * sc, sc, sc);
+    return px;
+  }
+  return { matrix, draw, version: t => build(t).v };
+})();
+if (typeof module !== 'undefined') module.exports = QR;
+
+/* ===== Palandus Server Core · mundo em pixel art =====
+   Cada rack é uma tabela REAL do Postgres (ou um recurso real: disco, storage, arquivo WAL). O tamanho = bytes reais, os LEDs piscam
+   com a atividade real (contadores pg_stat_user_tables). Cada robô é UM evento real (sys_log, auth, auditoria…) ou um grupo de operações
+   agregadas medidas pelos contadores do Postgres. Sem eventos, o data center fica calmo: nada é inventado.
+   Os 3 operadores do centro de comandos são decoração e dizem-no quando se clica neles. */
+const World = (() => {
+  const W = 640, H = 400, RW = 200, RH = 130;
+  const COL = { req: '#38bdf8', sql: '#3b82f6', auth: '#a78bfa', proc: '#8b5cf6', store: '#22d3ee', backup: '#d99a00', transfer: '#fbbf24', sec: '#ffd75e' };
+  const CATN = { req: 'Requisição', sql: 'Consulta SQL', auth: 'Autenticação', proc: 'Processamento', store: 'Armazenamento', backup: 'Backup (WAL)', transfer: 'Transferência', sec: 'Segurança' };
+  const ROOMS = [
+    { id: 'auth', name: 'AUTENTICACAO', x: 10, y: 8, c: '#a78bfa', top: true },
+    { id: 'edu', name: 'PALANDUS VIRTUAL', x: 220, y: 8, c: '#38bdf8', top: true },
+    { id: 'sec', name: 'SEGURANCA', x: 430, y: 8, c: '#f5b301', top: true },
+    { id: 'app', name: 'APPS DO TELEMOVEL', x: 10, y: 262, c: '#38bdf8', top: false },
+    { id: 'content', name: 'CONTEUDO E PERFIS', x: 220, y: 262, c: '#8b5cf6', top: false },
+    { id: 'store', name: 'DISCO E BACKUPS', x: 430, y: 262, c: '#f5b301', top: false }
+  ];
+  const ROOMNAME = { auth: 'Autenticação', edu: 'Palandus Virtual', sec: 'Segurança', app: 'Apps do telemóvel', content: 'Conteúdo e perfis', store: 'Disco e backups' };
+  const RK = [[10, 0], [52, 0], [112, 0], [154, 0], [10, 1], [52, 1], [112, 1], [154, 1]]; // posições dos racks na sala (col x, linha)
+  let cv, c, bg, racks = [], robots = [], ops = [], hover = null, sel = null, H_ = { tx: [], conn: null, hit: null, rb: null }, cb = {}, t0 = 0, last = 0, run = true, fontOk = false, uid = 1;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const room = id => ROOMS.find(r => r.id === id);
+  const doorOf = r => ({ x: r.x + 100, y: r.top ? r.y + RH : r.y });
+  const laneOf = r => r.top ? 158 : 242;
+  const rect = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+
+  /* ---------- fundo estático ---------- */
+  function mkBg() {
+    bg = document.createElement('canvas'); bg.width = W; bg.height = H; const g = bg.getContext('2d'); g.imageSmoothingEnabled = false;
+    const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    R(0, 0, W, H, '#07061a');
+    // corredor
+    for (let y = 138; y < 262; y += 8) for (let x = 0; x < W; x += 8) R(x, y, 8, 8, ((x + y) / 8) % 2 ? '#0e0c2b' : '#100e30');
+    R(0, 196, 640, 8, '#16124a'); R(0, 197, 640, 1, '#3b3585'); R(0, 203, 640, 1, '#3b3585');
+    [158, 242].forEach(y => { for (let x = 0; x < W; x += 16) R(x, y + 8, 8, 1, '#2d2870'); });
+    // cabos para as salas
+    ROOMS.forEach(r => { const d = doorOf(r); R(d.x - 1, Math.min(d.y, 200), 2, Math.abs(d.y - 200), '#241f66'); R(d.x - 1, 200, 2, 0, '#241f66'); });
+    // salas
+    ROOMS.forEach(r => {
+      for (let y = 0; y < RH; y += 8) for (let x = 0; x < RW; x += 8) { const a = ((x + y) / 8) % 2; R(r.x + x, r.y + y, 8, 8, a ? '#15123a' : '#181443'); }
+      g.globalAlpha = .1; R(r.x, r.y, RW, RH, r.c); g.globalAlpha = 1;
+      const wy = r.top ? r.y : r.y + RH - 16; // parede do fundo
+      R(r.x, wy, RW, 16, '#241f66'); R(r.x, r.top ? wy + 14 : wy, RW, 2, r.c);
+      for (let x = r.x + 6; x < r.x + RW - 8; x += 20) { R(x, wy + 4, 12, 8, '#0b0926'); R(x + 1, wy + 5, 10, 1, r.c); R(x + 1, wy + 8, 6, 1, '#3b3585'); }
+      R(r.x, r.y, 4, RH, '#2d2870'); R(r.x + RW - 4, r.y, 4, RH, '#2d2870'); R(r.x, r.y, RW, 3, '#3b3585'); R(r.x, r.y + RH - 3, RW, 3, '#2d2870');
+      R(r.x, r.y, 2, RH, r.c); R(r.x + RW - 2, r.y, 2, RH, r.c);
+      // abertura da porta
+      const d = doorOf(r), dy = r.top ? r.y + RH - 3 : r.y; R(d.x - 10, dy, 20, 3, '#07061a'); R(d.x - 11, dy, 1, 3, '#f5b301'); R(d.x + 10, dy, 1, 3, '#f5b301');
+      // passadeira central
+      R(r.x + 96, r.y + 16, 8, RH - 32, '#1c1850');
+      for (let y = r.y + 18; y < r.y + RH - 18; y += 6) R(r.x + 99, y, 2, 2, '#3b3585');
+      // aviso no chão junto ao corredor
+      R(r.x + 4, r.top ? r.y + RH - 8 : r.y + 4, RW - 8, 1, '#3b3585');
+    });
+    // entrada e uplink
+    R(0, 184, 8, 32, '#241f66'); R(0, 188, 4, 24, '#f5b301'); R(632, 184, 8, 32, '#241f66'); R(636, 188, 4, 24, '#38bdf8');
+    // plataforma do centro de comandos
+    R(268, 176, 104, 50, '#0b0926'); R(270, 178, 100, 46, '#1c1850'); R(270, 178, 100, 2, '#6d5fd1'); R(270, 222, 100, 2, '#0b0926');
+    for (let x = 272; x < 368; x += 6) R(x, 220, 3, 1, '#f5b301');
+    R(278, 198, 84, 16, '#0b0926'); R(279, 199, 82, 14, '#25206b'); R(279, 199, 82, 1, '#4a3fa0');
+    for (let x = 282; x < 358; x += 8) { R(x, 202, 5, 2, '#38bdf8'); R(x, 207, 5, 1, '#8b5cf6'); R(x + 3, 209, 2, 2, '#f5b301'); }
+    // cabos do hub
+    R(250, 199, 18, 2, '#241f66'); R(372, 199, 18, 2, '#241f66');
+  }
+
+  /* ---------- racks (tabelas reais) ---------- */
+  function setRacks(list) {
+    // list: [{room,name,label,bytes,act,kind,data}]
+    const by = {}; list.forEach(x => (by[x.room] = by[x.room] || []).push(x));
+    const old = {}; racks.forEach(r => { old[r.room + '|' + r.name] = r; });
+    const maxB = Math.max(1, ...list.map(x => x.bytes || 0));
+    racks = [];
+    ROOMS.forEach(rm => {
+      const L = (by[rm.id] || []).slice(0, 8);
+      L.forEach((x, i) => {
+        const [cx, row] = RK[i], rx = rm.x + cx, ry = rm.y + (row ? 80 : 22);
+        const prev = old[rm.id + '|' + x.name];
+        racks.push({ room: rm.id, name: x.name, label: x.label || x.name, x: rx, y: ry, w: 38, h: 40, row, cx: rx + 19, aisle: rm.y + 74, bytes: x.bytes || 0, act: x.act || 0, kind: x.kind || 'tab', data: x.data || {}, na: !!x.na, lit: x.na ? 0 : Math.max(1, Math.ceil(5 * Math.sqrt((x.bytes || 0) / maxB))), seed: prev ? prev.seed : Math.random() * 6, flash: prev ? prev.flash : 0 });
+      });
+    });
+    if (sel) sel = racks.find(r => r.room + '|' + r.name === sel) ? sel : null;
+  }
+  function drawRack(r, t) {
+    const x = r.x, y = r.y, sl = sel === r.room + '|' + r.name, hv = hover && hover.k === 'rack' && hover.o === r;
+    rect(x - 1, y + r.h, r.w + 2, 3, '#0a0822');
+    rect(x, y, r.w, r.h, r.na ? '#1a1844' : '#241f66'); rect(x, y, r.w, 4, r.na ? '#2d2a66' : '#4a3fa0'); rect(x, y, r.w, 1, '#8b7cf0'); rect(x, y, 1, r.h, '#3b3585'); rect(x + r.w - 1, y, 1, r.h, '#15123a');
+    for (let i = 0; i < 5; i++) {
+      const uy = y + 6 + i * 6, on = i < r.lit; rect(x + 3, uy, r.w - 6, 5, '#0b0926');
+      if (r.na) { rect(x + 5, uy + 2, 10, 1, '#2d2a66'); continue; }
+      rect(x + 5, uy + 1, 14, 1, on ? '#3b3585' : '#1d1a55'); rect(x + 5, uy + 3, 8, 1, on ? '#3b3585' : '#1d1a55');
+      const blink = r.act > 0 && Math.sin(t * (2 + Math.min(r.act, 12) * 1.1) + r.seed + i * 1.9) > 0.1;
+      const hot = r.flash > 0;
+      rect(x + r.w - 9, uy + 1, 3, 3, on ? (hot || blink ? '#f5b301' : '#38bdf8') : '#1d1a55');
+      rect(x + r.w - 14, uy + 1, 3, 3, on ? (blink ? '#8b5cf6' : '#2a66a8') : '#1d1a55');
+    }
+    if (r.flash > 0) { c.globalAlpha = Math.min(.5, r.flash / 2); rect(x - 2, y - 2, r.w + 4, r.h + 4, '#f5b301'); c.globalAlpha = 1; }
+    if (sl || hv) { c.strokeStyle = sl ? '#f5b301' : '#38bdf8'; c.lineWidth = 1; c.strokeRect(x - 1.5, y - 1.5, r.w + 3, r.h + 3); }
+  }
+
+  /* ---------- robôs ---------- */
+  function drawRobot(b, t) {
+    const x = Math.round(b.x), y = Math.round(b.y), walking = b.st === 'walk', fr = walking ? Math.floor(t * 7 + b.seed) % 2 : 0, bob = walking && fr ? -1 : 0, col = COL[b.ev.cat] || '#38bdf8';
+    c.save(); c.translate(x, y); if (b.dir === 'l') c.scale(-1, 1);
+    const R = (a, bb, w, h, k) => { c.fillStyle = k; c.fillRect(a - 6, bb - 14 + bob, w, h); };
+    rect(-5, -1, 10, 2, '#00000066'); // sombra (em coords do ecrã)
+    c.save(); c.translate(0, 0);
+    // pernas
+    c.fillStyle = '#5c6894'; c.fillRect(-3, -3 + (fr ? 0 : -1), 2, 3 + (fr ? 0 : 1)); c.fillRect(1, -3 + (fr ? -1 : 0), 2, 3 + (fr ? 1 : 0));
+    // corpo
+    R(2, 8, 8, 4, '#8e9bc4'); R(2, 8, 8, 1, '#b7c2e6'); R(5, 9, 2, 2, col);
+    // braços
+    const up = b.st === 'work' && Math.floor(t * 6 + b.seed) % 2;
+    R(0, up ? 6 : 8, 2, 3, '#6e7ba3'); R(10, up ? 8 : 6 + 2, 2, 3, '#6e7ba3');
+    // cabeça
+    R(2, 2, 8, 6, '#aab7d6'); R(2, 2, 8, 1, '#d5def5'); R(2, 7, 8, 1, '#6e7ba3');
+    if (b.face !== 'up') { R(3, 4, 6, 2, '#0b0926'); R(4, 4, 1, 1, col); R(7, 4, 1, 1, col); R(4, 5, 1, 1, col + '99'); }
+    R(5, 0, 2, 2, col); R(6, -1 + 1, 0, 0, col);
+    // pacote
+    if (b.carry) { R(2, -5, 8, 6, col); R(2, -5, 8, 1, '#ffffff55'); R(5, -5, 2, 6, '#f5b301'); R(2, -3, 8, 1, '#00000033'); }
+    c.restore(); c.restore();
+    if (b === sel0() || (hover && hover.k === 'bot' && hover.o === b)) { c.strokeStyle = '#f5b301'; c.lineWidth = 1; c.strokeRect(x - 8.5, y - 20.5, 17, 22); }
+    if (b.st === 'work') { c.fillStyle = col; for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.1 + b.seed; c.fillRect(Math.round(x + Math.cos(a) * 7), Math.round(y - 16 + Math.sin(a * 1.3) * 4), 1, 1); } }
+  }
+  const sel0 = () => selBot;
+  let selBot = null;
+
+  function pathFor(ev, tgt) {
+    const e = []; const lane = (rm) => laneOf(rm) + rnd(-4, 4);
+    const P = (x, y) => e.push([x, y]);
+    if (tgt.kind === 'up') { const L = 158 + rnd(-4, 4); P(24, 200); P(40, L); P(W + 14, L); return { pts: e, work: null }; }
+    if (tgt.kind === 'hub') { const L = 242 + rnd(-3, 3); P(24, 200); P(40, L); const hx = rnd(290, 350); P(hx, L); P(hx, 232); return { pts: e, work: { face: 'up', t: 1.6 }, back: [[hx, L]] }; }
+    const rm = room(tgt.room), d = doorOf(rm), L = lane(rm);
+    P(24, 200); P(40, L); P(d.x, L); P(d.x, rm.y + 74); if (tgt.rack) P(tgt.rack.cx, rm.y + 74); else P(d.x + rnd(-30, 30), rm.y + 74);
+    return { pts: e, work: { face: tgt.rack && tgt.rack.row ? 'down' : 'up', t: 1.8, rack: tgt.rack }, back: [[d.x, rm.y + 74], [d.x, L]] };
+  }
+  function chooseTarget(ev) {
+    const act = racks.filter(r => !r.na).sort((a, b) => b.act - a.act);
+    const inRoom = id => { const l = racks.filter(r => r.room === id && !r.na); return l.sort((a, b) => b.act - a.act)[0] || null; };
+    const pick = id => { const rk = inRoom(id); return { kind: 'rack', room: id, rack: rk }; };
+    switch (ev.cat) {
+      case 'auth': return pick('auth');
+      case 'sec': return pick('sec');
+      case 'store': return { kind: 'rack', room: 'store', rack: racks.find(r => r.room === 'store' && r.name === 'storage.objects') || inRoom('store') };
+      case 'backup': return { kind: 'rack', room: 'store', rack: racks.find(r => r.room === 'store' && r.name === 'wal.archive') || inRoom('store') };
+      case 'transfer': return { kind: 'up' };
+      case 'proc': return { kind: 'hub' };
+      case 'sql': { const a = act[0]; return a ? { kind: 'rack', room: a.room, rack: a } : { kind: 'hub' }; }
+      default: { const a = act.filter(r => r.room === 'app' || r.room === 'content' || r.room === 'edu'); const z = a[Math.floor(Math.random() * Math.min(3, a.length))]; return z ? { kind: 'rack', room: z.room, rack: z } : { kind: 'hub' }; }
+    }
+  }
+  const Q = []; let qt = 0;
+  function spawn(ev) { Q.push(ev); if (Q.length > 30) Q.shift(); }
+  function doSpawn(ev) {
+    if (robots.length >= 46) { const o = robots.findIndex(b => b.st === 'back'); robots.splice(o >= 0 ? o : 0, 1); }
+    const tgt = chooseTarget(ev), pf = pathFor(ev, tgt), b = { id: uid++, ev, x: 2, y: 200, dir: 'r', face: 'down', st: 'walk', pts: pf.pts.slice(), work: pf.work, back: pf.back || [], carry: ev.cat !== 'auth' && ev.cat !== 'sec' || Math.random() < .5, seed: Math.random() * 9, sp: rnd(34, 46), wt: 0, tgt };
+    if (ev.cat === 'transfer') b.carry = true;
+    robots.push(b); return b;
+  }
+  function step(b, dt) {
+    if (b.st === 'work') { b.wt -= dt; if (b.work && b.work.rack) b.work.rack.flash = Math.max(b.work.rack.flash, 1.2); if (b.wt <= 0) { b.st = 'walk'; b.carry = false; b.pts = (b.back || []).slice(); b.pts.push([40, b.pts.length ? b.pts[b.pts.length - 1][1] : 200], [24, 200], [-16, 200]); b.work = null; b.back = []; } return; }
+    const p = b.pts[0]; if (!p) { b.dead = true; return; }
+    const dx = p[0] - b.x, dy = p[1] - b.y, d = Math.hypot(dx, dy), s = b.sp * dt;
+    if (d <= s) { b.x = p[0]; b.y = p[1]; b.pts.shift(); if (!b.pts.length) { if (b.work) { b.st = 'work'; b.wt = b.work.t; b.face = b.work.face; } else b.dead = true; } return; }
+    b.x += dx / d * s; b.y += dy / d * s; if (Math.abs(dx) > Math.abs(dy)) { b.dir = dx > 0 ? 'r' : 'l'; b.face = 'down'; } else { b.face = dy > 0 ? 'down' : 'up'; }
+  }
+
+  /* ---------- centro de comandos ---------- */
+  const spark = (x, y, w, h, arr, col) => {
+    if (!arr || arr.length < 2) { rect(x, y + h - 1, w, 1, '#3b3585'); return; }
+    const mx = Math.max(1e-9, ...arr); c.fillStyle = col; const n = Math.min(arr.length, w);
+    for (let i = 0; i < n; i++) { const v = arr[arr.length - n + i], hh = Math.max(1, Math.round(v / mx * (h - 1))); c.fillRect(x + i * Math.floor(w / n), y + h - hh, Math.max(1, Math.floor(w / n)), hh); }
+  };
+  const holo = (x, y, w, h, t, col, fn) => {
+    c.globalAlpha = .22; rect(x, y, w, h, col); c.globalAlpha = 1; c.strokeStyle = col; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1);
+    c.globalAlpha = .12; for (let i = 0; i < h; i += 3) rect(x, y + i, w, 1, '#fff'); c.globalAlpha = 1; fn();
+    const yy = y + ((t * 12) % h); c.globalAlpha = .25; rect(x, yy, w, 1, '#fff'); c.globalAlpha = 1;
+  };
+  const HOLO = [['tx', 226, 168], ['conn', 226, 204], ['hit', 376, 168], ['rb', 376, 204]];
+  function drawHub(t) {
+    // operadores (decoração)
+    ops.forEach((o, i) => {
+      const x = o.x, y = o.y, w = Math.sin(t * 1.5 + i) > .3 ? 1 : 0;
+      rect(x - 4, y - 1, 8, 2, '#00000066'); rect(x - 3, y - 7, 2, 7, '#1f6f7a'); rect(x + 1, y - 7, 2, 7, '#1f6f7a'); rect(x - 4, y - 15, 8, 8, '#2a8f9c'); rect(x - 4, y - 15, 8, 1, '#4fc0cc'); rect(x - 6, y - 14 - w * 2, 2, 7, '#2a8f9c'); rect(x + 4, y - 14 - (1 - w) * 2, 2, 7, '#2a8f9c');
+      rect(x - 3, y - 21, 6, 6, '#d9a577'); rect(x - 3, y - 22, 6, 2, i === 1 ? '#5a3a1f' : '#2b1d12');
+      if (hover && hover.k === 'op' && hover.o === o) { c.strokeStyle = '#f5b301'; c.strokeRect(x - 7.5, y - 23.5, 15, 25); }
+    });
+    // consola (ecrãs a piscar)
+    const f = Math.floor(t * 3);
+    for (let x = 282, i = 0; x < 358; x += 8, i++) { rect(x, 202, 5, 2, (f + i) % 5 ? '#38bdf8' : '#8b5cf6'); }
+    // ecrãs holográficos com dados reais
+    HOLO.forEach(([k, x, y]) => {
+      const col = k === 'tx' ? '#38bdf8' : k === 'conn' ? '#8b5cf6' : k === 'hit' ? '#f5b301' : '#ff8a5d', hv = hover && hover.k === 'holo' && hover.o === k;
+      holo(x, y, 38, 30, t, col, () => {
+        c.fillStyle = col; c.font = '6px "Press Start 2P",monospace'; c.textBaseline = 'top';
+        if (k === 'tx') { spark(x + 3, y + 12, 32, 15, H_.tx, '#7dd3fc'); c.fillText(H_.txv != null ? fmt(H_.txv) : 'N/D', x + 3, y + 3); }
+        if (k === 'conn') { const v = H_.conn; c.fillText(v ? v[0] + '/' + v[1] : 'N/D', x + 3, y + 3); if (v) { rect(x + 3, y + 16, 32, 5, '#0b0926'); rect(x + 3, y + 16, Math.min(32, Math.round(32 * v[0] / Math.max(1, v[1]))), 5, '#a78bfa'); } }
+        if (k === 'hit') { c.fillText(H_.hit != null ? H_.hit.toFixed(0) + '%' : 'N/D', x + 3, y + 3); if (H_.hit != null) { rect(x + 3, y + 16, 32, 5, '#0b0926'); rect(x + 3, y + 16, Math.round(32 * H_.hit / 100), 5, '#fcd34d'); } }
+        if (k === 'rb') { c.fillText(H_.rb != null ? fmt(H_.rb) : 'N/D', x + 3, y + 3); spark(x + 3, y + 12, 32, 15, H_.rbs, '#fdba74'); }
+      });
+      if (hv) { c.strokeStyle = '#fff'; c.strokeRect(x - .5, y - .5, 39, 31); }
+    });
+  }
+  const fmt = v => v >= 100 ? Math.round(v) + '/s' : v >= 10 ? v.toFixed(0) + '/s' : v.toFixed(1) + '/s';
+
+  /* ---------- sala: rótulo ---------- */
+  function drawLabels(t) {
+    c.font = '6px "Press Start 2P",monospace'; c.textBaseline = 'top';
+    ROOMS.forEach(r => {
+      const x = r.x + 8, y = r.top ? r.y + 5 : r.y + 5, w = r.name.length * 6 + 8; rect(x, y, w, 10, '#0b0926ee'); rect(x, y, w, 1, r.c); c.fillStyle = r.c; c.fillText(r.name, x + 4, y + 2);
+      const hv = hover && hover.k === 'room' && hover.o === r; if (hv) { c.strokeStyle = r.c; c.strokeRect(r.x + .5, r.y + .5, RW - 1, RH - 1); }
+    });
+    c.fillStyle = '#f5b301'; c.fillText('ENTRADA', 12, 176 - 0); c.fillStyle = '#38bdf8'; c.fillText('UPLINK', 596, 176);
+    // setas
+    const a = Math.floor(t * 2) % 3; for (let i = 0; i < 3; i++) { rect(10 + i * 4, 198, 2, 4, i === a ? '#f5b301' : '#4a3a05'); rect(618 + i * 4, 198, 2, 4, i === a ? '#38bdf8' : '#173a52'); }
+    c.fillStyle = '#8f8ccf'; c.fillText('CENTRO DE COMANDOS', 270, 163 - 22 + 22 - 0 + 0);
+  }
+
+  /* ---------- ciclo ---------- */
+  function frame(ts) {
+    if (!cv) return; requestAnimationFrame(frame); if (!run || document.hidden) { last = ts; return; }
+    const dt = Math.min(.1, (ts - (last || ts)) / 1000); last = ts; const t = (ts - t0) / 1000;
+    qt -= dt; if (qt <= 0 && Q.length) { doSpawn(Q.shift()); qt = .6; }
+    robots.forEach(b => step(b, dt)); robots = robots.filter(b => !b.dead); racks.forEach(r => { if (r.flash > 0) r.flash = Math.max(0, r.flash - dt); });
+    c.drawImage(bg, 0, 0); c.imageSmoothingEnabled = false;
+    // luz a deslizar nos corredores
+    [158, 242].forEach((y, i) => { for (let x = ((t * 18 * (i ? -1 : 1)) % 32 + 32) % 32; x < W; x += 32) rect(x, y + 8, 6, 1, i ? '#8b5cf6' : '#38bdf8'); });
+    drawHub(t);
+    const items = []; racks.forEach(r => items.push({ y: r.y + r.h, f: () => drawRack(r, t) })); robots.forEach(b => items.push({ y: b.y, f: () => drawRobot(b, t) }));
+    items.sort((a, b) => a.y - b.y).forEach(i => i.f());
+    drawLabels(t);
+    if (!racks.length) { c.fillStyle = '#8f8ccf'; c.font = '6px "Press Start 2P",monospace'; c.fillText('A LER DADOS REAIS…', 250, 250); }
+  }
+
+  /* ---------- interação ---------- */
+  function hit(px, py) {
+    for (let i = robots.length - 1; i >= 0; i--) { const b = robots[i]; if (Math.abs(px - b.x) < 8 && py > b.y - 22 && py < b.y + 2) return { k: 'bot', o: b }; }
+    for (const o of ops) if (Math.abs(px - o.x) < 7 && py > o.y - 24 && py < o.y + 2) return { k: 'op', o };
+    for (const [k, x, y] of HOLO) if (px >= x && px <= x + 38 && py >= y && py <= y + 30) return { k: 'holo', o: k };
+    for (const r of racks) if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return { k: 'rack', o: r };
+    for (const r of ROOMS) if (px >= r.x && px <= r.x + RW && py >= r.y && py <= r.y + RH) return { k: 'room', o: r };
+    return null;
+  }
+  const pos = e => { const b = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return { x: (p.clientX - b.left) * W / b.width, y: (p.clientY - b.top) * H / b.height, cx: p.clientX - b.left, cy: p.clientY - b.top }; };
+  function init(canvas, callbacks) {
+    cv = canvas; c = cv.getContext('2d'); c.imageSmoothingEnabled = false; cb = callbacks || {}; mkBg(); t0 = performance.now();
+    ops = [{ x: 296, y: 194 }, { x: 320, y: 188 }, { x: 344, y: 194 }];
+    try { document.fonts.load('6px "Press Start 2P"').then(() => { fontOk = true; }); } catch (e) { /* ok */ }
+    cv.addEventListener('mousemove', e => { const p = pos(e); hover = hit(p.x, p.y); cv.style.cursor = hover && hover.k !== 'room' ? 'pointer' : 'default'; cb.hover && cb.hover(hover, p); });
+    cv.addEventListener('mouseleave', () => { hover = null; cb.hover && cb.hover(null); });
+    cv.addEventListener('click', e => { const p = pos(e), h = hit(p.x, p.y); hover = h; if (h) { if (h.k === 'rack') sel = h.o.room + '|' + h.o.name; if (h.k === 'bot') selBot = h.o; cb.pick && cb.pick(h); } });
+    requestAnimationFrame(frame);
+  }
+  return { init, setRacks, spawn, setHub: o => { Object.assign(H_, o); }, pause: v => { run = !v; }, robots: () => robots, racks: () => racks, COL, CATN, ROOMS, ROOMNAME, W, H, clearSel: () => { sel = null; selBot = null; }, destroy: () => { cv = null; } };
+})();
+
+/* ===== Palandus Server Core (/server-core) · só administradores =====
+   Camadas: (1) conta Supabase com papel admin → (2) 3 chaves → (3) MFA (TOTP) → (4) sessão própria de 2 h. Tudo validado no servidor (sc_* em supabase_update5.sql).
+   Nada é inventado: o que não tem fonte de dados aparece como "indisponível". */
+(function () {
+  const CFG = window.PALANDUS_CONFIG || {}, URLB = String(CFG.url || '').replace(/\/$/, ''), KEY = CFG.anonKey || '', SERVER = CFG.backend === 'supabase' && !!URLB && !!KEY;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const root = $('#coreApp'); let S = null, TOK = '', timers = [], idle = 0, rt = 0;
+  document.documentElement.setAttribute('data-theme', 'dark');
+
+  /* ---------- rede ---------- */
+  async function http(path, opt) {
+    opt = opt || {}; const h = { apikey: KEY, 'Content-Type': 'application/json' }; if (opt.tok) h.Authorization = 'Bearer ' + opt.tok;
+    let r; try { r = await fetch(URLB + path, { method: opt.method || 'POST', headers: h, body: opt.body === undefined ? undefined : JSON.stringify(opt.body) }); } catch (e) { const x = new Error('Sem ligação ao servidor.'); x.net = true; throw x; }
+    const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = tx; }
+    if (!r.ok) { const x = new Error((j && (j.message || j.msg || j.error_description)) || 'Erro ' + r.status); x.status = r.status; throw x; } return j;
+  }
+  const rpc = (fn, a) => http('/rest/v1/rpc/' + fn, { body: a || {}, tok: S && S.access });
+  const core = (fn, a) => rpc(fn, Object.assign({ tok: TOK }, a || {}));
+  async function signIn(email, pw) {
+    const j = await http('/auth/v1/token?grant_type=password', { body: { email, password: pw } }).catch(e => { throw e.net ? e : new Error('Email ou palavra-passe incorretos.'); });
+    S = { access: j.access_token, refresh: j.refresh_token, email: j.user && j.user.email || email }; clearTimeout(rt);
+    rt = setTimeout(refresh, Math.max(60, (j.expires_in || 3600) * 0.8) * 1000);
+  }
+  async function refresh() { try { const j = await http('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: S.refresh } }); S.access = j.access_token; S.refresh = j.refresh_token; rt = setTimeout(refresh, Math.max(60, (j.expires_in || 3600) * 0.8) * 1000); } catch (e) { if (!e.net) exit('A sessão da conta expirou. Entra de novo.'); else rt = setTimeout(refresh, 15000); } }
+  function exit(msg) { timers.forEach(clearInterval); timers = []; clearTimeout(idle); clearTimeout(rt); const t = TOK; TOK = ''; if (t && S) { rpc('sc_close', { tok: t }).catch(() => {}); } S = null; try { World.destroy(); } catch (e) { /* ok */ } gate1(msg); }
+  function bump() { clearTimeout(idle); if (TOK) idle = setTimeout(() => exit('Sessão fechada por inatividade (10 min).'), 600000); }
+  ['click', 'keydown', 'pointerdown', 'mousemove'].forEach(e => document.addEventListener(e, () => { if (TOK) bump(); }, true));
+
+  /* ---------- ecrãs de entrada ---------- */
+  const logo = '<svg class="sc-logo" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#241f66" d="M3 5h18v6H3zM3 13h18v6H3z"/><path fill="#4a3fa0" d="M3 5h18v1H3zM3 13h18v1H3z"/><path fill="#f5b301" d="M5 7h2v2H5zM5 15h2v2H5z"/><path fill="#38bdf8" d="M16 8h3v1h-3zM16 16h3v1h-3z"/><path fill="#8b5cf6" d="M16 7h3v1h-3zM16 15h3v1h-3z"/></svg>';
+  const steps = n => '<div class="sc-steps">' + [1, 2, 3].map(i => '<i class="' + (i < n ? 'on' : i === n ? 'now' : '') + '"></i>').join('') + '</div>';
+  const card = (n, title, sub, body) => { root.innerHTML = '<div class="sc-gate"><div class="sc-card">' + logo + '<h1>' + title + '</h1><p class="sub">' + sub + '</p>' + steps(n) + body + '</div></div>'; };
+  const busy = (b, on, txt) => { b.disabled = on; if (txt) b.textContent = txt; };
+
+  function gate1(msg) {
+    if (!SERVER) { card(1, 'SERVER CORE', 'Centro de monitorização', '<p class="sc-note">Esta rota só funciona ligada ao Supabase (versão publicada). Esta cópia está em modo local e não tem servidor para monitorizar.</p>'); return; }
+    card(1, 'SERVER CORE', 'Acesso exclusivo para administradores', '<form id="f1" novalidate><label class="sc-f"><span>Email da conta admin</span><input id="em" type="email" autocomplete="username" required></label><label class="sc-f"><span>Palavra-passe</span><input id="pw" type="password" autocomplete="current-password" required></label><p class="sc-err" id="er" role="alert">' + esc(msg || '') + '</p><button class="sc-btn" id="go">Continuar</button></form>');
+    $('#f1').onsubmit = async ev => { ev.preventDefault(); const b = $('#go'), er = $('#er'); er.textContent = ''; busy(b, true, 'A verificar…'); try { await signIn($('#em').value.trim(), $('#pw').value); await gate2(); } catch (e) { S = null; busy(b, false, 'Continuar'); er.textContent = e.message || 'Falhou.'; $('#pw').value = ''; } };
+  }
+  async function gate2(msg) {
+    let st; try { st = await rpc('sc_status'); } catch (e) { const m = e.status === 403 || /permiss/i.test(e.message) ? 'Esta conta não tem permissão de administrador.' : /function|schema cache|404/i.test(e.message) ? 'O SQL do Server Core ainda não foi executado no Supabase (supabase_update5.sql).' : e.message; S = null; throw new Error(m); }
+    if (!st.configured || !st.mfa) return setup(st);
+    card(2, 'TRES NIVEIS', 'Chaves de acesso + código MFA', '<form id="f2" novalidate autocomplete="off">' + [1, 2, 3].map(i => '<label class="sc-f"><span>Nível ' + ['I', 'II', 'III'][i - 1] + ' · chave</span><input type="password" id="k' + i + '" autocomplete="off" spellcheck="false" maxlength="128"></label>').join('') + '<label class="sc-f"><span>Código da app autenticadora (MFA)</span><input class="otp" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label><p class="sc-err" id="er" role="alert">' + esc(msg || (st.locked ? 'Demasiadas tentativas. Espera 10 minutos.' : '')) + '</p><button class="sc-btn" id="go">Entrar no Server Core</button><button type="button" class="sc-btn sec" id="out" style="margin-top:8px">Sair</button></form>');
+    $('#out').onclick = () => exit();
+    $('#f2').onsubmit = async ev => {
+      ev.preventDefault(); const b = $('#go'), er = $('#er'); er.textContent = ''; busy(b, true, 'A validar no servidor…');
+      try { const r = await rpc('sc_open', { k1: $('#k1').value, k2: $('#k2').value, k3: $('#k3').value, code: $('#otp').value.trim() }); if (!r.ok) throw new Error(r.msg + (r.left != null ? ' Restam ' + r.left + ' tentativas.' : '')); TOK = r.token; bump(); main(); }
+      catch (e) { busy(b, false, 'Entrar no Server Core'); er.textContent = e.message || 'Falhou.'; $$('#f2 input').forEach(i => { i.value = ''; }); }
+    };
+  }
+  function setup(st) {
+    const first = !st.configured;
+    card(2, 'CONFIGURACAO', first ? 'Primeira vez: define as 3 chaves' : 'Falta confirmar o MFA', '<p class="sc-note">' + (first ? 'Define <b>3 chaves diferentes</b> (12 a 128 caracteres). Ficam guardadas só como hash bcrypt; <b>não há recuperação</b> pelo site.' : 'As chaves já existem. Volta a escrevê-las para ver o segredo MFA e confirmar.') + '</p><form id="f3" novalidate autocomplete="off">' + [1, 2, 3].map(i => '<label class="sc-f"><span>Chave ' + ['I', 'II', 'III'][i - 1] + '</span><input type="password" id="k' + i + '" autocomplete="new-password" spellcheck="false" maxlength="128"></label>').join('') + '<p class="sc-err" id="er" role="alert"></p><button class="sc-btn" id="go">' + (first ? 'Guardar chaves' : 'Continuar') + '</button></form>');
+    $('#f3').onsubmit = async ev => {
+      ev.preventDefault(); const b = $('#go'), er = $('#er'), ks = [1, 2, 3].map(i => $('#k' + i).value.trim()); er.textContent = ''; busy(b, true, 'A guardar…');
+      try { const r = await rpc('sc_setup', { k1: ks[0], k2: ks[1], k3: ks[2] }); if (!r.ok) throw new Error(r.msg); mfaStep(ks, r); } catch (e) { busy(b, false, 'Continuar'); er.textContent = e.message || 'Falhou.'; }
+    };
+  }
+  function mfaStep(ks, r) {
+    card(3, 'ATIVAR MFA', 'Aplicação autenticadora', '<p class="sc-note">Lê o QR com Google Authenticator, Authy, 1Password ou similar (ou escreve o segredo). Depois escreve o código de 6 dígitos para confirmar.</p><div class="sc-qr"><canvas id="qr"></canvas></div><code class="sc-sec mono">' + esc(r.secret) + '</code><form id="f4" novalidate><label class="sc-f"><span>Código de 6 dígitos</span><input class="otp" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><p class="sc-err" id="er" role="alert"></p><button class="sc-btn" id="go">Confirmar e ativar</button></form>');
+    try { QR.draw($('#qr'), r.uri, { size: 200, margin: 1 }); } catch (e) { $('.sc-qr').remove(); }
+    $('#f4').onsubmit = async ev => { ev.preventDefault(); const b = $('#go'), er = $('#er'); er.textContent = ''; busy(b, true, 'A confirmar…'); try { const x = await rpc('sc_mfa_confirm', { k1: ks[0], k2: ks[1], k3: ks[2], code: $('#otp').value.trim() }); if (!x.ok) throw new Error(x.msg); await gate2('MFA ativo. Agora entra com as 3 chaves e um código NOVO (espera o próximo código).'); } catch (e) { busy(b, false, 'Confirmar e ativar'); er.textContent = e.message || 'Falhou.'; } };
+  }
+
+  /* ---------- aplicação ---------- */
+  const fB = n => { n = +n || 0; const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return (i ? n.toFixed(n >= 100 ? 0 : 1) : Math.round(n)) + ' ' + u[i]; };
+  const fN = n => n == null ? '—' : (+n).toLocaleString('pt-PT');
+  const fD = ms => { const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm'; };
+  const fT = x => { const d = new Date(x), p = n => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+  const fR = v => v == null ? '—' : v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  const CATS = ['req', 'sql', 'auth', 'proc', 'store', 'backup', 'transfer', 'sec'];
+  let M = null, PREV = null, EV = [], seen = new Set(), firstEv = true, evSince = null, tab = 'eventos', flt = new Set(CATS), selObj = null, probes = { ok: 0, n: 0, ms: 0 }, paused = false, tabCache = {}, audit = null, lastOk = 0;
+
+  function roomOf(n) {
+    if (/^edu_/.test(n)) return 'edu';
+    if (/^(vault_|sc_|sys_log|mod_requests|phone_reports|tube_reports|lyric_reports)/.test(n)) return 'sec';
+    if (/^(phone_|tube_|lyric|books|tutor_|wheel_|ad_|catalog)/.test(n)) return 'app';
+    if (/^(profiles)$/.test(n)) return 'auth';
+    return 'content';
+  }
+  function series(key, rate) { const h = (M && M.history) || [], out = []; for (let i = 1; i < h.length; i++) { const a = h[i - 1], b = h[i], dt = b.t - a.t; if (dt <= 0) continue; const f = k => Math.max(0, (b.m[k] || 0) - (a.m[k] || 0)) / dt; out.push(key(f, b.m)); } return out; }
+  const rateNow = (a) => { const s = series(f => a.reduce((x, k) => x + f(k), 0)); return s.length ? s[s.length - 1] : null; };
+
+  function main() {
+    root.innerHTML = '<div class="sc-app"><header class="sc-top"><h1>PALANDUS SERVER CORE</h1><span class="pill"><i class="dot wait" id="st"></i><b id="stt">a ligar</b></span><span class="pill">BD <b id="dbn">—</b></span><span class="pill">PostgreSQL ativo há <b id="up">—</b></span><span class="sp"></span><button class="tbtn" id="bp">Pausar</button><button class="tbtn" id="bl">Bloquear</button></header>' +
+      '<div class="sc-main"><div class="sc-stage"><canvas id="cv" width="640" height="400"></canvas><div class="sc-tip" id="tip"></div><div class="sc-leg" id="leg"></div></div><aside class="sc-side" id="side"></aside></div>' +
+      '<section class="sc-drawer"><div class="tabs" id="tabs"></div><div class="pane" id="pane"></div></section></div>';
+    $('#bl').onclick = () => exit('Server Core bloqueado.'); $('#bp').onclick = () => { paused = !paused; World.pause(paused); $('#bp').textContent = paused ? 'Retomar' : 'Pausar'; };
+    $('#leg').innerHTML = CATS.map(k => '<span><i style="background:' + World.COL[k] + '"></i>' + World.CATN[k] + '</span>').join('');
+    World.init($('#cv'), {
+      hover: (h, p) => { const t = $('#tip'); if (!h) { t.style.display = 'none'; return; } t.innerHTML = tipOf(h); t.style.display = 'block'; t.style.left = Math.min(p.cx + 14, $('#cv').clientWidth - 200) + 'px'; t.style.top = (p.cy + 14) + 'px'; },
+      pick: h => inspect(h)
+    });
+    drawTabs(); drawPane(); poll(); timers.push(setInterval(() => { if (!paused && !document.hidden) poll(); }, 5000), setInterval(() => { if (!paused && !document.hidden) events(); }, 4000));
+  }
+  async function guard(fn) { try { return await fn(); } catch (e) { if (/expirada|28000/.test(e.message) || e.status === 401) { exit('Sessão do Server Core expirada.'); } throw e; } }
+  async function poll() {
+    const t0 = performance.now();
+    try {
+      const m = await guard(() => core('sc_metrics')); probes.n++; probes.ok++; probes.ms = Math.round(performance.now() - t0); lastOk = Date.now();
+      PREV = M; M = m; $('#st').className = 'dot ok'; $('#stt').textContent = 'em direto · ' + probes.ms + ' ms'; derive(); paint();
+    } catch (e) { probes.n++; const s = $('#st'); if (s) { s.className = 'dot bad'; $('#stt').textContent = 'sem dados: ' + (e.message || 'erro'); } paintSide(); }
+  }
+  async function events() {
+    try {
+      const l = await guard(() => core('sc_events', { since: evSince, n: 80 })); const fresh = [];
+      (l || []).slice().reverse().forEach(e => { if (!seen.has(e.id)) { seen.add(e.id); EV.unshift(e); fresh.push(e); } });
+      if (l && l.length) evSince = l[0].at; EV = EV.slice(0, 400); if (seen.size > 2000) seen = new Set(EV.map(e => e.id));
+      const now = Date.now(), recent = firstEv ? fresh.filter(e => now - Date.parse(e.at) < 120000).slice(-10) : fresh.slice(-14); firstEv = false;
+      recent.forEach((e, i) => setTimeout(() => { if (TOK) World.spawn(e); }, i * 450));
+      if (tab === 'eventos') drawPane();
+    } catch (e) { /* o estado já mostra a falha */ }
+  }
+  /* eventos AGREGADOS: variações reais dos contadores do Postgres entre duas leituras (rotulados como tal) */
+  function derive() {
+    if (!PREV || !M) return; const a = PREV.db, b = M.db, dt = (Date.parse(M.at) - Date.parse(PREV.at)) / 1000; if (dt < 2) return;
+    const d = k => Math.max(0, (b[k] || 0) - (a[k] || 0)), at = M.at, mk = (cat, n, ev, detail) => { for (let i = 0; i < n; i++) { const e = { id: 'd:' + cat + ':' + at + ':' + i, at, cat, src: 'pg_stat_database (agregado)', ev, lvl: 'info', who: '', detail, ip: '', ua: '', agg: true }; EV.unshift(e); setTimeout(() => World.spawn(e), i * 600); } };
+    const tx = d('commit') + d('rollback'), wr = d('ins') + d('upd') + d('del'), rd = d('ret') + d('fet');
+    if (tx > 0) mk('proc', Math.min(3, Math.ceil(tx / 15)), tx + ' transações em ' + dt.toFixed(0) + ' s', 'commits +' + d('commit') + ' · rollbacks +' + d('rollback') + ' (inclui as leituras do próprio Server Core)');
+    if (wr > 0) mk('sql', Math.min(4, Math.ceil(wr / 6)), wr + ' linhas escritas', 'inseridas +' + d('ins') + ' · atualizadas +' + d('upd') + ' · apagadas +' + d('del'));
+    if (rd > 400) mk('transfer', Math.min(3, Math.ceil(rd / 4000)), fN(rd) + ' linhas lidas/enviadas', 'devolvidas +' + d('ret') + ' · obtidas +' + d('fet') + ' (tuplos; não são bytes de rede)');
+    if (M.archiver && PREV.archiver && (M.archiver.archived || 0) > (PREV.archiver.archived || 0)) mk('backup', 1, 'WAL arquivado', 'ficheiros WAL arquivados +' + (M.archiver.archived - PREV.archiver.archived) + ' · último: ' + (M.archiver.last_archived || '—'));
+    if (M.users && M.users.online2m > 0 && !PREV.users) { /* sem evento: apenas estado */ }
+    EV = EV.slice(0, 400);
+  }
+  function paint() {
+    $('#dbn').textContent = M.db.name; $('#up').textContent = fD(Date.now() - Date.parse(M.started));
+    const old = {}; (PREV ? PREV.tables : []).forEach(t => { old[t.name] = t; }); const dt = PREV ? Math.max(1, (Date.parse(M.at) - Date.parse(PREV.at)) / 1000) : 0;
+    const act = t => { const o = old[t.name]; if (!o) return 0; return Math.max(0, (t.ins + t.upd + t.del + t.seq_scan + t.idx_scan) - (o.ins + o.upd + o.del + o.seq_scan + o.idx_scan)) / dt; };
+    const by = {}; M.tables.forEach(t => (by[roomOf(t.name)] = by[roomOf(t.name)] || []).push(t));
+    const L = []; Object.keys(by).forEach(r => { const arr = by[r].slice(0, r === 'store' ? 0 : 8); if (by[r].length > 8 && r !== 'store') { const rest = by[r].slice(7), sum = k => rest.reduce((x, t) => x + t[k], 0); arr.length = 7; arr.push({ name: '(+' + rest.length + ' tabelas)', rows: sum('rows'), bytes: sum('bytes'), ins: 0, upd: 0, del: 0, seq_scan: 0, idx_scan: 0, _rest: rest }); } arr.forEach(t => L.push({ room: r, name: t.name, label: t.name, bytes: t.bytes, act: act(t), kind: 'tab', data: t })); });
+    if (M.auth) L.push({ room: 'auth', name: 'auth.users', bytes: Math.max(1, M.auth.total) * 2000, act: 0, kind: 'virt', data: Object.assign({ fonte: 'auth.users' }, M.auth) });
+    L.push({ room: 'store', name: 'database', bytes: M.db.size, act: 0, kind: 'virt', data: { fonte: 'pg_database_size', tamanho: fB(M.db.size) } });
+    L.push(M.storage ? { room: 'store', name: 'storage.objects', bytes: M.storage.bytes || 1, act: 0, kind: 'virt', data: Object.assign({ fonte: 'storage.objects' }, M.storage) } : { room: 'store', name: 'storage.objects', bytes: 0, act: 0, kind: 'virt', na: true, data: { estado: 'indisponível', motivo: 'o schema storage não está acessível (ou não há ficheiros).' } });
+    L.push(M.archiver && M.archiver.archived > 0 ? { room: 'store', name: 'wal.archive', bytes: 1e6, act: 0, kind: 'virt', data: Object.assign({ fonte: 'pg_stat_archiver' }, M.archiver) } : { room: 'store', name: 'wal.archive', bytes: 0, act: 0, kind: 'virt', na: true, data: { estado: 'indisponível', motivo: 'sem arquivo WAL visível por SQL (os backups do Supabase não são expostos ao Postgres).' } });
+    World.setRacks(L);
+    const tx = series(f => f('c') + f('r')); World.setHub({ tx: tx.slice(-32), txv: tx.length ? tx[tx.length - 1] : null, conn: [M.conns ? (M.conns.active || 0) + (M.conns.idle || 0) + (M.conns['idle in transaction'] || 0) : 0, M.maxconn], hit: hit(), rb: rateNow(['r']), rbs: series(f => f('r')).slice(-32) });
+    paintSide(); if (tab !== 'eventos') drawPane();
+  }
+  const hit = () => { const d = M.db, t = d.blks_hit + d.blks_read; return t > 0 ? d.blks_hit * 100 / t : null; };
+  const spk = (arr, col) => { if (!arr || arr.length < 2) return '<svg class="sp"></svg>'; const mx = Math.max(1e-9, ...arr), w = 100, h = 30, p = arr.map((v, i) => (i * w / (arr.length - 1)).toFixed(1) + ',' + (h - 2 - v / mx * (h - 4)).toFixed(1)).join(' '); return '<svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke" points="' + p + '"/></svg>'; };
+  const na = (t, why) => '<div class="card na"><h3>' + t + ' <span class="na-tag">indisponível</span></h3><div class="v">N/D</div><div class="s">' + esc(why) + '</div></div>';
+  function paintSide() {
+    const el = $('#side'); if (!el) return; if (!M) { el.innerHTML = '<div class="card w2"><div class="s">A ler dados reais do servidor…</div></div>'; return; }
+    const d = M.db, tx = series(f => f('c') + f('r')), rd = series(f => f('tr') + f('tf')), wr = series(f => f('ti') + f('tu') + f('td')), rb = series(f => f('r'));
+    const cn = M.conns || {}, tot = (cn.active || 0) + (cn.idle || 0) + (cn['idle in transaction'] || 0), h = hit(), un = M.unavailable || {};
+    const last = x => x.length ? x[x.length - 1] : null, pct = probes.n ? (probes.ok * 100 / probes.n) : null;
+    el.innerHTML =
+      '<div class="card"><h3>Transações/s <small>pg_stat_database</small></h3><div class="v">' + fR(last(tx)) + '<small>/s</small></div>' + spk(tx, '#38bdf8') + '<div class="s">proxy de requisições à BD</div></div>' +
+      '<div class="card"><h3>Conexões <small>pg_stat_activity</small></h3><div class="v">' + tot + '<small> / ' + M.maxconn + '</small></div><div class="bar"><i class="' + (tot / M.maxconn > .8 ? 'hi' : '') + '" style="width:' + Math.min(100, tot * 100 / M.maxconn) + '%"></i></div><div class="s">' + (cn.active || 0) + ' ativas · ' + (cn.idle || 0) + ' inativas</div></div>' +
+      '<div class="card"><h3>Linhas lidas/s <small>tuplos</small></h3><div class="v">' + fR(last(rd)) + '</div>' + spk(rd, '#8b5cf6') + '<div class="s">consultas SELECT (tuplos)</div></div>' +
+      '<div class="card"><h3>Linhas escritas/s</h3><div class="v">' + fR(last(wr)) + '</div>' + spk(wr, '#f5b301') + '<div class="s">INSERT + UPDATE + DELETE</div></div>' +
+      '<div class="card"><h3>Erros <small>rollback · deadlock</small></h3><div class="v">' + fR(last(rb)) + '<small>/s</small></div><div class="s">deadlocks: <b>' + fN(d.deadlocks) + '</b> · erros no sys_log (1 h): <b>' + (M.errors1h == null ? 'N/D' : M.errors1h) + '</b></div></div>' +
+      '<div class="card"><h3>Cache de dados</h3><div class="v">' + (h == null ? 'N/D' : h.toFixed(1) + '<small>%</small>') + '</div><div class="bar"><i style="width:' + (h || 0) + '%"></i></div><div class="s">blocos servidos da memória</div></div>' +
+      '<div class="card"><h3>Base de dados</h3><div class="v">' + fB(d.size) + '</div><div class="s">' + M.tables.length + ' tabelas · temp: ' + fB(d.temp_bytes) + '</div></div>' +
+      (M.storage ? '<div class="card"><h3>Storage</h3><div class="v">' + fB(M.storage.bytes) + '</div><div class="s">' + fN(M.storage.objects) + ' ficheiros · ' + M.storage.buckets + ' buckets</div></div>' : na('Storage', 'schema storage inacessível.')) +
+      (M.archiver && M.archiver.archived > 0 ? '<div class="card"><h3>Backups (WAL) <small>pg_stat_archiver</small></h3><div class="v">' + fN(M.archiver.archived) + '</div><div class="s">último: ' + esc(M.archiver.last_archived ? new Date(M.archiver.last_archived).toLocaleString('pt-PT') : '—') + ' · falhas: ' + M.archiver.failed + '</div></div>' : na('Backups', 'o Supabase não expõe backups por SQL. Vê em Database → Backups.')) +
+      '<div class="card"><h3>Disponibilidade <small>medida aqui</small></h3><div class="v">' + (pct == null ? '—' : pct.toFixed(1) + '<small>%</small>') + '</div><div class="s">' + probes.ok + '/' + probes.n + ' leituras OK · ' + probes.ms + ' ms</div></div>' +
+      '<div class="card"><h3>Utilizadores</h3><div class="v">' + (M.users ? fN(M.users.registados) : '—') + '</div><div class="s">' + (M.users ? M.users.online2m + ' online (2 min) · ' + M.users.online1h + ' na última hora' : 'indisponível') + (M.auth ? ' · logins 24 h: ' + M.auth.h24 : '') + '</div></div>' +
+      na('CPU', un.cpu || '') + na('RAM', un.ram || '') + na('Rede (bytes)', un.net || '');
+  }
+
+  /* ---------- gaveta: eventos, inspeção, consultas, tabelas, auditoria ---------- */
+  const TABS = [['eventos', 'Eventos'], ['inspecao', 'Inspeção'], ['sql', 'Consultas SQL'], ['tabelas', 'Tabelas'], ['auditoria', 'Auditoria']];
+  function drawTabs() { $('#tabs').innerHTML = TABS.map(([k, n]) => '<button data-t="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + n + '</button>').join(''); $$('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; drawTabs(); drawPane(); }); }
+  const kv = o => '<dl class="kv">' + Object.keys(o).map(k => '<dt>' + esc(k) + '</dt><dd>' + (o[k] && typeof o[k] === 'object' ? '<span class="mono">' + esc(JSON.stringify(o[k])) + '</span>' : esc(o[k] == null || o[k] === '' ? '—' : o[k])) + '</dd>').join('') + '</dl>';
+  function evKv(e) { return kv({ 'Quando': new Date(e.at).toLocaleString('pt-PT'), 'Categoria': World.CATN[e.cat] || e.cat, 'Origem': e.src + (e.agg ? ' — valor agregado de contadores reais, não um pedido individual' : ''), 'Evento': e.ev, 'Nível': e.lvl, 'Quem': e.who, 'Detalhe': e.detail, 'IP': e.ip, 'Navegador': e.ua }); }
+  function drawPane() {
+    const p = $('#pane'); if (!p) return;
+    if (tab === 'eventos') {
+      const l = EV.filter(e => flt.has(e.cat)).slice(0, 120);
+      p.innerHTML = '<div class="chips">' + CATS.map(k => '<button class="chip' + (flt.has(k) ? ' on' : '') + '" data-c="' + k + '"><i style="background:' + World.COL[k] + '"></i>' + World.CATN[k] + '</button>').join('') + '</div>' +
+        (l.length ? l.map(e => '<div class="ev" data-e="' + esc(e.id) + '"><time>' + fT(e.at) + '</time><i style="background:' + (World.COL[e.cat] || '#888') + '"></i><p>' + esc(e.ev) + ' <small>' + esc(e.src) + (e.who ? ' · ' + esc(e.who) : '') + '</small></p></div>').join('') : '<div class="empty">Sem eventos reais nos últimos 30 minutos. Quando houver atividade no Palandus SQL, os robôs aparecem aqui.</div>');
+      $$('[data-c]', p).forEach(b => b.onclick = () => { const k = b.dataset.c; flt.has(k) ? flt.delete(k) : flt.add(k); drawPane(); });
+      $$('[data-e]', p).forEach(b => b.onclick = () => { const e = EV.find(x => x.id === b.dataset.e); if (e) { selObj = { title: 'Evento · ' + e.ev, html: evKv(e) }; tab = 'inspecao'; drawTabs(); drawPane(); } });
+    } else if (tab === 'inspecao') {
+      p.innerHTML = selObj ? '<h3 style="margin:0 0 8px">' + esc(selObj.title) + '</h3>' + selObj.html : '<div class="empty">Clica num servidor (rack), robô, sala ou ecrã do centro de comandos para inspecionar.</div>';
+    } else if (tab === 'sql') {
+      const q = M && M.statements;
+      p.innerHTML = !M ? '<div class="empty">A ler…</div>' : q ? '<table class="tb"><tr><th>Consulta (normalizada)</th><th class="r">Chamadas</th><th class="r">Total ms</th><th class="r">Média ms</th><th class="r">Linhas</th></tr>' + q.map(x => '<tr><td class="q">' + esc(x.query) + '</td><td class="r">' + fN(x.calls) + '</td><td class="r">' + x.total_ms + '</td><td class="r">' + x.mean_ms + '</td><td class="r">' + fN(x.rows) + '</td></tr>').join('') + '</table>' : '<div class="empty"><b>Indisponível:</b> a extensão <span class="mono">pg_stat_statements</span> não está ativa neste projeto. Para ver as consultas mais pesadas, ativa-a no Supabase (Database → Extensions → pg_stat_statements). Os robôs «Consulta SQL» continuam a usar os contadores de escrita da base.</div>';
+    } else if (tab === 'tabelas') {
+      p.innerHTML = !M ? '<div class="empty">A ler…</div>' : '<table class="tb"><tr><th>Tabela</th><th>Sala</th><th class="r">Linhas (est.)</th><th class="r">Tamanho</th><th class="r">Leituras seq.</th><th class="r">Leituras índice</th><th class="r">Ins/Upd/Del</th></tr>' + M.tables.map(t => '<tr class="k" data-n="' + esc(t.name) + '"><td>' + esc(t.name) + '</td><td>' + World.ROOMNAME[roomOf(t.name)] + '</td><td class="r">' + fN(t.rows) + '</td><td class="r">' + fB(t.bytes) + '</td><td class="r">' + fN(t.seq_scan) + '</td><td class="r">' + fN(t.idx_scan) + '</td><td class="r">' + fN(t.ins) + '/' + fN(t.upd) + '/' + fN(t.del) + '</td></tr>').join('') + '</table>';
+      $$('[data-n]', p).forEach(r => r.onclick = () => inspectTable(r.dataset.n));
+    } else if (tab === 'auditoria') {
+      if (!audit) { p.innerHTML = '<div class="empty">A carregar…</div>'; guard(() => core('sc_audit_list')).then(a => { audit = a; if (tab === 'auditoria') drawPane(); setTimeout(() => { audit = null; }, 15000); }).catch(e => { p.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }); return; }
+      p.innerHTML = '<table class="tb"><tr><th>Quando</th><th>Conta</th><th>Ação</th><th>Resultado</th><th>Detalhe</th><th>IP</th></tr>' + audit.map(a => '<tr><td>' + esc(new Date(a.at).toLocaleString('pt-PT')) + '</td><td>' + esc(a.email) + '</td><td>' + esc(a.act) + '</td><td class="' + (a.ok ? 'ok' : 'bd') + '">' + (a.ok ? 'ok' : 'falhou') + '</td><td>' + esc(a.detail) + '</td><td>' + esc(a.ip) + '</td></tr>').join('') + '</table>';
+    }
+  }
+  function tipOf(h) {
+    if (h.k === 'rack') return '<b>' + esc(h.o.label) + '</b><br>' + (h.o.na ? 'indisponível' : fB(h.o.bytes) + (h.o.kind === 'tab' ? ' · ~' + fN(h.o.data.rows) + ' linhas' : '')) + '<br><small>clica para inspecionar</small>';
+    if (h.k === 'bot') return '<b>' + esc(h.o.ev.ev) + '</b><br>' + (World.CATN[h.o.ev.cat] || '') + (h.o.ev.agg ? ' · agregado' : '') + '<br><small>clica para ver o evento</small>';
+    if (h.k === 'op') return '<b>Operador</b><br>decoração do centro de comandos';
+    if (h.k === 'holo') return '<b>' + ({ tx: 'Transações/s', conn: 'Conexões', hit: 'Cache de dados', rb: 'Rollbacks/s' })[h.o] + '</b><br>valor real, em direto';
+    return '<b>' + World.ROOMNAME[h.o.id] + '</b><br><small>sala</small>';
+  }
+  function inspect(h) {
+    if (h.k === 'rack') { const r = h.o; if (r.kind === 'tab' && !r.data._rest) return inspectTable(r.name); selObj = { title: r.label, html: kv(r.data._rest ? { 'Tabelas agrupadas': r.data._rest.map(t => t.name).join(', '), 'Tamanho total': fB(r.data.bytes), 'Linhas (est.)': r.data.rows } : r.data) + (r.na ? '<p class="sc-note">Sem fonte de dados: não é mostrado nenhum valor.</p>' : '') }; }
+    else if (h.k === 'bot') { const e = h.o.ev; selObj = { title: 'Robô · ' + (World.CATN[e.cat] || ''), html: evKv(e) }; }
+    else if (h.k === 'op') selObj = { title: 'Operador do centro de comandos', html: '<p class="sc-note">Figura decorativa. Não representa nenhuma operação real; as operações reais são os robôs azuis, roxos e dourados.</p>' };
+    else if (h.k === 'holo') { const k = h.o, mp = { tx: ['Transações por segundo', 'commits + rollbacks de pg_stat_database; mede também as leituras do próprio Server Core.'], conn: ['Conexões', 'sessões em pg_stat_activity para esta base, contra max_connections.'], hit: ['Cache de dados', 'blks_hit / (blks_hit + blks_read) desde o último reset das estatísticas.'], rb: ['Rollbacks por segundo', 'transações revertidas (xact_rollback).'] }[k]; selObj = { title: mp[0], html: '<p class="sc-note">' + mp[1] + '</p>' }; }
+    else { const r = h.o, L = M ? M.tables.filter(t => roomOf(t.name) === r.id) : []; selObj = { title: 'Sala · ' + World.ROOMNAME[r.id], html: kv({ 'Tabelas reais nesta sala': L.length, 'Tamanho total': fB(L.reduce((x, t) => x + t.bytes, 0)), 'Linhas (est.)': fN(L.reduce((x, t) => x + t.rows, 0)), 'Tabelas': L.map(t => t.name).join(', ') || '—' }) }; }
+    tab = 'inspecao'; drawTabs(); drawPane(); $('#pane').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  async function inspectTable(n) {
+    selObj = { title: 'Tabela · ' + n, html: '<div class="empty">A consultar o servidor…</div>' }; tab = 'inspecao'; drawTabs(); drawPane();
+    try {
+      const r = await guard(() => core('sc_inspect', { rel: n })); if (!r.ok) throw new Error(r.msg); const s = r.stat || {};
+      selObj = { title: 'Tabela · ' + n, html: kv({ 'Tamanho (c/ índices)': fB(r.bytes), 'RLS ativo': r.rls ? 'sim' : 'NÃO', 'Linhas vivas (est.)': fN(s.n_live_tup), 'Linhas mortas': fN(s.n_dead_tup), 'Inserções / Atualizações / Remoções': fN(s.n_tup_ins) + ' / ' + fN(s.n_tup_upd) + ' / ' + fN(s.n_tup_del), 'Leituras seq. / índice': fN(s.seq_scan) + ' / ' + fN(s.idx_scan), 'Último autovacuum': s.last_autovacuum || '—', 'Colunas': r.cols.map(c => c.name + ' (' + c.type + ')').join(', '), 'Índices': r.idx.map(i => i.name + ' ' + fB(i.bytes) + ' · ' + fN(i.scans) + ' leituras').join('; ') || '—' }) };
+    } catch (e) { selObj = { title: 'Tabela · ' + n, html: '<div class="empty">' + esc(e.message) + '</div>' }; }
+    if (tab === 'inspecao') drawPane();
+  }
+  window.__core = { World, get M() { return M; }, get EV() { return EV; } };
+  gate1();
+})();
+
+</script>
+</body></html>
