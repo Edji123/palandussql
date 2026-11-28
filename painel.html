@@ -1081,6 +1081,50 @@ html,body{max-width:100%}
 .ev-entry h1{font-size:1.6rem}.ev-entry p{letter-spacing:.04em}
 .ev-go{background:linear-gradient(90deg,#2563eb,#1d4ed8);box-shadow:0 6px 16px #1d4ed866}
 
+/* ===== sala de aula 2D / 3D ===== */
+.ev-vw{display:flex;gap:6px;margin:4px 0 6px}.ev-vw button{flex:1;padding:7px;border-radius:12px;border:1px solid #274a9a;background:#0f2250;color:#cfe0ff;font-weight:600;font-size:.8rem}.ev-vw button.on{background:linear-gradient(90deg,#2563eb,#1d4ed8);color:#fff;border-color:#60a5fa}
+.ev-scn{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(#17316f,#0c1c45);border:1px solid #274a9a;padding:10px 8px 12px}
+.ev-flr{background:repeating-conic-gradient(#d9c9ae 0 25%,#cdbb9d 0 50%) 0 0/28px 28px;border-radius:12px;padding:10px 6px 8px;box-shadow:inset 0 0 0 3px #8b6b3d;min-height:150px}
+.ev-tcx{display:flex;flex-direction:column;align-items:center;margin:0 auto 10px;position:relative}.ev-tcx span{font-size:.62rem;color:#3b2a14;background:#ffffffcc;border-radius:8px;padding:0 6px;margin-top:2px}
+.dk{width:46px;height:22px;border-radius:5px;background:linear-gradient(#c58a45,#9a6529);box-shadow:0 4px 0 #6b431a,0 8px 10px #0005}.dk.big{width:86px;height:24px;margin-top:-10px}
+.ev-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;justify-items:center}
+.ev-sx{display:flex;flex-direction:column;align-items:center;position:relative}.ev-sx .pp{position:relative;z-index:2;margin-bottom:-12px}.ev-sx .pp u{position:absolute;top:-10px;right:-12px;text-decoration:none;font-size:.9rem}.ev-sx span{font-size:.6rem;color:#3b2a14;background:#ffffffcc;border-radius:8px;padding:0 6px;margin-top:3px}
+.ev-sx.me .dk{box-shadow:0 4px 0 #6b431a,0 0 0 3px #f59e0b,0 8px 14px #0006}.ev-sx.me span{background:#f59e0b;color:#2a1a00;font-weight:700}
+.ev-scn.d3{perspective:520px;padding-top:6px}.ev-scn.d3 .ev-flr{transform:rotateX(52deg);transform-origin:50% 100%;margin-top:-6px;box-shadow:inset 0 0 0 3px #8b6b3d,0 20px 30px #0007}
+.ev-scn.d3 .pp{transform:rotateX(-52deg) translateY(-4px);transform-origin:50% 100%}.ev-scn.d3 .ev-sx span,.ev-scn.d3 .ev-tcx span{transform:rotateX(-52deg);transform-origin:50% 0}
+.ev-scn.d3 .ev-rows{gap:22px 4px}.ev-scn.d3 .ev-flr{min-height:190px}
+/* notas e horário */
+.ev-gavg{margin:10px 0;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#12306f,#0c1c45);border:1px solid #274a9a}
+.ev-gavg small{display:block;opacity:.8}.ev-gavg b{font-size:38px;line-height:1.1;display:block}.ev-gavg em{font-style:normal;font-size:12px;opacity:.85}
+.ev-gavg.ok b,.ev-gl b.ok,.ev-gv.ok{color:#34d399}.ev-gavg.mid b,.ev-gl b.mid,.ev-gv.mid{color:#fbbf24}.ev-gavg.bad b,.ev-gl b.bad,.ev-gv.bad{color:#f87171}
+.ev-gv{font-style:normal;font-weight:800;font-size:16px}
+.ev-gl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ev-gl span{display:flex;flex-direction:column;font-size:13px}.ev-gl small{opacity:.7}.ev-gl b{font-size:17px}
+.ev-days{display:flex;gap:6px;margin:8px 0}.ev-days button{flex:1;padding:9px 0;border-radius:12px;border:1px solid #274a9a;background:#0c1c45;color:#cfe0ff;font-weight:600}
+.ev-days button.on{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;border-color:#60a5fa}.ev-days button.td:not(.on){border-color:#fbbf24}
+.ev-hr{display:flex;gap:12px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:14px;background:#0c1c45;border:1px solid #1e3a8a}
+.ev-hr.now{border-color:#34d399;background:linear-gradient(145deg,#0b3a35,#0c1c45)}
+.ev-ht{display:flex;flex-direction:column;min-width:48px;text-align:center}.ev-ht small{opacity:.65}
+.ev-hb{flex:1;min-width:0;display:flex;flex-direction:column}.ev-hb small{opacity:.75}.ev-hb em{font-style:normal;font-size:10px;background:#34d399;color:#053;padding:1px 6px;border-radius:99px;margin-left:4px}
+.ev-er{color:#f87171}
+/* v8: porteiro, login, perfil, matrícula */
+.ev-pt{min-height:100%;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 0,#1d3f8f 0,transparent 55%),linear-gradient(#0b1b45,#0a1733);margin:-10px -12px;padding:10px 12px 84px}
+.ev-ptd{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:10px 4px 4px;border-radius:18px;background:linear-gradient(180deg,rgba(37,99,235,.18),rgba(37,99,235,0));border:1px solid rgba(96,165,250,.18)}
+.ev-seg3{display:flex;gap:6px;padding:4px;border-radius:16px;background:#0a1733;border:1px solid #1e3a8a}
+.ev-seg3 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:0;border-radius:12px;background:transparent;color:#9db4ee;font-size:.72rem;font-weight:600}
+.ev-seg3 button i{font-style:normal;font-size:1.15rem}
+.ev-seg3 button.on{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.4)}
+.ev-ptc{border:1px solid #274a9a;background:linear-gradient(180deg,#10265c,#0c1c45);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ev-ptc input,.ev-ptc select{width:100%;box-sizing:border-box;background:#0a1733;border:1px solid #2b4a9e;border-radius:12px;padding:12px;color:#eef3ff;font:inherit}
+.ev-cin{text-align:center;letter-spacing:.18em;font-weight:700;font-size:1.05rem}
+.ev-big2{padding:13px;font-size:.95rem;border-radius:14px}
+.ev-hero{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:linear-gradient(145deg,#1d4ed8,#1e3a8a);margin:4px 0 6px}
+.ev-hero .ev-hd{flex:1;min-width:0}.ev-hero .ev-hd small{display:block;opacity:.8}
+.ev-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.ev-out{border-color:#7f1d1d!important;color:#fecaca}.ev-out i{background:#7f1d1d!important;color:#fff;display:grid;place-items:center}.ev-pw{display:block}
+.ev-enr{border-color:#f59e0b}
+.ev-rules{display:block;color:#9db4ee;font-size:.68rem;margin-top:6px}
+
 </style>
 <div id="app">
   <header id="top">
@@ -2015,7 +2059,7 @@ const EduNet = (() => {
   async function pull(id) {
     const r = await rpc('edu_load', { p_school: id }), d = norm(r.data || {});
     NET.sch[id] = d; if (!NET.schools.some(s => s.id === id)) NET.schools.push(Object.assign({}, r.school));
-    const was = ST[id]; ST[id] = { role: r.role, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
+    const was = ST[id]; ST[id] = { role: r.role, perms: r.perms || null, via: r.via || '', me: r.me || {}, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
     const s = NET.schools.find(x => x.id === id); if (s) { s.name = r.school.name; s.dir = r.school.dir; s.city = r.school.city; }
     return ST[id];
   }
@@ -2061,7 +2105,7 @@ const EduNet = (() => {
   const dirty = () => Object.keys(ST).some(k => ST[k].dirty);
 
   /* operações com regras no servidor */
-  const turmaAdd = (id, name, prof, puid) => rpc('edu_turma', { p_school: id, p_op: 'add', p_tid: '', p_patch: { name, prof, puid: puid || '' } }).then(() => pull(id));
+  const turmaAdd = (id, name, prof, puid, klass) => rpc('edu_turma', { p_school: id, p_op: 'add', p_tid: '', p_patch: { name, prof, puid: puid || '', klass: klass || '' } }).then(() => pull(id));
   const turmaDel = (id, tid) => rpc('edu_turma', { p_school: id, p_op: 'del', p_tid: tid, p_patch: {} }).then(() => pull(id));
   const turmaCode = (id, tid) => rpc('edu_turma', { p_school: id, p_op: 'patch', p_tid: tid, p_patch: { code: 1 } }).then(() => pull(id));
   const joinTurma = (id, code) => rpc('edu_join_turma', { p_school: id, p_code: code }).then(async r => { if (r && r.ok) await pull(id); return r; });
@@ -2069,6 +2113,21 @@ const EduNet = (() => {
   const visit = id => rpc('edu_visit_start', { p_school: id });
   const request = (school, role, note) => rpc('edu_request_send', { p_school_name: school, p_role: role, p_note: note || '' });
   const people = id => rpc('edu_staff_list', { p_school: id });
+  const classPeople = id => rpc('edu_class_people', { p_school: id });
+  const gradeList = id => rpc('edu_grade_list', { p_school: id });
+  const gradePut = (id, a) => rpc('edu_grade_put', Object.assign({ p_school: id }, a));
+  const gradeDel = (id, gid) => rpc('edu_grade_del', { p_school: id, p_id: gid });
+  const schedList = id => rpc('edu_sched_list', { p_school: id });
+  const schedPut = (id, a) => rpc('edu_sched_put', Object.assign({ p_school: id }, a));
+  const schedDel = (id, sid) => rpc('edu_sched_del', { p_school: id, p_id: sid });
+  const member = id => (ST[id] || {}).me || {};
+  const perms = id => (ST[id] || {}).perms || null;
+  const via = id => (ST[id] || {}).via || '';
+  const enroll = (id, classe, curso) => rpc('edu_enroll', { p_school: id, p_classe: classe, p_curso: curso || '' }).then(async r => { if (r && r.ok) await pull(id); return r; });
+  const enterTurma = (id, tid) => rpc('edu_enter_turma', { p_school: id, p_tid: tid });
+  const studentsList = id => rpc('edu_students_list', { p_school: id });
+  const memberSet = (id, uid, classe, curso) => rpc('edu_member_set', { p_school: id, p_uid: uid, p_classe: classe || '', p_curso: curso || '' });
+  const roomsSeed = id => rpc('edu_rooms_seed', { p_school: id }).then(async r => { if (r && r.ok) await pull(id); return r; });
   const notifs = () => rpc('edu_notifs_list');
   const notifRead = id => rpc('edu_notif_read', id ? { p_id: id } : {});
   const notifDel = id => rpc('edu_notif_del', id ? { p_id: id } : {});
@@ -2079,7 +2138,7 @@ const EduNet = (() => {
   const idb = () => new Promise((res, rej) => { const q = indexedDB.open('palandus.edu', 1); q.onupgradeneeded = () => q.result.createObjectStore('a'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   const aput = async (id, blob) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('a', 'readwrite'); t.objectStore('a').put(blob, id); t.oncomplete = () => { d.close(); res(); }; t.onerror = () => rej(t.error); }); };
   const aget = async id => { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction('a').objectStore('a').get(id); r.onsuccess = () => { d.close(); res(r.result); }; r.onerror = () => rej(r.error); }); };
-  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, notifRead, notifDel, rid, aput, aget, mine: () => ME, NET };
+  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, member, perms, via, enroll, enterTurma, studentsList, memberSet, roomsSeed, notifRead, notifDel, classPeople, gradeList, gradePut, gradeDel, schedList, schedPut, schedDel, rid, aput, aget, mine: () => ME, NET };
 })();
 
 /* ===== Imagens das telas dos aplicativos (definidas pelo administrador) ===== */
@@ -2206,6 +2265,7 @@ const Auth = (() => {
       if (u.suspendedUntil && u.suspendedUntil > now()) throw new Error('Esta conta está suspensa até ' + new Date(u.suspendedUntil).toLocaleDateString('pt-PT') + '.');
       delete f[fk]; ls.set(FK, f); u.lastLogin = u.lastSeen = now(); u.signedIn = true; this.put(a); return pub(u);
     },
+    async verify({ email, password }) { const u = this.all().find(x => x.email === email); if (!u || !same(await hashPw(password, u.salt), u.hash)) throw new Error('E-mail ou palavra-passe errados.'); return true; },
     async logout(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (u) { u.signedIn = false; this.put(a); } },
     async heartbeat(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (!u) return { disabled: true }; u.lastSeen = now(); u.signedIn = true; this.put(a); return { disabled: !!u.disabled || (u.suspendedUntil && u.suspendedUntil > now()), role: u.role }; },
     async pull() { return null; }, async push() { /* sem servidor */ },
@@ -2373,6 +2433,7 @@ const Auth = (() => {
       async updateName(name) { await rpc('update_my_name', { new_name: name }); const s = ls.get(SK, null); if (s) { s.name = name; ls.set(SK, s); } return true; },
       async changePassword(oldPw, newPw) { const s = ls.get(SK, null); if (!s) throw new Error('Sessão terminada.'); await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: s.email, password: oldPw } }).catch(() => { throw new Error('A palavra-passe atual está errada.'); }); await req('/auth/v1/user', { method: 'PUT', body: { password: newPw }, tok: await tok() }); return true; },
       async deleteMe(password) { const s = ls.get(SK, null); if (!s) throw new Error('Sessão terminada.'); await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: s.email, password } }).catch(() => { throw new Error('Palavra-passe errada.'); }); await rpc('delete_my_account'); ls.del(SK); return true; },
+      async verify({ email, password }) { await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }); return true; },
       async login({ email, password }) { const j = await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }); return sess(j); },
       async logout() { try { await rpc('sign_out_flag'); await req('/auth/v1/logout', { method: 'POST', tok: await tok() }); } catch (e) { /* ok */ } },
       async heartbeat() { return rpc('heartbeat'); },
@@ -2515,7 +2576,7 @@ const Auth = (() => {
     if (!PANEL) { pollContent(); setInterval(pollContent, 12000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pollContent(); }); }
   }
 
-  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls, log: (ev, d) => { try { return backend.logEvent(ev, d); } catch (e) { return Promise.resolve(); } }, logs: q => backend.logs(q), pollContent };
+  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, verify: async (email, password) => { const s = session(); email = String(email || '').trim().toLowerCase(); if (!s || String(s.email || '').toLowerCase() !== email) throw new Error('Este e-mail não é o da conta Palandus ligada neste aparelho. Sai da conta Palandus para entrar com outro e-mail.'); return backend.verify({ email: s.email, password }); }, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls, log: (ev, d) => { try { return backend.logEvent(ev, d); } catch (e) { return Promise.resolve(); } }, logs: q => backend.logs(q), pollContent };
   if (!allowed && !GUEST) { gate(); throw new Error('palandus:gate'); }
   if (!GUEST) start();
   return api;
@@ -6856,11 +6917,19 @@ const AdmEdu = (() => {
   const when = t => new Date(t).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const rpc = (fn, a) => Auth.rpc(fn, a || {});
   const cp = (txt, ok) => { const fb = () => { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast(ok || 'Copiado.'); } catch (e) { toast('Seleciona e copia manualmente.', true); } t.remove(); }; try { navigator.clipboard.writeText(txt).then(() => toast(ok || 'Copiado.'), fb); } catch (e) { fb(); } };
-  let openS = '', view = '', recent = {};
+  let openS = '', view = '', recent = {}, permRole = 'professor';
   async function open(box) {
     if (!Auth.server) { box.innerHTML = '<div class="box"><h3>Escolas</h3><p class="lead">As escolas, os pedidos e os códigos ficam no servidor. Abre o painel ligado ao servidor.</p></div>'; return; }
-    let S = [], R = [], D = null; try { [S, R] = await Promise.all([rpc('edu_admin_schools'), rpc('edu_admin_requests')]); if (openS) D = await rpc('edu_admin_codes', { p_school: openS }); } catch (e) { box.innerHTML = '<p class="ga-bad">Não foi possível carregar: ' + esc(e.message) + '</p><p class="lead">Se é a primeira vez, corre o ficheiro supabase_update4.sql no Supabase.</p>'; return; }
+    let S = [], R = [], D = null; try { [S, R] = await Promise.all([rpc('edu_admin_schools'), rpc('edu_admin_requests')]); if (openS) { D = await rpc('edu_admin_codes', { p_school: openS }); try { D.perms = await rpc('edu_admin_perms', { p_school: openS }); D.profiles = await rpc('edu_admin_profiles', { p_school: openS }); } catch (e) { D.permErr = e.message; } } } catch (e) { box.innerHTML = '<p class="ga-bad">Não foi possível carregar: ' + esc(e.message) + '</p><p class="lead">Se é a primeira vez, corre o ficheiro supabase_update4.sql no Supabase.</p>'; return; }
     const pend = R.filter(a => a.status === 'pendente'), done = R.filter(a => a.status !== 'pendente').slice(0, 15), isAdmin = Auth.user() && Auth.user().role === 'admin';
+
+    const PL = { aulas: ['Salas de aula', 'Ver e entrar nas salas'], notas: ['Notas (ver)', 'Ver notas e médias'], notas_lancar: ['Notas (lançar)', 'Lançar e apagar notas'], horario: ['Horário (ver)', 'Ver o horário'], horario_edit: ['Horário (editar)', 'Adicionar e apagar aulas'], lib: ['Biblioteca', 'Abrir a biblioteca'], rec: ['Recreio', 'Entrar no recreio'], sec: ['Secretaria', 'Serviços e requerimentos'], desk: ['Balcão virtual', 'Atender e ver dados de alunos'], alunos: ['Alunos', 'Matrículas e classes'], fin: ['Tesouraria', 'Receitas e propinas'], dirp: ['Painel da direção', 'Salas, recreio, visitas'], cursos: ['Cursos', 'Ver cursos'], bag: ['Mochila', 'Itens do aluno'], feed_aviso: ['Publicar avisos', 'Avisos oficiais no feed'] };
+    const permBox = x => { if (!x.perms) return '<p class="lead">Permissões indisponíveis' + (x.permErr ? ': ' + esc(x.permErr) : '') + '. Corre o supabase_update9.sql no Supabase.</p>'; const roles = Object.keys(ROLES), pr = roles.includes(permRole) ? permRole : 'professor', on = x.perms.roles[pr] || [];
+      return '<h4>Permissões por perfil</h4><p class="lead">Escolhe o perfil e liga ou desliga o que ele pode ver ou fazer nesta escola. Muda logo para todos os utilizadores com esse perfil.</p><div class="row">' + roles.map(k => '<button class="btn sm' + (k === pr ? '' : ' sec') + '" data-pr="' + k + '">' + esc(ROLES[k]) + (x.perms.custom[k] > 0 ? ' •' : '') + '</button>').join('') + '</div>' +
+        x.perms.keys.map(k => '<label class="au-m notrans" style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-pk="' + k + '" data-pr2="' + pr + '"' + (on.includes(k) ? ' checked' : '') + (pr === 'direcao' && k === 'dirp' ? ' disabled' : '') + '><span><b>' + esc(PL[k] ? PL[k][0] : k) + '</b><br><small>' + esc(PL[k] ? PL[k][1] : '') + '</small></span></label>').join('') +
+        '<div class="row"><button class="btn sec sm" data-prr="' + pr + '">Repor padrão deste perfil</button></div>'; };
+    const profBox = x => { const L = x.profiles || [], by = {}; L.forEach(m => { (by[m.role] = by[m.role] || []).push(m); });
+      return '<h4>Perfis e sessões (' + L.length + ')</h4>' + (L.length ? Object.keys(ROLES).filter(k => by[k]).map(k => '<div class="au-m"><b>' + esc(ROLES[k]) + ' (' + by[k].length + ')</b></div>' + by[k].map(m => '<div class="au-m notrans">' + (m.online ? '<span class="ga-ok">● em sessão</span>' : '<span style="opacity:.6">○ offline</span>') + ' · <b>' + esc(m.name || 'Utilizador') + '</b>' + (m.email ? ' · ' + esc(m.email) : '') + (m.classe ? ' · ' + esc(m.classe) + 'ª Classe' : '') + (m.curso ? ' · ' + esc(m.curso) : '') + '<br><small>' + (m.seen ? 'Visto ' + when(m.seen) : 'Ainda sem sessão') + ' · membro desde ' + when(m.since) + '</small></div>').join('')).join('') : '<p class="lead">Sem membros.</p>'); };
     const card = a => '<div class="box au-u" data-r="' + a.id + '"><div class="au-top"><b class="notrans">' + esc(a.name || 'Utilizador') + '</b><span class="au-b">' + esc(ROLES[a.role] || a.role) + '</span></div><div class="au-m notrans">Escola pedida: <b>' + esc(a.school_name) + '</b> · ' + when(a.at) + (a.note ? '<br>“' + esc(a.note) + '”' : '') + '</div>' +
       '<div class="vl-two"><label class="f"><span>Escola</span><select data-sc>' + S.map(s => '<option value="' + esc(s.id) + '"' + (s.name.toLowerCase() === String(a.school_name).toLowerCase() ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></label><label class="f"><span>Cargo do código</span><select data-rl>' + Object.keys(ROLES).map(k => '<option value="' + k + '"' + (k === a.role ? ' selected' : '') + '>' + ROLES[k] + '</option>').join('') + '</select></label></div><div class="row"><button class="btn" data-ok="' + a.id + '"' + (S.length ? '' : ' disabled') + '>Gerar código e enviar</button><button class="btn sec" data-no="' + a.id + '">Recusar</button></div></div>';
     box.innerHTML = '<div class="box"><h3>Pedidos do porteiro (' + pend.length + ')</h3><p class="lead">Quem pede adesão no Palandus Virtual aparece aqui. Ao aprovares, é gerado um código <b>pessoal e de uso único</b> que chega ao utilizador como <b>notificação</b> (só ele o consegue usar).</p><div class="au-list">' + (pend.length ? pend.map(card).join('') : '<p class="lead">Sem pedidos à espera.</p>') + '</div></div>' +
@@ -6869,7 +6938,7 @@ const AdmEdu = (() => {
         (openS === s.id && D ? '<div class="box"><h4>Gerar códigos (uso único)</h4><div class="vl-two"><label class="f"><span>Cargo</span><select id="cgR">' + Object.keys(ROLES).map(k => '<option value="' + k + '">' + ROLES[k] + '</option>').join('') + '</select></label><label class="f"><span>Quantidade</span><input id="cgN" type="number" min="1" max="20" value="1"></label></div><button class="btn" id="cgGo">Gerar</button>' +
           (recent[s.id] ? '<div class="au-m"><b>Novos:</b> ' + recent[s.id].map(c => '<code>' + esc(c) + '</code>').join(' ') + ' <button class="btn sec sm" id="cgCp">Copiar</button></div>' : '') +
           '<h4>Códigos</h4>' + (D.codes.length ? D.codes.map(c => '<div class="au-m notrans"><code>' + esc(c.code) + '</code> · ' + esc(ROLES[c.role] || c.role) + ' · ' + (c.used ? 'usado por ' + esc(c.used_name || 'utilizador') + ' (' + when(c.used_at) + ')' : 'livre <button class="btn sec sm" data-cc="' + esc(c.code) + '">Copiar</button> <button class="btn sec sm" data-rv="' + esc(c.code) + '">Anular</button>') + '</div>').join('') : '<p class="lead">Sem códigos.</p>') +
-          '<h4>Membros (' + D.members.length + ')</h4>' + (D.members.length ? D.members.map(m => '<div class="au-m notrans">' + esc(m.name || 'Utilizador') + ' · ' + esc(ROLES[m.role] || m.role) + ' <button class="btn sec sm" data-mr="' + esc(m.uid) + '">Remover</button></div>').join('') : '<p class="lead">Sem membros.</p>') + '</div>' : '') + '</div>').join('') : '<p class="lead">Ainda não há escolas.</p>') +
+          profBox(D) + permBox(D) + '<h4>Membros (' + D.members.length + ')</h4>' + (D.members.length ? D.members.map(m => '<div class="au-m notrans">' + esc(m.name || 'Utilizador') + ' · ' + esc(ROLES[m.role] || m.role) + ' <button class="btn sec sm" data-mr="' + esc(m.uid) + '">Remover</button></div>').join('') : '<p class="lead">Sem membros.</p>') + '</div>' : '') + '</div>').join('') : '<p class="lead">Ainda não há escolas.</p>') +
       '<h4>Cadastrar escola</h4><label class="f"><span>Nome</span><input id="edN" maxlength="60"></label><label class="f"><span>Cidade</span><input id="edC" maxlength="40"></label><label class="f"><span>Diretor</span><input id="edD" maxlength="50"></label><button class="btn" id="edAdd">Cadastrar</button><p class="ga-bad" id="edE"></p></div>';
     const redo = () => open(box), bad = e => toast(e.message || 'Falhou.', true);
     box.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => { const c = b.closest('[data-r]'); try { const code = await rpc('edu_admin_request_decide', { p_id: +b.dataset.ok, p_ok: true, p_school: c.querySelector('[data-sc]').value, p_role: c.querySelector('[data-rl]').value }); cp(code, 'Código ' + code + ' gerado e copiado. Foi enviado ao utilizador como notificação.'); redo(); } catch (e) { bad(e); } });
@@ -6877,6 +6946,9 @@ const AdmEdu = (() => {
     box.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { openS = openS === b.dataset.cd ? '' : b.dataset.cd; redo(); });
     box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Confirmar remoção'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Remover'; }, 3500); return; } try { await rpc('edu_admin_school_del', { p_id: b.dataset.del }); openS = ''; redo(); } catch (e) { bad(e); } });
     const g = box.querySelector('#cgGo'); if (g) g.onclick = async () => { try { const r = await rpc('edu_admin_code_new', { p_school: openS, p_role: box.querySelector('#cgR').value, p_n: +box.querySelector('#cgN').value || 1 }); recent[openS] = r; cp(r.join('\n'), r.length + ' código(s) gerado(s) e copiado(s).'); redo(); } catch (e) { bad(e); } };
+    box.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { permRole = b.dataset.pr; redo(); });
+    box.querySelectorAll('[data-pk]').forEach(c => c.onchange = async () => { c.disabled = true; try { await rpc('edu_admin_perm_set', { p_school: openS, p_role: c.dataset.pr2, p_perm: c.dataset.pk, p_allowed: c.checked }); toast('Permissão guardada.'); redo(); } catch (e) { bad(e); redo(); } });
+    box.querySelectorAll('[data-prr]').forEach(b => b.onclick = async () => { try { await rpc('edu_admin_perm_reset', { p_school: openS, p_role: b.dataset.prr }); toast('Padrão reposto.'); redo(); } catch (e) { bad(e); } });
     const gc = box.querySelector('#cgCp'); if (gc) gc.onclick = () => cp(recent[openS].join('\n'));
     box.querySelectorAll('[data-cc]').forEach(b => b.onclick = () => cp(b.dataset.cc));
     box.querySelectorAll('[data-rv]').forEach(b => b.onclick = async () => { try { await rpc('edu_admin_code_revoke', { p_code: b.dataset.rv }); redo(); } catch (e) { bad(e); } });

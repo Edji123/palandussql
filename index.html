@@ -2058,7 +2058,7 @@ const EduNet = (() => {
   async function pull(id) {
     const r = await rpc('edu_load', { p_school: id }), d = norm(r.data || {});
     NET.sch[id] = d; if (!NET.schools.some(s => s.id === id)) NET.schools.push(Object.assign({}, r.school));
-    const was = ST[id]; ST[id] = { role: r.role, me: r.me || {}, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
+    const was = ST[id]; ST[id] = { role: r.role, perms: r.perms || null, via: r.via || '', me: r.me || {}, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
     const s = NET.schools.find(x => x.id === id); if (s) { s.name = r.school.name; s.dir = r.school.dir; s.city = r.school.city; }
     return ST[id];
   }
@@ -2120,6 +2120,8 @@ const EduNet = (() => {
   const schedPut = (id, a) => rpc('edu_sched_put', Object.assign({ p_school: id }, a));
   const schedDel = (id, sid) => rpc('edu_sched_del', { p_school: id, p_id: sid });
   const member = id => (ST[id] || {}).me || {};
+  const perms = id => (ST[id] || {}).perms || null;
+  const via = id => (ST[id] || {}).via || '';
   const enroll = (id, classe, curso) => rpc('edu_enroll', { p_school: id, p_classe: classe, p_curso: curso || '' }).then(async r => { if (r && r.ok) await pull(id); return r; });
   const enterTurma = (id, tid) => rpc('edu_enter_turma', { p_school: id, p_tid: tid });
   const studentsList = id => rpc('edu_students_list', { p_school: id });
@@ -2135,7 +2137,7 @@ const EduNet = (() => {
   const idb = () => new Promise((res, rej) => { const q = indexedDB.open('palandus.edu', 1); q.onupgradeneeded = () => q.result.createObjectStore('a'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   const aput = async (id, blob) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('a', 'readwrite'); t.objectStore('a').put(blob, id); t.oncomplete = () => { d.close(); res(); }; t.onerror = () => rej(t.error); }); };
   const aget = async id => { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction('a').objectStore('a').get(id); r.onsuccess = () => { d.close(); res(r.result); }; r.onerror = () => rej(r.error); }); };
-  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, member, enroll, enterTurma, studentsList, memberSet, roomsSeed, notifRead, notifDel, classPeople, gradeList, gradePut, gradeDel, schedList, schedPut, schedDel, rid, aput, aget, mine: () => ME, NET };
+  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, member, perms, via, enroll, enterTurma, studentsList, memberSet, roomsSeed, notifRead, notifDel, classPeople, gradeList, gradePut, gradeDel, schedList, schedPut, schedDel, rid, aput, aget, mine: () => ME, NET };
 })();
 
 /* ===== Imagens das telas dos aplicativos (definidas pelo administrador) ===== */
@@ -7304,7 +7306,9 @@ const PhoneEdu = (() => {
   const SC = () => EduNet.sc(NET, E.school), SCH = () => NET.schools.find(x => x.id === E.school) || { name: '—', dir: 'Direção' };
   const sv = () => { const d = U.D(); d.edu = E; U.saveD(d); EduNet.save(NET); };
   const fresh = () => { NET = EduNet.load(); };
-  const staff = () => ['admin', 'moderator'].includes(me().role), teacher = () => ['professor', 'direcao'].includes(E.role) || me().role === 'admin', avisoOk = () => ['professor', 'secretaria', 'direcao'].includes(E.role) || me().role === 'admin';
+  let PT = 0;
+  const has = k => { const l = EduNet.perms(E.school); return !!l && l.includes(k); };
+  const staff = () => ['admin', 'moderator'].includes(me().role) && (!E.school || EduNet.via(E.school) === 'staff'), teacher = () => has('notas_lancar') || has('dirp'), avisoOk = () => has('feed_aviso');
   const log = m => { SC().act.unshift({ t: Date.now(), m }); SC().act = SC().act.slice(0, 40); };
   const toast = m => { try { U.beep && 0; } catch (e) { /* ok */ } const d = document.createElement('div'); d.className = 'ev-toast'; d.textContent = m; (root.firstChild || root).appendChild(d); setTimeout(() => d.remove(), 2200); };
   const TABS = [['feed', 'Feed', '<path d="M4 4h13a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2z"/><path d="M19 8h1a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2M8 8h7M8 12h7M8 16h4"/>'], ['aulas', 'Aulas', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'], ['lib', 'Biblioteca', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>'], ['rec', 'Recreio', '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>'], ['mais', 'Perfil', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>']];
@@ -7312,7 +7316,7 @@ const PhoneEdu = (() => {
   TABS_ALL.home = ['home', 'Início', '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>']; TABS_ALL.notif = ['notif', 'Avisos', '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/>'];
   TABS_ALL.desk = ['desk', 'Balcão', '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M8 14h8"/>']; TABS_ALL.dirp = ['dirp', 'Direção', '<path d="M12 3l9 5v2H3V8zM5 12v7M10 12v7M14 12v7M19 12v7M3 21h18"/>']; TABS_ALL.fin = ['fin', 'Finanças', '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>'];
   const ROLE_TABS = { aluno: ['home', 'aulas', 'feed', 'notif', 'mais'], professor: ['home', 'aulas', 'feed', 'notif', 'mais'], visitante: ['feed'], secretaria: ['home', 'desk', 'feed', 'notif', 'mais'], financeiro: ['home', 'fin', 'feed', 'notif', 'mais'], direcao: ['home', 'dirp', 'feed', 'notif', 'mais'] };
-  const tabsFor = () => (ROLE_TABS[E && E.role] || ROLE_TABS.aluno).map(k => TABS_ALL[k]), isRoot = v => tabsFor().some(t => t[0] === v);
+  const tabsFor = () => { const l = E && E.role !== 'visitante' ? EduNet.perms(E.school) : null; if (!l) return (ROLE_TABS[E && E.role] || ROLE_TABS.aluno).map(k => TABS_ALL[k]); const x = ['dirp', 'desk', 'fin', 'aulas'].find(k => l.includes(k)); return ['home'].concat(x ? [x] : [], ['feed', 'notif', 'mais']).map(k => TABS_ALL[k]); }, isRoot = v => tabsFor().some(t => t[0] === v);
   function go(v, p) { cancelRec(); if (!isRoot(v)) stack.push([view, P, tab]); else { stack = []; tab = v; } view = v; P = p || {}; draw(); const s = root && root.querySelector('.ev-sc'); if (s) s.scrollTop = 0; }
   function back() { cancelRec(); if (view === 'entry') return false; if (['login', 'gate', 'school'].includes(view) && (!E.role || !E.school)) { view = 'entry'; draw(); return true; } if (stack.length) { [view, P, tab] = stack.pop(); draw(); return true; } if (isRoot(view) && view === tabsFor()[0][0]) { view = 'entry'; draw(); return true; } view = tabsFor()[0][0]; tab = view; draw(); return true; }
   const hdr = (t, right) => '<div class="ev-h">' + (isRoot(view) ? '' : '<button class="ev-bk" data-a="back" aria-label="Voltar">‹</button>') + '<b>' + ESC(t) + '</b><span>' + (right || '') + '</span></div>';
@@ -7474,12 +7478,13 @@ const PhoneEdu = (() => {
 
   /* ---------- escolas, perfis, acessos, códigos de turma, voz ---------- */
   const ROLES = { aluno: 'Aluno', professor: 'Professor', visitante: 'Visitante', secretaria: 'Secretaria', financeiro: 'Setor Financeiro', direcao: 'Direção' };
-  const can = { desk: () => staff() || E.role === 'secretaria', dirp: () => staff() || E.role === 'direcao', fin: () => staff() || ['financeiro', 'direcao'].includes(E.role) };
+  const can = { desk: () => has('desk'), dirp: () => has('dirp'), fin: () => has('fin') };
   const MY = () => SC().reqs.filter(r => r.uid === me().id), MM = () => SC().meet.filter(m => m.uid === me().id);
   const fmt = sec => Math.floor(sec / 60) + ':' + pad(Math.floor(sec % 60));
-  const canEnter = t => staff() || E.role === 'direcao' || E.role === 'aluno' || t.puid === me().id || !!E.joined[t.id] || SC().students.some(x => x.uid === me().id && x.turma === t.id);
+  const canEnter = t => has('dirp') || E.role === 'aluno' || t.puid === me().id || !!E.joined[t.id] || SC().students.some(x => x.uid === me().id && x.turma === t.id);
   const needAuth = () => !!NET.cfg.approval && !staff();
-  function startMain() { stack = []; view = tabsFor()[0][0]; tab = view; P = {}; draw(); }
+  function permSync() { const sig = (EduNet.perms(E.school) || []).join(); if (permSync.sig === undefined) { permSync.sig = sig; return; } if (sig === permSync.sig) return; permSync.sig = sig; const pv = { aulas: 1, notas: 1, horario: 1, lib: 1, rec: 1, sec: 1, desk: 1, alunos: 1, fin: 1, dirp: 1, cursos: 1, bag: 1 }; if (pv[view] && !has(view)) { view = 'home'; tab = 'home'; stack = []; P = {}; } if (alive(root)) _draw(); }
+  function startMain() { stack = []; permSync.sig = (EduNet.perms(E.school) || []).join(); clearInterval(PT); PT = setInterval(() => { if (!alive(root)) return clearInterval(PT); if (!E.school || !E.role || E.role === 'visitante' || !EduNet.ok() || EduNet.dirty()) return; EduNet.pull(E.school).then(permSync).catch(() => { }); }, 8000); view = tabsFor()[0][0]; tab = view; P = {}; draw(); }
   function enterRole() {
     fresh();
     if (needAuth()) { const a = EduNet.request(NET, me().id, me().name || '', E.school, E.role); sv(); if (a.status !== 'aprovado') { view = 'wait'; draw(); return; } }
@@ -7616,8 +7621,8 @@ const PhoneEdu = (() => {
     logout() { go('meu', { cf: 1 }); },
     out2() { log((me().name || 'Utilizador') + ' terminou a sessão'); E.role = ''; sv(); stack = []; P = {}; view = 'entry'; tab = 'feed'; draw(); },
     out3() { E.role = ''; sv(); try { Auth.out(); } catch (e) { /* ok */ } },
-    addinfo() { if (E.role !== 'secretaria' && !staff()) return toast('Só a secretaria pode adicionar informação.'); go('desk', { s: 'info' }); },
-    infosave() { if (E.role !== 'secretaria' && !staff()) return; const t = val('#evIt').trim(), x = val('#evIx').trim(); if (t.length < 2 || x.length < 2) return toast('Preenche o título e a informação.'); const S = SC(); S.info = S.info || []; S.info.unshift({ id: rid(), k: val('#evIk') || 'geral', t, x, at: Date.now(), by: me().name || 'Secretaria' }); S.info = S.info.slice(0, 60); if ((root.querySelector('#evIf') || {}).checked) { S.posts.unshift({ id: rid(), by: me().name || 'Secretaria', aviso: 1, at: Date.now(), text: t + ' — ' + x, likes: 0, cm: [] }); S.posts = S.posts.slice(0, 80); } log('Informação adicionada: ' + t); sv(); draw(); toast('Informação publicada.'); },
+    addinfo() { if (!has('desk') && !has('feed_aviso')) return toast('O teu perfil não adiciona informação.'); go('desk', { s: 'info' }); },
+    infosave() { if (!has('desk') && !has('feed_aviso')) return; const t = val('#evIt').trim(), x = val('#evIx').trim(); if (t.length < 2 || x.length < 2) return toast('Preenche o título e a informação.'); const S = SC(); S.info = S.info || []; S.info.unshift({ id: rid(), k: val('#evIk') || 'geral', t, x, at: Date.now(), by: me().name || 'Secretaria' }); S.info = S.info.slice(0, 60); if ((root.querySelector('#evIf') || {}).checked) { S.posts.unshift({ id: rid(), by: me().name || 'Secretaria', aviso: 1, at: Date.now(), text: t + ' — ' + x, likes: 0, cm: [] }); S.posts = S.posts.slice(0, 80); } log('Informação adicionada: ' + t); sv(); draw(); toast('Informação publicada.'); },
     infodel(v) { const S = SC(); S.info = (S.info || []).filter(i => i.id !== v); sv(); draw(); }
   });
 
@@ -7653,7 +7658,7 @@ const PhoneEdu = (() => {
   const AREAS = ['Informática', 'Gestão', 'Saúde', 'Engenharia', 'Indústria', 'Serviços', 'Outra'];
   const CUR0 = () => [['Informática de Gestão', 'Informática', '3 anos', 40, 25000, 'Programação, bases de dados (SQL), redes e suporte técnico.'], ['Contabilidade e Gestão', 'Gestão', '3 anos', 40, 22000, 'Contabilidade geral, fiscalidade, tesouraria e gestão de empresas.'], ['Enfermagem Geral', 'Saúde', '4 anos', 30, 30000, 'Cuidados básicos de saúde, anatomia e estágio em unidades hospitalares.'], ['Eletricidade e Instalações', 'Engenharia', '3 anos', 30, 24000, 'Instalações elétricas, quadros, automação e segurança.'], ['Construção Civil', 'Engenharia', '3 anos', 30, 24000, 'Desenho técnico, materiais, topografia e obras.'], ['Mecânica Auto', 'Indústria', '3 anos', 25, 23000, 'Motores, diagnóstico, eletricidade auto e manutenção.']].map((c, i) => ({ id: 'c' + (i + 1), name: c[0], area: c[1], dur: c[2], vagas: c[3], price: c[4], desc: c[5], open: 1 }));
   const cursos = () => { const S = SC(); if (!Array.isArray(S.cursos)) S.cursos = CUR0(); return S.cursos; };
-  const canCur = () => E.role === 'secretaria' || staff();
+  const canCur = () => has('desk');
   const insc = id => SC().reqs.filter(r => r.cid === id).length;
   const myInsc = id => SC().reqs.find(r => r.cid === id && r.uid === me().id);
   const curCard = c => { const my = myInsc(c.id), n = insc(c.id), left = Math.max(0, (+c.vagas || 0) - n); return '<div class="ev-card ev-cur"><b>' + ESC(c.name) + '</b><small>' + ESC(c.area) + ' · ' + ESC(c.dur) + (c.price ? ' · ' + money(c.price) + '/mês' : '') + ' · ' + (c.open ? (c.vagas ? left + ' vagas' : 'Vagas abertas') : 'Inscrições fechadas') + '</small><p>' + ESC(c.desc) + '</p>' + (my ? '<div class="ev-ok">✓ Inscrição ' + (my.st === 'ok' ? 'concluída' : 'enviada — em análise') + '</div>' : c.open && (!c.vagas || left > 0) ? '<button class="ev-b" data-a="cinsc" data-v="' + ESC(c.id) + '">Pedir inscrição</button>' : '') + '</div>'; };
@@ -7726,7 +7731,7 @@ const PhoneEdu = (() => {
   V.entry = () => '<div class="ev-entry" ' + hero('edu:entry') + '><div class="ev-logo">' + cap + '</div><h1>Palandus <em>Virtual</em></h1><p>Aprender. Evoluir. Conquistar.</p><div class="ev-hello">Olá, <b>' + ESC(me().name || 'aluno') + '</b></div><button class="ev-go" data-a="enter">Entrar</button></div>';
   V.school = () => {
     const my = (EduNet.mine() || {}).schools || [], stf = ((EduNet.mine() || {}).staff);
-    const list = stf ? (PUB || []).map(x => ({ id: x.id, name: x.name, city: x.city, role: 'direcao' })) : my;
+    const list = stf ? (PUB || []).map(x => ({ id: x.id, name: x.name, city: x.city, role: ((my.find(z => z.id === x.id) || {}).role) || 'direcao' })) : my;
     return '<div class="ev-gate" ' + hero('edu:school') + '><div class="ev-sh2"><h2>As minhas escolas</h2><p>' + (stf ? 'Como administrador podes abrir qualquer escola.' : 'Entras com o cargo que a escola te deu.') + '</p></div>' +
       (list.length ? list.map(x => '<button class="ev-opt ev-sch" data-a="school" data-v="' + ESC(x.id) + '"><b>' + ESC(x.name) + '</b><small>' + ESC(x.city || '') + ' · ' + ESC(ROLES[x.role] || x.role) + '</small></button>').join('') : '<p class="ev-note">Ainda não pertences a nenhuma escola.</p>') +
       '<button class="ev-opt" data-a="gate">🛎️ Falar com o porteiro</button><p class="ev-sh">Para entrar numa escola precisas de um código válido.</p></div>';
@@ -7785,13 +7790,13 @@ const PhoneEdu = (() => {
   const clsClock = () => { const t = SC().turmas.find(x => x.id === P.id); if (!t) return '00:00'; if (!t.start) return 'por iniciar'; const l = Math.max(0, Math.floor((t.start + (t.dur || 45) * 6e4 - Date.now()) / 1000)); return l ? pad(Math.floor(l / 60)) + ':' + pad(l % 60) : 'terminada'; };
   V.aulas = () => {
     let T = SC().turmas; if (E.role === 'professor') T = T.filter(t => t.puid === me().id);
-    const dr = E.role === 'direcao' || me().role === 'admin';
+    const dr = has('dirp');
     return hdr('Aulas · ' + SCH().name, '') + (T.length ? T.map(t => '<div class="ev-card ev-rm"><div class="ev-rmh"><b>' + ESC(t.name) + '</b>' + (live(t) ? '<em class="on">● a decorrer</em>' : '') + (t.live ? '<em>🎙️ ao vivo</em>' : '') + '</div><small>' + ESC(t.prof) + ' · ' + (t.dur || 45) + ' min' + (t.code && dr || (t.code && E.role === 'professor') ? ' · código da turma: <code>' + ESC(t.code) + '</code>' : '') + '</small>' + (canEnter(t) ? '<button class="ev-b" data-a="cls" data-v="' + t.id + '">Entrar na sala</button>' : '<input data-ci="' + t.id + '" maxlength="14" placeholder="Código da turma" autocapitalize="characters"><button class="ev-b" data-a="joinc" data-v="' + t.id + '">Entrar com o código</button>') + '</div>').join('') : '<p class="ev-note">' + (E.role === 'professor' ? 'Ainda não tens salas atribuídas. A direção atribui-te uma.' : 'Esta escola ainda não tem salas de aula.') + '</p>') + (dr ? '<p class="ev-note">As salas criam-se em Direção › Salas de aula.</p>' : '<p class="ev-note">As salas são criadas pela direção da escola.</p>');
   };
   V.cls = () => {
     const t = SC().turmas.find(x => x.id === P.id); if (!t) return '';
     const hd = !!E.hand[t.id], pr = SC().pres[t.id] || {}, ppl = Object.entries(pr).filter(([u, x]) => u !== me().id && Date.now() - x.t < 30000).map(([u, x]) => ({ n: x.n, h: 0 })).concat([{ n: me().name || 'Você', me: 1, h: hd }]);
-    const tch = teacher() && (E.role === 'direcao' || t.puid === me().id || me().role === 'admin');
+    const tch = teacher() && (has('dirp') || t.puid === me().id);
     const run = live(t), ended = t.start && !run, durS = [15, 30, 45, 60, 90, 120];
     return hdr(t.name, '<span id="evClk">' + clsClock() + '</span>') + '<div class="ev-sc2"><div class="ev-class"><div class="ev-wall"><div class="ev-bdw"><div class="ev-chalk">' + (tch ? '<textarea id="evBd" rows="5">' + ESC(t.board) + '</textarea>' : '<pre>' + ESC(t.board) + '</pre>') + '</div></div><div class="ev-tray"><i></i><i></i><i></i></div></div>' +
       '<p class="ev-tt">' + ppl.length + ' na sala agora</p>' + scene(t, ppl) +
@@ -7824,12 +7829,12 @@ const PhoneEdu = (() => {
     o.tm = setInterval(poll, 2500); poll();
   }
   Object.assign(ACT, {
-    live(v) { const t = SC().turmas.find(x => x.id === (v || P.id)); if (!t || view !== 'cls') return toast('A voz ao vivo funciona dentro da sala de aula.'); const tch = teacher() && (E.role === 'direcao' || t.puid === me().id || me().role === 'admin'); if (tch) { if (LV) { liveStop(); draw(); } else liveStart(t); } else if (LSN) { liveStop(); draw(); } else if (t.live) { liveListen(t); draw(); } else toast('O professor ainda não iniciou a voz ao vivo.'); },
+    live(v) { const t = SC().turmas.find(x => x.id === (v || P.id)); if (!t || view !== 'cls') return toast('A voz ao vivo funciona dentro da sala de aula.'); const tch = teacher() && (has('dirp') || t.puid === me().id); if (tch) { if (LV) { liveStop(); draw(); } else liveStart(t); } else if (LSN) { liveStop(); draw(); } else if (t.live) { liveListen(t); draw(); } else toast('O professor ainda não iniciou a voz ao vivo.'); },
     cstart(v) { const t = SC().turmas.find(x => x.id === v); if (!t) return; t.dur = +val('#evDu') || 45; t.start = Date.now(); log('Aula iniciada: ' + t.name); sv(); draw(); },
     cstop(v) { const t = SC().turmas.find(x => x.id === v); if (!t) return; t.start = null; sv(); draw(); },
     joinc(v) { const inp = root.querySelector('[data-ci="' + v + '"]'), c = ((inp && inp.value) || '').trim(); if (!c) return toast('Escreve o código da turma.'); EduNet.joinTurma(E.school, c).then(r => { if (!r.ok) return toast(r.msg || 'Código inválido.'); E.joined[v] = 1; toast('Bem-vindo à turma!'); draw(); }).catch(e => toast(e.message)); },
     newt() { toast('Só a direção/coordenação cria salas de aula.'); },
-    dturma() { if (!(E.role === 'direcao' || me().role === 'admin')) return toast('Só a direção/coordenação cria salas de aula.'); const n = val('#evTn').trim(); if (n.length < 3) return toast('Escreve o nome da sala.'); const pu = val('#evTp'), pr = (PEOPLE || []).find(x => x.uid === pu); EduNet.turmaAdd(E.school, n, pr ? pr.name : 'Por atribuir', pu, val('#evTk')).then(() => { toast('Sala criada.'); draw(); }).catch(e => toast(e.message)); },
+    dturma() { if (!has('dirp')) return toast('O teu perfil não cria salas de aula.'); const n = val('#evTn').trim(); if (n.length < 3) return toast('Escreve o nome da sala.'); const pu = val('#evTp'), pr = (PEOPLE || []).find(x => x.uid === pu); EduNet.turmaAdd(E.school, n, pr ? pr.name : 'Por atribuir', pu, val('#evTk')).then(() => { toast('Sala criada.'); draw(); }).catch(e => toast(e.message)); },
     gcode(v) { EduNet.turmaCode(E.school, v).then(() => { toast('Novo código gerado.'); draw(); }).catch(e => toast(e.message)); },
     tdel(v) { if (P.tdel !== v) { P.tdel = v; return draw(); } P.tdel = ''; EduNet.turmaDel(E.school, v).then(() => draw()).catch(e => toast(e.message)); },
     rsadd() { const a = val('#evRa'), b = val('#evRb'), n = val('#evRn2').trim(); if (!a || !b || a >= b) return toast('Define a hora de início e de fim (início antes do fim).'); const r = SC().recess = SC().recess || { slots: [] }; r.slots.push({ from: a, to: b, name: n.slice(0, 30) }); sv(); draw(); },
@@ -7867,7 +7872,7 @@ const PhoneEdu = (() => {
     clearInterval(VT); VT = 0;
     if (E.role === 'visitante' && view === 'feed') { const tk = () => { const e = document.getElementById('evVt'), l = Math.max(0, Math.ceil(((E.vend || 0) - Date.now()) / 1000)); if (e) e.textContent = l; if (l <= 0) visitEnd(); }; VT = setInterval(tk, 500); tk(); }
     clearInterval(PL); PL = 0;
-    if (E.school && E.role && E.role !== 'visitante' && EduNet.ok()) PL = setInterval(() => { if (!alive(root)) return clearInterval(PL); if (EduNet.dirty() || REC) return; const a = document.activeElement; if (a && root.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; EduNet.pull(E.school).then(() => { if (alive(root) && ['feed', 'home', 'aulas', 'cls', 'rec', 'dirp', 'desk', 'sec', 'fin', 'lib', 'thread', 'room'].includes(view)) { const sc = root.querySelector('.ev-sc'), top = sc ? sc.scrollTop : 0; _draw(); const s2 = root.querySelector('.ev-sc'); if (s2) s2.scrollTop = top; } if (view === 'cls') { const t = SC().turmas.find(x => x.id === P.id); if (t && t.live && !LV && !LSN && VCAN !== t.id) { VCAN = t.id; } } }).catch(e => { if (/Sem acesso/.test(e.message)) { E.school = ''; E.role = ''; view = 'school'; _draw(); } }); }, 10000);
+    if (E.school && E.role && E.role !== 'visitante' && EduNet.ok()) PL = setInterval(() => { if (!alive(root)) return clearInterval(PL); if (EduNet.dirty() || REC) return; const a = document.activeElement; if (a && root.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; EduNet.pull(E.school).then(() => { permSync(); if (alive(root) && ['feed', 'home', 'aulas', 'cls', 'rec', 'dirp', 'desk', 'sec', 'fin', 'lib', 'thread', 'room'].includes(view)) { const sc = root.querySelector('.ev-sc'), top = sc ? sc.scrollTop : 0; _draw(); const s2 = root.querySelector('.ev-sc'); if (s2) s2.scrollTop = top; } if (view === 'cls') { const t = SC().turmas.find(x => x.id === P.id); if (t && t.live && !LV && !LSN && VCAN !== t.id) { VCAN = t.id; } } }).catch(e => { if (/Sem acesso/.test(e.message)) { E.school = ''; E.role = ''; view = 'school'; _draw(); } }); }, 10000);
   };
   /* ===================== NOTIFICAÇÕES, INÍCIO (departamentos) e visual novo ===================== */
   let NTI = 0;
@@ -7941,7 +7946,7 @@ const PhoneEdu = (() => {
   /* ---------- Notas e Horário (dados no servidor, ver supabase_update7.sql) ---------- */
   const GR = { items: [], people: [], t: 0, busy: false, err: '' }, HR = { items: [], t: 0, busy: false, day: 0, err: '' };
   const DIAS = ['', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], DIAF = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-  const canGr = () => ['professor', 'direcao'].includes(E.role), canHr = () => ['professor', 'direcao', 'secretaria'].includes(E.role);
+  const canGr = () => has('notas_lancar'), canHr = () => has('horario_edit');
   const today = () => { const d = new Date().getDay(); return d === 0 ? 1 : d; };
   const avg = a => a.length ? a.reduce((x, y) => x + Number(y.value), 0) / a.length : 0;
   const gcol = v => v >= 14 ? 'ok' : v >= 10 ? 'mid' : 'bad';
@@ -8011,7 +8016,7 @@ const PhoneEdu = (() => {
   /* escolher escola (só aparece quando há mais de uma) */
   V.school = () => {
     const my = (EduNet.mine() || {}).schools || [], stf = ((EduNet.mine() || {}).staff);
-    const list = stf ? (PUB || []).map(x => ({ id: x.id, name: x.name, city: x.city, role: 'direcao' })) : my;
+    const list = stf ? (PUB || []).map(x => ({ id: x.id, name: x.name, city: x.city, role: ((my.find(z => z.id === x.id) || {}).role) || 'direcao' })) : my;
     return '<div class="ev-pt ev-pt1">' + topb('As minhas escolas') + '<div class="ev-sh2"><h2>Escolhe a escola</h2><p>' + (stf ? 'Como administrador podes abrir qualquer escola.' : 'Entras com o cargo que cada escola te deu.') + '</p></div>' +
       list.map(x => '<button class="ev-opt ev-sch" data-a="school" data-v="' + ESC(x.id) + '"><b>' + ESC(x.name) + '</b><small>' + ESC(x.city || '') + ' · ' + ESC(ROLES[x.role] || x.role) + '</small></button>').join('') +
       '<button class="ev-b2" data-a="gate">Tenho um código novo</button></div>';
@@ -8081,32 +8086,38 @@ const PhoneEdu = (() => {
     alset(v) { const el = root.querySelector('[data-mc="' + v + '"]'); EduNet.memberSet(E.school, v, el ? el.value : '', '').then(r => { if (r && r.ok === false) return toast(r.msg); toast('Classe guardada ✔'); PS.t = 0; draw(); }).catch(e => toast(e.message || 'Erro.')); }
   });
   /* cada cargo vê só os seus departamentos */
-  DEPTS = () => { const r = E.role, L = [], adm = staff();
-    if (['aluno', 'professor', 'direcao'].includes(r) || adm) L.push(['🎓', 'Sala de Aula', 'aulas', '#2563eb,#1e40af']);
-    if (['aluno', 'professor', 'direcao', 'secretaria'].includes(r) || adm) L.push(['📝', 'Notas', 'notas', '#14b8a6,#0f766e']);
-    if (['aluno', 'professor', 'direcao', 'secretaria', 'financeiro'].includes(r) || adm) L.push(['🗓️', 'Horário', 'horario', '#f97316,#c2410c']);
-    if (['aluno', 'professor'].includes(r)) L.push(['📚', 'Biblioteca', 'lib', '#0ea5e9,#0369a1'], ['🎮', 'Recreio', 'rec', '#10b981,#047857']);
-    if (['aluno', 'professor', 'secretaria', 'direcao'].includes(r) || adm) L.push(['🗂️', 'Secretaria', 'sec', '#8b5cf6,#5b21b6']);
-    if (can.desk()) L.push(['🛎️', 'Balcão virtual', 'desk', '#f59e0b,#b45309']);
-    if (['secretaria', 'direcao'].includes(r) || adm) L.push(['🧑‍🎓', 'Alunos', 'alunos', '#22c55e,#15803d']);
-    if (can.fin()) L.push(['💰', 'Tesouraria', 'fin', '#eab308,#a16207']);
-    if (can.dirp()) L.push(['🏫', 'Direção', 'dirp', '#ef4444,#991b1b']);
-    if (['aluno', 'professor', 'secretaria', 'direcao'].includes(r)) L.push(['🛠️', 'Cursos', 'cursos', '#06b6d4,#0e7490']);
-    if (['aluno', 'professor'].includes(r)) L.push(['🎒', 'Mochila', 'bag', '#ec4899,#9d174d']);
+  DEPTS = () => { const L = [];
+    if (has('aulas')) L.push(['🎓', 'Sala de Aula', 'aulas', '#2563eb,#1e40af']);
+    if (has('notas')) L.push(['📝', 'Notas', 'notas', '#14b8a6,#0f766e']);
+    if (has('horario')) L.push(['🗓️', 'Horário', 'horario', '#f97316,#c2410c']);
+    if (has('lib')) L.push(['📚', 'Biblioteca', 'lib', '#0ea5e9,#0369a1']);
+    if (has('rec')) L.push(['🎮', 'Recreio', 'rec', '#10b981,#047857']);
+    if (has('sec')) L.push(['🗂️', 'Secretaria', 'sec', '#8b5cf6,#5b21b6']);
+    if (has('desk')) L.push(['🛎️', 'Balcão virtual', 'desk', '#f59e0b,#b45309']);
+    if (has('alunos')) L.push(['🧑‍🎓', 'Alunos', 'alunos', '#22c55e,#15803d']);
+    if (has('fin')) L.push(['💰', 'Tesouraria', 'fin', '#eab308,#a16207']);
+    if (has('dirp')) L.push(['🏫', 'Direção', 'dirp', '#ef4444,#991b1b']);
+    if (has('cursos')) L.push(['🛠️', 'Cursos', 'cursos', '#06b6d4,#0e7490']);
+    if (has('bag')) L.push(['🎒', 'Mochila', 'bag', '#ec4899,#9d174d']);
     L.push(['📰', 'Feed', 'feed', '#6366f1,#3730a3'], ['👤', 'Perfil', 'mais', '#64748b,#334155']);
     return L; };
   const guard3 = ACT.go;
-  ACT.go = v => { const need = { alunos: () => can.desk() || can.dirp(), notas: () => E.role !== 'financeiro' && E.role !== 'visitante', aulas: () => ['aluno', 'professor', 'direcao'].includes(E.role) || staff() }[v]; if (need && !need()) return toast('Sem permissão para o teu perfil.'); guard3(v); };
+  const PERMV = { aulas: 'aulas', notas: 'notas', horario: 'horario', lib: 'lib', rec: 'rec', sec: 'sec', desk: 'desk', alunos: 'alunos', fin: 'fin', dirp: 'dirp', cursos: 'cursos', bag: 'bag' };
+  ACT.go = v => { if (E.role !== 'visitante' && PERMV[v] && !has(PERMV[v])) return toast('O teu perfil não tem acesso a esta área.'); guard3(v); };
+  const tab3 = ACT.tab; ACT.tab = v => { if (E.role !== 'visitante' && PERMV[v] && !has(PERMV[v])) return toast('O teu perfil não tem acesso a esta área.'); tab3(v); };
   /* Perfil: só o que pertence ao cargo */
   const row = (ic, n, sm, a, v) => '<button class="ev-li" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + '><i>' + ic + '</i><div><b>' + n + '</b><small>' + sm + '</small></div>›</button>';
   V.mais = () => {
     const nm = me().name || 'Utilizador', r = E.role, m = EduNet.member(E.school), sch = SCH(), L = [];
     L.push(row('✏️', 'Os meus dados', 'Nome, foto, telefone e e-mail', 'go', 'meu'));
-    if (r === 'aluno') L.push(row('📝', 'As minhas notas', 'Médias e avaliações', 'go', 'notas'), row('🗓️', 'O meu horário', 'Aulas da semana', 'go', 'horario'), row('🎓', 'A minha classe', m.classe ? m.classe + 'ª Classe · ano letivo ' + ESC(ANO()) : 'Faz a tua matrícula', 'go', 'aulas'));
-    if (r === 'professor') L.push(row('🎓', 'As minhas salas', 'Aulas que lecionas', 'go', 'aulas'), row('📝', 'Lançar notas', 'Avaliações dos alunos', 'go', 'notas'), row('🗓️', 'O meu horário', 'Aulas da semana', 'go', 'horario'));
-    if (r === 'secretaria') L.push(row('🛎️', 'Balcão virtual', 'Atendimento e senhas', 'go', 'desk'), row('🧑‍🎓', 'Alunos', 'Matrículas e classes', 'go', 'alunos'), row('＋', 'Adicionar informação', 'Avisos, horários, contactos, eventos', 'addinfo'));
-    if (r === 'financeiro') L.push(row('💰', 'Tesouraria', 'Receitas e propinas', 'go', 'fin'));
-    if (r === 'direcao' || staff()) L.push(row('🏫', 'Painel da Direção', 'Salas, recreio e visitas', 'go', 'dirp'), row('🧑‍🎓', 'Alunos', 'Matrículas e classes', 'go', 'alunos'), row('💰', 'Tesouraria', 'Receitas e propinas', 'go', 'fin'));
+    if (has('aulas')) L.push(row('🎓', r === 'aluno' ? 'A minha classe' : 'As minhas salas', r === 'aluno' ? (m.classe ? m.classe + 'ª Classe · ano letivo ' + ESC(ANO()) : 'Faz a tua matrícula') : 'Salas de aula', 'go', 'aulas'));
+    if (has('notas')) L.push(row('📝', has('notas_lancar') ? 'Notas' : 'As minhas notas', has('notas_lancar') ? 'Lançar e consultar avaliações' : 'Médias e avaliações', 'go', 'notas'));
+    if (has('horario')) L.push(row('🗓️', 'Horário', 'Aulas da semana', 'go', 'horario'));
+    if (has('desk')) L.push(row('🛎️', 'Balcão virtual', 'Atendimento e senhas', 'go', 'desk'));
+    if (has('alunos')) L.push(row('🧑‍🎓', 'Alunos', 'Matrículas e classes', 'go', 'alunos'));
+    if (has('fin')) L.push(row('💰', 'Tesouraria', 'Receitas e propinas', 'go', 'fin'));
+    if (has('dirp')) L.push(row('🏫', 'Painel da Direção', 'Salas, recreio e visitas', 'go', 'dirp'));
+    if (has('desk') || has('feed_aviso')) L.push(row('＋', 'Adicionar informação', 'Avisos, horários, contactos, eventos', 'addinfo'));
     L.push(row('🔔', 'Notificações', 'Códigos de acesso e avisos' + (NT.unread ? ' · ' + NT.unread + ' por ler' : ''), 'nopen'));
     const out = P.cf ? '<div class="ev-card"><b>Terminar a sessão?</b><p class="ev-note">Voltas ao ecrã inicial. Para entrares de novo escreves o e-mail e a palavra-passe.</p><div class="ev-row2"><button class="ev-b" data-a="out2">Sim, terminar</button><button class="ev-b2" data-a="out0">Cancelar</button></div></div>' : '<button class="ev-li ev-out" data-a="out1"><i>' + PWR + '</i><div><b>Terminar sessão</b><small>Sair da escola neste aparelho</small></div>›</button>';
     return '<div class="ev-h"><b>Perfil</b><span></span></div><div class="ev-hero"><div class="ev-hlogo">' + (E.pav ? ESC(E.pav) : av(nm, 52)) + '</div><div class="ev-hd"><b>' + ESC(nm) + '</b><small>' + ESC(sch.name) + (r === 'aluno' && m.classe ? ' · ' + m.classe + 'ª Classe' : '') + '</small></div><em class="ev-rolechip">' + ESC(ROLES[r] || r) + '</em></div>' +
@@ -8115,9 +8126,9 @@ const PhoneEdu = (() => {
   };
   /* feed: regras claras para alunos */
   const feed9 = V.feed;
-  V.feed = () => { let h = feed9(); if (!['professor', 'secretaria', 'direcao'].includes(E.role) && E.role !== 'visitante' && !staff()) h = h.replace('<button class="ev-b" data-a="post">Publicar</button></div></div>', '<button class="ev-b" data-a="post">Publicar</button></div><small class="ev-rules">Regras: respeito por todos · sem ligações externas · até 400 letras · máx. 10 por dia. Avisos só da escola.</small></div>'); return h; };
+  V.feed = () => { let h = feed9(); if (!has('feed_aviso') && E.role !== 'visitante') h = h.replace('<button class="ev-b" data-a="post">Publicar</button></div></div>', '<button class="ev-b" data-a="post">Publicar</button></div><small class="ev-rules">Regras: respeito por todos · sem ligações externas · até 400 letras · máx. 10 por dia. Avisos só da escola.</small></div>'); return h; };
   const post0 = ACT.post;
-  ACT.post = function () { if (!['professor', 'secretaria', 'direcao'].includes(E.role) && !staff()) { const t = val('#evPost'); if (/https?:\/\/|www\./i.test(t)) return toast('Por segurança, não podes publicar ligações externas.'); if (t.length > 400) return toast('Máximo de 400 letras.'); } return post0.apply(this, arguments); };
+  ACT.post = function () { if (!has('feed_aviso')) { const t = val('#evPost'); if (/https?:\/\/|www\./i.test(t)) return toast('Por segurança, não podes publicar ligações externas.'); if (t.length > 400) return toast('Máximo de 400 letras.'); } return post0.apply(this, arguments); };
   EduNet.onerr = e => toast(e.message || 'Não foi possível guardar.');
   Phone.register({ id: 'edu', name: 'Palandus Virtual', color: '#1d4ed8', icon: I('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>'), open, back() { return alive(root) ? back() : false; } });
   return { open };
