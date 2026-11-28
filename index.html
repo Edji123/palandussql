@@ -1093,6 +1093,37 @@ html,body{max-width:100%}
 .ev-scn.d3{perspective:520px;padding-top:6px}.ev-scn.d3 .ev-flr{transform:rotateX(52deg);transform-origin:50% 100%;margin-top:-6px;box-shadow:inset 0 0 0 3px #8b6b3d,0 20px 30px #0007}
 .ev-scn.d3 .pp{transform:rotateX(-52deg) translateY(-4px);transform-origin:50% 100%}.ev-scn.d3 .ev-sx span,.ev-scn.d3 .ev-tcx span{transform:rotateX(-52deg);transform-origin:50% 0}
 .ev-scn.d3 .ev-rows{gap:22px 4px}.ev-scn.d3 .ev-flr{min-height:190px}
+/* notas e horário */
+.ev-gavg{margin:10px 0;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#12306f,#0c1c45);border:1px solid #274a9a}
+.ev-gavg small{display:block;opacity:.8}.ev-gavg b{font-size:38px;line-height:1.1;display:block}.ev-gavg em{font-style:normal;font-size:12px;opacity:.85}
+.ev-gavg.ok b,.ev-gl b.ok,.ev-gv.ok{color:#34d399}.ev-gavg.mid b,.ev-gl b.mid,.ev-gv.mid{color:#fbbf24}.ev-gavg.bad b,.ev-gl b.bad,.ev-gv.bad{color:#f87171}
+.ev-gv{font-style:normal;font-weight:800;font-size:16px}
+.ev-gl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ev-gl span{display:flex;flex-direction:column;font-size:13px}.ev-gl small{opacity:.7}.ev-gl b{font-size:17px}
+.ev-days{display:flex;gap:6px;margin:8px 0}.ev-days button{flex:1;padding:9px 0;border-radius:12px;border:1px solid #274a9a;background:#0c1c45;color:#cfe0ff;font-weight:600}
+.ev-days button.on{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;border-color:#60a5fa}.ev-days button.td:not(.on){border-color:#fbbf24}
+.ev-hr{display:flex;gap:12px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:14px;background:#0c1c45;border:1px solid #1e3a8a}
+.ev-hr.now{border-color:#34d399;background:linear-gradient(145deg,#0b3a35,#0c1c45)}
+.ev-ht{display:flex;flex-direction:column;min-width:48px;text-align:center}.ev-ht small{opacity:.65}
+.ev-hb{flex:1;min-width:0;display:flex;flex-direction:column}.ev-hb small{opacity:.75}.ev-hb em{font-style:normal;font-size:10px;background:#34d399;color:#053;padding:1px 6px;border-radius:99px;margin-left:4px}
+.ev-er{color:#f87171}
+/* v8: porteiro, login, perfil, matrícula */
+.ev-pt{min-height:100%;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 0,#1d3f8f 0,transparent 55%),linear-gradient(#0b1b45,#0a1733);margin:-10px -12px;padding:10px 12px 84px}
+.ev-ptd{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:10px 4px 4px;border-radius:18px;background:linear-gradient(180deg,rgba(37,99,235,.18),rgba(37,99,235,0));border:1px solid rgba(96,165,250,.18)}
+.ev-seg3{display:flex;gap:6px;padding:4px;border-radius:16px;background:#0a1733;border:1px solid #1e3a8a}
+.ev-seg3 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:0;border-radius:12px;background:transparent;color:#9db4ee;font-size:.72rem;font-weight:600}
+.ev-seg3 button i{font-style:normal;font-size:1.15rem}
+.ev-seg3 button.on{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.4)}
+.ev-ptc{border:1px solid #274a9a;background:linear-gradient(180deg,#10265c,#0c1c45);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ev-ptc input,.ev-ptc select{width:100%;box-sizing:border-box;background:#0a1733;border:1px solid #2b4a9e;border-radius:12px;padding:12px;color:#eef3ff;font:inherit}
+.ev-cin{text-align:center;letter-spacing:.18em;font-weight:700;font-size:1.05rem}
+.ev-big2{padding:13px;font-size:.95rem;border-radius:14px}
+.ev-hero{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:linear-gradient(145deg,#1d4ed8,#1e3a8a);margin:4px 0 6px}
+.ev-hero .ev-hd{flex:1;min-width:0}.ev-hero .ev-hd small{display:block;opacity:.8}
+.ev-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.ev-out{border-color:#7f1d1d!important;color:#fecaca}.ev-out i{background:#7f1d1d!important;color:#fff;display:grid;place-items:center}.ev-pw{display:block}
+.ev-enr{border-color:#f59e0b}
+.ev-rules{display:block;color:#9db4ee;font-size:.68rem;margin-top:6px}
 
 </style>
 <div id="app">
@@ -2027,7 +2058,7 @@ const EduNet = (() => {
   async function pull(id) {
     const r = await rpc('edu_load', { p_school: id }), d = norm(r.data || {});
     NET.sch[id] = d; if (!NET.schools.some(s => s.id === id)) NET.schools.push(Object.assign({}, r.school));
-    const was = ST[id]; ST[id] = { role: r.role, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
+    const was = ST[id]; ST[id] = { role: r.role, me: r.me || {}, school: r.school, base: snap(d), at: r.now || Date.now(), dirty: false, active: !!(was && was.active) };
     const s = NET.schools.find(x => x.id === id); if (s) { s.name = r.school.name; s.dir = r.school.dir; s.city = r.school.city; }
     return ST[id];
   }
@@ -2073,7 +2104,7 @@ const EduNet = (() => {
   const dirty = () => Object.keys(ST).some(k => ST[k].dirty);
 
   /* operações com regras no servidor */
-  const turmaAdd = (id, name, prof, puid) => rpc('edu_turma', { p_school: id, p_op: 'add', p_tid: '', p_patch: { name, prof, puid: puid || '' } }).then(() => pull(id));
+  const turmaAdd = (id, name, prof, puid, klass) => rpc('edu_turma', { p_school: id, p_op: 'add', p_tid: '', p_patch: { name, prof, puid: puid || '', klass: klass || '' } }).then(() => pull(id));
   const turmaDel = (id, tid) => rpc('edu_turma', { p_school: id, p_op: 'del', p_tid: tid, p_patch: {} }).then(() => pull(id));
   const turmaCode = (id, tid) => rpc('edu_turma', { p_school: id, p_op: 'patch', p_tid: tid, p_patch: { code: 1 } }).then(() => pull(id));
   const joinTurma = (id, code) => rpc('edu_join_turma', { p_school: id, p_code: code }).then(async r => { if (r && r.ok) await pull(id); return r; });
@@ -2081,6 +2112,19 @@ const EduNet = (() => {
   const visit = id => rpc('edu_visit_start', { p_school: id });
   const request = (school, role, note) => rpc('edu_request_send', { p_school_name: school, p_role: role, p_note: note || '' });
   const people = id => rpc('edu_staff_list', { p_school: id });
+  const classPeople = id => rpc('edu_class_people', { p_school: id });
+  const gradeList = id => rpc('edu_grade_list', { p_school: id });
+  const gradePut = (id, a) => rpc('edu_grade_put', Object.assign({ p_school: id }, a));
+  const gradeDel = (id, gid) => rpc('edu_grade_del', { p_school: id, p_id: gid });
+  const schedList = id => rpc('edu_sched_list', { p_school: id });
+  const schedPut = (id, a) => rpc('edu_sched_put', Object.assign({ p_school: id }, a));
+  const schedDel = (id, sid) => rpc('edu_sched_del', { p_school: id, p_id: sid });
+  const member = id => (ST[id] || {}).me || {};
+  const enroll = (id, classe, curso) => rpc('edu_enroll', { p_school: id, p_classe: classe, p_curso: curso || '' }).then(async r => { if (r && r.ok) await pull(id); return r; });
+  const enterTurma = (id, tid) => rpc('edu_enter_turma', { p_school: id, p_tid: tid });
+  const studentsList = id => rpc('edu_students_list', { p_school: id });
+  const memberSet = (id, uid, classe, curso) => rpc('edu_member_set', { p_school: id, p_uid: uid, p_classe: classe || '', p_curso: curso || '' });
+  const roomsSeed = id => rpc('edu_rooms_seed', { p_school: id }).then(async r => { if (r && r.ok) await pull(id); return r; });
   const notifs = () => rpc('edu_notifs_list');
   const notifRead = id => rpc('edu_notif_read', id ? { p_id: id } : {});
   const notifDel = id => rpc('edu_notif_del', id ? { p_id: id } : {});
@@ -2091,7 +2135,7 @@ const EduNet = (() => {
   const idb = () => new Promise((res, rej) => { const q = indexedDB.open('palandus.edu', 1); q.onupgradeneeded = () => q.result.createObjectStore('a'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
   const aput = async (id, blob) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('a', 'readwrite'); t.objectStore('a').put(blob, id); t.oncomplete = () => { d.close(); res(); }; t.onerror = () => rej(t.error); }); };
   const aget = async id => { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction('a').objectStore('a').get(id); r.onsuccess = () => { d.close(); res(r.result); }; r.onerror = () => rej(r.error); }); };
-  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, notifRead, notifDel, rid, aput, aget, mine: () => ME, NET };
+  return { ok, me, publicSchools, pull, role, info, load, sc, save, now, log, setActive, dirty, turmaAdd, turmaDel, turmaCode, joinTurma, redeem, visit, request, people, livePush, livePull, notifs, member, enroll, enterTurma, studentsList, memberSet, roomsSeed, notifRead, notifDel, classPeople, gradeList, gradePut, gradeDel, schedList, schedPut, schedDel, rid, aput, aget, mine: () => ME, NET };
 })();
 
 /* ===== Imagens das telas dos aplicativos (definidas pelo administrador) ===== */
@@ -2218,6 +2262,7 @@ const Auth = (() => {
       if (u.suspendedUntil && u.suspendedUntil > now()) throw new Error('Esta conta está suspensa até ' + new Date(u.suspendedUntil).toLocaleDateString('pt-PT') + '.');
       delete f[fk]; ls.set(FK, f); u.lastLogin = u.lastSeen = now(); u.signedIn = true; this.put(a); return pub(u);
     },
+    async verify({ email, password }) { const u = this.all().find(x => x.email === email); if (!u || !same(await hashPw(password, u.salt), u.hash)) throw new Error('E-mail ou palavra-passe errados.'); return true; },
     async logout(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (u) { u.signedIn = false; this.put(a); } },
     async heartbeat(s) { const a = this.all(), u = a.find(x => x.id === s.id); if (!u) return { disabled: true }; u.lastSeen = now(); u.signedIn = true; this.put(a); return { disabled: !!u.disabled || (u.suspendedUntil && u.suspendedUntil > now()), role: u.role }; },
     async pull() { return null; }, async push() { /* sem servidor */ },
@@ -2385,6 +2430,7 @@ const Auth = (() => {
       async updateName(name) { await rpc('update_my_name', { new_name: name }); const s = ls.get(SK, null); if (s) { s.name = name; ls.set(SK, s); } return true; },
       async changePassword(oldPw, newPw) { const s = ls.get(SK, null); if (!s) throw new Error('Sessão terminada.'); await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: s.email, password: oldPw } }).catch(() => { throw new Error('A palavra-passe atual está errada.'); }); await req('/auth/v1/user', { method: 'PUT', body: { password: newPw }, tok: await tok() }); return true; },
       async deleteMe(password) { const s = ls.get(SK, null); if (!s) throw new Error('Sessão terminada.'); await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: s.email, password } }).catch(() => { throw new Error('Palavra-passe errada.'); }); await rpc('delete_my_account'); ls.del(SK); return true; },
+      async verify({ email, password }) { await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }); return true; },
       async login({ email, password }) { const j = await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }); return sess(j); },
       async logout() { try { await rpc('sign_out_flag'); await req('/auth/v1/logout', { method: 'POST', tok: await tok() }); } catch (e) { /* ok */ } },
       async heartbeat() { return rpc('heartbeat'); },
@@ -2527,7 +2573,7 @@ const Auth = (() => {
     if (!PANEL) { pollContent(); setInterval(pollContent, 12000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pollContent(); }); }
   }
 
-  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls, log: (ev, d) => { try { return backend.logEvent(ev, d); } catch (e) { return Promise.resolve(); } }, logs: q => backend.logs(q), pollContent };
+  const api = { wheelDefault: WHEEL_DEF, account: { info: () => backend.myInfo(), name: n => backend.updateName(n), password: (o, n) => backend.changePassword(o, n), remove: p => backend.deleteMe(p) }, pwOk, verify: async (email, password) => { const s = session(); email = String(email || '').trim().toLowerCase(); if (!s || String(s.email || '').toLowerCase() !== email) throw new Error('Este e-mail não é o da conta Palandus ligada neste aparelho. Sai da conta Palandus para entrar com outro e-mail.'); return backend.verify({ email: s.email, password }); }, rpc: (fn, a) => SERVER ? Sb.rpc(fn, a) : Promise.reject(new Error('Sem servidor.')), user, out, guest: GUEST, backend: () => backend, server: SERVER, mode: backend.name, setBackend: b => { backend = b; }, ls, log: (ev, d) => { try { return backend.logEvent(ev, d); } catch (e) { return Promise.resolve(); } }, logs: q => backend.logs(q), pollContent };
   if (!allowed && !GUEST) { gate(); throw new Error('palandus:gate'); }
   if (!GUEST) start();
   return api;
@@ -7268,7 +7314,7 @@ const PhoneEdu = (() => {
   const ROLE_TABS = { aluno: ['home', 'aulas', 'feed', 'notif', 'mais'], professor: ['home', 'aulas', 'feed', 'notif', 'mais'], visitante: ['feed'], secretaria: ['home', 'desk', 'feed', 'notif', 'mais'], financeiro: ['home', 'fin', 'feed', 'notif', 'mais'], direcao: ['home', 'dirp', 'feed', 'notif', 'mais'] };
   const tabsFor = () => (ROLE_TABS[E && E.role] || ROLE_TABS.aluno).map(k => TABS_ALL[k]), isRoot = v => tabsFor().some(t => t[0] === v);
   function go(v, p) { cancelRec(); if (!isRoot(v)) stack.push([view, P, tab]); else { stack = []; tab = v; } view = v; P = p || {}; draw(); const s = root && root.querySelector('.ev-sc'); if (s) s.scrollTop = 0; }
-  function back() { cancelRec(); if (view === 'entry') return false; if (stack.length) { [view, P, tab] = stack.pop(); draw(); return true; } if (isRoot(view) && view === tabsFor()[0][0]) { view = 'entry'; draw(); return true; } view = tabsFor()[0][0]; tab = view; draw(); return true; }
+  function back() { cancelRec(); if (view === 'entry') return false; if (['login', 'gate', 'school'].includes(view) && (!E.role || !E.school)) { view = 'entry'; draw(); return true; } if (stack.length) { [view, P, tab] = stack.pop(); draw(); return true; } if (isRoot(view) && view === tabsFor()[0][0]) { view = 'entry'; draw(); return true; } view = tabsFor()[0][0]; tab = view; draw(); return true; }
   const hdr = (t, right) => '<div class="ev-h">' + (isRoot(view) ? '' : '<button class="ev-bk" data-a="back" aria-label="Voltar">‹</button>') + '<b>' + ESC(t) + '</b><span>' + (right || '') + '</span></div>';
   const bar = () => '<nav class="ev-tb">' + tabsFor().map(([k, n, ic]) => '<button data-a="tab" data-v="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + I(ic) + '<span>' + n + '</span>' + (k === 'notif' && NT.unread ? '<u class="ev-nb">' + (NT.unread > 9 ? '9+' : NT.unread) + '</u>' : '') + '</button>').join('') + '</nav>';
   const shell = (body, nobar) => '<div class="ev-sc">' + body + '</div>' + (nobar || E.role === 'visitante' ? '' : bar());
@@ -7431,7 +7477,7 @@ const PhoneEdu = (() => {
   const can = { desk: () => staff() || E.role === 'secretaria', dirp: () => staff() || E.role === 'direcao', fin: () => staff() || ['financeiro', 'direcao'].includes(E.role) };
   const MY = () => SC().reqs.filter(r => r.uid === me().id), MM = () => SC().meet.filter(m => m.uid === me().id);
   const fmt = sec => Math.floor(sec / 60) + ':' + pad(Math.floor(sec % 60));
-  const canEnter = t => staff() || E.role === 'direcao' || t.puid === me().id || !!E.joined[t.id] || SC().students.some(x => x.uid === me().id && x.turma === t.id);
+  const canEnter = t => staff() || E.role === 'direcao' || E.role === 'aluno' || t.puid === me().id || !!E.joined[t.id] || SC().students.some(x => x.uid === me().id && x.turma === t.id);
   const needAuth = () => !!NET.cfg.approval && !staff();
   function startMain() { stack = []; view = tabsFor()[0][0]; tab = view; P = {}; draw(); }
   function enterRole() {
@@ -7640,9 +7686,9 @@ const PhoneEdu = (() => {
   /* ---------- desenho ---------- */
   function draw() {
     if (!alive(root)) return; clearInterval(tm); tm = 0; if (view !== 'cls') stopMedia();
-    const nobar = (view === 'notif' && !E.school) || ['entry', 'gate', 'school', 'wait', 'meu', 'cursos', 'cls', 'game', 'book', 'sec', 'dir', 'fin', 'prof', 'bag', 'nb', 'adm', 'room', 'thread'].includes(view) && !isRoot(view);
+    const nobar = (view === 'notif' && !E.school) || ['entry', 'gate', 'login', 'school', 'wait', 'meu', 'cursos', 'cls', 'game', 'book', 'sec', 'dir', 'fin', 'prof', 'bag', 'nb', 'adm', 'room', 'thread'].includes(view) && !isRoot(view);
     const body = view === 'game' ? gameView() : (V[view] ? V[view]() : '');
-    root.innerHTML = '<div class="ev ev-' + view + '">' + (view === 'entry' ? body : ['gate', 'school', 'wait'].includes(view) ? '<div class="ev-sc">' + body + '</div>' : shell(body, nobar)) + '</div>';
+    root.innerHTML = '<div class="ev ev-' + view + '">' + (view === 'entry' ? body : ['gate', 'login', 'school', 'wait'].includes(view) ? '<div class="ev-sc">' + body + '</div>' : shell(body, nobar)) + '</div>';
     const sc = root.querySelector('.ev-sc'); if (sc && P._sc) sc.scrollTop = P._sc; root.querySelectorAll('.ev-seg').forEach(sg => { const on = sg.querySelector('.on'); if (on) sg.scrollLeft = Math.max(0, on.offsetLeft - 40); }); { const ph = root.querySelector('#evScr'); if (ph && VID) { ph.appendChild(VID); if (VID.paused && !VID.ended && VID._on) VID.play().catch(() => {}); } }
     if (view === 'cls') { const t0 = P.t0 || Date.now(), tick = () => { const e = document.getElementById('evClk'); if (!e) return clearInterval(tm); e.textContent = clsClock(); }; tick(); tm = setInterval(tick, 1000); }
     if (view === 'rec') { const tick = () => { const e = document.getElementById('evRc'); if (!e) return clearInterval(tm); const l = Math.max(0, 900 - Math.floor((Date.now() - P.t0) / 1000)); e.textContent = pad(Math.floor(l / 60)) + ':' + pad(l % 60); }; tm = setInterval(tick, 1000); }
@@ -7700,7 +7746,7 @@ const PhoneEdu = (() => {
   const ld = async (f, busy) => { try { await f(); } catch (e) { GATE.msg = e.message || 'Erro.'; } draw(); };
   const enterSchool = async id => {
     try { await EduNet.pull(id); } catch (e) { GATE.msg = e.message || 'Sem acesso.'; draw(); return; }
-    EduNet.setActive(id); E.school = id; E.role = (EduNet.role(id) === 'visitante') ? 'visitante' : EduNet.role(id); E.hand = {}; sv(); startMain();
+    EduNet.setActive(id); E.school = id; E.out = false; E.role = (EduNet.role(id) === 'visitante') ? 'visitante' : EduNet.role(id); E.hand = {}; sv(); startMain();
   };
   Object.assign(ACT, {
     enter() { E.school = ''; E.role = ''; if (!EduNet.ok()) { view = 'school'; draw(); return; } GATE.msg = ''; Promise.all([EduNet.me(), EduNet.publicSchools().then(r => { PUB = r; }).catch(() => {})]).then(() => { const m = EduNet.mine() || {}; if ((m.schools || []).length || m.staff) { view = 'school'; } else { view = 'gate'; } draw(); }).catch(e => { GATE.msg = e.message; view = 'gate'; draw(); }); },
@@ -7758,12 +7804,10 @@ const PhoneEdu = (() => {
   };
   /* sala de aula: vista 2D (de cima) e 3D (em perspetiva), com cada pessoa na sua carteira */
   const scene = (t, ppl) => {
-    const m = P.vw === '3d' ? '3d' : '2d';
+    
     const seats = ppl.map(x => '<div class="ev-sx' + (x.me ? ' me' : '') + '"><div class="dk"></div><div class="pp">' + av(x.n, 28) + (x.h ? '<u>✋</u>' : '') + '</div><span>' + ESC(x.me ? 'Você' : String(x.n).split(' ')[0]) + '</span></div>').join('');
-    return '<div class="ev-vw"><button data-a="cview" data-v="2d" class="' + (m === '2d' ? 'on' : '') + '">▦ 2D</button><button data-a="cview" data-v="3d" class="' + (m === '3d' ? 'on' : '') + '">◧ 3D</button></div>' +
-      '<div class="ev-scn ' + (m === '3d' ? 'd3' : 'd2') + '"><div class="ev-flr"><div class="ev-tcx"><div class="pp">' + av(t.prof, 32) + '</div><div class="dk big"></div><span>' + ESC(String(t.prof).split(' ')[0]) + ' · professor</span></div><div class="ev-rows">' + seats + '</div></div></div>';
+    return '<div class="ev-scn d2"><div class="ev-flr"><div class="ev-tcx"><div class="pp">' + av(t.prof, 32) + '</div><div class="dk big"></div><span>' + ESC(t.prof === 'Por atribuir' ? 'Professor' : String(t.prof).split(' ')[0] + ' · professor') + '</span></div><div class="ev-rows">' + seats + '</div></div></div>';
   };
-  ACT.cview = function (v) { P.vw = v === '3d' ? '3d' : '2d'; draw(); };
   /* voz ao vivo: pedaços de 3 s gravados pelo professor e reproduzidos pelos alunos */
   const b64 = b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); });
   const liveStop = () => { if (LV) { const o = LV; LV = null; o.on = false; try { o.st.getTracks().forEach(t => t.stop()); } catch (e) { /* ok */ } const t = SC().turmas.find(x => x.id === o.tid); if (t && t.live) { t.live = false; sv(); } } if (LSN) { clearInterval(LSN.tm); try { LSN.au && LSN.au.pause(); } catch (e) { /* ok */ } LSN = null; } };
@@ -7785,7 +7829,7 @@ const PhoneEdu = (() => {
     cstop(v) { const t = SC().turmas.find(x => x.id === v); if (!t) return; t.start = null; sv(); draw(); },
     joinc(v) { const inp = root.querySelector('[data-ci="' + v + '"]'), c = ((inp && inp.value) || '').trim(); if (!c) return toast('Escreve o código da turma.'); EduNet.joinTurma(E.school, c).then(r => { if (!r.ok) return toast(r.msg || 'Código inválido.'); E.joined[v] = 1; toast('Bem-vindo à turma!'); draw(); }).catch(e => toast(e.message)); },
     newt() { toast('Só a direção/coordenação cria salas de aula.'); },
-    dturma() { if (!(E.role === 'direcao' || me().role === 'admin')) return toast('Só a direção/coordenação cria salas de aula.'); const n = val('#evTn').trim(); if (n.length < 3) return toast('Escreve o nome da sala.'); const pu = val('#evTp'), pr = (PEOPLE || []).find(x => x.uid === pu); EduNet.turmaAdd(E.school, n, pr ? pr.name : 'Por atribuir', pu).then(() => { toast('Sala criada.'); draw(); }).catch(e => toast(e.message)); },
+    dturma() { if (!(E.role === 'direcao' || me().role === 'admin')) return toast('Só a direção/coordenação cria salas de aula.'); const n = val('#evTn').trim(); if (n.length < 3) return toast('Escreve o nome da sala.'); const pu = val('#evTp'), pr = (PEOPLE || []).find(x => x.uid === pu); EduNet.turmaAdd(E.school, n, pr ? pr.name : 'Por atribuir', pu, val('#evTk')).then(() => { toast('Sala criada.'); draw(); }).catch(e => toast(e.message)); },
     gcode(v) { EduNet.turmaCode(E.school, v).then(() => { toast('Novo código gerado.'); draw(); }).catch(e => toast(e.message)); },
     tdel(v) { if (P.tdel !== v) { P.tdel = v; return draw(); } P.tdel = ''; EduNet.turmaDel(E.school, v).then(() => draw()).catch(e => toast(e.message)); },
     rsadd() { const a = val('#evRa'), b = val('#evRb'), n = val('#evRn2').trim(); if (!a || !b || a >= b) return toast('Define a hora de início e de fim (início antes do fim).'); const r = SC().recess = SC().recess || { slots: [] }; r.slots.push({ from: a, to: b, name: n.slice(0, 30) }); sv(); draw(); },
@@ -7797,13 +7841,14 @@ const PhoneEdu = (() => {
     const S = SC(), profs = (PEOPLE || []).filter(x => x.role === 'professor');
     return hdr('Painel da Direção', '') + '<p class="ev-sec">Horário do recreio</p><div class="ev-card">' + (slots().length ? slots().map((s, i) => '<div class="ev-fl">🔔 ' + ESC(s.from) + ' – ' + ESC(s.to) + (s.name ? ' · ' + ESC(s.name) : '') + ' <button data-a="rsdel" data-v="' + i + '">✕</button></div>').join('') : '<p class="ev-note">Sem horários. O recreio fica fechado.</p>') + '<div class="ev-row"><input id="evRa" type="time"><input id="evRb" type="time"></div><input id="evRn2" maxlength="30" placeholder="Nome (ex.: Recreio da manhã)"><button class="ev-b" data-a="rsadd">Adicionar horário</button></div>' +
       '<p class="ev-sec">Salas de aula</p>' + (S.turmas.length ? S.turmas.map(t => '<div class="ev-card ev-rm"><div class="ev-rmh"><b>' + ESC(t.name) + '</b>' + (live(t) ? '<em class="on">● a decorrer</em>' : '') + '</div><small>' + ESC(t.prof) + ' · código: <code>' + ESC(t.code || '—') + '</code></small><div class="ev-row2"><button class="ev-b" data-a="cls" data-v="' + t.id + '">Entrar</button><button class="ev-b2" data-a="gcode" data-v="' + t.id + '">Novo código</button><button class="ev-b2" data-a="tdel" data-v="' + t.id + '">' + (P.tdel === t.id ? 'Confirmar' : 'Apagar') + '</button></div></div>').join('') : '<p class="ev-note">Ainda não há salas.</p>') +
-      '<div class="ev-card"><b>Criar sala de aula</b><input id="evTn" maxlength="60" placeholder="Nome (ex.: 10ª Classe · Física)"><select id="evTp"><option value="">Professor (atribuir depois)</option>' + profs.map(x => '<option value="' + ESC(x.uid) + '">' + ESC(x.name || 'Professor') + '</option>').join('') + '</select><button class="ev-b" data-a="dturma">Criar sala</button></div>';
+      '<div class="ev-card"><b>Criar sala de aula</b><input id="evTn" maxlength="60" placeholder="Nome (ex.: 10ª Classe · Física)"><select id="evTk"><option value="10">10ª Classe</option><option value="11">11ª Classe</option><option value="12">12ª Classe</option><option value="13">13ª Classe</option></select><select id="evTp"><option value="">Professor (atribuir depois)</option>' + profs.map(x => '<option value="' + ESC(x.uid) + '">' + ESC(x.name || 'Professor') + '</option>').join('') + '</select><button class="ev-b" data-a="dturma">Criar sala</button></div>';
   };
 
   /* ---------- feed e menu «Mais» com visual novo ---------- */
   const ROLE_ICO = { aluno: '🎒', professor: '👩‍🏫', secretaria: '🗂️', financeiro: '💰', direcao: '🏫', visitante: '👀' };
   const newFeed = () => {
     const sch = SCH(), vis = E.role === 'visitante', ps = SC().posts;
+    ps.forEach(p => { if (!Array.isArray(p.cm)) p.cm = []; if (typeof p.likes !== 'number') p.likes = 0; });
     const st = vis ? [] : SC().turmas.slice(0, 6).map(t => [t.name.split('·').pop().trim().split(' ')[0], t.id]);
     return '<div class="ev-fh"><div class="ev-fhl"><span>' + (ROLE_ICO[E.role] || '🏫') + '</span><div><b>' + ESC(sch.name) + '</b><small>' + ESC(sch.city || 'Feed da escola') + '</small></div></div><em class="ev-rolechip">' + ESC(ROLES[E.role] || E.role) + '</em></div>' +
       (st.length ? '<div class="ev-st">' + st.map(([n, id]) => '<button data-a="cls" data-v="' + id + '">' + av(n, 46) + '<span>' + ESC(n) + '</span></button>').join('') + '</div>' : '') +
@@ -7862,9 +7907,11 @@ const PhoneEdu = (() => {
     ndelall() { EduNet.notifDel().then(() => { NT.items = []; NT.unread = 0; draw(); }).catch(e => toast(e.message || 'Erro.')); },
     nuse(v) { toast('A validar o código…'); EduNet.redeem(v).then(async r => { if (!r.ok) return toast(r.msg || 'Código inválido.'); toast('Código aceite. Bem-vindo!'); NT.t = 0; await enterSchool(r.school); }).catch(e => toast(e.message || 'Erro.')); }
   });
-  const DEPTS = () => { const r = E.role, L = [];
+  let DEPTS = () => { const r = E.role, L = [];
     if (['aluno', 'professor', 'direcao'].includes(r) || staff()) L.push(['🎓', 'Sala de Aula', 'aulas', '#2563eb,#1e40af']);
     if (['aluno', 'professor'].includes(r)) L.push(['📚', 'Biblioteca', 'lib', '#0ea5e9,#0369a1'], ['🎮', 'Recreio', 'rec', '#10b981,#047857']);
+    if (['aluno', 'professor', 'direcao', 'secretaria'].includes(r)) L.push(['📝', 'Notas', 'notas', '#14b8a6,#0f766e']);
+    if (['aluno', 'professor', 'direcao', 'secretaria', 'financeiro'].includes(r)) L.push(['🗓️', 'Horário', 'horario', '#f97316,#c2410c']);
     L.push(['🗂️', 'Secretaria', 'sec', '#8b5cf6,#5b21b6']);
     if (can.desk()) L.push(['🛎️', 'Balcão virtual', 'desk', '#f59e0b,#b45309']);
     if (can.fin()) L.push(['💰', 'Tesouraria', 'fin', '#eab308,#a16207']);
@@ -7874,7 +7921,7 @@ const PhoneEdu = (() => {
     L.push(['📰', 'Feed', 'feed', '#6366f1,#3730a3'], ['👤', 'Perfil', 'mais', '#64748b,#334155']);
     return L; };
   V.home = () => {
-    const sch = SCH(), nm = me().name || 'Utilizador', fn = String(nm).trim().split(' ')[0], T = (SC().turmas || []).slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).slice(0, 4), av2 = (SC().posts || []).filter(p => p.aviso).slice(0, 2);
+    const sch = SCH(), nm = me().name || 'Utilizador', fn = String(nm).trim().split(' ')[0], T = (SC().turmas || []).filter(t => E.role !== 'professor' || t.puid === me().id).slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)).slice(0, 4), av2 = (SC().posts || []).filter(p => p.aviso).slice(0, 2);
     return '<div class="ev-hh"><div class="ev-hhl">' + av(nm, 46) + '<div><small>Olá,</small><b>' + ESC(fn) + '!</b><em class="ev-rolechip">' + ESC(ROLES[E.role] || E.role) + '</em></div></div>' + bellBtn() + '</div>' +
       '<button class="ev-bn" data-a="go" data-v="feed" ' + hero('edu:school') + '><div><b>Bem-vindo(a) à ' + ESC(sch.name) + '!</b><small>' + ESC(sch.city || 'A tua escola virtual') + ' · aprende, participa e alcança os teus objetivos.</small></div><span>›</span></button>' +
       '<p class="ev-sec">Departamentos</p><div class="ev-dg">' + DEPTS().map(([ic, n, v, g]) => '<button class="ev-dp" data-a="go" data-v="' + v + '"><i style="background:linear-gradient(145deg,' + g + ')">' + ic + '</i><span>' + n + '</span></button>').join('') + '</div>' +
@@ -7890,6 +7937,187 @@ const PhoneEdu = (() => {
     [0, 1, 2, 3, 4, 5].map(i => '<rect x="' + (48 + i * 18) + '" y="38" width="12" height="16" fill="url(#gl)"/><rect x="' + (48 + i * 18) + '" y="60" width="12" height="16" fill="url(#gl)"/>').join('') + '<rect x="92" y="68" width="16" height="20" fill="#1e3a8a"/><circle cx="22" cy="68" r="14" fill="#15803d"/><rect x="20" y="78" width="4" height="10" fill="#7c4a1e"/><circle cx="180" cy="68" r="14" fill="#15803d"/><rect x="178" y="78" width="4" height="10" fill="#7c4a1e"/></svg>';
   const entry0 = V.entry; V.entry = () => { let h = entry0(); if (!Screens.url('edu:entry')) h = h.replace('<h1>', BLD + '<h1>'); return h.replace('<button class="ev-go" data-a="enter">Entrar</button>', '<button class="ev-go" data-a="enter">Entrar →</button><small class="ev-ft">∞ Educação sem limites</small>'); };
   const mais9 = V.mais; V.mais = () => mais9().replace('<b>Mais</b>', '<b>Perfil</b>').replace('<p class="ev-sec">Serviços da escola</p>', '<p class="ev-sec">Serviços da escola</p><button class="ev-li" data-a="go" data-v="notif"><i>🔔</i><div><b>Notificações</b><small>Códigos de acesso e avisos</small></div>' + (NT.unread ? '<u class="ev-nb2">' + NT.unread + '</u>' : '›') + '</button>');
+
+  /* ---------- Notas e Horário (dados no servidor, ver supabase_update7.sql) ---------- */
+  const GR = { items: [], people: [], t: 0, busy: false, err: '' }, HR = { items: [], t: 0, busy: false, day: 0, err: '' };
+  const DIAS = ['', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], DIAF = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  const canGr = () => ['professor', 'direcao'].includes(E.role), canHr = () => ['professor', 'direcao', 'secretaria'].includes(E.role);
+  const today = () => { const d = new Date().getDay(); return d === 0 ? 1 : d; };
+  const avg = a => a.length ? a.reduce((x, y) => x + Number(y.value), 0) / a.length : 0;
+  const gcol = v => v >= 14 ? 'ok' : v >= 10 ? 'mid' : 'bad';
+  const refresh = (st, fn, done) => { if (st.busy || !E.school) return; if (st.t && Date.now() - st.t < 20000) return; st.busy = true; fn().then(() => { st.t = Date.now(); st.err = ''; }).catch(e => { st.err = (e && e.message) || 'Sem ligação.'; st.t = Date.now() - 12000; }).then(() => { st.busy = false; if (alive(root) && done() && !typing()) draw(); }); };
+  const loadGr = () => refresh(GR, async () => { GR.items = (await EduNet.gradeList(E.school)) || []; if (canGr()) GR.people = (await EduNet.classPeople(E.school)) || []; }, () => view === 'notas');
+  const loadHr = () => refresh(HR, async () => { HR.items = (await EduNet.schedList(E.school)) || []; }, () => view === 'horario');
+  const fval = id => { const x = root.querySelector('#' + id); return x ? x.value.trim() : ''; };
+  const termSel = id => '<select id="' + id + '">' + ['1º trimestre', '2º trimestre', '3º trimestre'].map(x => '<option>' + x + '</option>').join('') + '</select>';
+  V.notas = () => {
+    loadGr(); const L = GR.items, tt = hdr('Notas', '<button class="ev-pl" data-a="grr">↻</button>');
+    if (!GR.t && GR.busy) return tt + '<p class="ev-note">A carregar…</p>';
+    let h = tt + (GR.err ? '<p class="ev-note ev-er">' + ESC(GR.err) + '</p>' : '');
+    if (canGr()) h += '<div class="ev-card"><b>Lançar nota</b><small>A escala é de 0 a 20. O aluno recebe uma notificação.</small>' +
+      '<select id="gnA">' + (GR.people.length ? GR.people.map(p => '<option value="' + ESC(p.uid) + '">' + ESC(p.name || 'Aluno') + '</option>').join('') : '<option value="">Sem alunos na escola</option>') + '</select>' +
+      '<input id="gnS" maxlength="60" placeholder="Disciplina (ex.: Física)">' + '<div class="ev-row2">' + termSel('gnT') + '<select id="gnK">' + ['Prova', 'Teste', 'Trabalho', 'Participação', 'Exame'].map(x => '<option>' + x + '</option>').join('') + '</select></div>' +
+      '<input id="gnV" type="number" inputmode="decimal" min="0" max="20" step="0.5" placeholder="Nota (0 a 20)"><input id="gnO" maxlength="160" placeholder="Observação (opcional)"><button class="ev-b" data-a="gput">Guardar nota</button></div>';
+    if (E.role === 'aluno') {
+      if (!L.length) return h + '<div class="ev-empty"><div class="ev-ei">📝</div><b>Ainda sem notas</b><small>Quando um professor lançar uma nota, ela aparece aqui.</small></div>';
+      const by = {}; L.forEach(g => { (by[g.subject] = by[g.subject] || []).push(g); }), a = avg(L);
+      h += '<div class="ev-gavg ' + gcol(a) + '"><small>Média geral</small><b>' + a.toFixed(1) + '</b><em>' + (a >= 10 ? 'Aprovado(a) até agora' : 'Atenção: abaixo de 10') + '</em></div>';
+      return h + Object.keys(by).map(k => { const m = avg(by[k]); return '<div class="ev-card"><div class="ev-rmh"><b>' + ESC(k) + '</b><em class="ev-gv ' + gcol(m) + '">' + m.toFixed(1) + '</em></div>' +
+        by[k].map(g => '<div class="ev-gl"><span>' + ESC(g.kind) + ' · ' + ESC(g.term) + (g.note ? '<small>' + ESC(g.note) + '</small>' : '') + '</span><b class="' + gcol(g.value) + '">' + Number(g.value).toFixed(1) + '</b></div>').join('') + '</div>'; }).join('');
+    }
+    if (!L.length) return h + '<div class="ev-empty"><div class="ev-ei">📝</div><b>Sem notas lançadas</b></div>';
+    return h + '<p class="ev-sec">' + (E.role === 'professor' ? 'As minhas notas lançadas' : 'Notas da escola') + '</p>' + L.slice(0, 80).map(g => '<div class="ev-card"><div class="ev-rmh"><b>' + ESC(g.name) + '</b><em class="ev-gv ' + gcol(g.value) + '">' + Number(g.value).toFixed(1) + '</em></div><small>' + ESC(g.subject) + ' · ' + ESC(g.kind) + ' · ' + ESC(g.term) + ' · por ' + ESC(g.by) + '</small>' +
+      (canGr() ? '<button class="ev-b2" data-a="gdel" data-v="' + g.id + '">Apagar</button>' : '') + '</div>').join('');
+  };
+  V.horario = () => {
+    loadHr(); if (!HR.day) HR.day = today(); const L = HR.items.filter(x => x.day === HR.day), nowM = new Date(), hm = String(nowM.getHours()).padStart(2, '0') + ':' + String(nowM.getMinutes()).padStart(2, '0'), isT = HR.day === today();
+    let h = hdr('Horário', '<button class="ev-pl" data-a="hrr">↻</button>') + (HR.err ? '<p class="ev-note ev-er">' + ESC(HR.err) + '</p>' : '') +
+      '<div class="ev-days">' + [1, 2, 3, 4, 5, 6].map(d => '<button data-a="hday" data-v="' + d + '" class="' + (HR.day === d ? 'on' : '') + (d === today() ? ' td' : '') + '">' + DIAS[d] + '</button>').join('') + '</div>' +
+      '<p class="ev-sec">' + DIAF[HR.day] + (isT ? ' · hoje' : '') + '</p>';
+    if (!HR.t && HR.busy) h += '<p class="ev-note">A carregar…</p>';
+    else h += L.length ? L.map(x => { const on = isT && hm >= x.start && hm < x.end; return '<div class="ev-hr' + (on ? ' now' : '') + '"><div class="ev-ht"><b>' + ESC(x.start) + '</b><small>' + ESC(x.end) + '</small></div><div class="ev-hb"><b>' + ESC(x.subject) + (on ? ' <em>agora</em>' : '') + '</b><small>' + [x.klass, x.room, x.prof].filter(Boolean).map(ESC).join(' · ') + '</small></div>' + (canHr() ? '<button class="ev-x" data-a="hdel" data-v="' + x.id + '" aria-label="Apagar">×</button>' : '') + '</div>'; }).join('') :
+      '<div class="ev-empty"><div class="ev-ei">🗓️</div><b>Sem aulas neste dia</b>' + (canHr() ? '' : '<small>A secretaria ou os professores ainda não preencheram.</small>') + '</div>';
+    if (canHr()) h += '<div class="ev-card"><b>Adicionar aula ao horário</b><select id="hrD">' + [1, 2, 3, 4, 5, 6].map(d => '<option value="' + d + '"' + (d === HR.day ? ' selected' : '') + '>' + DIAF[d] + '</option>').join('') + '</select>' +
+      '<div class="ev-row2"><input id="hrA" type="time" value="08:00"><input id="hrB" type="time" value="08:45"></div><input id="hrS" maxlength="60" placeholder="Disciplina"><input id="hrK" maxlength="40" placeholder="Turma (ex.: 10ª A)"><div class="ev-row2"><input id="hrR" maxlength="30" placeholder="Sala"><input id="hrP" maxlength="60" placeholder="Professor" value="' + ESC(E.role === 'professor' ? (me().name || '') : '') + '"></div><button class="ev-b" data-a="hput">Adicionar</button></div>';
+    return h;
+  };
+  Object.assign(ACT, {
+    grr() { GR.t = 0; draw(); }, hrr() { HR.t = 0; draw(); }, hday(v) { HR.day = +v; draw(); },
+    gput() { const a = { p_student: fval('gnA'), p_subject: fval('gnS'), p_term: fval('gnT'), p_kind: fval('gnK'), p_value: parseFloat(fval('gnV').replace(',', '.')), p_note: fval('gnO') };
+      if (!a.p_student) return toast('Escolhe o aluno.'); if (!a.p_subject) return toast('Indica a disciplina.'); if (!(a.p_value >= 0 && a.p_value <= 20)) return toast('A nota deve estar entre 0 e 20.');
+      EduNet.gradePut(E.school, a).then(r => { if (!r || !r.ok) return toast((r && r.msg) || 'Não foi possível guardar.'); toast('Nota guardada ✔'); GR.t = 0; draw(); }).catch(e => toast(e.message || 'Erro.')); },
+    gdel(v) { EduNet.gradeDel(E.school, +v).then(r => { if (r && r.ok === false) return toast(r.msg); GR.items = GR.items.filter(x => String(x.id) !== String(v)); draw(); }).catch(e => toast(e.message || 'Erro.')); },
+    hput() { const a = { p_day: +fval('hrD'), p_start: fval('hrA'), p_end: fval('hrB'), p_subject: fval('hrS'), p_klass: fval('hrK'), p_room: fval('hrR'), p_prof: fval('hrP') };
+      if (!a.p_subject) return toast('Indica a disciplina.'); if (!a.p_start || !a.p_end) return toast('Indica as horas.');
+      EduNet.schedPut(E.school, a).then(r => { if (!r || !r.ok) return toast((r && r.msg) || 'Não foi possível guardar.'); toast('Aula adicionada ✔'); HR.day = a.p_day; HR.t = 0; draw(); }).catch(e => toast(e.message || 'Erro.')); },
+    hdel(v) { EduNet.schedDel(E.school, +v).then(r => { if (r && r.ok === false) return toast(r.msg); HR.items = HR.items.filter(x => String(x.id) !== String(v)); draw(); }).catch(e => toast(e.message || 'Erro.')); }
+  });
+
+  /* ================= v8: acesso (login + porteiro), classes, perfil por cargo ================= */
+  const ANO = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 8 ? y + '/' + (y + 1) : (y - 1) + '/' + y; };
+  const PWR = '<svg class="ev-pw" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.8a8 8 0 1 0 11.2 0"/></svg>';
+  const CLS = ['10', '11', '12', '13'];
+  const eligible = () => !EduNet.member(E.school).classe;
+  const PS = { list: null, busy: false, t: 0 };
+  /* ecrã de entrada com e-mail e palavra-passe */
+  V.login = () => '<div class="ev-pt ev-pt1" ' + hero('edu:porteiro') + '>' + topb('Entrar na escola') +
+    '<div class="ev-ptd">' + DOORMAN + bubble('Antes de entrares, diz-me quem és.', 'Usa o e-mail e a palavra-passe da tua conta') + '</div>' +
+    '<div class="ev-card ev-ptc"><label class="ev-fl2">E-mail</label><input id="evLe" type="email" autocomplete="username" autocapitalize="none" placeholder="o-teu-email@exemplo.com">' +
+    '<label class="ev-fl2">Palavra-passe</label><input id="evLp" type="password" autocomplete="current-password" placeholder="••••••••">' +
+    (GATE.msg ? '<p class="ev-err">' + ESC(GATE.msg) + '</p>' : '') +
+    '<button class="ev-b ev-big2" data-a="login">Entrar</button>' +
+    '<small class="ev-note">Se já tens um cargo numa escola, entras diretamente. Se ainda não, o porteiro pede-te o teu código.</small></div>' +
+    (P.cf3 ? '<div class="ev-card"><b>Criar uma conta nova?</b><p class="ev-note">Vais sair da conta Palandus deste aparelho e abre-se o ecrã de registo. Depois voltas aqui e entras com o novo e-mail.</p><div class="ev-row2"><button class="ev-b" data-a="out3">Sim, criar conta</button><button class="ev-b2" data-a="out0">Cancelar</button></div></div>' : '<button class="ev-b2" data-a="newacc">Ainda não tenho conta · criar</button>') + '</div>';
+  /* escolher escola (só aparece quando há mais de uma) */
+  V.school = () => {
+    const my = (EduNet.mine() || {}).schools || [], stf = ((EduNet.mine() || {}).staff);
+    const list = stf ? (PUB || []).map(x => ({ id: x.id, name: x.name, city: x.city, role: 'direcao' })) : my;
+    return '<div class="ev-pt ev-pt1">' + topb('As minhas escolas') + '<div class="ev-sh2"><h2>Escolhe a escola</h2><p>' + (stf ? 'Como administrador podes abrir qualquer escola.' : 'Entras com o cargo que cada escola te deu.') + '</p></div>' +
+      list.map(x => '<button class="ev-opt ev-sch" data-a="school" data-v="' + ESC(x.id) + '"><b>' + ESC(x.name) + '</b><small>' + ESC(x.city || '') + ' · ' + ESC(ROLES[x.role] || x.role) + '</small></button>').join('') +
+      '<button class="ev-b2" data-a="gate">Tenho um código novo</button></div>';
+  };
+  /* porteiro: só o porteiro */
+  V.gate = () => {
+    const me2 = EduNet.mine() || {}, rq = me2.requests || [], t = GATE.tab || 'code', ps = PUB || [];
+    const tabs = [['code', '🔑', 'Tenho código'], ['req', '📨', 'Pedir adesão'], ['vis', '👀', 'Visitar']];
+    const sub = t === 'code' ? '<div class="ev-card ev-ptc"><b>O teu código de acesso</b><small class="ev-note">É pessoal, serve só para ti e só uma vez. Chega-te como notificação 🔔 quando a escola o envia.</small><input id="evCode" class="ev-cin" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><button class="ev-b ev-big2" data-a="redeem">Validar e entrar</button></div>' :
+      t === 'req' ? '<div class="ev-card ev-ptc"><b>Pedir adesão a uma escola</b>' + (ps.length ? '<label class="ev-fl2">Escola</label><select id="evRs">' + ps.map(x => '<option value="' + ESC(x.name) + '">' + ESC(x.name) + (x.city ? ' · ' + ESC(x.city) : '') + '</option>').join('') + '</select>' : '<p class="ev-err">Ainda não há escolas registadas.</p>') +
+        '<label class="ev-fl2">Cargo que pretendes</label><select id="evRr">' + ['aluno', 'professor', 'secretaria', 'financeiro', 'direcao'].map(k => '<option value="' + k + '">' + ROLES[k] + '</option>').join('') + '</select><label class="ev-fl2">Mensagem (opcional)</label><input id="evRn" maxlength="120" placeholder="Ex.: aluno da 11ª Classe"><button class="ev-b ev-big2" data-a="reqsend">Enviar pedido</button></div>' :
+      '<div class="ev-card ev-ptc"><b>Visita rápida</b><small class="ev-note">Vês o feed durante 20 segundos. Depois só podes voltar daqui a 1 hora.</small>' + (me2.wait > 0 ? '<p class="ev-err">Já visitaste há pouco. Volta daqui a ' + wait(me2.wait) + '.</p>' : (ps.length ? ps.map(x => '<button class="ev-opt ev-sch" data-a="visit" data-v="' + ESC(x.id) + '"><b>' + ESC(x.name) + '</b><small>' + ESC(x.city || '') + '</small></button>').join('') : '<p class="ev-note">Ainda não há escolas.</p>')) + '</div>';
+    const myr = rq.length ? '<p class="ev-sec">Os meus pedidos</p>' + rq.map(r => '<div class="ev-li2"><b>' + ESC(r.school_name) + ' · ' + ESC(ROLES[r.role] || r.role) + '</b><small>' + (r.status === 'pendente' ? '⏳ à espera do administrador' : r.status === 'recusado' ? '⛔ recusado' : r.used ? '✔ código já usado' : '✔ aprovado · o código está nas notificações 🔔') + '</small></div>').join('') : '';
+    return '<div class="ev-pt" ' + hero('edu:porteiro') + '>' + topb('Portaria Virtual') + '<div class="ev-ptd">' + DOORMAN + bubble(t === 'code' ? 'Mostra-me o teu código.' : t === 'req' ? 'Conta-me para onde queres ir.' : 'Só uma espreitadela, está bem?', 'Portaria Palandus') + '</div>' +
+      '<div class="ev-seg3">' + tabs.map(([k, ic, n]) => '<button data-a="gtab" data-v="' + k + '" class="' + (t === k ? 'on' : '') + '"><i>' + ic + '</i><span>' + n + '</span></button>').join('') + '</div>' +
+      (GATE.msg ? '<p class="ev-err">' + ESC(GATE.msg) + '</p>' : '') + sub + myr + (((me2.schools || []).length > 1 || me2.staff) ? '<button class="ev-b2" data-a="chsch">‹ As minhas escolas</button>' : '') + '</div>';
+  };
+  Object.assign(ACT, {
+    enter() {
+      if (!EduNet.ok()) { view = 'school'; draw(); return; }
+      GATE.msg = ''; P = {};
+      if (E.school && E.role && !E.out) { EduNet.pull(E.school).then(() => enterSchool(E.school)).catch(() => { E.school = ''; E.role = ''; sv(); view = 'login'; draw(); }); return; }
+      E.school = ''; E.role = ''; view = 'login'; draw();
+    },
+    newacc() { P.cf3 = 1; draw(); },
+    login() {
+      const em = val('#evLe').trim(), pw = val('#evLp'); if (!em || !pw) { GATE.msg = 'Escreve o e-mail e a palavra-passe.'; return draw(); }
+      GATE.msg = ''; toast('A verificar…');
+      ld(async () => {
+        await Auth.verify(em, pw);
+        await Promise.all([EduNet.me(), EduNet.publicSchools().then(r => { PUB = r; }).catch(() => {})]);
+        const m = EduNet.mine() || {}, L = m.schools || [];
+        if (m.staff || L.length > 1) { view = 'school'; return; }
+        if (L.length === 1) { await enterSchool(L[0].id); return; }
+        GATE.tab = 'code'; view = 'gate';
+      });
+    },
+    gtab(v) { GATE.tab = v; GATE.msg = ''; draw(); },
+    out2() { log((me().name || 'Utilizador') + ' terminou a sessão'); EduNet.setActive(''); E.role = ''; E.school = ''; E.out = true; sv(); stack = []; P = {}; view = 'entry'; tab = 'feed'; draw(); },
+    enroll() { const c = val('#evMc'), cu = val('#evMu').trim(); if (!CLS.includes(c)) return toast('Escolhe a tua classe.'); EduNet.enroll(E.school, c, cu).then(r => { if (!r || !r.ok) return toast((r && r.msg) || 'Não foi possível.'); toast('Matrícula feita ✔'); draw(); }).catch(e => toast(e.message || 'Erro.')); },
+    pickcls(v) { P.pc = v; draw(); }
+  });
+  const enterSchool0 = enterSchool;
+  /* matrícula do aluno (escolhe a classe uma vez) */
+  const enrollCard = () => '<div class="ev-card ev-enr"><b>🎓 Faz a tua matrícula</b><small class="ev-note">Escolhe a classe em que estás. Só vês as salas da tua classe. Depois, só a secretaria a pode mudar.</small>' +
+    '<select id="evMc"><option value="">Classe…</option>' + CLS.map(c => '<option value="' + c + '">' + c + 'ª Classe</option>').join('') + '</select><input id="evMu" maxlength="40" placeholder="Curso (opcional, ex.: Informática)"><button class="ev-b" data-a="enroll">Confirmar matrícula</button></div>';
+  const aulas0 = V.aulas;
+  V.aulas = () => {
+    if (E.role !== 'aluno') return aulas0();
+    const m = EduNet.member(E.school), T = SC().turmas;
+    if (!m.classe) return hdr('Salas de aula', '') + enrollCard();
+    return hdr(m.classe + 'ª Classe · ' + ESC(ANO()), '') + (m.curso ? '<p class="ev-note">Curso: ' + ESC(m.curso) + '</p>' : '') + '<p class="ev-sec">Salas disponíveis</p>' +
+      (T.length ? T.map(t => '<div class="ev-card ev-rm"><div class="ev-rmh"><b>' + ESC(t.name) + '</b>' + (live(t) ? '<em class="on">● a decorrer</em>' : '') + (t.live ? '<em>🎙️ ao vivo</em>' : '') + '</div><small>' + ESC(t.prof) + ' · ' + (t.dur || 45) + ' min</small><button class="ev-b" data-a="cls" data-v="' + t.id + '">Entrar na sala</button></div>').join('') : '<p class="ev-note">Ainda não há salas para a tua classe. A direção vai criá-las.</p>');
+  };
+  const cls0 = ACT.cls;
+  ACT.cls = function (v) { if (E.role === 'aluno') { const a = arguments; return EduNet.enterTurma(E.school, v).then(r => { if (r && r.ok === false) return toast(r.msg || 'Sem acesso a esta sala.'); return EduNet.pull(E.school).then(() => cls0.apply(null, a)); }).catch(e => toast(e.message || 'Erro.')); } return cls0.apply(null, arguments); };
+  /* secretaria/direção: matrículas dos alunos */
+  const loadPS = () => { if (PS.busy || (PS.t && Date.now() - PS.t < 15000)) return; PS.busy = true; EduNet.studentsList(E.school).then(r => { PS.list = r || []; PS.t = Date.now(); }).catch(() => { PS.list = PS.list || []; PS.t = Date.now(); }).then(() => { PS.busy = false; if (alive(root) && view === 'alunos' && !typing()) draw(); }); };
+  V.alunos = () => {
+    loadPS(); const L = PS.list || [];
+    return hdr('Alunos matriculados', '<button class="ev-pl" data-a="alr">↻</button>') + '<p class="ev-note">Ano letivo ' + ESC(ANO()) + ' · ' + L.length + ' aluno(s). Muda a classe de quem tiver sido colocado por engano.</p>' +
+      (L.length ? L.map(a => '<div class="ev-card"><div class="ev-rmh"><b>' + ESC(a.name || 'Aluno') + '</b><em>' + (a.classe ? a.classe + 'ª Classe' : 'Sem matrícula') + '</em></div>' + (a.curso ? '<small>' + ESC(a.curso) + '</small>' : '') +
+        '<select data-mc="' + ESC(a.uid) + '"><option value="">Sem classe</option>' + CLS.map(c => '<option value="' + c + '"' + (a.classe === c ? ' selected' : '') + '>' + c + 'ª Classe</option>').join('') + '</select><button class="ev-b2" data-a="alset" data-v="' + ESC(a.uid) + '">Guardar classe</button></div>').join('') : '<div class="ev-empty"><div class="ev-ei">🧑‍🎓</div><b>Ainda não há alunos</b></div>');
+  };
+  Object.assign(ACT, {
+    alr() { PS.t = 0; draw(); },
+    alset(v) { const el = root.querySelector('[data-mc="' + v + '"]'); EduNet.memberSet(E.school, v, el ? el.value : '', '').then(r => { if (r && r.ok === false) return toast(r.msg); toast('Classe guardada ✔'); PS.t = 0; draw(); }).catch(e => toast(e.message || 'Erro.')); }
+  });
+  /* cada cargo vê só os seus departamentos */
+  DEPTS = () => { const r = E.role, L = [], adm = staff();
+    if (['aluno', 'professor', 'direcao'].includes(r) || adm) L.push(['🎓', 'Sala de Aula', 'aulas', '#2563eb,#1e40af']);
+    if (['aluno', 'professor', 'direcao', 'secretaria'].includes(r) || adm) L.push(['📝', 'Notas', 'notas', '#14b8a6,#0f766e']);
+    if (['aluno', 'professor', 'direcao', 'secretaria', 'financeiro'].includes(r) || adm) L.push(['🗓️', 'Horário', 'horario', '#f97316,#c2410c']);
+    if (['aluno', 'professor'].includes(r)) L.push(['📚', 'Biblioteca', 'lib', '#0ea5e9,#0369a1'], ['🎮', 'Recreio', 'rec', '#10b981,#047857']);
+    if (['aluno', 'professor', 'secretaria', 'direcao'].includes(r) || adm) L.push(['🗂️', 'Secretaria', 'sec', '#8b5cf6,#5b21b6']);
+    if (can.desk()) L.push(['🛎️', 'Balcão virtual', 'desk', '#f59e0b,#b45309']);
+    if (['secretaria', 'direcao'].includes(r) || adm) L.push(['🧑‍🎓', 'Alunos', 'alunos', '#22c55e,#15803d']);
+    if (can.fin()) L.push(['💰', 'Tesouraria', 'fin', '#eab308,#a16207']);
+    if (can.dirp()) L.push(['🏫', 'Direção', 'dirp', '#ef4444,#991b1b']);
+    if (['aluno', 'professor', 'secretaria', 'direcao'].includes(r)) L.push(['🛠️', 'Cursos', 'cursos', '#06b6d4,#0e7490']);
+    if (['aluno', 'professor'].includes(r)) L.push(['🎒', 'Mochila', 'bag', '#ec4899,#9d174d']);
+    L.push(['📰', 'Feed', 'feed', '#6366f1,#3730a3'], ['👤', 'Perfil', 'mais', '#64748b,#334155']);
+    return L; };
+  const guard3 = ACT.go;
+  ACT.go = v => { const need = { alunos: () => can.desk() || can.dirp(), notas: () => E.role !== 'financeiro' && E.role !== 'visitante', aulas: () => ['aluno', 'professor', 'direcao'].includes(E.role) || staff() }[v]; if (need && !need()) return toast('Sem permissão para o teu perfil.'); guard3(v); };
+  /* Perfil: só o que pertence ao cargo */
+  const row = (ic, n, sm, a, v) => '<button class="ev-li" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + '><i>' + ic + '</i><div><b>' + n + '</b><small>' + sm + '</small></div>›</button>';
+  V.mais = () => {
+    const nm = me().name || 'Utilizador', r = E.role, m = EduNet.member(E.school), sch = SCH(), L = [];
+    L.push(row('✏️', 'Os meus dados', 'Nome, foto, telefone e e-mail', 'go', 'meu'));
+    if (r === 'aluno') L.push(row('📝', 'As minhas notas', 'Médias e avaliações', 'go', 'notas'), row('🗓️', 'O meu horário', 'Aulas da semana', 'go', 'horario'), row('🎓', 'A minha classe', m.classe ? m.classe + 'ª Classe · ano letivo ' + ESC(ANO()) : 'Faz a tua matrícula', 'go', 'aulas'));
+    if (r === 'professor') L.push(row('🎓', 'As minhas salas', 'Aulas que lecionas', 'go', 'aulas'), row('📝', 'Lançar notas', 'Avaliações dos alunos', 'go', 'notas'), row('🗓️', 'O meu horário', 'Aulas da semana', 'go', 'horario'));
+    if (r === 'secretaria') L.push(row('🛎️', 'Balcão virtual', 'Atendimento e senhas', 'go', 'desk'), row('🧑‍🎓', 'Alunos', 'Matrículas e classes', 'go', 'alunos'), row('＋', 'Adicionar informação', 'Avisos, horários, contactos, eventos', 'addinfo'));
+    if (r === 'financeiro') L.push(row('💰', 'Tesouraria', 'Receitas e propinas', 'go', 'fin'));
+    if (r === 'direcao' || staff()) L.push(row('🏫', 'Painel da Direção', 'Salas, recreio e visitas', 'go', 'dirp'), row('🧑‍🎓', 'Alunos', 'Matrículas e classes', 'go', 'alunos'), row('💰', 'Tesouraria', 'Receitas e propinas', 'go', 'fin'));
+    L.push(row('🔔', 'Notificações', 'Códigos de acesso e avisos' + (NT.unread ? ' · ' + NT.unread + ' por ler' : ''), 'nopen'));
+    const out = P.cf ? '<div class="ev-card"><b>Terminar a sessão?</b><p class="ev-note">Voltas ao ecrã inicial. Para entrares de novo escreves o e-mail e a palavra-passe.</p><div class="ev-row2"><button class="ev-b" data-a="out2">Sim, terminar</button><button class="ev-b2" data-a="out0">Cancelar</button></div></div>' : '<button class="ev-li ev-out" data-a="out1"><i>' + PWR + '</i><div><b>Terminar sessão</b><small>Sair da escola neste aparelho</small></div>›</button>';
+    return '<div class="ev-h"><b>Perfil</b><span></span></div><div class="ev-hero"><div class="ev-hlogo">' + (E.pav ? ESC(E.pav) : av(nm, 52)) + '</div><div class="ev-hd"><b>' + ESC(nm) + '</b><small>' + ESC(sch.name) + (r === 'aluno' && m.classe ? ' · ' + m.classe + 'ª Classe' : '') + '</small></div><em class="ev-rolechip">' + ESC(ROLES[r] || r) + '</em></div>' +
+      '<p class="ev-note ev-c">Ano letivo ' + ESC(ANO()) + '</p><div class="ev-list">' + L.join('') + '</div>' + out +
+      (P.cf2 ? '<div class="ev-card"><b>Sair da conta Palandus?</b><p class="ev-note">Isto termina também a conta do jogo neste aparelho.</p><div class="ev-row2"><button class="ev-b" data-a="out3">Sim, sair da conta</button><button class="ev-b2" data-a="out0">Cancelar</button></div></div>' : '<button class="ev-b2" data-a="out4">Sair da conta Palandus</button>');
+  };
+  /* feed: regras claras para alunos */
+  const feed9 = V.feed;
+  V.feed = () => { let h = feed9(); if (!['professor', 'secretaria', 'direcao'].includes(E.role) && E.role !== 'visitante' && !staff()) h = h.replace('<button class="ev-b" data-a="post">Publicar</button></div></div>', '<button class="ev-b" data-a="post">Publicar</button></div><small class="ev-rules">Regras: respeito por todos · sem ligações externas · até 400 letras · máx. 10 por dia. Avisos só da escola.</small></div>'); return h; };
+  const post0 = ACT.post;
+  ACT.post = function () { if (!['professor', 'secretaria', 'direcao'].includes(E.role) && !staff()) { const t = val('#evPost'); if (/https?:\/\/|www\./i.test(t)) return toast('Por segurança, não podes publicar ligações externas.'); if (t.length > 400) return toast('Máximo de 400 letras.'); } return post0.apply(this, arguments); };
   EduNet.onerr = e => toast(e.message || 'Não foi possível guardar.');
   Phone.register({ id: 'edu', name: 'Palandus Virtual', color: '#1d4ed8', icon: I('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>'), open, back() { return alive(root) ? back() : false; } });
   return { open };
