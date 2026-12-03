@@ -1610,14 +1610,37 @@ function coerce(col, v) {
 
 class DB {
   constructor() { this.tables = new Map(); }
-  reset() { this.tables.clear(); }
+  reset() { this.tables.clear(); this.hist = []; this.redoS = []; }
   getTable(name) {
     const t = this.tables.get(name);
     if (!t) { const names = [...this.tables.keys()]; const s = suggest(name, names); err("A tabela '" + name + "' não existe." + (s ? ' Querias dizer ' + s + '?' : '') + (names.length ? ' Tabelas disponíveis: ' + names.join(', ') + '.' : ' Ainda não há tabelas: começa com CREATE TABLE.')); }
     return t;
   }
-  run(sql) { const toks = tokenize(sql); if (!toks.length) return null; return this.exec(new Parser(toks).statement()); }
-  runAll(text) { return splitStatements(text).map(s => ({ sql: s, res: this.run(s) })); }
+  /* ---- DESFAZER / REFAZER: comandos próprios do Palandus (não existem no SQL normal) ---- */
+  snap() { return structuredClone([...this.tables]); }
+  restore(s) { this.tables = new Map(structuredClone(s)); }
+  undo(n) {
+    const hist = this.hist || (this.hist = []); if (!hist.length) err('Não há nenhuma ação para desfazer.');
+    n = Math.max(1, Math.min(n || 1, hist.length)); const done = [], red = this.redoS || (this.redoS = []);
+    for (let i = 0; i < n; i++) { const h = hist.pop(); red.push({ sql: h.sql, snap: this.snap() }); this.restore(h.snap); done.push(h.sql); }
+    return { kind: 'undo', count: done.length, done, left: hist.length, redo: red.length };
+  }
+  redo(n) {
+    const red = this.redoS || (this.redoS = []); if (!red.length) err('Não há nenhuma ação para refazer.');
+    n = Math.max(1, Math.min(n || 1, red.length)); const done = [], hist = this.hist || (this.hist = []);
+    for (let i = 0; i < n; i++) { const r = red.pop(); hist.push({ sql: r.sql, snap: this.snap() }); this.restore(r.snap); done.push(r.sql); }
+    return { kind: 'redo', count: done.length, done, left: hist.length, redo: red.length };
+  }
+  run(sql) {
+    const m = /^\s*(desfazer|undo|refazer|redo)(?:\s+(\d+|tudo|all))?\s*;?\s*$/i.exec(String(sql));
+    if (m) { const w = m[2] ? (/^\d/.test(m[2]) ? parseInt(m[2], 10) : 9999) : 1, u = /^(desfazer|undo)$/i.test(m[1]); return u ? this.undo(w) : this.redo(w); }
+    const toks = tokenize(sql); if (!toks.length) return null; const st = new Parser(toks).statement();
+    if (st.kind === 'select') return this.exec(st);
+    const snap = this.snap(), r = this.exec(st); /* se falhar, nada é guardado */
+    const hist = this.hist || (this.hist = []); hist.push({ sql: String(sql).trim(), snap }); if (hist.length > 50) hist.shift(); this.redoS = [];
+    return r;
+  }
+  runAll(text) { const out = splitStatements(text).map(s => ({ sql: s, res: this.run(s) })); this.hist = []; this.redoS = []; return out; }
   exec(st) { return ({ select: s => this.xSelect(s), insert: s => this.xInsert(s), update: s => this.xUpdate(s), delete: s => this.xDelete(s), create: s => this.xCreate(s), drop: s => this.xDrop(s), alter: s => this.xAlter(s) })[st.kind](st); }
   rowLabel(t, r) { const c = t.cols.find(c => c.type === 'text' && !c.ref) || t.cols[0]; return r.d[c.name]; }
 
@@ -2992,9 +3015,10 @@ const PX = (() => {
     const kid = (L.sc || 1) < .85, old = L.age === 'idoso', fem = L.sex === 'f', bata = L.coat === 'bata';
     const hs = L.hs === undefined || L.hs === null ? 0 : L.hs, noHat = !L.hat || L.hat === 'none';
     const S = okHex(L.skin), Sh = hi(S), Sl = tn(S, .82), Sl2 = tn(S, .64);
-    const SH_ = okHex(L.shirt), PA = okHex(L.pants), HR = okHex(L.hair), SHO = okHex(L.shoes || '#1b1b1b');
+    const SH_ = okHex(L.shirt), PA = okHex(L.pants), HR0 = okHex(L.hair), SHO = okHex(L.shoes || '#1b1b1b');
+    const HRl = rgb(HR0), HR = (HRl[0] + HRl[1] + HRl[2]) < 150 ? mix(HR0, '#6b4030', .55) : HR0;
     const sit = o.sit, sw = o.sw || 0, by = o.by || 0, ox = o.ox || 0, talk = o.talk || 0, blink = !!o.blink;
-    const legH = sit ? (kid ? 5 : 7) : (kid ? 8 : 11), torsoH = kid ? 10 : 14, ry = kid ? 8 : 9, rx = kid ? 10 : 11;
+    const legH = sit ? (kid ? 4 : 6) : (kid ? 7 : 10), torsoH = kid ? 9 : 12, ry = kid ? 10 : 11, rx = kid ? 11 : 12;
     const hipY = GY - legH, shY = hipY - torsoH + by + (old ? 1 : 0), cy = shY - ry + 1, hy = cy - ry;
     const tw = side ? (kid ? 7 : 9) : (fem || kid ? 11 : 13), tl = CX - (tw >> 1), tr = tl + tw - 1;
     const bare = !!L.bare, shorts = !!L.shorts, dress = L.dress && !bata, DC = dress ? okHex(L.dress) : null;
@@ -3027,7 +3051,7 @@ const PX = (() => {
 
     c.save(); c.translate(ox, 0);
     /* ---- braços contínuos (ombro → cotovelo → mão) ---- */
-    const alen = kid ? 11 : 14, U = Math.round(alen * .52), F = alen - U, aw = kid ? 3 : 4;
+    const alen = kid ? 9 : 11, U = Math.round(alen * .52), F = alen - U, aw = kid ? 3 : 4;
     const arm = (spx, spy, ang, lenK, bk) => {
       const sC = bk ? lo(sleeveCol) : sleeveCol, sE = lo2(sleeveCol), long = !shortSl;
       const a1 = ang * .7, a2 = ang < 0 ? ang * 1.45 : ang * .85; const l1 = U * lenK, l2 = F * lenK;
@@ -3037,7 +3061,7 @@ const PX = (() => {
       if (long) { thick(c, hx - Math.sin(a2) * -1, hy2 - Math.cos(a2) * 1, hx, hy2, aw - 1, lo(sC)); }
       disc(c, spx, spy, aw >> 1, sC);
       const hx2 = Math.round(hx - Math.sin(a2) * 2), hy3 = Math.round(hy2 + Math.cos(a2) * 2);
-      disc(c, hx2, hy3, 2, lo2(S)); disc(c, hx2, hy3, 1, bk ? Sl : S); p1(hx2 - 1, hy3 - 1, Sh);
+      P(hx2 - 2, hy3 - 2, 4, 4, bk ? Sl : S); P(hx2 - 2, hy3 + 1, 4, 1, lo(S)); p1(hx2 - 2, hy3 - 2, Sh);
       return [hx2, hy3, a2];
     };
     const aR = o.aR || 0, aL = o.aL || 0, sy = shY + 3, kR = o.kR || 1, kL = o.kL || 1; let hand = null;
@@ -3048,12 +3072,12 @@ const PX = (() => {
     /* mochila (por trás) */
     if (ex === 'mochila' && !back) { const bc = ec; if (side) { P(tl - 5, shY + 1, 6, 12, lo2(bc)); P(tl - 4, shY + 1, 5, 11, bc); P(tl - 4, shY + 1, 1, 11, hi(bc)); P(tl - 3, shY + 7, 3, 3, lo(bc)); P(tl - 1, shY + 3, 1, 8, '#222'); } else { P(tl - 3, shY, tw + 6, 14, lo2(bc)); P(tl - 2, shY + 1, tw + 4, 12, bc); P(tl - 2, shY + 1, 1, 12, hi(bc)); P(tl + tw + 1, shY + 1, 1, 12, lo(bc)); P(tl - 1, shY + 8, tw + 2, 4, lo(bc)); } }
     /* ---- cabelo por trás da cabeça ---- */
-    const HH = hi(HR), HL = lo(HR);
-    const curls = (x0, y0, w, h) => { for (let i = 0; i < (w * h) / 5; i++) { const a = hsh('c' + i + x0 + y0); p1(x0 + (a % w), y0 + ((a >>> 8) % h), i % 3 ? HH : HL); } };
+    const HH = mix(HR, '#ffffff', .30), HL = mix(HR, '#000000', .38);
+    const curls = (x0, y0, w, h) => { for (let i = 0; i < (w * h) / 14; i++) { const a = hsh('c' + i + x0 + y0), px = x0 + (a % w), py = y0 + ((a >>> 8) % h); P(px, py, 2, 1, i % 2 ? HH : HL); } };
     if (noHat) {
-      if (hs === 1) { ell(c, cx, cy - 3, rx + 3, ry + 3, HR); ell(c, cx - 1, cy - 4, rx + 1, ry + 1, HH); ell(c, cx, cy - 3, rx + 2, ry + 2, HR); curls(cx - rx - 2, cy - ry - 5, rx * 2 + 4, ry + 4); }
+      if (hs === 1) { ell(c, cx, cy - 3, rx + 3, ry + 3, HR); for (let i = 0; i < 11; i++) { const an = Math.PI + Math.PI * i / 10; disc(c, cx + Math.cos(an) * (rx + 3), cy - 3 + Math.sin(an) * (ry + 3) * .95, 2, HR); } ell(c, cx, cy - 3, rx + 2, ry + 2, HR); for (let i = 0; i < 7; i++) { const a = hsh('af' + i + L.hair); P(cx - rx + 1 + (a % (rx * 2 - 2)), cy - ry - 3 + ((a >>> 8) % 7), 2, 1, i % 2 ? mix(HR, '#ffffff', .2) : HL); } }
       else if (hs === 2) { const a = side ? 0 : 8; disc(c, cx - a, hy - 1, 5, HR); disc(c, cx + (side ? -4 : a), hy - 1, 5, HR); P(cx - rx - 1, cy - 4, rx * 2 + 3, 10, HR); curls(cx - rx - 5, hy - 6, 24, 9); }
-      else if (hs === 3) { P(cx - rx - 2, cy - 5, rx * 2 + 5, shY + 8 - cy + 5, HR); P(cx - rx - 2, cy - 5, 2, shY + 8 - cy + 5, HL); if (!side) P(cx + rx + 1, cy - 5, 2, shY + 8 - cy + 5, HL); for (let j = cy + 4; j < shY + 8; j += 3) P(cx - rx - 1, j, rx * 2 + 3, 1, HL); }
+      else if (hs === 3) { P(cx - rx - 2, cy - 5, rx * 2 + 5, shY + 8 - cy + 5, HR); P(cx - rx - 2, cy - 5, 2, shY + 8 - cy + 5, HL); if (!side) P(cx + rx + 1, cy - 5, 2, shY + 8 - cy + 5, HL); for (let j = cx - rx; j < cx + rx + 2; j += 3) P(j, cy - 3, 1, shY + 6 - cy, HL); }
       else if (back || side) { ell(c, cx - (side ? 2 : 0), cy - 1, rx + 1, ry + 1, HR); }
     }
     /* ---- tronco ---- */
@@ -3063,10 +3087,14 @@ const PX = (() => {
       if (front) { P(CX, shY + 2, 1, bot - shY - 3, lo(bodyCol)); const sc = okHex(L.shirt); for (let r = 0; r < 5; r++) P(CX - 2 + (r >> 1), shY + r, 4 - (r >> 1) * 2, 1, sc); P(cl + 1, hipY - 1, 3, 3, lo(bodyCol)); P(cl + cw - 4, hipY - 1, 3, 3, lo(bodyCol)); p1(CX + 1, shY + 6, '#fff'); p1(CX + 1, shY + 9, '#fff'); P(cl + 1, shY + 5, 3, 3, hi(bodyCol)); }
       if (back) P(CX, shY + 2, 1, bot - shY - 3, lo(bodyCol));
     } else {
-      P(tl - 1, shY, tw + 2, torsoH + 1, lo2(SH_)); P(tl, shY, tw, torsoH, SH_); P(tl + tw - 2, shY, 2, torsoH, lo(SH_)); P(tl, shY, 1, torsoH - 1, hi(SH_)); P(tl, shY + torsoH - 1, tw, 1, lo(SH_));
-      if (!side) { P(tl + 2, shY + 3, 1, 5, lo(SH_)); P(tr - 3, shY + 6, 1, 4, lo(SH_)); }
+      P(tl - 1, shY + 1, tw + 2, torsoH, lo2(SH_)); P(tl, shY, tw, torsoH + 1, SH_); P(tl - 1, shY, 1, 1, 'rgba(0,0,0,0)'); c.clearRect(tl, shY, 1, 1); c.clearRect(tr, shY, 1, 1);
+      P(tr - 2, shY + 1, 3, torsoH, lo(SH_)); P(tl, shY + 1, 1, torsoH - 2, hi(SH_)); P(tl, shY + torsoH - 1, tw, 2, lo(SH_));
+      const pat_ = L.coat || L.extra ? 0 : hsh(L.shirt + L.skin + L.hair) % 4;
+      if (pat_ === 1 && !side) for (let yy = shY + 3; yy < shY + torsoH - 1; yy += 3) P(tl + 1, yy, tw - 3, 1, lo(SH_));
+      if (pat_ === 2 && !side) { const cols = ['#ffd23f', '#3bb273', '#e0332b', '#4aa8ff', '#ffffff']; for (let i = 0; i < 12; i++) { const a = hsh('cf' + i + L.shirt); p1(tl + 1 + (a % (tw - 3)), shY + 2 + ((a >>> 8) % (torsoH - 4)), cols[i % 5]); } }
+      if (pat_ === 3 && !side) { P(tl, shY + 4, tw, 2, hi(SH_)); P(tl, shY + 4, tw, 1, mix(SH_, '#ffffff', .5)); }
       if (dress) { const rows = kid ? 8 : 11; P(tl, hipY - 4, tw, 5, DC); for (let r = 0; r < rows; r++) { const w = tw + 2 + Math.min(8, r); P(CX - (w >> 1), hipY + 1 + r, w, 1, r > rows - 3 ? lo(DC) : DC); } for (let r = 1; r < rows; r += 1) { const w = tw + 2 + Math.min(8, r); if (r % 2) { p1(CX - (w >> 1) + 2, hipY + 1 + r, lo(DC)); p1(CX + (w >> 1) - 3, hipY + 1 + r, lo(DC)); p1(CX, hipY + 1 + r, lo(DC)); } } P(tl, hipY - 4, tw, 1, hi(DC)); }
-      else { P(tl, hipY - 1, tw, 2, '#2b2118'); if (front) { P(CX - 1, hipY - 1, 2, 2, '#d9b43a'); } }
+      else { P(tl, hipY - 1, tw, 2, '#2b2118'); if (front) { P(CX - 1, hipY - 1, 2, 2, '#d9b43a'); } P(tl + 1, hipY + 1, tw - 2, 1, lo(PA)); }
     }
     /* pescoço e colarinho */
     P(CX - 2, shY - 3, 5, 5, Sl); P(CX - 2, shY - 3, 5, 1, Sl2);
@@ -3109,34 +3137,32 @@ const PX = (() => {
     c.save(); c.translate(ox, 0);
     const hxo = old ? 1 : 0; /* idosos: cabeça ligeiramente à frente */
     const hcx = cx + (side ? 0 : 0) + (side && old ? 1 : 0), hcy = cy;
-    ell(c, hcx, hcy, rx, ry, lo2(S)); ell(c, hcx, hcy, rx - 1, ry - 1, Sl); ell(c, hcx - 1, hcy - 1, rx - 2, ry - 2, S);
-    ell(c, hcx - 3, hcy - 3, 3, 2, Sh);
+    ell(c, hcx, hcy, rx, ry, lo2(S)); ell(c, hcx, hcy, rx - 1, ry - 1, Sl); ell(c, hcx - 1, hcy - 1, rx - 1, ry - 1, S);
     if (!back) {
-      if (front) { P(hcx - rx - 1, hcy + 1, 2, 4, lo2(S)); P(hcx - rx, hcy + 1, 1, 3, Sl); P(hcx + rx, hcy + 1, 2, 4, lo2(S)); P(hcx + rx, hcy + 1, 1, 3, Sl); }
+      if (front) { P(hcx - rx - 1, hcy + 2, 2, 3, lo2(S)); P(hcx + rx, hcy + 2, 2, 3, lo2(S)); }
       else { P(hcx - 4, hcy + 1, 3, 4, lo2(S)); P(hcx - 3, hcy + 2, 2, 2, Sl2); }
     }
     const lash = '#2a1810', W_ = '#fbf9f4', PU = '#1a0d08', ey0 = hcy;
     if (!back) {
-      const eye = (x) => { /* olho grande de personagem: 3x4 com brilho */
-        if (blink) { P(x, ey0 + 2, 4, 1, lash); return; }
-        const eh = kid ? 6 : 5; P(x, ey0 - 1, 4, eh + 1, PU); P(x + 1, ey0, 2, eh - 1, '#4a2a1c'); p1(x + 2, ey0, '#fff'); p1(x + 1, ey0 + 1, '#fff'); p1(x + 2, ey0 + eh - 1, '#6a4030'); if (fem) { p1(x - 1, ey0 - 1, lash); p1(x - 1, ey0 - 2, lash); }
+      const eye = (x, pdx) => { /* olho estilo mundo de bolso: branco com pupila escura */
+        if (blink) { P(x, ey0 + 1, 4, 1, lash); return; }
+        const eh = kid ? 5 : 4; P(x, ey0 - 2, 4, 1, lash); P(x, ey0 - 1, 4, eh, W_); P(x + 1 + (pdx || 0), ey0 - 1, 2, eh, PU); p1(x + 1 + (pdx || 0), ey0 - 1, '#7a5a48'); P(x, ey0 + eh - 1, 4, 1, mix(W_, S, .3)); if (fem) { p1(x - 1, ey0 - 2, lash); p1(x + 4, ey0 - 2, lash); }
       };
       const brow = lo(mix(HR, '#000000', .2));
       if (front) {
-        eye(hcx - 7); eye(hcx + 3);
-        P(hcx - 7, ey0 - 3, 4, 1, brow); P(hcx + 3, ey0 - 3, 4, 1, brow); if (old) { P(hcx - 7, ey0 - 3, 4, 1, '#bdbdbd'); P(hcx + 3, ey0 - 3, 4, 1, '#bdbdbd'); }
+        const ed = kid ? 5 : 6; eye(hcx - ed - 3, 1); eye(hcx + ed - 1, 0);
+        P(hcx - ed - 3, ey0 - 4, 4, 1, brow); P(hcx + ed - 1, ey0 - 4, 4, 1, brow); if (old) { P(hcx - ed - 3, ey0 - 4, 4, 1, '#bdbdbd'); P(hcx + ed - 1, ey0 - 4, 4, 1, '#bdbdbd'); }
         p1(hcx, ey0 + 3, Sl2); p1(hcx - 1, ey0 + 3, Sl); P(hcx - 1, ey0 + 2, 2, 1, Sl);
-        const bl = mix(S, '#ff6a6a', .38); P(hcx - 9, ey0 + 5, 3, 2, bl); P(hcx + 7, ey0 + 5, 3, 2, bl);
-        const my = ey0 + 7;
+        
+        const my = ey0 + 6;
         if (talk === 0) { P(hcx - 2, my, 5, 1, '#7a2d25'); p1(hcx - 3, my - 1, '#7a2d25'); p1(hcx + 3, my - 1, '#7a2d25'); P(hcx - 1, my + 1, 3, 1, Sl); }
         else if (talk === 1) { P(hcx - 2, my - 1, 5, 3, '#4a1410'); P(hcx - 1, my + 1, 3, 1, '#d6665e'); P(hcx - 2, my - 1, 5, 1, '#fbf9f4'); }
         else { P(hcx - 1, my - 1, 3, 3, '#4a1410'); p1(hcx, my + 1, '#d6665e'); }
         if (old) { P(hcx - 9, ey0 + 3, 1, 3, Sl2); P(hcx + 9, ey0 + 3, 1, 3, Sl2); P(hcx - 3, hcy - 5, 7, 1, Sl); }
         if (kid) { p1(hcx - 3, my, '#fff'); }
       } else {
-        const bx = hcx + 3; eye(bx); P(bx - 1, ey0 - 3, 5, 1, brow);
+        const bx = hcx + 4; eye(bx, 1); P(bx - 1, ey0 - 3, 5, 1, brow);
         P(hcx + rx - 1, ey0 + 1, 2, 3, S); P(hcx + rx, ey0 + 2, 1, 2, Sl); p1(hcx + rx, ey0 + 3, Sl2);
-        const bl = mix(S, '#ff6a6a', .38); P(hcx + 1, ey0 + 4, 3, 2, bl);
         const my = ey0 + 6; if (talk === 0) { P(hcx + 4, my, 4, 1, '#7a2d25'); p1(hcx + 8, my - 1, '#7a2d25'); } else { P(hcx + 4, my - 1, 4, 3, '#4a1410'); P(hcx + 5, my + 1, 2, 1, '#d6665e'); }
         if (old) P(hcx + 3, ey0 + 3, 2, 1, Sl2);
       }
@@ -3151,16 +3177,17 @@ const PX = (() => {
         if (front) { P(hcx - rx, hcy - 1, 3, 6, HR); P(hcx + rx - 2, hcy - 1, 3, 6, HR); P(hcx - rx + 1, hcy - 2, 2, 1, HR); P(hcx + rx - 2, hcy - 2, 2, 1, HR); ell(c, hcx - 3, hcy - 5, 3, 1, hi(S)); }
         else if (side) { P(hcx - rx, hcy - 2, 5, 8, HR); P(hcx - rx + 1, hcy - 3, 3, 1, HR); } else { P(hcx - rx, hcy - 3, rx * 2 + 1, 9, HR); }
       } else if (hs === 4) { ell(c, hcx - 3, hcy - 5, 3, 1, hi(S)); }
-      else if (back) { ell(c, hcx, hcy - 1, rx + 1, ry + 1, HR); P(hcx - rx + 1, hcy + 4, rx * 2 - 1, 2, HR); curls(hcx - rx, hcy - ry, rx * 2, ry * 2); P(hcx - rx, hcy - ry + 1, 3, 3, HH); }
+      else if (back) { ell(c, hcx, hcy - 1, rx + 1, ry + 1, HR); P(hcx - rx + 1, hcy + 4, rx * 2 - 1, 2, HR); for (let fx = hcx - rx + 1; fx < hcx + rx; fx += 3) P(fx, hcy - ry + 1, 1, ry * 2 - 3, HL); P(hcx - rx + 2, hcy - ry + 1, 5, 2, HH); }
       else if (side) {
         clip(hcy - ry + 5, () => ell(c, hcx - 1, hcy - 1, rx + 1, ry + 1, HR)); P(hcx - rx, hcy - 3, 6, 9, HR); P(hcx - rx, hcy - 3, 1, 9, HL); P(hcx - rx + 2, hcy - ry + 1, 6, 1, HH); P(hcx + 2, hcy - ry + 3, 7, 2, HR); P(hcx + 6, hcy - ry + 5, 3, 1, HR);
         if (hs === 1) curls(hcx - rx, hcy - ry - 1, rx + 4, 8);
       } else {
-        clip(hcy - ry + 4 + (hs === 1 ? 1 : 0), () => ell(c, hcx, hcy - 1, rx + 1, ry + 1, HR));
-        P(hcx - rx, hcy - ry + 3, 3, 7, HR); P(hcx + rx - 2, hcy - ry + 3, 3, 7, HL); /* patilhas */
-        P(hcx - 7, hcy - ry + 4, 6, 1, HR); P(hcx + 2, hcy - ry + 4, 6, 1, HR); P(hcx - 3, hcy - ry + 4, 5, 2, HR); P(hcx - 2, hcy - ry + 6, 2, 1, HR);
-        P(hcx - 6, hcy - ry, 6, 1, HH); P(hcx - 4, hcy - ry + 1, 2, 1, HH);
-        if (hs === 1 || hs === 0) curls(hcx - rx, hcy - ry - 1, rx * 2 + 1, 6);
+        const HM = mix(HR, '#ffffff', .34), fy = hcy - ry + 7, topY = hcy - ry - 2, wide = hs === 1 ? 3 : 0;
+        clip(fy, () => { ell(c, hcx, hcy - 2, rx + 1 + wide, ry + 1 + (hs === 1 ? 2 : 0), HR); });
+        for (let fx = hcx - rx; fx <= hcx + rx - 1; fx += 2) { const a = hsh('fr' + fx + L.hair), len = fx > hcx - 4 && fx < hcx + 3 ? 2 + (a % 3) : 1 + (a % 3); P(fx, fy, 2, len, HR); }
+        P(hcx - rx, fy, 3, 8, HR); P(hcx + rx - 2, fy, 3, 8, HL);
+        for (let fx = hcx - rx + 2; fx < hcx + rx - 1; fx += 3) P(fx, topY + 2, 1, fy - topY - 1, HL);
+        P(hcx - rx + 3, topY + 1, 5, 1, HM); P(hcx - rx + 2, topY + 2, 2, 3, HM); P(hcx + 2, topY + 1, 3, 1, HM); P(hcx - 1, topY + 3, 1, 3, HM); P(hcx + 5, topY + 3, 1, 3, HM);
         if (hs === 2) { const rb = okHex(L.shirt); P(hcx + 6, hy - 3, 5, 2, rb); P(hcx + 6, hy - 3, 5, 1, hi(rb)); }
       }
     }
@@ -3197,7 +3224,7 @@ const PX = (() => {
   function buildLie(L, o) {
     const W = SW, H = 66, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
     const P = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-    const kid = (L.sc || 1) < .85, old = L.age === 'idoso', legH = kid ? 8 : 11, torsoH = kid ? 10 : 14, ry = kid ? 8 : 9;
+    const kid = (L.sc || 1) < .85, old = L.age === 'idoso', legH = kid ? 7 : 10, torsoH = kid ? 9 : 12, ry = kid ? 10 : 11;
     const shY = GY - legH - torsoH + (old ? 1 : 0), cy = shY - ry + 1, hy0 = cy - ry - 8, hh = ry * 2 + 10;
     const S = okHex(L.skin), gown = okHex(L.shirt), bl = okHex(o.blanket || '#9fd0f0'), sc = kid ? .8 : 1;
     const head = spriteForRef(L, { dir: 'd', pose: 'idle', t: o.sleep ? 0 : 3.5 });
@@ -5191,7 +5218,7 @@ const CTX_KINDS = ['chegada', 'despedida', 'manha', 'tarde', 'noite'];
 let CTX = {};
 const roleKey = e => { if (e._rk === undefined) e._rk = Object.keys(ROLE).find(k => ROLE[k] === e.role) || ''; return e._rk; };
 const ctxExtra = (e, kind) => ((CTX[roleKey(e)] || {})[kind] || []).concat((CTX['*'] || {})[kind] || []);
-const ctxPick = (e, kind, base) => { const x = ctxExtra(e, kind); return x.length && Math.random() < .6 ? pick(x) : pick(base); };
+const ctxPick = (e, kind, base) => { const pk = a => a[Math.floor(Math.random() * a.length)], x = ctxExtra(e, kind); return x.length && Math.random() < .6 ? pk(x) : pk(base); };
 const periodNow = () => { const h = ((typeof Sim !== 'undefined' && Sim && isFinite(Sim.clock) ? Sim.clock : 12) % 24 + 24) % 24; return h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite'; };
 const roleLines = e => { const x = ctxExtra(e, periodNow()); return x.length ? e.role.lines.concat(x, x) : e.role.lines; };
 const BASE_LESSONS = [
@@ -5830,6 +5857,8 @@ function describe(r, sql) {
     case 'insert': return { t: n + (n === 1 ? ' linha inserida' : ' linhas inseridas') + ' em ' + r.table, d: n === 1 ? "'" + r.label + "' entrou pelo portão e foi para o seu lugar." : 'Chegaram pelo portão e foram para os seus lugares.' };
     case 'update': return { t: n + (n === 1 ? ' linha atualizada' : ' linhas atualizadas'), d: r.noWhere ? 'Atenção: sem WHERE mudaste TODAS as linhas da tabela.' : n ? 'Quem foi afetado deu um salto e brilhou.' : 'Nenhuma linha cumpre o WHERE, por isso nada mudou.' };
     case 'delete': return { t: n + (n === 1 ? ' linha apagada' : ' linhas apagadas'), d: r.noWhere ? 'Atenção: sem WHERE apagaste TODAS as linhas.' : n ? 'Quem foi apagado despediu-se e desapareceu.' : 'Nenhuma linha cumpre o WHERE, por isso nada foi apagado.' };
+    case 'undo': return { t: r.count === 1 ? 'Ação desfeita' : r.count + ' ações desfeitas', d: 'A base de dados voltou ao que era antes de: ' + r.done[0].replace(/\s+/g, ' ').slice(0, 70) + (r.count > 1 ? ' …' : '') + (r.left ? ' (ainda podes desfazer mais ' + r.left + ')' : '') + ' Para voltar atrás: REFAZER;' };
+    case 'redo': return { t: r.count === 1 ? 'Ação refeita' : r.count + ' ações refeitas', d: 'Voltaste a aplicar: ' + r.done[r.done.length - 1].replace(/\s+/g, ' ').slice(0, 70) + (r.redo ? ' (ainda podes refazer mais ' + r.redo + ')' : '') };
     case 'select': return { t: r.rows.length + (r.rows.length === 1 ? ' resultado' : ' resultados'), d: r.src.length ? 'Os encontrados estão iluminados no mundo.' : '' };
   }
   return { t: 'Feito', d: '' };
@@ -5840,17 +5869,17 @@ function execute(text) {
   const msgs = []; let lastSel = null, lastRes = null, gained = 0; const pulseKeys = [], notes = [];
   for (const s of SQLV.splitStatements(text)) {
     try {
-      const r = db.run(s); if (!r) continue; lastRes = r; const d = describe(r, s); const aw = award(r, s); gained += aw.pts; notes.push(...aw.notes);
+      const r = db.run(s); if (!r) continue; lastRes = r; const d = describe(r, s); const aw = r.kind === 'undo' || r.kind === 'redo' ? { pts: 0, notes: [], rep: false } : award(r, s); gained += aw.pts; notes.push(...aw.notes);
       msgs.push({ t: d.t, d: d.d + (aw.rep ? ' (repetido: poucos pontos)' : ''), sql: s, pts: aw.pts });
       log('sql', d.t + ' · ' + s.replace(/\s+/g, ' ').slice(0, 180));
       if (r.kind === 'select') lastSel = r; if (r.kind === 'update') r.ids.forEach(id => pulseKeys.push(r.table + '#' + id));
-      const mp = checkMissions(r); gained += mp.pts; notes.push(...mp.notes);
+      const mp = r.kind === 'undo' || r.kind === 'redo' ? { pts: 0, notes: [] } : checkMissions(r); gained += mp.pts; notes.push(...mp.notes);
     } catch (e) { S.streak = 0; msgs.push({ bad: true, t: e instanceof SQLV.SqlError ? 'Erro no SQL' : 'Algo correu mal', d: e.message + (S.streak === 0 ? ' (a série recomeça)' : ''), sql: s }); log('erro', e.message + ' · ' + s.replace(/\s+/g, ' ').slice(0, 160)); break; }
   }
   World.sync(); Universe.refresh();
   if (lastSel && !msgs.some(m => m.bad)) World.highlight(lastSel.src, lastSel.links); else if (lastRes && lastRes.kind !== 'select') World.clearHighlight();
   if (pulseKeys.length) World.pulse(pulseKeys);
-  Music.sfx(msgs.some(m => m.bad) ? 'err' : ({ insert: 'pop', delete: 'del', drop: 'del', create: 'build', update: 'ok2' }[lastRes && lastRes.kind] || 'ok'));
+  Music.sfx(msgs.some(m => m.bad) ? 'err' : ({ insert: 'pop', delete: 'del', drop: 'del', create: 'build', update: 'ok2', undo: 'ok2', redo: 'ok2' }[lastRes && lastRes.kind] || 'ok'));
   const up = addPts(gained); save(); buildChips(); World.sync(); showResult(msgs, lastSel && !msgs.some(m => m.bad) ? lastSel : null); hideCard();
   if (up) toast('Nível ' + (up + 1) + ': ' + TITLES[up] + '!'); else if (notes.length) toast(notes[0] + (notes.length > 1 ? '  +' + (notes.length - 1) : ''));
 }
@@ -5891,6 +5920,7 @@ function buildChips() {
     if (tb.rows.length && txt) { out.push(['UPDATE', 'UPDATE ' + tn + ' SET ' + txt.name + " = 'Mudado'\nWHERE " + cond(tb.rows[0], tb) + ';']); }
     if (tb.rows.length) out.push(['DELETE', 'DELETE FROM ' + tn + ' WHERE ' + cond(tb.rows[tb.rows.length - 1], tb) + ';']);
   }
+  out.push(['DESFAZER', 'DESFAZER;']);
   out.push(['CREATE', 'CREATE TABLE exemplo (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL\n);']);
   $('#chips').innerHTML = out.map((c, i) => '<button class="chip" data-i="' + i + '">' + esc(c[0]) + '</button>').join('');
   $$('#chips .chip').forEach(b => b.addEventListener('click', () => { $('#sql').value = out[+b.dataset.i][1]; $('#sql').focus(); }));
