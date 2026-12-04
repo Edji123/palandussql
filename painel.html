@@ -1125,6 +1125,24 @@ html,body{max-width:100%}
 .ev-enr{border-color:#f59e0b}
 .ev-rules{display:block;color:#9db4ee;font-size:.68rem;margin-top:6px}
 .vf-b{display:inline-block;vertical-align:-3px;margin-left:5px;flex:none;line-height:0}.pf-ban h2 .vf-b{vertical-align:-4px}.au-vf{flex-wrap:wrap;gap:6px}
+/* ---- Socializa ---- */
+#pageSocial{padding-left:max(var(--gut-l),64px)}
+.sz{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}.sz-h h2{margin:0;font-size:1.5rem}.sz-h p{margin:2px 0 0;color:var(--mudo);font-size:.9rem}
+.sz-tabs{display:flex;gap:6px;position:sticky;top:0;z-index:2;background:var(--noite);padding:6px 0}.sz-t{flex:1;border:3px solid var(--linha);border-radius:12px;background:var(--painel);color:var(--papel);font-weight:600;padding:8px 6px;cursor:pointer;position:relative;font-family:inherit}.sz-t.on{background:var(--luz);color:#2a1a00}.sz-t em{font-style:normal;background:var(--sangue);color:#fff;border-radius:10px;padding:0 6px;font-size:.75rem;margin-left:5px}
+.sz-body{display:flex;flex-direction:column;gap:12px}.sz-comp,.sz-post{background:var(--painel);border:3px solid var(--linha);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 0 var(--linha)}
+.sz-row{display:flex;gap:8px;align-items:flex-start}.sz-end{justify-content:space-between;align-items:center}.sz-row textarea,.sz-in{flex:1;min-width:0;background:var(--campo);color:var(--papel);border:2px solid var(--linha);border-radius:12px;padding:9px 11px;font:inherit;resize:none}
+.sz-av{display:grid;place-items:center;border-radius:50%;color:#fff;font-style:normal;font-weight:700;flex:none;border:2px solid var(--linha)}
+.sz-ph{cursor:pointer;color:var(--lagoa);font-weight:600}.sz-prev{position:relative}.sz-prev img{max-width:100%;max-height:260px;border-radius:12px;display:block}.sz-x{position:absolute;top:6px;right:6px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
+.sz-ph2{display:flex;gap:10px;align-items:center}.sz-ph2>div{flex:1;min-width:0;display:flex;flex-direction:column}.sz-ph2 small{color:var(--mudo)}.sz-del{border:0;background:transparent;cursor:pointer;font-size:1.1rem;color:var(--mudo)}
+.sz-bd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.sz-img{width:100%;max-height:480px;object-fit:cover;border-radius:12px;border:2px solid var(--linha)}
+.sz-ac{display:flex;gap:8px}.sz-ac button{border:2px solid var(--linha);background:var(--noite2);color:var(--papel);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}.sz-ac .on{background:rgba(224,51,43,.25)}
+.sz-cms{display:flex;flex-direction:column;gap:6px;border-top:2px dashed var(--linha);padding-top:8px}.sz-cm{font-size:.92rem;overflow-wrap:anywhere}
+.sz-empty{text-align:center;color:var(--mudo);padding:26px 10px;line-height:1.5}.sz-empty b{color:var(--papel)}
+.sz-c{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--painel);border:3px solid var(--linha);border-radius:14px;padding:9px 11px;color:var(--papel);cursor:pointer;font:inherit}.sz-c span{flex:1;min-width:0;display:flex;flex-direction:column}.sz-c small{color:var(--mudo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sz-c em{font-style:normal;background:var(--sangue);color:#fff;border-radius:12px;min-width:22px;text-align:center;padding:1px 6px;font-size:.8rem}
+.sz-th{display:flex;align-items:center;gap:10px}.sz-bk{border:3px solid var(--linha);background:var(--painel);color:var(--papel);border-radius:10px;width:38px;height:38px;font-size:1.4rem;cursor:pointer}
+.sz-msgs{display:flex;flex-direction:column;gap:6px;max-height:52vh;min-height:160px;overflow:auto;padding:6px 2px}.sz-m{align-self:flex-start;max-width:80%;background:var(--painel2);border:2px solid var(--linha);border-radius:14px 14px 14px 4px;padding:7px 11px;display:flex;flex-direction:column}.sz-m.me{align-self:flex-end;background:var(--luz);color:#2a1a00;border-radius:14px 14px 4px 14px}.sz-m span{overflow-wrap:anywhere;white-space:pre-wrap}.sz-m small{opacity:.6;font-size:.7rem;align-self:flex-end}
+.sz-sr{display:flex;gap:8px}.sz-pr{display:flex;align-items:center;gap:10px;background:var(--painel);border:3px solid var(--linha);border-radius:14px;padding:8px 10px}.sz-pr>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sz-bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.sz-h4{margin:6px 0 0;color:var(--mudo);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+#nav [data-tab=social]{position:relative}.sz-dot{position:absolute;top:2px;right:18px;min-width:18px;height:18px;border-radius:9px;background:var(--sangue);color:#fff;font:600 11px/18px var(--f-ui);font-style:normal;text-align:center;padding:0 4px}
 
 </style>
 <div id="app">
@@ -4223,13 +4241,21 @@ const Sim = (() => {
     }
     return [];
   }
+  const FH = 2.6; sim.FH = FH;
+  /* escada: sobe de x=SL a x=SH junto à parede do fundo; patamares ao lado */
+  const stairGeo = r => ({ sl: r.x + .3, sh: r.x + 1.5, ys: r.flip ? r.y + r.h - .55 : r.y + .55, ly: r.flip ? r.y + r.h - 1.35 : r.y + 1.35, lx: r.x + 1.95 });
+  function climb(r, a, b) {
+    if (a === b || !(r.fl > 1)) return []; const g = stairGeo(r), o = [], P = (x, y, fz) => ({ x, y, fz, st: true });
+    if (b > a) { o.push({ x: g.sl, y: r.aisleY }, P(g.sl, g.ys, a)); for (let j = a; j < b; j++) { o.push(P(g.sh, g.ys, j + 1), P(g.lx, g.ly, j + 1)); if (j + 1 < b) o.push(P(g.sl, g.ly, j + 1), P(g.sl, g.ys, j + 1)); } return o; }
+    for (let j = a; j > b; j--) { o.push(P(g.lx, g.ly, j), P(g.sh, g.ys, j), P(g.sl, g.ys, j - 1)); if (j - 1 > b) o.push(P(g.sl, g.ly, j - 1), P(g.lx, g.ly, j - 1)); } o.push({ x: g.sl, y: r.aisleY, fz: b }); return o;
+  }
   function decor(r) {
     const o = [], X = r.x, Y = r.y, W = r.w, cx = X + W / 2, k = r.kind, e = { eps: .02 };
     const nw = Math.floor((W - 1.4) / 2.8);
     if (k !== 'shelf') for (let i = 0; i < nw; i++) { const wx = X + (W - nw * 2.8) / 2 + .7 + i * 2.8; if (k === 'classroom' && Math.abs(wx + .7 - cx) < 2.6) continue; if (r.flip && Math.abs(wx + .7 - r.doorX) < 1.9) continue; if (k === 'ward' && Math.abs(wx + .7 - cx) < 1.4) continue; o.push(B(wx, Y - .03, 1.4, .04, .85, '#8fd0ff', 1.3, '#bfe6ff', e)); }
     if (k === 'ward') { o.push(B(cx - .2, Y - .03, .4, .04, 1.2, '#e0332b', .95, null, e), B(cx - .6, Y - .03, 1.2, .04, .4, '#e0332b', 1.35, null, e)); }
     if (k === 'classroom') { o.push(B(cx - 1.95, Y - .03, 3.9, .04, 1.1, '#8b5a2b', .7, null, e), B(cx - 1.8, Y - .02, 3.6, .04, .95, '#1e4a3b', .78, null, { eps: .03 }), B(cx - 1, Y + .7, 2.0, .9, .75, '#8b5a2b')); }
-    if (r.fl > 1) { for (let i = 0; i < 5; i++) o.push(B(X + .15 + i * .3, Y + .1, .3, .9, .22 * (i + 1), i % 2 ? '#c4a77a' : '#b5976a')); o.push(B(X + .15, Y + 1.0, 1.5, .08, .55, '#6b5a40', 0, null, { eps: .02 })); }
+    if (r.fl > 1) { const sy0 = r.flip ? r.y + r.h - 1.0 : Y + .1; for (let i = 0; i < 5; i++) o.push(B(X + .15 + i * .3, sy0, .3, .9, FH / 5 * (i + 1), i % 2 ? '#c4a77a' : '#b5976a', 0, null, { eps: .01 })); o.push(B(X + .15, sy0 + (r.flip ? -.08 : .9), 1.5, .08, FH * .5, '#6b5a40', 0, null, { eps: .02 })); }
     if ((k === 'consult' || k === 'office') && !(r.fl > 1)) o.push(B(X + .5, Y + .1, 1.0, .6, 1.5, '#9aa3aa'), Cy(X + W - .9, Y + .7, .28, .4, '#8a5a2b'), Sp(X + W - .9, Y + .7, .42, .95, '#3e8a3a'));
     if (k === 'kitchen') o.push(B(X + W - 1.7, Y + .15, 1.2, .9, 1.9, '#e8eef0'), B(X + .5, Y + .15, W - 2.6, .7, .9, '#c9ced1'));
     if (k === 'dining') o.push(Cy(X + .8, Y + .7, .28, .4, '#8a5a2b'), Sp(X + .8, Y + .7, .45, .95, '#3e8a3a'), B(X + W - 2.5, Y + .15, 2.0, .7, .9, '#8b6a43'));
@@ -4257,10 +4283,6 @@ const Sim = (() => {
     if (r.flip) { seg(X - .4, dx - g, Y - .4, 2.3); seg(dx + g, X + W + .4, Y - .4, 2.3); } else seg(X - .4, X + W + .4, Y - .4, 2.3);
     o.push(B(X - .4, Y - .4, .4, Hh + .8, 1.25, wc), B(X + W, Y - .4, .4, Hh + .8, 1.25, wc));
     if (r.flip) seg(X - .4, X + W + .4, Y + Hh, .6); else { seg(X - .4, dx - g, Y + Hh, .6); seg(dx + g, X + W + .4, Y + Hh, .6); }
-    const F = r.fl || 1; if (F > 1) { /* prédio: fachada mais alta, com uma fila de janelas por andar */
-      const z0 = 2.3; o.push(B(X - .4, Y - .4, W + .8, .4, (F - 1) * 1.45, wc, z0, null, { eps: .02 }));
-      for (let f = 1; f < F; f++) { const z = z0 + (f - 1) * 1.45; o.push(B(X - .45, Y - .45, W + .9, .1, .1, '#b5ad96', z + 1.35, null, { eps: .02 })); const nw = Math.floor((W - 1.4) / 2.8); for (let i = 0; i < nw; i++) o.push(B(X + (W - nw * 2.8) / 2 + .7 + i * 2.8, Y - .46, 1.4, .05, .75, '#8fd0ff', z + .4, '#bfe6ff', { eps: .02 })); }
-    }
     return o;
   }
 
@@ -4411,11 +4433,11 @@ const Sim = (() => {
       row.forEach((rw, i) => {
         const key = t.name + '#' + rw.id; seen.add(key); const c = cells[i % 6], hf = Math.floor(i / 6); let e = sim.ents.get(key);
         if (!e || e.dying) {
-          e = { key, t: t.name, id: rw.id, item: !cfg.people, born: now, x: c.hx, y: c.hy, path: [], state: 'idle', timer: rnd(5, 13), wt: rnd(.5, 4), working: false, face: 1, phase: Math.random() * 6, dying: 0, vx: 0, vy: 1, v: 0, ph: Math.random() * 6, stops: [], at: { room: t.name, lx: c.lx, home: true }, sp: rnd(1.5, 2.0), pose: 'idle' }; sim.ents.set(key, e);
-          if (cfg.people && !sim.loading) { e.x = D.gateX; e.y = D.H + 2.6; e.bx = e.x; e.by = e.y; e.fromGate = true; e.at = null; e.path = fromGate(r, c); e.state = 'walk'; e.cur = { home: true, at: { room: t.name, lx: c.lx, home: true } }; e.arrived = true; startDelivery(e, ch, t); }
+          e = { key, t: t.name, id: rw.id, item: !cfg.people, born: now, x: c.hx, y: c.hy, path: [], state: 'idle', timer: rnd(5, 13), wt: rnd(.5, 4), working: false, face: 1, phase: Math.random() * 6, dying: 0, vx: 0, vy: 1, v: 0, ph: Math.random() * 6, stops: [], at: { room: t.name, lx: c.lx, home: true, fl: hf }, fz: sim.loading ? hf : 0, sp: rnd(1.5, 2.0), pose: 'idle' }; sim.ents.set(key, e);
+          if (cfg.people && !sim.loading) { e.x = D.gateX; e.y = D.H + 2.6; e.bx = e.x; e.by = e.y; e.fromGate = true; e.at = null; e.path = fromGate(r, c, hf); e.state = 'walk'; e.cur = { home: true, at: { room: t.name, lx: c.lx, home: true, fl: hf } }; e.arrived = true; startDelivery(e, ch, t); }
         }
         Object.assign(e, { room: t.name, hf, hx: c.hx, hy: c.hy, lx: c.lx, look: resolveLook(ch, key, lookFor(t, rw)), chId: ch.id, label: rowLabel(t, rw), kind: k }); e.role = roleOf(e);
-        if (changed && !e.dying && !e.inCar) { e.path = []; e.stops = []; e.cur = null; e.state = 'idle'; e.x = c.hx; e.y = c.hy; e.at = { room: t.name, lx: c.lx, home: true }; }
+        if (changed && !e.dying && !e.inCar) { e.path = []; e.stops = []; e.cur = null; e.state = 'idle'; e.x = c.hx; e.y = c.hy; e.fz = hf; e.at = { room: t.name, lx: c.lx, home: true, fl: hf }; }
       });
     }));
     for (const [name, r] of sim.rooms) if (!seenR.has(name) && !r.dying) r.dying = now;
@@ -4434,7 +4456,8 @@ const Sim = (() => {
     sim.loading = false; sim.ver++;
   }
   /* quem está noutro andar do próprio prédio fica escondido enquanto esse andar não for o visível */
-  sim.hidden = e => { if (!e.room || e.item || e.veh) return false; const r = sim.rooms.get(e.room); if (!r || !(r.fl > 1) || e.hf === r.vf) return false; return e.x > r.x - .3 && e.x < r.x + r.w + .3 && e.y > r.y - .3 && e.y < r.y + r.h + .3; };
+  sim.hidden = e => { if (!e.room || e.item || e.veh) return false; const r = sim.rooms.get(e.room); if (!r || !(r.fl > 1)) return false; if (!(e.x > r.x - .3 && e.x < r.x + r.w + .3 && e.y > r.y - .3 && e.y < r.y + r.h + .3)) return false; return Math.abs((e.fz || 0) - r.vf) >= 1; };
+  sim.elev = e => { const r = e.room && sim.rooms.get(e.room); return r && r.fl > 1 && e.x > r.x - .3 && e.x < r.x + r.w + .3 && e.y > r.y - .3 && e.y < r.y + r.h + .3 ? (e.fz || 0) * FH : 0; };
   sim.setFloor = (name, f) => { const r = sim.rooms.get(name); if (!r || !(r.fl > 1)) return; r.vf = ((f % r.fl) + r.fl) % r.fl; sync(); };
   function links() {
     for (const e of sim.ents.values()) { e.kids = []; e.pars = []; }
@@ -4452,19 +4475,19 @@ const Sim = (() => {
 
   /* ---------- rotas ---------- */
   const exitPts = (r, e) => [{ x: e.lx, y: e.y }, { x: e.lx, y: r.aisleY }, { x: r.doorX, y: r.aisleY }, { x: r.doorX, y: r.doorOutY }];
-  const entryPts = (r, e) => [{ x: r.doorX, y: r.doorOutY }, { x: r.doorX, y: r.aisleY }, { x: e.lx, y: r.aisleY }, { x: e.lx, y: e.hy }, { x: e.hx, y: e.hy }];
-  function fromGate(r, c) { const e = { lx: c.lx, hx: c.hx, hy: c.hy }; return [{ x: sim.D.gateX, y: sim.D.H - 1 }, { x: sim.D.gateX, y: r.doorOutY }].concat(entryPts(r, e)); }
+  const entryPts = (r, e) => [{ x: r.doorX, y: r.doorOutY }, { x: r.doorX, y: r.aisleY }].concat(climb(r, 0, e.hf || 0), [{ x: e.lx, y: r.aisleY }, { x: e.lx, y: e.hy }, { x: e.hx, y: e.hy, fz: e.hf || 0 }]);
+  function fromGate(r, c, hf) { const e = { lx: c.lx, hx: c.hx, hy: c.hy, hf: hf || 0 }; return [{ x: sim.D.gateX, y: sim.D.H - 1 }, { x: sim.D.gateX, y: r.doorOutY }].concat(entryPts(r, e)); }
   function courtPoint() { const D = sim.D; for (let i = 0; i < 8; i++) { const x = rnd(D.x0 + 1, D.x0 + D.rowW - 1), y = rnd(D.courtT + 1, D.courtB - .6); if (Math.hypot(x - D.plazaX, (y - D.plazaY) * 1.2) > 3.4) return { x, y }; } return { x: D.x0 + 2, y: D.courtB - 1 }; }
-  const enterPts = (q, lx, m) => [{ x: q.doorX, y: q.doorOutY }, { x: q.doorX, y: q.aisleY }, { x: lx, y: q.aisleY }, { x: lx, y: m.y }, { x: m.x, y: m.y }];
-  function leave(from) { const a = from.at, q = a && sim.rooms.get(a.room); if (!q || q.dying) return []; return [{ x: a.lx, y: from.y }, { x: a.lx, y: q.aisleY }, { x: q.doorX, y: q.aisleY }, { x: q.doorX, y: q.doorOutY }]; }
-  function route(from, q, lx, m) {
-    const a = from.at, cq = a && sim.rooms.get(a.room), out = [];
-    if (cq && !cq.dying) { out.push({ x: a.lx, y: from.y }, { x: a.lx, y: cq.aisleY }); if (cq === q) return out.concat([{ x: lx, y: q.aisleY }, { x: lx, y: m.y }, { x: m.x, y: m.y }]); out.push({ x: cq.doorX, y: cq.aisleY }, { x: cq.doorX, y: cq.doorOutY }); }
-    return out.concat(enterPts(q, lx, m));
+  const enterPts = (q, lx, m, fl) => [{ x: q.doorX, y: q.doorOutY }, { x: q.doorX, y: q.aisleY }].concat(climb(q, 0, fl || 0), [{ x: lx, y: q.aisleY }, { x: lx, y: m.y }, { x: m.x, y: m.y, fz: fl || 0 }]);
+  function leave(from) { const a = from.at, q = a && sim.rooms.get(a.room); if (!q || q.dying) return []; return [{ x: a.lx, y: from.y }, { x: a.lx, y: q.aisleY }].concat(climb(q, a.fl || 0, 0), [{ x: q.doorX, y: q.aisleY }, { x: q.doorX, y: q.doorOutY }]); }
+  function route(from, q, lx, m, fl) {
+    const a = from.at, cq = a && sim.rooms.get(a.room);
+    if (cq && !cq.dying && cq === q) return [{ x: a.lx, y: from.y }, { x: a.lx, y: q.aisleY }].concat(climb(q, a.fl || 0, fl || 0), [{ x: lx, y: q.aisleY }, { x: lx, y: m.y }, { x: m.x, y: m.y, fz: fl || 0 }]);
+    return leave(from).concat(enterPts(q, lx, m, fl));
   }
   const meetFor = p => (p.kind === 'consult' || p.kind === 'office' || p.kind === 'stage') ? { x: p.hx, y: p.hy + 1.75 } : { x: p.lx - .3, y: p.hy };
   const fromOf = (s, e) => s ? { at: s.at, y: s.path[s.path.length - 1].y } : { at: e.at, y: e.y };
-  function stopVisit(from, p, dur, lines) { const q = sim.rooms.get(p.room); if (!q) return null; const m = meetFor(p); return { path: route(from, q, p.lx, m), at: { room: p.room, lx: p.lx }, dur, pose: 'talk', say: pick(lines), with: p.key }; }
+  function stopVisit(from, p, dur, lines) { const q = sim.rooms.get(p.room); if (!q) return null; const m = meetFor(p); return { path: route(from, q, p.lx, m, p.hf || 0), at: { room: p.room, lx: p.lx, fl: p.hf || 0 }, dur, pose: 'talk', say: pick(lines), with: p.key }; }
   function courtStop(from, e, dur, forceStand) {
     const b = !forceStand && Math.random() < (e.role && e.role.wait ? .92 : .5) && sim.benches.find(b => !b.by || !sim.ents.has(b.by));
     if (b) { b.by = e.key; return { path: leave(from).concat([{ x: b.x, y: b.y + .9 }, { x: b.x, y: b.y }]), at: null, dur, pose: 'sit', bench: b, say: Math.random() < .35 ? pick(roleLines(e)) : null }; }
@@ -4474,7 +4497,7 @@ const Sim = (() => {
   function nextStop(e) {
     if (e.cur && e.cur.bench) e.cur.bench.by = null;
     const s = e.stops && e.stops.shift();
-    if (!s) { const r = sim.rooms.get(e.room); if (!r || r.dying) { e.state = 'idle'; e.cur = null; return; } e.cur = { home: true, at: { room: e.room, lx: e.lx, home: true } }; e.path = route({ at: e.at, y: e.y }, r, e.lx, { x: e.hx, y: e.hy }); e.state = 'walk'; return; }
+    if (!s) { const r = sim.rooms.get(e.room); if (!r || r.dying) { e.state = 'idle'; e.cur = null; return; } e.cur = { home: true, at: { room: e.room, lx: e.lx, home: true, fl: e.hf || 0 } }; e.path = route({ at: e.at, y: e.y }, r, e.lx, { x: e.hx, y: e.hy }, e.hf || 0); e.state = 'walk'; return; }
     e.cur = s; e.path = s.path; e.state = 'walk';
   }
   function arrive(e, now) {
@@ -4495,7 +4518,7 @@ const Sim = (() => {
     else if (duty === 'parent') { const ps = cand(e.pars); if (ps.length) { const p = pick(ps); reserve(p); push(stopVisit(from, p, rnd(4, 6), ['Bom dia!', 'Posso falar consigo?', 'Preciso de ajuda.'].concat(e.role.visit || []))); } }
     else if (duty === 'others') { const ps = cand([...sim.ents.values()].filter(x => x !== e && x.room !== e.room && !x.item && !x.veh).map(x => x.key)); if (ps.length) { const p = pick(ps); reserve(p); push(stopVisit(from, p, rnd(3, 5), e.role.visit)); } }
     else if (duty === 'patrol') { push({ path: leave(from).concat([{ x: D.gateX, y: D.H - 1.9 }]), at: null, dur: rnd(3, 5), pose: 'point', say: pick(roleLines(e)) }); push(courtStop(from, e, rnd(2.5, 4), true)); }
-    else if (duty === 'pace') { const q = r; push({ path: [{ x: e.lx, y: e.y }, { x: e.lx, y: q.aisleY }, { x: e.lx - 1.6, y: q.aisleY }, { x: e.lx, y: q.aisleY }], at: { room: e.room, lx: e.lx }, dur: rnd(2, 4), pose: 'wait', say: Math.random() < .6 ? pick(roleLines(e)) : null }); }
+    else if (duty === 'pace') { const q = r; push({ path: [{ x: e.lx, y: e.y }, { x: e.lx, y: q.aisleY }, { x: e.lx - 1.6, y: q.aisleY }, { x: e.lx, y: q.aisleY }], at: { room: e.room, lx: e.lx, fl: e.hf || 0 }, dur: rnd(2, 4), pose: 'wait', say: Math.random() < .6 ? pick(roleLines(e)) : null }); }
     if (duty === 'court' || !stops.length) { stops.length = 0; from = { at: e.at, y: e.y }; push(courtStop(from, e, rnd(5, 10))); }
     if (e.role.walk === 'carry') e.walkPose = 'carry'; startStops(e, stops);
   }
@@ -4540,10 +4563,11 @@ const Sim = (() => {
   function step(e, dt, sp) {
     if (!e.path.length) return true; if (e.nvT !== e.path[0]) { e.nvT = e.path[0]; const np = navPath(e.x, e.y, e.path[0].x, e.path[0].y, (e.veh || e.bayI !== undefined) ? 1 : 0); if (np && np.length) { const tt = e.path[0]; e.path.splice(0, 1, ...np, tt); e.nvT = np[0]; } }
     const t = e.path[0], dx = t.x - e.x, dy = t.y - e.y, d = Math.hypot(dx, dy) || 1e-6, final = e.path.length === 1;
+    if (t.fz !== undefined) { if (e.sgT !== t) { e.sgT = t; e.sgD = d; e.sgF = e.fz || 0; } e.fz = e.sgF + (t.fz - e.sgF) * (1 - Math.min(1, d / (e.sgD || 1))); e.onSt = !!t.st; } else e.onSt = false;
     const want = final ? Math.min(sp, .45 + d * 1.7) : sp; e.v = (e.v || 0) + (want - (e.v || 0)) * Math.min(1, dt * 7);
     const kk = Math.min(1, dt * 11); let vx = (e.vx || 0) + (dx / d - (e.vx || 0)) * kk, vy = (e.vy || 0) + (dy / d - (e.vy || 0)) * kk; const vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl; e.vx = vx; e.vy = vy;
     const len = Math.max(e.v, .3) * dt;
-    if (final) { if (d <= len) { e.x = t.x; e.y = t.y; e.path.shift(); e.v = 0; return true; } } else if (d <= Math.max(len, .3)) { e.path.shift(); return false; }
+    if (final) { if (d <= len) { e.x = t.x; e.y = t.y; if (t.fz !== undefined) e.fz = t.fz; e.path.shift(); e.v = 0; return true; } } else if (d <= Math.max(len, .3)) { if (t.fz !== undefined) e.fz = t.fz; e.path.shift(); return false; }
     e.x += vx * len; e.y += vy * len; e.ph = (e.ph || 0) + len * 5; if (Math.abs(vx) > .2) e.face = vx > 0 ? 1 : -1; return false;
   }
 
@@ -4584,7 +4608,7 @@ const Sim = (() => {
     sim.lot.push(car); e.inCar = car.key; e.x = car.x; e.y = car.y; e.fromGate = false; e.path = [{ x: D.gateX, y: D.H + 2.6 }].concat(e.path); e.state = 'ride';
   }
   function releaseRider(c) {
-    const e = sim.ents.get(c.rider); c.rider = null; if (!e || !e.inCar) return; e.inCar = null; e.x = c.x; e.y = sim.D.roadY + .2; e.vx = 0; e.vy = -1; e.state = 'walk'; e.born = performance.now(); const r = sim.rooms.get(e.room), cl = r && r.cells.find(z => z.hx === e.hx && z.hy === e.hy); e.path = [{ x: sim.D.gateX, y: sim.D.H + 2.6 }].concat(cl ? fromGate(r, cl) : []); e.cur = { home: true, at: { room: e.room, lx: e.lx, home: true } }; e.arrived = true;
+    const e = sim.ents.get(c.rider); c.rider = null; if (!e || !e.inCar) return; e.inCar = null; e.x = c.x; e.y = sim.D.roadY + .2; e.vx = 0; e.vy = -1; e.state = 'walk'; e.born = performance.now(); const r = sim.rooms.get(e.room), cl = r && r.cells.find(z => z.hx === e.hx && z.hy === e.hy); e.path = [{ x: sim.D.gateX, y: sim.D.H + 2.6 }].concat(cl ? fromGate(r, cl, e.hf || 0) : []); e.cur = { home: true, at: { room: e.room, lx: e.lx, home: true, fl: e.hf || 0 } }; e.arrived = true;
   }
   function updLot(dt, now) {
     const D = sim.D; sim.lotT -= dt; if (sim.lotT <= 0 && !sim.loading) { spawnLot(now); sim.lotT = rnd(14, 30); }
@@ -4846,7 +4870,7 @@ const World = (() => {
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (autoFit) fit(true);
   }
   function fit(instant) {
-    const D = Sim.D; const x0 = -4 * T, x1 = (D.W + 4) * T, y0 = -(3 + Math.max(0, ...[...Sim.rooms.values()].map(r => r.fl > 1 && r.y < D.courtT ? (r.fl - 1) * 1.8 : 0))) * T * K, y1 = (D.roadY + 12.8) * T * K; const bw = x1 - x0, bh = y1 - y0;
+    const D = Sim.D; const x0 = -4 * T, x1 = (D.W + 4) * T, y0 = -(3 + Math.max(0, ...[...Sim.rooms.values()].map(r => r.fl > 1 && r.y < D.courtT ? (r.fl - 1) * 3.1 : 0))) * T * K, y1 = (D.roadY + 12.8) * T * K; const bw = x1 - x0, bh = y1 - y0;
     let z = clamp(Math.min((W - 10) / bw, (H - 10) / bh), .22, 1.2); camT.x = (x0 + x1) / 2; camT.y = (y0 + y1) / 2;
     if (W < 760) { const zr = clamp((W - 12) / ((D.rowW + 3) * T), .3, .75); if (zr > z) { z = zr; camT.x = (D.x0 + D.rowW / 2) * T; camT.y = (D.courtT * .78) * T * K; } }
     camT.z = z; if (instant) Object.assign(cam, camT);
@@ -4973,7 +4997,8 @@ const World = (() => {
     for (const r of Sim.rooms.values()) { const g = grow(r, now); ctx.globalAlpha = clamp(g * 1.4, 0, 1); prim(ctx, r.prims[0], 1); ctx.globalAlpha = 1; }
     /* entidades dinâmicas */
     const dyn = []; const dim = hl && hl.src.size > 0; const top = [];
-    for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0), e }); }
+    for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0) + (e.onSt ? 1.3 : 0), e }); }
+    for (const r of Sim.rooms.values()) if (r.fl > 1 && r.vf > 0 && !r.dying) dyn.push({ k: r.y + r.h + .35, fac: r });
     for (const a of Sim.amb) dyn.push({ k: a.y + .9, a });
     for (const c of Sim.lot) dyn.push({ k: c.y + .9, a: c });
     for (const v of Sim.vis) dyn.push({ k: v.y, e: v, vis: true });
@@ -4982,6 +5007,7 @@ const World = (() => {
     const roomG = new Map(); for (const r of Sim.rooms.values()) roomG.set(r, grow(r, now));
     let si = 0; const S_ = cache, glows = []; let nPeople = 0;
     const person = (e, px, py, alpha, z0, inHl) => {
+      if (e.room) py -= Sim.elev(e) * T * KZ;
       if (px < vx0 - 50 || px > vx1 + 50 || py < vy0 - 40 || py > vy1 + 130) { if (!e.dying) return; }
       const age = now - e.born; let z = z0, sc = 1, al = alpha;
       if (e.dying) { const q = clamp((now - e.dying) / 1500, 0, 1); if (e.fx === 'beam') { z += q * q * 95; sc = 1 - q * .75; al = 1 - q * q; } else al = q < .3 ? 1 : Math.max(0, 1 - (q - .3) / .12); }
@@ -4994,7 +5020,24 @@ const World = (() => {
       if (sp && al > .5) { const a = Math.min(1, (now - sp.from) / 160, (sp.until - now) / 320); top.push(() => bubble(px, py - 54 - tz, sp.t, k, clamp(a, 0, 1))); }
       else if (!e.vis && e.label && (cam.z > .85 || (hl && hl.src.has(e.key))) && !e.dying) top.push(() => tag(ctx, px, py - 56 - tz, e.label, '#f6ecd6', '#1b1206', k));
     };
+    const drawFacade = r => {
+      const F = Sim.FH, x0 = Math.round((r.x - .4) * T), w = Math.round((r.w + .8) * T), yF = r.y + r.h + .4, fh = F * T * KZ, nw = Math.max(1, Math.floor((r.w - 1.4) / 2.8));
+      for (let j = 0; j < r.vf; j++) {
+        const yb = Math.round(SY(yF, j * F)), yt = Math.round(SY(yF, (j + 1) * F)), hh = yb - yt;
+        ctx.fillStyle = r.wall; ctx.fillRect(x0, yt, w, hh); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(x0, yt, w, 5); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x0, yb - 7, w, 7);
+        ctx.fillStyle = sh(r.wall, .78); ctx.fillRect(x0 - 3, yt - 2, w + 6, 6);
+        for (let i = 0; i < nw; i++) {
+          const wx = r.x + (r.w - nw * 2.8) / 2 + .7 + i * 2.8; if (j === 0 && !r.flip && Math.abs(wx + .7 - r.doorX) < 1.9) continue;
+          const px = Math.round(wx * T), ww = Math.round(1.4 * T), wh = Math.round(fh * .42), wy = yt + Math.round((hh - wh) / 2) - 2;
+          ctx.fillStyle = '#e8f3fb'; ctx.fillRect(px - 3, wy - 3, ww + 6, wh + 6); ctx.fillStyle = '#8fd0ff'; ctx.fillRect(px, wy, ww, wh); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(px + 3, wy + 3, Math.round(ww * .3), wh - 6); ctx.fillStyle = '#e8f3fb'; ctx.fillRect(px + (ww >> 1) - 1, wy, 3, wh); ctx.fillRect(px, wy + (wh >> 1) - 1, ww, 3);
+          ctx.fillStyle = '#9aa3aa'; ctx.fillRect(px - 5, wy + wh + 3, ww + 10, 4);
+        }
+        if (j === 0 && !r.flip) { const dw = Math.round(2.0 * T), dh = Math.round(fh * .8), dx = Math.round(r.doorX * T - dw / 2); ctx.fillStyle = '#3b2412'; ctx.fillRect(dx - 4, yb - dh - 4, dw + 8, dh + 4); ctx.fillStyle = '#7c4a1e'; ctx.fillRect(dx, yb - dh, dw, dh); ctx.fillStyle = '#6b3f1d'; ctx.fillRect(dx + 4, yb - dh + 5, (dw >> 1) - 6, dh - 10); ctx.fillRect(dx + (dw >> 1) + 2, yb - dh + 5, (dw >> 1) - 6, dh - 10); ctx.fillStyle = '#ffd24a'; ctx.fillRect(dx + (dw >> 1) - 6, yb - (dh >> 1), 3, 6); ctx.fillRect(dx + (dw >> 1) + 3, yb - (dh >> 1), 3, 6); ctx.fillStyle = '#b8b09a'; ctx.fillRect(dx - 6, yb - 3, dw + 12, 5); }
+        ctx.strokeStyle = '#030b0d'; ctx.lineWidth = 2; ctx.strokeRect(x0, yt, w, hh);
+      }
+    };
     const drawDyn = d => {
+      if (d.fac) { drawFacade(d.fac); return; }
       if (d.a && (d.a.x * T < vx0 - 130 || d.a.x * T > vx1 + 130 || SY(d.a.y, 0) < vy0 - 60 || SY(d.a.y, 0) > vy1 + 150)) return;
       if (d.a) { const a = d.a; if (a.state) drawVeh(ctx, a.kind, a.col, a.x, a.y, a.vx, a.vy, a.kind === 'police' && Math.floor(now / 350) % 2 === 0, 1); else drawVeh(ctx, a.kind, a.col, a.x, a.y, a.dir, 0, false, 1); return; }
       if (d.l) { const l = d.l, px = l.x * T, py = SY(l.y, 0); if (l.animal) { PX.ell(ctx, px, py + 1, 8, 3, 'rgba(0,0,0,.28)'); PXO.blit(ctx, PXO.animal(l.kind, Math.floor(l.fr || 0) % 2, !!l.flip), px, py - (l.z || 0)); } else if (l.ball) { PX.ell(ctx, px, py + 1, 4, 2, 'rgba(0,0,0,.3)'); PX.disc(ctx, px, py - l.z, 4, '#1b1b1b'); PX.disc(ctx, px, py - l.z, 3, '#f4f4f4'); ctx.fillStyle = '#222'; ctx.fillRect(Math.round(px) - 1, Math.round(py - l.z) - 1, 2, 2); } else person(l, px, py, clamp((now - l.born) / 260, 0, 1), 0, false); return; }
@@ -5011,7 +5054,7 @@ const World = (() => {
       const lyN = e.pose === 'lie' || e.pose === 'sleep' ? LIE[e.kind] : null; person(e, px + (lyN ? lyN.dx : 0), py + (lyN ? lyN.dy : 0), alpha, z, inHl);
     };
     const mark = (x, y, n) => { const b = Math.sin(n / 150) * 2.5; ctx.fillStyle = hl.color; ctx.strokeStyle = '#030b0d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 6, y + b); ctx.lineTo(x + 6, y + b); ctx.lineTo(x, y + 10 + b); ctx.closePath(); ctx.fill(); ctx.stroke(); };
-    const drawStatic = q => { const g = q.r ? roomG.get(q.r) : 1; if (q.r && g <= 0) return; ctx.globalAlpha = q.r ? clamp(g * 1.6 - .3, 0, 1) : 1; prim(ctx, q.p, q.r ? g : 1); ctx.globalAlpha = 1; if (q.p.glow) glows.push(q.p); };
+    const drawStatic = q => { const g = q.r ? roomG.get(q.r) : 1; if (q.r && g <= 0) return; ctx.globalAlpha = q.r ? clamp(g * 1.6 - .3, 0, 1) : 1; const E = q.r && q.r.fl > 1 && q.r.vf > 0 ? q.r.vf * Sim.FH * T * KZ : 0; if (E) { ctx.save(); ctx.translate(0, -E); } prim(ctx, q.p, q.r ? g : 1); if (E) ctx.restore(); ctx.globalAlpha = 1; if (q.p.glow) glows.push(q.p); };
     for (const d of dyn) { while (si < S_.length && S_[si].k <= d.k) drawStatic(S_[si++]); drawDyn(d); }
     while (si < S_.length) drawStatic(S_[si++]);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx = mainCtx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = zz * dpr < .75; ctx.imageSmoothingQuality = 'low';
@@ -5028,7 +5071,7 @@ const World = (() => {
     /* poeira de obra e placas das salas */
     for (const r of Sim.rooms.values()) {
       if (r.dust && now - r.dust < 1100 && !RM) { const q = (now - r.dust) / 1100; for (let i = 0; i < 9; i++) { const dx = r.x + (i + .5) / 9 * r.w, rr = 10 + q * 22; ctx.fillStyle = 'rgba(226,214,190,' + (.5 * (1 - q)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(dx * T, SY(r.y + r.h, 0) - q * 16, rr, 0, 6.283); ctx.fill(); } }
-      const g = roomG.get(r); if (g < .5) continue; let ls = clamp(.8 / cam.z, 1, 1.35); const t2 = db.tables.get(r.name); const cx = (r.x + r.w / 2) * T, cy = SY(r.y, 2.3 * g) - 10; ctx.save(); ctx.globalAlpha = clamp((g - .5) * 2, 0, 1); ctx.translate(cx, cy);
+      const g = roomG.get(r); if (g < .5) continue; let ls = clamp(.8 / cam.z, 1, 1.35); const t2 = db.tables.get(r.name); const cx = (r.x + r.w / 2) * T, cy = SY(r.y, 2.3 * g + (r.fl > 1 ? r.vf * Sim.FH : 0)) - 10; ctx.save(); ctx.globalAlpha = clamp((g - .5) * 2, 0, 1); ctx.translate(cx, cy);
       ctx.font = '600 14px Fredoka, system-ui, sans-serif'; const nm = r.name, sub = KINDS[r.kind].nome + (t2 ? ' · ' + t2.rows.length : '') + (r.fl > 1 ? ' · andar ' + (r.vf + 1) + '/' + r.fl + ' ▲' : ''); const w1 = ctx.measureText(nm).width; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; const w2 = ctx.measureText(sub).width; const w = Math.max(w1, w2) + 22, h = 36; ls = Math.min(ls, (r.w * T - 4) / w); ctx.scale(ls, ls);
       ctx.fillStyle = '#f6ecd6'; ctx.strokeStyle = '#030b0d'; ctx.lineWidth = 3; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-w / 2, -h, w, h, 10); else ctx.rect(-w / 2, -h, w, h); ctx.fill(); ctx.stroke();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b1206'; ctx.font = '600 14px Fredoka, system-ui, sans-serif'; ctx.fillText(nm, 0, -h + 12); ctx.fillStyle = '#7a5d2c'; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; ctx.fillText(sub, 0, -h + 27); ctx.restore(); r._lb = r.fl > 1 ? { x: cx, y: cy, w: w * ls, h: h * ls } : null;
@@ -5054,7 +5097,7 @@ const World = (() => {
     for (const r of Sim.rooms.values()) { const b = r._lb; if (b && Math.abs(w.x - b.x) < b.w / 2 && w.y < b.y && w.y > b.y - b.h) { Sim.setFloor(r.name, r.vf + 1); return; } }
     for (const e of Sim.ents.values()) {
       if (e.dying || Sim.hidden(e)) continue; let px, py, rx, ry;
-      if (e.item) { px = e.hx * T; py = SY(e.hy, 0) - 10; rx = 22; ry = 18; } else if (e.veh) { px = e.x * T; py = SY(e.y, 0) - 8; rx = 40; ry = 26; } else { px = e.x * T; py = SY(e.y, 0) - 22; rx = 14; ry = 28; }
+      if (e.item) { const rr = Sim.rooms.get(e.room); if (rr && rr.fl > 1 && e.hf !== rr.vf) continue; px = e.hx * T; py = SY(e.hy, 0) - 10 - (rr && rr.fl > 1 ? rr.vf * Sim.FH * T * KZ : 0); rx = 22; ry = 18; } else if (e.veh) { px = e.x * T; py = SY(e.y, 0) - 8; rx = 40; ry = 26; } else { px = e.x * T; py = SY(e.y, 0) - 22 - Sim.elev(e) * T * KZ; rx = 14; ry = 28; }
       const dx = (w.x - px) / rx, dy = (w.y - py) / ry, d = dx * dx + dy * dy; if (d < 1 && d < bd) { best = e; bd = d; }
     }
     if (api.onpick) api.onpick(best);
@@ -6375,14 +6418,14 @@ function renderLearn() {
 }
 
 /* ---------- navegação ---------- */
-const HASH = { model: 'modelo', lab: 'lab', mundo: 'mundo', '3d': 'universo', chars: 'bonecos', places: 'lugares', learn: 'aprender', game: 'jogar', admin: 'admin', notes: 'notas', settings: 'definicoes' };
+const HASH = { model: 'modelo', lab: 'lab', mundo: 'mundo', '3d': 'universo', chars: 'bonecos', places: 'lugares', learn: 'aprender', game: 'jogar', admin: 'admin', notes: 'notas', settings: 'definicoes', social: 'socializa' };
 function setTab(name) {
-  if (!HASH[name] || (name === 'admin' && APP_MODE === 'site') || (name === 'settings' && typeof Settings === 'undefined')) name = 'mundo';
+  if (!HASH[name] || (name === 'social' && typeof Socializa === 'undefined') || (name === 'admin' && APP_MODE === 'site') || (name === 'settings' && typeof Settings === 'undefined')) name = 'mundo';
   $$('.tab').forEach(s => { s.hidden = s.id !== 'tab-' + name; }); $$('#nav button').forEach(b => { const on = b.dataset.tab === name; b.setAttribute('aria-selected', String(on)); if (on) { try { b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ok */ } } });
   $('#console').hidden = !['mundo', '3d', 'learn'].includes(name); if (!['mundo', '3d', 'learn'].includes(name)) { $('#result').hidden = true; hideCard(); }
   if (name === 'mundo') { World.start(); World.sync(); } else World.stop();
   if (name === '3d') Universe.start(); else Universe.stop();
-  if (name === 'chars') renderChars(); if (name === 'places') renderPlaces(); if (name === 'learn') renderLearn(); if (name === 'game') Game.render(); if (name === 'admin' && typeof renderAdmin === 'function') renderAdmin(); if (name === 'notes') renderNotes(); if (name === 'settings') Settings.render(); if (name === 'lab') renderLab(); if (name === 'model') renderModel();
+  if (name === 'social') Socializa.render(); if (name === 'chars') renderChars(); if (name === 'places') renderPlaces(); if (name === 'learn') renderLearn(); if (name === 'game') Game.render(); if (name === 'admin' && typeof renderAdmin === 'function') renderAdmin(); if (name === 'notes') renderNotes(); if (name === 'settings') Settings.render(); if (name === 'lab') renderLab(); if (name === 'model') renderModel();
   if (typeof Vault !== 'undefined') Vault.tabGate(name);
   try { Ads.bar(name); } catch (e) { /* ok */ }
   if (setTab.last !== name) log('nav', 'Separador: ' + name); setTab.last = name;
