@@ -2654,6 +2654,11 @@ const BASE = [
   C('dj', 'DJ', { shirt: '#14141a', pants: '#222230', hat: 'fones', hatColor: '#e0332b' }),
   C('convidado', 'Convidado', { shirt: null, pants: '#2b2b3a' }),
   C('funcionario', 'Funcionário', { shirt: '#3d6fb5', extra: 'cracha' }),
+  C('engenheiro', 'Engenheiro de software', { shirt: '#5a4fcf', pants: '#2b3448', extra: 'oculos' }),
+  C('designer', 'Designer', { shirt: '#ff6a8b', pants: '#3a3a4a', hat: 'bone', hatColor: '#1b1b22' }),
+  C('analista', 'Analista de dados', { shirt: '#2fa7b0', pants: '#35405a', extra: 'oculos' }),
+  C('executivo', 'Executivo', { shirt: '#2a1f4d', pants: '#2a1f4d', extra: 'gravata', extraColor: '#1fb58f' }),
+  C('moderador', 'Moderador de conteúdo', { shirt: '#14141a', pants: '#2b3448', hat: 'fones', hatColor: '#1fb58f' }),
   C('civil', 'Cidadão', { shirt: null })
 ];
 const chars = () => BASE.concat(S.chars);
@@ -2698,7 +2703,7 @@ function rowTraits(t, r) {
 }
 const rowLookKey = (t, r) => S.placeId + ':' + t.name + '#' + r.id;
 const lookFor = (t, r) => Object.assign({}, rowTraits(t, r), S.rowLook[rowLookKey(t, r)] || {});
-const GUESS = [[/medic|doutor|doctor/, 'medico'], [/enfermeir/, 'enfermeiro'], [/pacient|doente|internad/, 'paciente'], [/alun|estudant/, 'aluno'], [/professor|docente/, 'professor'], [/diretor/, 'diretor'], [/gerente|organizad/, 'gerente'], [/cantineir/, 'cantineiro'], [/cozinheir|chef|padeir/, 'cozinheiro'], [/gar[cç]o|empregad/, 'garcom'], [/policia|agente|guarda/, 'policial'], [/detid|preso|prisioneir/, 'detido'], [/seguran/, 'seguranca'], [/farmac/, 'farmaceutico'], [/recepc/, 'recepcionista'], [/bibliotec/, 'bibliotecario'], [/motorista|condutor/, 'motorista'], [/vendedor|caixa/, 'vendedor'], [/\bdjs?\b|music/, 'dj'], [/convidad|noiv/, 'convidado'], [/cliente|hospede|leitor|visitante|utente/, 'cliente'], [/funcion|staff/, 'funcionario']];
+const GUESS = [[/medic|doutor|doctor/, 'medico'], [/enfermeir/, 'enfermeiro'], [/pacient|doente|internad/, 'paciente'], [/alun|estudant/, 'aluno'], [/professor|docente/, 'professor'], [/diretor/, 'diretor'], [/gerente|organizad/, 'gerente'], [/cantineir/, 'cantineiro'], [/cozinheir|chef|padeir/, 'cozinheiro'], [/gar[cç]o|empregad/, 'garcom'], [/policia|agente|guarda/, 'policial'], [/detid|preso|prisioneir/, 'detido'], [/seguran/, 'seguranca'], [/farmac/, 'farmaceutico'], [/recepc/, 'recepcionista'], [/bibliotec/, 'bibliotecario'], [/motorista|condutor/, 'motorista'], [/vendedor|caixa/, 'vendedor'], [/\bdjs?\b|music/, 'dj'], [/convidad|noiv/, 'convidado'], [/cliente|hospede|leitor|visitante|utente/, 'cliente'], [/funcion|staff/, 'funcionario'], [/engenheir|programador|dev\b/, 'engenheiro'], [/designer/, 'designer'], [/analist/, 'analista'], [/executiv|diretoria|administra/, 'executivo'], [/moderador/, 'moderador']];
 
 /* ---------- papéis: o que cada profissão faz no dia a dia ---------- */
 /* pose = o que faz no seu posto; lines = frases soltas; visit = o que diz ao visitar alguém; duty = rotinas possíveis
@@ -2729,6 +2734,11 @@ const ROLE = {
   dj: { pose: 'dance', lines: ['Mãos no ar!', 'Só sucessos!'], duty: ['court'] },
   convidado: { pose: 'dance', lines: ['Que festa!', 'Vamos dançar!', 'Parabéns!'], visit: ['Dançamos?'], duty: ['court', 'court', 'others', 'parent'] },
   funcionario: { pose: 'write', lines: ['A tratar do relatório.', 'Reunião daqui a pouco.'], visit: ['Tem um minuto?'], duty: ['others', 'court', 'kids'] },
+  engenheiro: { pose: 'write', lines: ['Funciona na minha máquina.', 'Só mais um commit…', 'Quem mexeu na produção?', 'Deploy à sexta? Nem pensar.', 'Falta um ponto e vírgula.'], visit: ['Viste o meu pull request?', 'Podes rever o meu código?', 'O servidor caiu outra vez.'], reply: ['Já corrijo.', 'Vou ver isso.'], duty: ['others', 'court', 'kids', 'parent'] },
+  designer: { pose: 'write', lines: ['Mais espaço em branco!', 'Aquele azul não é o azul.', 'Falta contraste.', 'Mais um protótipo…'], visit: ['Podes ver este ecrã?', 'Gostas desta cor?'], duty: ['others', 'court', 'kids'] },
+  analista: { pose: 'write', lines: ['Os dados não mentem.', 'Correlação não é causalidade.', 'O gráfico subiu 3%!', 'Falta limpar os dados.'], visit: ['Tenho um relatório novo.', 'Os números mudaram.'], duty: ['kids', 'others', 'court'] },
+  executivo: { pose: 'talk', lines: ['Crescer, crescer, crescer.', 'Reunião de estratégia!', 'Os utilizadores são o foco.', 'Mais um trimestre de recorde.'], visit: ['Como vão as metas?', 'Preciso de números para o conselho.'], reply: ['Excelente.', 'Vamos avançar.'], duty: ['kids', 'kids', 'others', 'patrol'] },
+  moderador: { pose: 'write', lines: ['Mais uma denúncia…', 'Isso viola as regras.', 'Conteúdo removido.', 'Turno da noite, café!'], visit: ['Preciso de uma segunda opinião.', 'Esta publicação é duvidosa.'], duty: ['others', 'court', 'parent'] },
   civil: { pose: 'wait', lines: ['Bom dia!', 'Que calor hoje.'], duty: ['court', 'others'] }
 };
 
@@ -2745,6 +2755,7 @@ const THEMES = {
   farmacia: { nome: 'Farmácia', grass: '#7ca562', paving: '#d0d4cc', wall: '#eef4ee', feature: 'garden', defKind: 'shelf' },
   hotel: { nome: 'Hotel', grass: '#78a860', paving: '#d9cdb5', wall: '#f4ead8', feature: 'pool', defKind: 'lobby' },
   biblioteca: { nome: 'Biblioteca', grass: '#7aa05c', paving: '#cbbfa5', wall: '#ece1c8', feature: 'garden', defKind: 'shelf' },
+  tech: { nome: 'Empresa de tecnologia', grass: '#78a86a', paving: '#c8ccd2', wall: '#eaeef4', feature: 'garden', defKind: 'office' },
   generico: { nome: 'Personalizado', grass: '#7fa05c', paving: '#cdbfa3', wall: '#ece4d2', feature: 'garden', defKind: 'office' }
 };
 const KINDS = {
@@ -2765,6 +2776,7 @@ const ITEM_RE = /produto|prato|livro|medicament|item|pedido|venda|encomend|turma
 const MONEY_RE = /salario|saldo|preco|valor|pagamento|mensalidade|kz|dinheiro|cache|custo|total/;
 function kindFor(t) {
   const set = S.kind[S.placeId + ':' + t.name]; if (set && KINDS[set]) return set;
+  const pk = (curPlace().kinds || {})[t.name]; if (pk && KINDS[pk]) return pk;
   const n = t.name, th = curPlace().theme;
   if (VEH_RE.test(n)) return 'vehicles'; if (ITEM_RE.test(n)) return 'shelf';
   if (/paciente|doente|internad/.test(n)) return 'ward'; if (/medic|doutor|enfermeir/.test(n)) return 'consult';
@@ -2777,6 +2789,7 @@ function kindFor(t) {
 }
 function charFor(t) {
   const set = S.look[S.placeId + ':' + t.name]; const c = set && charById(set); if (c) return c;
+  const pl = (curPlace().looks || {})[t.name], c2 = pl && charById(pl); if (c2) return c2;
   for (const [re, id] of GUESS) if (re.test(t.name)) return charById(id);
   const k = kindFor(t); return charById(k === 'ward' ? 'paciente' : k === 'classroom' ? 'aluno' : k === 'kitchen' ? 'cozinheiro' : k === 'cell' ? 'detido' : 'civil');
 }
@@ -2932,7 +2945,213 @@ CREATE TABLE convidados (
 );
 INSERT INTO organizadores VALUES (1, 'Tânia', 'Cerimonial', 180000), (2, 'Edmilson', 'Segurança', 150000);
 INSERT INTO djs VALUES (1, 'DJ Nelo', 250000);
-INSERT INTO convidados VALUES (1, 'Amélia', 1, 1), (2, 'Bernardo', 1, 1), (3, 'Carolina', 2, 2), (4, 'Délcio', 2, 2), (5, 'Elsa', 3, 1), (6, 'Fábio', 3, 2);` }
+INSERT INTO convidados VALUES (1, 'Amélia', 1, 1), (2, 'Bernardo', 1, 1), (3, 'Carolina', 2, 2), (4, 'Délcio', 2, 2), (5, 'Elsa', 3, 1), (6, 'Fábio', 3, 2);` },
+  { id: 'palabook', theme: 'tech', nome: 'Palabook', desc: 'Uma rede social gigante: 15 tabelas, departamentos, engenheiros, moderadores, utilizadores e publicações.', kinds: { diretoria: 'office', departamentos: 'shelf', equipas: 'shelf', engenheiros: 'office', designers: 'office', analistas: 'office', rh: 'office', moderadores: 'office', seguranca: 'office', utilizadores: 'lobby', publicacoes: 'shelf', denuncias: 'shelf', projetos: 'shelf', anuncios: 'shelf', datacenters: 'shelf' }, looks: { diretoria: 'executivo', engenheiros: 'engenheiro', designers: 'designer', analistas: 'analista', rh: 'recepcionista', moderadores: 'moderador', seguranca: 'seguranca', utilizadores: 'civil' }, script: `CREATE TABLE diretoria (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  cargo TEXT,
+  salario INTEGER,
+  anos_empresa INTEGER
+);
+CREATE TABLE departamentos (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  andar INTEGER,
+  orcamento INTEGER,
+  diretor_id INTEGER REFERENCES diretoria(id)
+);
+CREATE TABLE equipas (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  objetivo TEXT,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE engenheiros (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  nivel TEXT,
+  linguagem TEXT,
+  salario INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id),
+  equipa_id INTEGER REFERENCES equipas(id)
+);
+CREATE TABLE designers (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  ferramenta TEXT,
+  salario INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE analistas (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  especialidade TEXT,
+  salario INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE rh (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  funcao TEXT,
+  salario INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE moderadores (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  idioma TEXT,
+  turno TEXT,
+  salario INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE seguranca (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  posto TEXT,
+  turno TEXT,
+  salario INTEGER
+);
+CREATE TABLE utilizadores (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  idade INTEGER,
+  pais TEXT,
+  plano TEXT,
+  seguidores INTEGER,
+  criado_em TEXT
+);
+CREATE TABLE publicacoes (
+  id INTEGER PRIMARY KEY,
+  autor_id INTEGER REFERENCES utilizadores(id),
+  texto TEXT,
+  curtidas INTEGER,
+  partilhas INTEGER,
+  criada_em TEXT
+);
+CREATE TABLE denuncias (
+  id INTEGER PRIMARY KEY,
+  publicacao_id INTEGER REFERENCES publicacoes(id),
+  motivo TEXT,
+  estado TEXT,
+  moderador_id INTEGER REFERENCES moderadores(id)
+);
+CREATE TABLE projetos (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  estado TEXT,
+  orcamento INTEGER,
+  equipa_id INTEGER REFERENCES equipas(id)
+);
+CREATE TABLE anuncios (
+  id INTEGER PRIMARY KEY,
+  anunciante TEXT,
+  campanha TEXT,
+  orcamento INTEGER,
+  cliques INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+CREATE TABLE datacenters (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  cidade TEXT,
+  capacidade_pb INTEGER,
+  consumo_mw INTEGER,
+  departamento_id INTEGER REFERENCES departamentos(id)
+);
+INSERT INTO diretoria VALUES
+  (1, 'Mwana Kiluange', 'CEO', 18500000, 12),
+  (2, 'Dra. Ndalu Pinto', 'CTO · Diretora Técnica', 15200000, 9),
+  (3, 'Eng. Salvador Neto', 'Diretor de Produto', 14100000, 7),
+  (4, 'Dra. Yolanda Fresta', 'CFO · Diretora Financeira', 14800000, 8),
+  (5, 'Sr. Anselmo Dumbo', 'Diretor de Pessoas', 11900000, 6);
+INSERT INTO departamentos VALUES
+  (1, 'Engenharia', 5, 42000000, 2),
+  (2, 'Design de Produto', 4, 9500000, 3),
+  (3, 'Dados e IA', 6, 28000000, 2),
+  (4, 'Segurança e Confiança', 2, 15000000, 3),
+  (5, 'Pessoas e Cultura', 1, 6000000, 5),
+  (6, 'Anúncios e Receita', 3, 21000000, 4),
+  (7, 'Infraestrutura', 7, 55000000, 2);
+INSERT INTO equipas VALUES
+  (1, 'Mural', 'Feed de publicações', 1),
+  (2, 'Conversas', 'Mensagens privadas', 1),
+  (3, 'Descoberta', 'Recomendações com IA', 3),
+  (4, 'Anti-spam', 'Travar contas falsas', 4),
+  (5, 'Palas Ads', 'Plataforma de anúncios', 6),
+  (6, 'Nuvem Interna', 'Servidores e redes', 7);
+INSERT INTO engenheiros VALUES
+  (1, 'Kauê Mendonça', 'Principal', 'C++', 3200000, 1, 1),
+  (2, 'Luena Gomes', 'Sénior', 'Go', 2600000, 1, 2),
+  (3, 'Tiago Quissanga', 'Pleno', 'JavaScript', 1700000, 1, 1),
+  (4, 'Nádia Cardoso', 'Sénior', 'Python', 2500000, 3, 3),
+  (5, 'Edmar Capita', 'Júnior', 'Kotlin', 950000, 1, 2),
+  (6, 'Vânia Lutonda', 'Pleno', 'Rust', 2000000, 7, 6),
+  (7, 'Osvaldo Zau', 'Sénior', 'Java', 2400000, 6, 5),
+  (8, 'Benedita Sakala', 'Júnior', 'SQL', 900000, 4, 4);
+INSERT INTO designers VALUES
+  (1, 'Kiala Mateus', 'Figma', 1500000, 2),
+  (2, 'Rute Fernandes', 'Illustrator', 1400000, 2),
+  (3, 'Dino Paulo', 'Figma', 1300000, 2),
+  (4, 'Sílvia Mbala', 'Blender', 1600000, 2);
+INSERT INTO analistas VALUES
+  (1, 'Heitor Banza', 'Séries temporais', 1800000, 3),
+  (2, 'Ivone Calei', 'Aprendizagem automática', 2300000, 3),
+  (3, 'Wilson Tchipa', 'Receitas e anúncios', 1700000, 6),
+  (4, 'Zulmira Chivela', 'Segurança de contas', 1900000, 4);
+INSERT INTO rh VALUES
+  (1, 'Matilde Gaspar', 'Recrutamento', 1200000, 5),
+  (2, 'Hélio Cassoma', 'Formação', 1100000, 5),
+  (3, 'Rosário Evaristo', 'Bem-estar', 1150000, 5);
+INSERT INTO moderadores VALUES
+  (1, 'Ana Paula Lopes', 'Português', 'Dia', 780000, 4),
+  (2, 'Jordão Kassoma', 'Inglês', 'Noite', 820000, 4),
+  (3, 'Telma Ngola', 'Umbundu', 'Dia', 800000, 4),
+  (4, 'Fidel Sambo', 'Português', 'Noite', 780000, 4),
+  (5, 'Yara Domingos', 'Francês', 'Dia', 830000, 4);
+INSERT INTO seguranca VALUES
+  (1, 'Cipriano Bumba', 'Portaria', 'Dia', 520000),
+  (2, 'Odete Calunga', 'Sala de servidores', 'Noite', 580000),
+  (3, 'Brás Quimbamba', 'Estacionamento', 'Dia', 500000);
+INSERT INTO utilizadores VALUES
+  (1, 'Madalena Costa', 71, 'Angola', 'Gratuito', 312, '2021-03-14'),
+  (2, 'Ndakolo Ferraz', 24, 'Angola', 'Premium', 15400, '2020-07-02'),
+  (3, 'Joana Marques', 31, 'Portugal', 'Gratuito', 980, '2019-11-21'),
+  (4, 'Samuel Tavares', 19, 'Brasil', 'Gratuito', 4200, '2022-01-09'),
+  (5, 'Cátia Soares', 42, 'Moçambique', 'Empresas', 61000, '2018-05-30'),
+  (6, 'Rúben Pires', 27, 'Angola', 'Premium', 2100, '2023-02-17'),
+  (7, 'Amina Diallo', 35, 'Senegal', 'Gratuito', 870, '2021-09-05');
+INSERT INTO publicacoes VALUES
+  (1, 2, 'Novo single sai sexta! 🎶', 5400, 820, '2026-11-28'),
+  (2, 5, 'Estamos a contratar em Luanda!', 3100, 450, '2026-11-29'),
+  (3, 1, 'Fiz funge para toda a família', 1200, 90, '2026-11-30'),
+  (4, 4, 'Quem viu o jogo ontem?', 760, 35, '2026-12-01'),
+  (5, 3, 'Fotos da minha viagem a Benguela', 340, 12, '2026-12-01'),
+  (6, 6, 'Dica de SQL: nunca esqueças o WHERE no DELETE!', 2900, 640, '2026-12-02'),
+  (7, 7, 'Promoção imperdível!!! Clique aqui', 15, 2, '2026-12-02'),
+  (8, 2, 'Bastidores do estúdio', 4100, 310, '2026-12-03');
+INSERT INTO denuncias VALUES
+  (1, 7, 'Spam', 'Removida', 1),
+  (2, 4, 'Linguagem ofensiva', 'Em análise', 2),
+  (3, 7, 'Burla', 'Removida', 4),
+  (4, 5, 'Direitos de autor', 'Em análise', 5),
+  (5, 3, 'Informação falsa', 'Rejeitada', 3);
+INSERT INTO projetos VALUES
+  (1, 'Mural 2.0', 'Em desenvolvimento', 8500000, 1),
+  (2, 'Mensagens cifradas', 'Em testes', 6200000, 2),
+  (3, 'Recomendações com IA', 'Em desenvolvimento', 12400000, 3),
+  (4, 'Escudo anti-spam', 'Concluído', 3100000, 4),
+  (5, 'Painel de anunciantes', 'Planeado', 4700000, 5);
+INSERT INTO anuncios VALUES
+  (1, 'Banco Girassol', 'Poupança Jovem', 2500000, 48200, 6),
+  (2, 'Restaurante Mamã Isabel', 'Dia do Calulu', 400000, 12900, 6),
+  (3, 'Escola Kalunga', 'Matrículas abertas', 900000, 20400, 6),
+  (4, 'Clínica Esperança', 'Check-up grátis', 1300000, 9800, 6),
+  (5, 'Mercado Kinaxixi', 'Frutas fresquinhas', 250000, 7100, 6);
+INSERT INTO datacenters VALUES
+  (1, 'Kilamba-1', 'Luanda', 320, 18, 7),
+  (2, 'Atlântico-2', 'Lisboa', 540, 31, 7),
+  (3, 'Savana-3', 'Joanesburgo', 410, 24, 7),
+  (4, 'Cabo-4', 'Fortaleza', 380, 22, 7);` }
 ];
 const TEMPLATES = [
   { theme: 'farmacia', nome: 'Farmácia Saúde+', desc: 'Farmacêuticos e produtos à venda.', script: "CREATE TABLE farmaceuticos (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  salario INTEGER\n);\nCREATE TABLE produtos (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  preco INTEGER,\n  farmaceutico_id INTEGER REFERENCES farmaceuticos(id)\n);\nINSERT INTO farmaceuticos VALUES (1, 'Dr. Paulo', 520000), (2, 'Dra. Cecília', 540000);\nINSERT INTO produtos VALUES (1, 'Paracetamol', 1500, 1), (2, 'Xarope', 3200, 2), (3, 'Vitamina C', 2800, 1), (4, 'Pensos', 900, 2);" },
@@ -3296,12 +3515,17 @@ const PX = (() => {
   function person(c, x, y, L, o) {
     o = o || {}; const dir = o.dir || 'd', z = o.z || 0, sc = L.sc || 1;
     const k = Math.max(1, Math.round((o.s || .9) / sc / .9));
-    const spr = spriteFor(L, o); c.save(); c.imageSmoothingEnabled = false; if (o.alpha !== undefined) c.globalAlpha = o.alpha;
+    const spr = spriteFor(L, o); const ga = c.globalAlpha; c.imageSmoothingEnabled = false; if (o.alpha !== undefined) c.globalAlpha = o.alpha;
     const ax = Math.round(x), ay = Math.round(y);
-    if (o.pose === 'lie' || o.pose === 'sleep') { c.translate(ax, Math.round(ay - z)); c.scale(k, k); c.drawImage(spr, -18, -34); c.restore(); return; }
-    if (!o.noShadow) { const sa = c.globalAlpha; c.globalAlpha = sa * .3; ell(c, ax, ay + 1, 10 * k, 3 * k, '#000'); c.globalAlpha = sa; }
-    c.translate(ax, Math.round(ay - z)); c.scale(dir === 'l' ? -k : k, k); c.drawImage(spr, -CX, -GY); c.restore();
+    if (o.pose === 'lie' || o.pose === 'sleep') { c.drawImage(spr, ax - 18 * k, Math.round(ay - z) - 34 * k, spr.width * k, spr.height * k); c.globalAlpha = ga; return; }
+    if (!o.noShadow) { const sa = c.globalAlpha; c.globalAlpha = sa * .3; c.drawImage(shadowOf(k), ax - 10 * k - 1, ay + 1 - 3 * k - 1); c.globalAlpha = sa; }
+    /* cache: a versão virada para a esquerda guarda-se no próprio sprite (sem save/translate/scale por boneco) */
+    let src = spr; if (dir === 'l') { src = spr._fl; if (!src) { src = document.createElement('canvas'); src.width = spr.width; src.height = spr.height; const q = src.getContext('2d'); q.translate(spr.width, 0); q.scale(-1, 1); q.drawImage(spr, 0, 0); spr._fl = src; } }
+    const cx0 = dir === 'l' ? spr.width - CX : CX;
+    c.drawImage(src, ax - cx0 * k, Math.round(ay - z) - GY * k, spr.width * k, spr.height * k); c.globalAlpha = ga;
   }
+  const _sh = new Map();
+  function shadowOf(k) { let v = _sh.get(k); if (!v) { v = document.createElement('canvas'); v.width = 20 * k + 3; v.height = 6 * k + 3; const q = v.getContext('2d'); ell(q, 10 * k + 1, 3 * k + 1, 10 * k, 3 * k, '#000'); _sh.set(k, v); } return v; }
   return { person, ell, disc, thick, pat, tn, hi, lo, mix, spriteFor, SW, SH, GY, CX };
 })();
 
@@ -3711,13 +3935,15 @@ const PXO = (() => {
   OBJ.billboard = (R, c, v) => { const pal = [['#2f6fd0', '#ffcb2f', 'SQL'], ['#e0332b', '#fff', 'FRESCO'], ['#2f9a4a', '#fff', 'FÁCIL'], ['#7a3a8a', '#ffcb2f', 'MÚSICA']][(v | 0) % 4]; R(30, -50, 5, 50, '#5a6068'); R(66, -50, 5, 50, '#5a6068'); R(2, -104, 90, 54, '#2b2f36'); R(4, -102, 86, 50, pal[0]); R(4, -102, 86, 3, hi(pal[0])); c.fillStyle = pal[1]; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(pal[2], 47, -68); R(10, -58, 74, 3, pal[1]); for (let i = 0; i < 3; i++) R(10 + i * 26, -96, 20, 2, 'rgba(255,255,255,.35)'); R(40, -108, 12, 4, '#8a929a'); };
   DIMS.gate = v => [260, 150, 130, 138];
   OBJ.gate = (R, c, v) => { /* arco/portão da instituição com letreiro */
-    const [txt, col] = String(v).split('|'); const w = 210;
+    const [txt, col] = String(v).split('|'); const w = 244;
     R(-w / 2, -118, 22, 118, '#d9d2bf'); R(-w / 2, -118, 22, 4, '#fff'); R(-w / 2 + 18, -118, 4, 118, '#a8a08a'); R(w / 2 - 22, -118, 22, 118, '#d9d2bf'); R(w / 2 - 22, -118, 22, 4, '#fff'); R(w / 2 - 22, -118, 4, 118, '#f2ecda'); R(w / 2 - 4, -118, 4, 118, '#a8a08a');
     for (let y = -114; y < 0; y += 8) { R(-w / 2, y, 22, 1, 'rgba(0,0,0,.12)'); R(w / 2 - 22, y, 22, 1, 'rgba(0,0,0,.12)'); }
     R(-w / 2 - 4, -126, 30, 8, '#c9c2ae'); R(w / 2 - 26, -126, 30, 8, '#c9c2ae'); disc(c, -w / 2 + 11, -132, 7, '#ffe9a8'); disc(c, w / 2 - 11, -132, 7, '#ffe9a8'); disc(c, -w / 2 + 11, -132, 4, '#fff8d0'); disc(c, w / 2 - 11, -132, 4, '#fff8d0');
-    R(-w / 2 + 22, -112, w - 44, 38, '#1b1d22'); R(-w / 2 + 24, -110, w - 48, 34, col || '#2f6fd0'); R(-w / 2 + 24, -110, w - 48, 3, hi(col || '#2f6fd0')); R(-w / 2 + 24, -79, w - 48, 3, lo(col || '#2f6fd0'));
-    c.fillStyle = '#fff'; c.font = 'bold 19px sans-serif'; c.textAlign = 'center'; c.fillText(txt || '', 0, -86); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillText(txt || '', 1, -85);
-    for (let x = -w / 2 + 24; x < w / 2 - 24; x += 12) R(x, -108, 1, 2, 'rgba(255,255,255,.4)');
+    /* letreiro à frente dos pilares */
+    const bx = -w / 2 + 6, bw = w - 12, cc = col || '#2f6fd0'; R(bx - 2, -116, bw + 4, 46, '#1b1d22'); R(bx, -114, bw, 42, cc); R(bx, -114, bw, 3, hi(cc)); R(bx, -75, bw, 3, lo(cc)); R(bx - 2, -70, bw + 4, 4, 'rgba(0,0,0,.3)');
+    let fs = 21; c.textAlign = 'center'; c.font = 'bold ' + fs + 'px sans-serif'; while (fs > 9 && c.measureText(txt || '').width > bw - 14) { fs--; c.font = 'bold ' + fs + 'px sans-serif'; }
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.fillText(txt || '', 1, -87); c.fillStyle = '#fff'; c.fillText(txt || '', 0, -88);
+    for (let x = bx + 4; x < bx + bw - 4; x += 12) R(x, -111, 1, 2, 'rgba(255,255,255,.4)');
   };
 
   /* ---------------- edifícios do bairro ---------------- */
@@ -3996,7 +4222,8 @@ const Sim = (() => {
     if (k !== 'shelf') for (let i = 0; i < nw; i++) { const wx = X + (W - nw * 2.8) / 2 + .7 + i * 2.8; if (k === 'classroom' && Math.abs(wx + .7 - cx) < 2.6) continue; if (r.flip && Math.abs(wx + .7 - r.doorX) < 1.9) continue; if (k === 'ward' && Math.abs(wx + .7 - cx) < 1.4) continue; o.push(B(wx, Y - .03, 1.4, .04, .85, '#8fd0ff', 1.3, '#bfe6ff', e)); }
     if (k === 'ward') { o.push(B(cx - .2, Y - .03, .4, .04, 1.2, '#e0332b', .95, null, e), B(cx - .6, Y - .03, 1.2, .04, .4, '#e0332b', 1.35, null, e)); }
     if (k === 'classroom') { o.push(B(cx - 1.95, Y - .03, 3.9, .04, 1.1, '#8b5a2b', .7, null, e), B(cx - 1.8, Y - .02, 3.6, .04, .95, '#1e4a3b', .78, null, { eps: .03 }), B(cx - 1, Y + .7, 2.0, .9, .75, '#8b5a2b')); }
-    if (k === 'consult' || k === 'office') o.push(B(X + .5, Y + .1, 1.0, .6, 1.5, '#9aa3aa'), Cy(X + W - .9, Y + .7, .28, .4, '#8a5a2b'), Sp(X + W - .9, Y + .7, .42, .95, '#3e8a3a'));
+    if (r.fl > 1) { for (let i = 0; i < 5; i++) o.push(B(X + .15 + i * .3, Y + .1, .3, .9, .22 * (i + 1), i % 2 ? '#c4a77a' : '#b5976a')); o.push(B(X + .15, Y + 1.0, 1.5, .08, .55, '#6b5a40', 0, null, { eps: .02 })); }
+    if ((k === 'consult' || k === 'office') && !(r.fl > 1)) o.push(B(X + .5, Y + .1, 1.0, .6, 1.5, '#9aa3aa'), Cy(X + W - .9, Y + .7, .28, .4, '#8a5a2b'), Sp(X + W - .9, Y + .7, .42, .95, '#3e8a3a'));
     if (k === 'kitchen') o.push(B(X + W - 1.7, Y + .15, 1.2, .9, 1.9, '#e8eef0'), B(X + .5, Y + .15, W - 2.6, .7, .9, '#c9ced1'));
     if (k === 'dining') o.push(Cy(X + .8, Y + .7, .28, .4, '#8a5a2b'), Sp(X + .8, Y + .7, .45, .95, '#3e8a3a'), B(X + W - 2.5, Y + .15, 2.0, .7, .9, '#8b6a43'));
     if (k === 'lobby') o.push(B(cx - 1.6, Y + .25, 3.2, .8, 1.0, '#8b6a43'), B(cx - 1.6, Y + .25, 3.2, .8, .06, '#d8c9a8', 1.0));
@@ -4023,6 +4250,10 @@ const Sim = (() => {
     if (r.flip) { seg(X - .4, dx - g, Y - .4, 2.3); seg(dx + g, X + W + .4, Y - .4, 2.3); } else seg(X - .4, X + W + .4, Y - .4, 2.3);
     o.push(B(X - .4, Y - .4, .4, Hh + .8, 1.25, wc), B(X + W, Y - .4, .4, Hh + .8, 1.25, wc));
     if (r.flip) seg(X - .4, X + W + .4, Y + Hh, .6); else { seg(X - .4, dx - g, Y + Hh, .6); seg(dx + g, X + W + .4, Y + Hh, .6); }
+    const F = r.fl || 1; if (F > 1) { /* prédio: fachada mais alta, com uma fila de janelas por andar */
+      const z0 = 2.3; o.push(B(X - .4, Y - .4, W + .8, .4, (F - 1) * 1.45, wc, z0, null, { eps: .02 }));
+      for (let f = 1; f < F; f++) { const z = z0 + (f - 1) * 1.45; o.push(B(X - .45, Y - .45, W + .9, .1, .1, '#b5ad96', z + 1.35, null, { eps: .02 })); const nw = Math.floor((W - 1.4) / 2.8); for (let i = 0; i < nw; i++) o.push(B(X + (W - nw * 2.8) / 2 + .7 + i * 2.8, Y - .46, 1.4, .05, .75, '#8fd0ff', z + .4, '#bfe6ff', { eps: .02 })); }
+    }
     return o;
   }
 
@@ -4059,7 +4290,7 @@ const Sim = (() => {
     const th = theme(); const tabs = [...db.tables.values()]; const rt = [], vt = [];
     tabs.forEach(t => { const k = kindFor(t); (k === 'vehicles' ? vt : rt).push({ t, k }); });
     const LOT = 11, X0 = LOT + 4;
-    const items = rt.map(({ t, k }) => { const cfg = KINDS[k], seat = SEAT[cfg.seat]; const n = Math.max(t.rows.length, 2); const cols = Math.min(k === 'shelf' ? 4 : 3, Math.max(1, Math.ceil(Math.sqrt(n * 1.3)))); const rowsN = Math.ceil(n / cols); return { t, k, cfg, seat, n, cols, rowsN, w: Math.max(8, cols * seat.cw + 1.4), h: rowsN * seat.ch + 3.1 }; });
+    const items = rt.map(({ t, k }) => { const cfg = KINDS[k], seat = SEAT[cfg.seat]; const n = Math.min(Math.max(t.rows.length, 2), 6), fl = Math.max(1, Math.ceil(t.rows.length / 6)); const cols = Math.min(k === 'shelf' ? 4 : 3, Math.max(1, Math.ceil(Math.sqrt(n * 1.3)))); const rowsN = Math.ceil(n / cols); return { t, k, cfg, seat, n, fl, cols, rowsN, w: Math.max(8, cols * seat.cw + 1.4), h: rowsN * seat.ch + 3.1 }; });
     const total = items.reduce((a, i) => a + i.w + 1, 0); const LIMIT = Math.max(34, Math.ceil(total / 2) + 8); const rowsL = []; let cur = [], w = 0;
     items.forEach(it => { if (cur.length && w + it.w + 1 > LIMIT) { rowsL.push(cur); cur = []; w = 0; } cur.push(it); w += it.w + 1; });
     if (cur.length) rowsL.push(cur);
@@ -4158,23 +4389,25 @@ const Sim = (() => {
   function sync() {
     layout(); const now = performance.now(), D = sim.D, seen = new Set(), seenR = new Set(), th = theme();
     sim.rowPos.forEach(row => row.forEach(({ it, x, y, h, flip }) => {
-      const { t, k, cfg, seat, n, cols, rowsN, w } = it; seenR.add(t.name);
+      const { t, k, cfg, seat, n, fl, cols, rowsN, w } = it; seenR.add(t.name);
       let r = sim.rooms.get(t.name); const isNew = !r || r.dying;
       if (isNew) { r = { name: t.name, born: now, dying: 0, key: t.name }; sim.rooms.set(t.name, r); if (!sim.loading && !RM_()) r.dust = now; }
       const sig = [x, y, w, h].join(); const changed = !isNew && r.sig && r.sig !== sig; r.sig = sig;
+      if (r.vf === undefined) r.vf = 0; r.fl = fl; if (r.vf >= fl) r.vf = fl - 1;
+      if (!sim.loading && fl > 1) t.rows.forEach((rw0, i0) => { const ex = sim.ents.get(t.name + '#' + rw0.id); if (!ex || ex.dying) r.vf = Math.floor(i0 / 6); });
       Object.assign(r, { kind: k, x, y, w, h, flip, wall: th.wall, doorX: x + w / 2, aisleY: flip ? y + .95 : y + h - .85, doorOutY: flip ? y - .9 : y + h + .9, cols, rowsN, n, people: cfg.people });
-      const y0 = flip ? 1.9 : 1.2, cells = []; const slots = Math.max(t.rows.length, 2);
+      const y0 = flip ? 1.9 : 1.2, cells = []; const slots = Math.min(Math.max(t.rows.length, 2), 6);
       for (let i = 0; i < slots; i++) { const cx = x + (w - cols * seat.cw) / 2 + (i % cols) * seat.cw, cy = y + y0 + Math.floor(i / cols) * seat.ch; const hm = seat.home(cx, cy); cells.push({ x: cx, y: cy, hx: hm[0], hy: hm[1], lx: cx + seat.cw - .3 }); }
       r.cells = cells; const row = t.rows;
-      r.prims = [G(x, y, w, h, cfg.floor, 2)].concat(walls(r), decor(r), ...cells.map((c, i) => { const ik = cfg.people ? undefined : (row[i] ? hash(t.name + '#' + row[i].id) % 7 : undefined); return g2(seat.mk(c.x, c.y, ik)).concat(seatX(cfg.seat, c, ik)); })).map(p => p.s === 'x' ? p : fin(p));
+      r.prims = [G(x, y, w, h, cfg.floor, 2)].concat(walls(r), decor(r), ...cells.map((c, i) => { const rI = i + r.vf * 6, ik = cfg.people ? undefined : (row[rI] ? hash(t.name + '#' + row[rI].id) % 7 : undefined); return g2(seat.mk(c.x, c.y, ik)).concat(seatX(cfg.seat, c, ik)); })).map(p => p.s === 'x' ? p : fin(p));
       const ch = charFor(t);
       row.forEach((rw, i) => {
-        const key = t.name + '#' + rw.id; seen.add(key); const c = cells[i]; let e = sim.ents.get(key);
+        const key = t.name + '#' + rw.id; seen.add(key); const c = cells[i % 6], hf = Math.floor(i / 6); let e = sim.ents.get(key);
         if (!e || e.dying) {
           e = { key, t: t.name, id: rw.id, item: !cfg.people, born: now, x: c.hx, y: c.hy, path: [], state: 'idle', timer: rnd(5, 13), wt: rnd(.5, 4), working: false, face: 1, phase: Math.random() * 6, dying: 0, vx: 0, vy: 1, v: 0, ph: Math.random() * 6, stops: [], at: { room: t.name, lx: c.lx, home: true }, sp: rnd(1.5, 2.0), pose: 'idle' }; sim.ents.set(key, e);
           if (cfg.people && !sim.loading) { e.x = D.gateX; e.y = D.H + 2.6; e.bx = e.x; e.by = e.y; e.fromGate = true; e.at = null; e.path = fromGate(r, c); e.state = 'walk'; e.cur = { home: true, at: { room: t.name, lx: c.lx, home: true } }; e.arrived = true; startDelivery(e, ch, t); }
         }
-        Object.assign(e, { room: t.name, hx: c.hx, hy: c.hy, lx: c.lx, look: resolveLook(ch, key, lookFor(t, rw)), chId: ch.id, label: rowLabel(t, rw), kind: k }); e.role = roleOf(e);
+        Object.assign(e, { room: t.name, hf, hx: c.hx, hy: c.hy, lx: c.lx, look: resolveLook(ch, key, lookFor(t, rw)), chId: ch.id, label: rowLabel(t, rw), kind: k }); e.role = roleOf(e);
         if (changed && !e.dying && !e.inCar) { e.path = []; e.stops = []; e.cur = null; e.state = 'idle'; e.x = c.hx; e.y = c.hy; e.at = { room: t.name, lx: c.lx, home: true }; }
       });
     }));
@@ -4193,6 +4426,9 @@ const Sim = (() => {
     sim.lot.forEach(c => { if (c.state === 'park' && sim.bays[c.bayI]) { c.x = sim.bays[c.bayI].x; c.y = sim.bays[c.bayI].y; } });
     sim.loading = false; sim.ver++;
   }
+  /* quem está noutro andar do próprio prédio fica escondido enquanto esse andar não for o visível */
+  sim.hidden = e => { if (!e.room || e.item || e.veh) return false; const r = sim.rooms.get(e.room); if (!r || !(r.fl > 1) || e.hf === r.vf) return false; return e.x > r.x - .3 && e.x < r.x + r.w + .3 && e.y > r.y - .3 && e.y < r.y + r.h + .3; };
+  sim.setFloor = (name, f) => { const r = sim.rooms.get(name); if (!r || !(r.fl > 1)) return; r.vf = ((f % r.fl) + r.fl) % r.fl; sync(); };
   function links() {
     for (const e of sim.ents.values()) { e.kids = []; e.pars = []; }
     for (const t of db.tables.values()) for (const c of t.cols) if (c.ref) { const p = db.tables.get(c.ref.table); if (!p) continue;
@@ -4588,7 +4824,7 @@ const World = (() => {
   const cv = $('#world'), mainCtx = cv.getContext('2d'); let ctx = mainCtx; const bcv = document.createElement('canvas'), bctx = bcv.getContext('2d'), gcv = document.createElement('canvas'), gctx = gcv.getContext('2d'); let gK = null, gG = '';
   const T = 32, K = .72, KZ = .85;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 300, H = 300, dpr = 1, running = false, raf = 0;
+  let W = 300, H = 300, dpr = 1, dprCap = 2.5, running = false, raf = 0;
   const cam = { x: 0, y: 0, z: .6 }, camT = { x: 0, y: 0, z: .6 };
   let autoFit = true, hl = null, tableCount = -1, cache = null, cacheKey = '';
   const pulses = new Map(), api = { onpick: null };
@@ -4599,11 +4835,11 @@ const World = (() => {
   const SY = (y, z) => y * T * K - (z || 0) * T * KZ;
 
   function resize() {
-    const r = cv.parentElement.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const r = cv.parentElement.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); dpr = Math.min(window.devicePixelRatio || 1, 2.5, dprCap);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (autoFit) fit(true);
   }
   function fit(instant) {
-    const D = Sim.D; const x0 = -4 * T, x1 = (D.W + 4) * T, y0 = -3 * T * K, y1 = (D.roadY + 12.8) * T * K; const bw = x1 - x0, bh = y1 - y0;
+    const D = Sim.D; const x0 = -4 * T, x1 = (D.W + 4) * T, y0 = -(3 + Math.max(0, ...[...Sim.rooms.values()].map(r => r.fl > 1 && r.y < D.courtT ? (r.fl - 1) * 1.8 : 0))) * T * K, y1 = (D.roadY + 12.8) * T * K; const bw = x1 - x0, bh = y1 - y0;
     let z = clamp(Math.min((W - 10) / bw, (H - 10) / bh), .22, 1.2); camT.x = (x0 + x1) / 2; camT.y = (y0 + y1) / 2;
     if (W < 760) { const zr = clamp((W - 12) / ((D.rowW + 3) * T), .3, .75); if (zr > z) { z = zr; camT.x = (D.x0 + D.rowW / 2) * T; camT.y = (D.courtT * .78) * T * K; } }
     camT.z = z; if (instant) Object.assign(cam, camT);
@@ -4706,8 +4942,11 @@ const World = (() => {
   }
   const clockStr = h => { const m = Math.floor(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
   let lastHm = '', lastN = 0; const hudCount = () => { $('#placeCount').textContent = lastN + (lastN === 1 ? ' pessoa' : ' pessoas') + ' · ' + clockStr(Sim.clock); };
+  /* qualidade adaptativa: se os frames demoram, baixa a resolução interna; se sobra tempo, sobe */
+  let ftA = 16, lastF = 0, lastAd = 0;
+  function adapt(now) { if (lastF) { const d = Math.min(now - lastF, 120); ftA += (d - ftA) * .08; } lastF = now; if (now - lastAd < 1200 || !running) return; lastAd = now; const nat = Math.min(window.devicePixelRatio || 1, 2.5); let c2 = dprCap; if (ftA > 26 && c2 > 1) c2 = Math.max(1, c2 - .5); else if (ftA < 15 && c2 < nat) c2 = Math.min(nat, c2 + .5); if (c2 !== dprCap) { dprCap = c2; resize(); } }
   function frame(ts) {
-    if (!running) return; raf = requestAnimationFrame(frame); const now = performance.now(), t = ts / 1000; const dt = Sim.tick(now) || .016;
+    if (!running) return; raf = requestAnimationFrame(frame); const now = performance.now(), t = ts / 1000; const dt = Sim.tick(now) || .016; adapt(now);
     const kk = Math.min(1, dt * 7); cam.x += (camT.x - cam.x) * kk; cam.y += (camT.y - cam.y) * kk; cam.z += (camT.z - cam.z) * kk; build();
     const hm = clockStr(Sim.clock); if (hm !== lastHm) { lastHm = hm; hudCount(); }
     const th = theme(), D = Sim.D;
@@ -4727,7 +4966,7 @@ const World = (() => {
     for (const r of Sim.rooms.values()) { const g = grow(r, now); ctx.globalAlpha = clamp(g * 1.4, 0, 1); prim(ctx, r.prims[0], 1); ctx.globalAlpha = 1; }
     /* entidades dinâmicas */
     const dyn = []; const dim = hl && hl.src.size > 0; const top = [];
-    for (const e of Sim.ents.values()) { if (e.inCar) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0), e }); }
+    for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0), e }); }
     for (const a of Sim.amb) dyn.push({ k: a.y + .9, a });
     for (const c of Sim.lot) dyn.push({ k: c.y + .9, a: c });
     for (const v of Sim.vis) dyn.push({ k: v.y, e: v, vis: true });
@@ -4736,6 +4975,7 @@ const World = (() => {
     const roomG = new Map(); for (const r of Sim.rooms.values()) roomG.set(r, grow(r, now));
     let si = 0; const S_ = cache, glows = []; let nPeople = 0;
     const person = (e, px, py, alpha, z0, inHl) => {
+      if (px < vx0 - 50 || px > vx1 + 50 || py < vy0 - 40 || py > vy1 + 130) { if (!e.dying) return; }
       const age = now - e.born; let z = z0, sc = 1, al = alpha;
       if (e.dying) { const q = clamp((now - e.dying) / 1500, 0, 1); if (e.fx === 'beam') { z += q * q * 95; sc = 1 - q * .75; al = 1 - q * q; } else al = q < .3 ? 1 : Math.max(0, 1 - (q - .3) / .12); }
       if (e.fromGate && age < 1000 && !RM) { const q = age / 1000, gx = e.bx * T, gy = SY(e.by, 0); ctx.strokeStyle = ha('#7fe3a1', 1 - q); ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 10 + q * 26, 5 + q * 13, 0, 0, 6.283); ctx.stroke(); }
@@ -4748,6 +4988,7 @@ const World = (() => {
       else if (!e.vis && e.label && (cam.z > .85 || (hl && hl.src.has(e.key))) && !e.dying) top.push(() => tag(ctx, px, py - 56 - tz, e.label, '#f6ecd6', '#1b1206', k));
     };
     const drawDyn = d => {
+      if (d.a && (d.a.x * T < vx0 - 130 || d.a.x * T > vx1 + 130 || SY(d.a.y, 0) < vy0 - 60 || SY(d.a.y, 0) > vy1 + 150)) return;
       if (d.a) { const a = d.a; if (a.state) drawVeh(ctx, a.kind, a.col, a.x, a.y, a.vx, a.vy, a.kind === 'police' && Math.floor(now / 350) % 2 === 0, 1); else drawVeh(ctx, a.kind, a.col, a.x, a.y, a.dir, 0, false, 1); return; }
       if (d.l) { const l = d.l, px = l.x * T, py = SY(l.y, 0); if (l.animal) { PX.ell(ctx, px, py + 1, 8, 3, 'rgba(0,0,0,.28)'); PXO.blit(ctx, PXO.animal(l.kind, Math.floor(l.fr || 0) % 2, !!l.flip), px, py - (l.z || 0)); } else if (l.ball) { PX.ell(ctx, px, py + 1, 4, 2, 'rgba(0,0,0,.3)'); PX.disc(ctx, px, py - l.z, 4, '#1b1b1b'); PX.disc(ctx, px, py - l.z, 3, '#f4f4f4'); ctx.fillStyle = '#222'; ctx.fillRect(Math.round(px) - 1, Math.round(py - l.z) - 1, 2, 2); } else person(l, px, py, clamp((now - l.born) / 260, 0, 1), 0, false); return; }
       const e = d.e; if (d.vis) { nPeople += 0; person(e, e.x * T, SY(e.y, 0), clamp((now - e.born) / 260, 0, 1), 0, false); return; }
@@ -4781,9 +5022,9 @@ const World = (() => {
     for (const r of Sim.rooms.values()) {
       if (r.dust && now - r.dust < 1100 && !RM) { const q = (now - r.dust) / 1100; for (let i = 0; i < 9; i++) { const dx = r.x + (i + .5) / 9 * r.w, rr = 10 + q * 22; ctx.fillStyle = 'rgba(226,214,190,' + (.5 * (1 - q)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(dx * T, SY(r.y + r.h, 0) - q * 16, rr, 0, 6.283); ctx.fill(); } }
       const g = roomG.get(r); if (g < .5) continue; let ls = clamp(.8 / cam.z, 1, 1.35); const t2 = db.tables.get(r.name); const cx = (r.x + r.w / 2) * T, cy = SY(r.y, 2.3 * g) - 10; ctx.save(); ctx.globalAlpha = clamp((g - .5) * 2, 0, 1); ctx.translate(cx, cy);
-      ctx.font = '600 14px Fredoka, system-ui, sans-serif'; const nm = r.name, sub = KINDS[r.kind].nome + (t2 ? ' · ' + t2.rows.length : ''); const w1 = ctx.measureText(nm).width; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; const w2 = ctx.measureText(sub).width; const w = Math.max(w1, w2) + 22, h = 36; ls = Math.min(ls, (r.w * T - 4) / w); ctx.scale(ls, ls);
+      ctx.font = '600 14px Fredoka, system-ui, sans-serif'; const nm = r.name, sub = KINDS[r.kind].nome + (t2 ? ' · ' + t2.rows.length : '') + (r.fl > 1 ? ' · andar ' + (r.vf + 1) + '/' + r.fl + ' ▲' : ''); const w1 = ctx.measureText(nm).width; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; const w2 = ctx.measureText(sub).width; const w = Math.max(w1, w2) + 22, h = 36; ls = Math.min(ls, (r.w * T - 4) / w); ctx.scale(ls, ls);
       ctx.fillStyle = '#f6ecd6'; ctx.strokeStyle = '#030b0d'; ctx.lineWidth = 3; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-w / 2, -h, w, h, 10); else ctx.rect(-w / 2, -h, w, h); ctx.fill(); ctx.stroke();
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b1206'; ctx.font = '600 14px Fredoka, system-ui, sans-serif'; ctx.fillText(nm, 0, -h + 12); ctx.fillStyle = '#7a5d2c'; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; ctx.fillText(sub, 0, -h + 27); ctx.restore();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b1206'; ctx.font = '600 14px Fredoka, system-ui, sans-serif'; ctx.fillText(nm, 0, -h + 12); ctx.fillStyle = '#7a5d2c'; ctx.font = '500 10.5px Fredoka, system-ui, sans-serif'; ctx.fillText(sub, 0, -h + 27); ctx.restore(); r._lb = r.fl > 1 ? { x: cx, y: cy, w: w * ls, h: h * ls } : null;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(8,14,28,0)'); vg.addColorStop(1, 'rgba(8,14,28,.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -4803,8 +5044,9 @@ const World = (() => {
   cv.addEventListener('wheel', e => { e.preventDefault(); autoFit = false; camT.z = clamp(camT.z * (e.deltaY < 0 ? 1.12 : .89), .22, 2.8); }, { passive: false });
   function pick(cx, cy) {
     const w = toWorld(cx, cy); let best = null, bd = 1e9;
+    for (const r of Sim.rooms.values()) { const b = r._lb; if (b && Math.abs(w.x - b.x) < b.w / 2 && w.y < b.y && w.y > b.y - b.h) { Sim.setFloor(r.name, r.vf + 1); return; } }
     for (const e of Sim.ents.values()) {
-      if (e.dying) continue; let px, py, rx, ry;
+      if (e.dying || Sim.hidden(e)) continue; let px, py, rx, ry;
       if (e.item) { px = e.hx * T; py = SY(e.hy, 0) - 10; rx = 22; ry = 18; } else if (e.veh) { px = e.x * T; py = SY(e.y, 0) - 8; rx = 40; ry = 26; } else { px = e.x * T; py = SY(e.y, 0) - 22; rx = 14; ry = 28; }
       const dx = (w.x - px) / rx, dy = (w.y - py) / ry, d = dx * dx + dy * dy; if (d < 1 && d < bd) { best = e; bd = d; }
     }
