@@ -1,4 +1,5 @@
-<title>Palandus SQL</title>
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Palandus SQL</title></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap">
 <style>
@@ -1172,6 +1173,23 @@ textarea.sz-in{border-radius:12px;resize:vertical;width:100%}
 .sz-pend{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--painel2);padding:8px 14px;border-radius:12px;z-index:60}
 @media (max-width:420px){.sz-t .sz-tl{font-size:.66rem}.sz-grid{grid-template-columns:repeat(2,1fr)}}
 #nav [data-tab=social]{position:relative}.sz-dot{position:absolute;top:2px;right:18px;min-width:18px;height:18px;border-radius:9px;background:var(--sangue);color:#fff;font:600 11px/18px var(--f-ui);font-style:normal;text-align:center;padding:0 4px}
+
+.ph-in:has(>.mv){padding:0;overflow:hidden}.mv{position:relative;flex:1;height:100%;min-height:0;background:#0b1536}.mv iframe{width:100%;height:100%;border:0;display:block}.mv-ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#a9bdee;background:#0b1536;padding:20px;line-height:1.5}
+/* ===== App Sub-redes ===== */
+.sn-tabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none}.sn-tb{flex:1;min-width:max-content;padding:8px 12px;border-radius:999px;border:0;background:var(--pc);color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-tb.on{background:#0f766e;color:#fff}
+.sn-body{flex:1;min-height:0;overflow:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:10px;color:var(--pt)}
+.sn-card{background:var(--pc);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sn-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--pm)}.sn-f input,.sn-f textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #28383d;background:#0003;color:var(--pt);font:inherit;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-f input:focus,.sn-f textarea:focus{outline:0;border-color:#14b8a6}.sn-f textarea{resize:vertical}
+.sn-go{width:100%;min-height:46px}.sn-hint{color:var(--pm);font-size:12px}.sn-link{background:none;border:0;color:var(--pm);text-decoration:underline;font:inherit;cursor:pointer;align-self:center}
+.sn-err{background:#ef44441f;border:1px solid #ef4444;border-radius:12px;padding:10px 12px;margin:0}.sn-okm{background:#2fbf7122;border:1px solid #2fbf71;border-radius:12px;padding:10px 12px;margin:0}.sn-bad{color:#f87171}.sn-note{margin:0;color:var(--pm);font-size:13px}
+.sn-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sn-sum div{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}.sn-sum small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.sn-sum b{font-size:clamp(12px,3.6vw,14px);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.sn-h3{margin:6px 0 0;font-size:15px}
+.sn-sl{display:flex;flex-direction:column;gap:10px}.sn-st{background:var(--pc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.sn-st h4{margin:0;font-size:14px;color:#2dd4bf}.sn-st p{margin:0;font-size:13px;line-height:1.5}.sn-st small{font-size:13px;line-height:1.6}
+.sn-b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(10px,3.3vw,13px);background:#0005;border-radius:8px;padding:7px 8px;white-space:nowrap;overflow-x:auto;letter-spacing:.02em}.sn-n{color:#5eead4;font-weight:700}.sn-h{color:#fbbf24;font-style:normal}.sn-d{color:var(--pm)}
+.sn-op{align-self:flex-start;font-size:11px;font-weight:800;color:var(--pm);letter-spacing:.08em;padding-left:6px}
+.sn-seg{display:flex;gap:6px}.sn-sb{flex:1;padding:9px 6px;border-radius:12px;border:2px solid #28383d;background:none;color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-sb.on{border-color:#14b8a6;color:#5eead4;background:#14b8a61a}
+.sn-tw{overflow-x:auto;border-radius:12px}.sn-t{border-collapse:collapse;width:100%;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-t th{background:#0f766e;color:#fff;text-align:left;padding:6px 8px;white-space:nowrap}.sn-t td{padding:6px 8px;border-bottom:1px solid #ffffff14;white-space:nowrap}
+.sn-score{color:var(--pm);font-size:13px}.sn-q{margin:0;font-size:16px;line-height:1.6}.sn-big{font-size:22px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#5eead4}.sn-tips p{margin:0;font-size:13px;line-height:1.5}
 
 </style>
 <div id="app">
@@ -9115,6 +9133,202 @@ const PhoneContacts = (() => {
   return { num, form, manualList };
 })();
 
+/* ===== App "Mundo Virtual" do telemóvel: abre o jogo Mundo de Bolso (ficheiro mundo-virtual.html, mesma origem) ===== */
+(() => {
+  const U = Phone.util, I = U.I;
+  const MV = {
+    open(el) {
+      el.innerHTML = '<div class="mv"><iframe id="mvF" title="Mundo Virtual" src="mundo-virtual.html" allow="autoplay" loading="eager"></iframe><div class="mv-ld" id="mvL">A carregar o Mundo Virtual…</div></div>';
+      const f = el.querySelector('#mvF'), l = el.querySelector('#mvL');
+      f.onload = () => { l.remove(); };
+      setTimeout(() => { if (l.isConnected) l.innerHTML = 'Não consegui abrir o jogo.<br><small>Confirma que o ficheiro <b>mundo-virtual.html</b> está no GitHub, ao lado do index.html.</small>'; }, 8000);
+    },
+    back() { return false; }
+  };
+  Phone.register({ id: 'mundovirtual', name: 'Mundo Virtual', color: '#1b3270', icon: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'), open: MV.open, back: MV.back });
+})();
+
+/* ===== App "Sub-redes" do telemóvel: calculadora IPv4 (CIDR/VLSM) que mostra o passo a passo, mais um treino. ===== */
+const PhoneSubnet = (() => {
+  const U = Phone.util, I = U.I;
+  const ESC = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* ---------- matemática IPv4 (tudo em inteiros de 32 bits sem sinal) ---------- */
+  const u = n => n >>> 0;
+  const parseIP = s => { const m = /^\s*(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*$/.exec(s || ''); if (!m) return null; const o = m.slice(1).map(Number); if (o.some(x => x > 255)) return null; return u(((o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3])); };
+  const ipS = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  const maskOf = c => c <= 0 ? 0 : u(0xFFFFFFFF << (32 - c));
+  const bin8 = x => x.toString(2).padStart(8, '0');
+  const binS = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].map(bin8).join('.');
+  /* binário com os bits de rede destacados (primeiros c bits) */
+  const binC = (n, c) => { const raw = binS(n).replace(/\./g, ''); let out = '', k = 0; for (let i = 0; i < 4; i++) { let seg = raw.slice(i * 8, i * 8 + 8), h = ''; for (const ch of seg) { h += k < c ? '<b class="sn-n">' + ch + '</b>' : '<i class="sn-h">' + ch + '</i>'; k++; } out += (i ? '<span class="sn-d">.</span>' : '') + h; } return out; };
+  const clsOf = n => { const a = n >>> 24; return a < 128 ? 'A' : a < 192 ? 'B' : a < 224 ? 'C' : a < 240 ? 'D (multicast)' : 'E (reservada)'; };
+  const privOf = n => { const a = n >>> 24, b = (n >>> 16) & 255; if (a === 10) return 'privado (10.0.0.0/8)'; if (a === 172 && b >= 16 && b <= 31) return 'privado (172.16.0.0/12)'; if (a === 192 && b === 168) return 'privado (192.168.0.0/16)'; if (a === 127) return 'loopback (127.0.0.0/8)'; if (a === 169 && b === 254) return 'link-local (169.254.0.0/16)'; return 'público'; };
+  const pow2 = k => Math.pow(2, k);
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  /* aceita "24", "/24" ou "255.255.255.0" */
+  function parsePfx(s) {
+    s = String(s || '').trim().replace(/^\//, ''); if (!s) return null;
+    if (/^\d{1,2}$/.test(s)) { const c = +s; return c >= 0 && c <= 32 ? c : null; }
+    const m = parseIP(s); if (m === null) return null;
+    const b = binS(m).replace(/\./g, ''); if (!/^1*0*$/.test(b)) return null; return b.indexOf('0') < 0 ? 32 : b.indexOf('0');
+  }
+  function info(ip, c) {
+    const mk = maskOf(c), wc = u(~mk), net = u(ip & mk), bc = u(net | wc), tot = pow2(32 - c);
+    let first = net + 1, last = bc - 1, hosts = tot - 2;
+    if (c === 32) { first = last = net; hosts = 1; } else if (c === 31) { first = net; last = bc; hosts = 2; }
+    return { ip, c, mk, wc, net, bc, tot, first, last, hosts };
+  }
+  /* ---------- passo a passo: calcular uma rede ---------- */
+  function stepsCalc(ip, c) {
+    const r = info(ip, c), S = [];
+    S.push(['1. Escrever o IP em binário', 'Cada número (octeto) vira 8 bits. Os <b class="sn-n">bits de rede</b> são os primeiros ' + c + '; os <i class="sn-h">bits de host</i> são os ' + (32 - c) + ' restantes.',
+      '<code class="sn-b">' + binC(ip, c) + '</code><small>' + ipS(ip) + '</small>']);
+    S.push(['2. Montar a máscara', '/' + c + ' quer dizer: ' + c + ' bits a 1 seguidos de ' + (32 - c) + ' bits a 0. Convertendo cada octeto para decimal dá a máscara.',
+      '<code class="sn-b">' + binC(r.mk, c) + '</code><small>' + ipS(r.mk) + ' &nbsp;·&nbsp; wildcard (inverso): ' + ipS(r.wc) + '</small>']);
+    S.push(['3. Endereço de rede = IP AND máscara', 'Fazemos o E lógico bit a bit: só fica 1 onde o IP e a máscara têm 1. Na prática, os bits de host ficam todos a 0.',
+      '<code class="sn-b">' + binC(ip, c) + '</code><span class="sn-op">AND</span><code class="sn-b">' + binC(r.mk, c) + '</code><span class="sn-op">=</span><code class="sn-b">' + binC(r.net, c) + '</code><small>Rede: <b>' + ipS(r.net) + '/' + c + '</b></small>']);
+    S.push(['4. Broadcast = rede com os bits de host a 1', 'Colocamos todos os bits de host a 1 (equivale a rede OR wildcard). É o endereço que fala com todos da rede.',
+      '<code class="sn-b">' + binC(r.net, c) + '</code><span class="sn-op">OR</span><code class="sn-b">' + binC(r.wc, c) + '</code><span class="sn-op">=</span><code class="sn-b">' + binC(r.bc, c) + '</code><small>Broadcast: <b>' + ipS(r.bc) + '</b></small>']);
+    if (c <= 30) S.push(['5. Primeiro e último host utilizável', 'O primeiro host é a rede + 1 e o último é o broadcast − 1 (a rede e o broadcast não se dão a equipamentos).',
+      '<small>' + ipS(r.net) + ' + 1 = <b>' + ipS(r.first) + '</b><br>' + ipS(r.bc) + ' − 1 = <b>' + ipS(r.last) + '</b></small>']);
+    else S.push(['5. Caso especial /' + c, c === 31 ? 'Em /31 (ligações ponto a ponto, RFC 3021) não há rede nem broadcast: os 2 endereços são utilizáveis.' : 'Em /32 existe um único endereço: identifica um só equipamento (rota de host).', '<small>Utilizáveis: <b>' + ipS(r.first) + (r.last !== r.first ? ' – ' + ipS(r.last) : '') + '</b></small>']);
+    S.push(['6. Quantos hosts?', 'Total de endereços = 2<sup>' + (32 - c) + '</sup> = ' + fmt(r.tot) + (c <= 30 ? '. Tiramos 2 (rede e broadcast): ' + fmt(r.tot) + ' − 2 = ' : '. Utilizáveis: '),
+      '<small><b>' + fmt(r.hosts) + ' hosts</b></small>']);
+    S.push(['7. Classe e tipo', 'Pelo primeiro octeto (' + (ip >>> 24) + ') a classe é <b>' + clsOf(ip) + '</b>. O endereço é ' + privOf(ip) + '.', '']);
+    return { r, S };
+  }
+  /* ---------- passo a passo: dividir em N sub-redes iguais ---------- */
+  function stepsSplit(ip, c, n) {
+    const base = info(ip, c), S = [], bits = Math.max(0, Math.ceil(Math.log2(n))), nc = c + bits;
+    if (n < 1 || n > 65536) return { err: 'Indica um número de sub-redes entre 1 e 65 536.' };
+    if (nc > 32) return { err: 'Não dá: /' + c + ' não tem bits suficientes para ' + n + ' sub-redes.' };
+    const cnt = pow2(bits), sz = pow2(32 - nc), subs = [];
+    for (let i = 0; i < Math.min(cnt, 64); i++) subs.push(info(u(base.net + i * sz), nc));
+    S.push(['1. Rede de partida', 'Começamos na rede <b>' + ipS(base.net) + '/' + c + '</b> (' + fmt(base.tot) + ' endereços).' + (base.net !== ip ? ' (O IP que escreveste pertence a esta rede.)' : ''), '<code class="sn-b">' + binC(base.net, c) + '</code>']);
+    S.push(['2. Bits a pedir emprestados', 'Precisamos de ' + n + ' sub-redes. Procuramos o menor k com 2<sup>k</sup> ≥ ' + n + ': k = <b>' + bits + '</b> (2<sup>' + bits + '</sup> = ' + cnt + ').', '']);
+    S.push(['3. Nova máscara', '/' + c + ' + ' + bits + ' = <b>/' + nc + '</b>, ou seja ' + ipS(maskOf(nc)) + '.', '<code class="sn-b">' + binC(maskOf(nc), nc) + '</code>']);
+    S.push(['4. Tamanho de cada bloco', 'Cada sub-rede tem 2<sup>' + (32 - nc) + '</sup> = ' + fmt(sz) + ' endereços, dos quais ' + fmt(nc >= 31 ? info(0, nc).hosts : sz - 2) + ' utilizáveis. O "salto" entre redes é ' + fmt(sz) + (sz <= 256 ? ' no último octeto.' : '.'), '']);
+    S.push(['5. Listar as sub-redes', 'Somamos o tamanho do bloco a cada rede para achar a seguinte' + (cnt > 64 ? ' (mostro só as primeiras 64 de ' + fmt(cnt) + ')' : '') + '.', '']);
+    return { S, subs, nc, cnt, extra: cnt > n ? 'Sobram ' + (cnt - n) + ' sub-rede(s) livres (' + cnt + ' no total, precisavas de ' + n + ').' : '' };
+  }
+  /* ---------- passo a passo: VLSM ---------- */
+  function stepsVlsm(ip, c, reqs) {
+    const base = info(ip, c), S = [], out = [];
+    if (!reqs.length) return { err: 'Escreve pelo menos uma necessidade (ex.: "Vendas 50").' };
+    const R = reqs.map((q, i) => { const need = q.h + 2, hb = Math.max(2, Math.ceil(Math.log2(Math.max(need, 4)))); return { i, name: q.name || 'Rede ' + (i + 1), h: q.h, need, hb, pc: 32 - hb, sz: pow2(hb) }; });
+    const tot = R.reduce((a, x) => a + x.sz, 0);
+    S.push(['1. Rede de partida', 'Vamos repartir <b>' + ipS(base.net) + '/' + c + '</b>, que tem ' + fmt(base.tot) + ' endereços.', '<code class="sn-b">' + binC(base.net, c) + '</code>']);
+    S.push(['2. Ordenar do maior para o menor', 'No VLSM atribuímos primeiro as redes maiores, para os blocos ficarem alinhados e sem desperdício.', '<small>' + R.slice().sort((a, b) => b.h - a.h).map(x => ESC(x.name) + ' (' + fmt(x.h) + ')').join(' → ') + '</small>']);
+    S.push(['3. Calcular o bloco de cada uma', 'Para cada rede: hosts + 2 (rede e broadcast), e procuramos a menor potência de 2 que chega. Expoente = bits de host; prefixo = 32 − bits de host.',
+      '<div class="sn-tw"><table class="sn-t"><tr><th>Rede</th><th>Hosts</th><th>+2</th><th>Bloco</th><th>Máscara</th></tr>' + R.slice().sort((a, b) => b.h - a.h).map(x => '<tr><td>' + ESC(x.name) + '</td><td>' + fmt(x.h) + '</td><td>' + fmt(x.need) + '</td><td>2<sup>' + x.hb + '</sup>=' + fmt(x.sz) + '</td><td>/' + x.pc + '</td></tr>').join('') + '</table></div>']);
+    if (tot > base.tot) return { S, err: 'Não cabe: precisas de ' + fmt(tot) + ' endereços e /' + c + ' só tem ' + fmt(base.tot) + '. Usa uma rede maior (prefixo mais pequeno).' };
+    let cur = base.net;
+    const A = R.slice().sort((a, b) => b.h - a.h || a.i - b.i);
+    let alloc = '';
+    A.forEach(x => {
+      const al = cur % x.sz === 0 ? cur : cur + (x.sz - cur % x.sz);
+      if (al + x.sz > base.net + base.tot) { x.fail = true; return; }
+      const r = info(u(al), x.pc); x.r = r; cur = al + x.sz;
+      out.push(x);
+    });
+    const fail = A.filter(x => x.fail);
+    S.push(['4. Atribuir os endereços por ordem', 'Cada rede começa logo onde a anterior acabou (sempre alinhada ao seu tamanho). Rede = início do bloco; broadcast = último endereço do bloco.',
+      '<div class="sn-tw"><table class="sn-t"><tr><th>Rede</th><th>Endereço</th><th>Hosts utilizáveis</th><th>Broadcast</th></tr>' + out.map(x => '<tr><td>' + ESC(x.name) + '</td><td><b>' + ipS(x.r.net) + '/' + x.pc + '</b></td><td>' + ipS(x.r.first) + ' – ' + ipS(x.r.last) + '</td><td>' + ipS(x.r.bc) + '</td></tr>').join('') + '</table></div>']);
+    const used = out.reduce((a, x) => a + x.sz, 0), free = base.tot - (cur - base.net);
+    S.push(['5. Verificar', 'Usados: ' + fmt(used) + ' endereços de ' + fmt(base.tot) + (free > 0 ? '. Livres no fim: ' + fmt(free) + (cur < base.net + base.tot ? ' (a partir de ' + ipS(u(cur)) + ')' : '') : '') + '.' + (fail.length ? ' <b class="sn-bad">Não coube:</b> ' + fail.map(x => ESC(x.name)).join(', ') + '.' : ''), '']);
+    return { S, out, fail };
+  }
+  /* ---------- interface ---------- */
+  let el = null, tab = 'calc', mode = 'eq', st = { ip: '192.168.10.77', pf: '26', n: '4', vip: '192.168.0.0', vpf: '24', vl: 'Vendas 60\nTI 25\nAdmin 10\nLigação 2' }, res = null, q = null, score = { ok: 0, n: 0 };
+  const tabs = [['calc', 'Calcular'], ['split', 'Dividir'], ['train', 'Treino'], ['ref', 'Tabela']];
+  const stepsHtml = S => '<div class="sn-sl">' + S.map(s => '<div class="sn-st"><h4>' + s[0] + '</h4><p>' + s[1] + '</p>' + s[2] + '</div>').join('') + '</div>';
+  const field = (id, lab, v, ph, ex) => '<label class="sn-f"><span>' + lab + '</span><input id="' + id + '" value="' + ESC(v) + '" placeholder="' + ph + '" inputmode="' + (ex || 'text') + '" autocomplete="off" spellcheck="false"></label>';
+  function frame(inner) {
+    el.innerHTML = '<div class="ph-h"><b>Sub-redes</b></div><div class="sn-tabs">' + tabs.map(t => '<button class="sn-tb' + (tab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="sn sn-body">' + inner + '</div>';
+    el.querySelectorAll('.sn-tb').forEach(b => b.onclick = () => { tab = b.dataset.t; res = null; draw(); });
+  }
+  const jump = () => { const t = el.querySelector('.sn-sum,.sn-err,.sn-h3'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start' }); };
+  const val = id => (el.querySelector('#' + id) || {}).value || '';
+  function drawCalc() {
+    let out = '';
+    if (res && res.tab === 'calc') {
+      if (res.err) out = '<p class="sn-err">' + res.err + '</p>';
+      else {
+        const r = res.r, quick = [['Rede', ipS(r.net) + '/' + r.c], ['Máscara', ipS(r.mk)], ['Broadcast', ipS(r.bc)], ['Primeiro host', ipS(r.first)], ['Último host', ipS(r.last)], ['Hosts', fmt(r.hosts)]];
+        out = '<div class="sn-sum">' + quick.map(x => '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div><h3 class="sn-h3">Passo a passo</h3>' + stepsHtml(res.S);
+      }
+    }
+    frame('<div class="sn-card">' + field('snIp', 'Endereço IP', st.ip, 'ex.: 192.168.10.77', 'decimal') + field('snPf', 'Prefixo ou máscara', st.pf, 'ex.: 26 ou 255.255.255.192', 'text') +
+      '<button class="btn sn-go" id="snGo">Calcular</button><small class="sn-hint">Aceita /24, 24 ou 255.255.255.0.</small></div>' + out);
+    el.querySelector('#snGo').onclick = () => {
+      st.ip = val('snIp'); st.pf = val('snPf'); const ip = parseIP(st.ip), c = parsePfx(st.pf);
+      if (ip === null) res = { tab: 'calc', err: 'IP inválido. Usa 4 números de 0 a 255 separados por pontos.' };
+      else if (c === null) res = { tab: 'calc', err: 'Prefixo inválido. Usa um número de 0 a 32 ou uma máscara válida (ex.: 255.255.255.0).' };
+      else { const s = stepsCalc(ip, c); res = { tab: 'calc', r: s.r, S: s.S }; }
+      drawCalc(); jump();
+    };
+  }
+  function drawSplit() {
+    let out = '';
+    if (res && res.tab === 'split') {
+      if (res.err && !res.S) out = '<p class="sn-err">' + res.err + '</p>';
+      else if (res.mode === 'eq') {
+        out = '<h3 class="sn-h3">Passo a passo</h3>' + stepsHtml(res.S) + '<div class="sn-tw"><table class="sn-t"><tr><th>#</th><th>Rede</th><th>Hosts</th><th>Broadcast</th></tr>' + res.subs.map((s, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + ipS(s.net) + '/' + s.c + '</b></td><td>' + ipS(s.first) + ' – ' + ipS(s.last) + '</td><td>' + ipS(s.bc) + '</td></tr>').join('') + '</table></div>' + (res.extra ? '<p class="sn-note">' + res.extra + '</p>' : '');
+      } else out = (res.err ? '<p class="sn-err">' + res.err + '</p>' : '') + '<h3 class="sn-h3">Passo a passo</h3>' + stepsHtml(res.S);
+    }
+    frame('<div class="sn-seg"><button class="sn-sb' + (mode === 'eq' ? ' on' : '') + '" data-m="eq">N sub-redes iguais</button><button class="sn-sb' + (mode === 'vl' ? ' on' : '') + '" data-m="vl">VLSM (por hosts)</button></div><div class="sn-card">' +
+      (mode === 'eq' ? field('snIp', 'Rede (IP)', st.vip, 'ex.: 192.168.0.0', 'decimal') + field('snPf', 'Prefixo ou máscara', st.vpf, 'ex.: 24', 'text') + field('snN', 'Número de sub-redes', st.n, 'ex.: 4', 'numeric')
+        : field('snIp', 'Rede (IP)', st.vip, 'ex.: 192.168.0.0', 'decimal') + field('snPf', 'Prefixo ou máscara', st.vpf, 'ex.: 24', 'text') + '<label class="sn-f"><span>Redes e hosts (uma por linha)</span><textarea id="snL" rows="5" spellcheck="false" placeholder="Vendas 60&#10;TI 25&#10;Ligação 2">' + ESC(st.vl) + '</textarea></label>') +
+      '<button class="btn sn-go" id="snGo">Dividir</button></div>' + out);
+    el.querySelectorAll('.sn-sb').forEach(b => b.onclick = () => { keep(); mode = b.dataset.m; res = null; drawSplit(); });
+    el.querySelector('#snGo').onclick = () => {
+      keep(); const ip = parseIP(st.vip), c = parsePfx(st.vpf);
+      if (ip === null) return (res = { tab: 'split', err: 'IP inválido.' }), drawSplit();
+      if (c === null) return (res = { tab: 'split', err: 'Prefixo inválido.' }), drawSplit();
+      if (mode === 'eq') { const n = parseInt(st.n, 10); if (!(n >= 1)) return (res = { tab: 'split', err: 'Indica o número de sub-redes (1 ou mais).' }), drawSplit(); const s = stepsSplit(ip, c, n); res = s.err ? { tab: 'split', err: s.err } : { tab: 'split', mode: 'eq', S: s.S, subs: s.subs, extra: s.extra }; }
+      else {
+        const reqs = st.vl.split(/\n/).map(l => l.trim()).filter(Boolean).map(l => { const m = /(\d+)\s*$/.exec(l); return m ? { name: l.slice(0, m.index).replace(/[:=\-–]+\s*$/, '').trim(), h: +m[1] } : null; });
+        if (reqs.some(x => !x || x.h < 1)) return (res = { tab: 'split', err: 'Cada linha precisa de um número de hosts no fim (ex.: "Vendas 60").' }), drawSplit();
+        const s = stepsVlsm(ip, c, reqs); res = { tab: 'split', mode: 'vl', S: s.S || [], err: s.err };
+        if (!s.S) res = { tab: 'split', err: s.err };
+      }
+      drawSplit(); jump();
+    };
+  }
+  function keep() { const a = val('snIp'), b = val('snPf'); if (el.querySelector('#snIp')) { st.vip = a; st.vpf = b; } if (el.querySelector('#snN')) st.n = val('snN'); if (el.querySelector('#snL')) st.vl = val('snL'); }
+  /* ---------- treino ---------- */
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  function newQ() {
+    const c = rnd(18, 29), base = [10, 172, 192][rnd(0, 2)], ip = u(((base << 24) | ((base === 10 ? rnd(0, 255) : base === 172 ? rnd(16, 31) : 168) << 16) | (rnd(0, 255) << 8) | rnd(1, 254)));
+    const r = info(ip, c), kinds = [['net', 'Qual é o <b>endereço de rede</b>?', ipS(r.net)], ['bc', 'Qual é o <b>endereço de broadcast</b>?', ipS(r.bc)], ['first', 'Qual é o <b>primeiro host</b> utilizável?', ipS(r.first)], ['last', 'Qual é o <b>último host</b> utilizável?', ipS(r.last)], ['hosts', 'Quantos <b>hosts</b> utilizáveis tem?', String(r.hosts)], ['mask', 'Qual é a <b>máscara</b> em decimal?', ipS(r.mk)]];
+    const k = kinds[rnd(0, kinds.length - 1)];
+    return { ip, c, ask: k[1], ans: k[2], done: false, ok: false, got: '' };
+  }
+  function drawTrain() {
+    if (!q) q = newQ();
+    let fb = '';
+    if (q.done) fb = '<p class="' + (q.ok ? 'sn-okm' : 'sn-err') + '">' + (q.ok ? 'Certo! ✔' : 'Não era "' + ESC(q.got) + '". A resposta é <b>' + ESC(q.ans) + '</b>.') + '</p><h3 class="sn-h3">Como se resolve</h3>' + stepsHtml(stepsCalc(q.ip, q.c).S) + '<button class="btn sn-go" id="snNx">Próxima pergunta</button>';
+    frame('<div class="sn-card"><div class="sn-score">Pontos: <b>' + score.ok + '</b> / ' + score.n + '</div><p class="sn-q">Dado <b class="sn-big">' + ipS(q.ip) + '/' + q.c + '</b><br>' + q.ask + '</p>' +
+      (q.done ? '' : '<label class="sn-f"><span>A tua resposta</span><input id="snA" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button class="btn sn-go" id="snChk">Verificar</button><button class="sn-link" id="snSk">Saltar</button>') + '</div>' + fb);
+    const chk = el.querySelector('#snChk'); if (chk) chk.onclick = () => { const g = val('snA').trim(); if (!g) return; q.got = g; q.done = true; q.ok = g === q.ans; score.n++; if (q.ok) score.ok++; drawTrain(); };
+    const sk = el.querySelector('#snSk'); if (sk) sk.onclick = () => { q = null; drawTrain(); };
+    const nx = el.querySelector('#snNx'); if (nx) nx.onclick = () => { q = null; drawTrain(); };
+    const a = el.querySelector('#snA'); if (a) a.onkeydown = e => { if (e.key === 'Enter') chk.click(); };
+  }
+  /* ---------- tabela de referência ---------- */
+  function drawRef() {
+    let rows = '';
+    for (let c = 8; c <= 32; c++) { const r = info(0, c); rows += '<tr><td><b>/' + c + '</b></td><td>' + ipS(r.mk) + '</td><td>' + fmt(r.tot) + '</td><td>' + fmt(r.hosts) + '</td></tr>'; }
+    frame('<p class="sn-note">Cada bit a mais no prefixo <b>divide o bloco ao meio</b>. Os blocos pequenos são os mais usados no dia a dia.</p><div class="sn-tw"><table class="sn-t"><tr><th>CIDR</th><th>Máscara</th><th>Endereços</th><th>Hosts</th></tr>' + rows + '</table></div>' +
+      '<h3 class="sn-h3">Truques rápidos</h3><div class="sn-card sn-tips"><p><b>Tamanho do bloco</b> = 256 − valor do octeto da máscara (ex.: 255.255.255.192 → 256 − 192 = 64).</p><p><b>Hosts</b> = 2<sup>bits de host</sup> − 2.</p><p><b>Sub-redes</b> = 2<sup>bits emprestados</sup>.</p><p><b>Privados:</b> 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16.</p></div>');
+  }
+  function draw() { if (!el) return; if (tab === 'calc') drawCalc(); else if (tab === 'split') drawSplit(); else if (tab === 'train') drawTrain(); else drawRef(); }
+  Phone.register({ id: 'subnet', name: 'Sub-redes', color: '#0f766e', icon: I('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>'),
+    open(e) { el = e; draw(); },
+    back() { if (res) { res = null; draw(); return true; } if (tab !== 'calc') { tab = 'calc'; draw(); return true; } return false; } });
+  return { info, parseIP, parsePfx, stepsCalc, stepsSplit, stepsVlsm };
+})();
+
 /* ===== Socializa 2.0: rede social do Palandus. Só se adiciona quem se conhece (pesquisa por e-mail exato).
    Perfil com foto, banner e descrição; publicações públicas / só amigos / só eu; amigos com "online"; conversas com "visto";
    denúncias de publicidade e spam (revistas por moderadores). Com servidor (Supabase) tudo passa pelas funções soc_*;
@@ -10479,3 +10693,4 @@ const Settings = (() => {
 })();
 
 </script>
+</body></html>

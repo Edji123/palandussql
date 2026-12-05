@@ -102,9 +102,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 window.PALANDUS_CONFIG = {"backend":"supabase","url":"https://dsqpbkulsexbjcjcwoba.supabase.co","anonKey":"sb_publishable_cRxavGVk934G4yw5gbKatg_jEO_W4KO","siteUrl":""};
 </script>
 <script>window.PALANDUS_PACK = null;</script>
-
 <script>
 const APP_MODE = "core";
+/* ===== Guarda de IP das páginas restritas (painel, moderador, porta, server-core) =====
+   Ao abrir, a página anuncia-se ao servidor (guard_enter): fica registado o acesso com o IP e, se o IP estiver bloqueado, a página é
+   substituída por um aviso. O bloqueio em si é imposto no servidor (supabase_update13_guarda_ip.sql): um IP bloqueado não consegue chamar
+   as funções restritas, mesmo que alguém altere este ficheiro. ===== */
+const Guard = (() => {
+  const CFG = (typeof window !== 'undefined' && window.PALANDUS_CONFIG) || {}, U = String(CFG.url || '').replace(/\/$/, ''), K = CFG.anonKey || '', ON = CFG.backend === 'supabase' && !!U && !!K;
+  const isBlk = e => /IP_BLOCKED/.test(String((e && (e.message || e.msg)) || e || ''));
+  let shown = false;
+  function screen(ip) {
+    if (shown) return; shown = true;
+    try {
+      const w = document.createElement('div'); w.id = 'ipBlocked'; w.setAttribute('role', 'alert');
+      w.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#050b0d;color:#f6ecd6;display:grid;place-items:center;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif';
+      const d = document.createElement('div'); d.style.maxWidth = '420px';
+      const h = document.createElement('h1'); h.textContent = 'Acesso bloqueado'; h.style.cssText = 'margin:0 0 10px;font-size:1.6rem;color:#ff8a7a';
+      const p = document.createElement('p'); p.textContent = 'Esta área é só para pessoas autorizadas. O teu acesso foi registado' + (ip ? ' com o IP ' : '') + '.';
+      d.append(h, p); if (ip) { const c = document.createElement('code'); c.textContent = ip; c.style.cssText = 'display:inline-block;background:#12313b;padding:3px 10px;border-radius:8px;margin-top:4px'; d.append(c); }
+      w.append(d); document.body.innerHTML = ''; document.body.appendChild(w);
+    } catch (e) { /* ok */ }
+  }
+  async function enter(page) {
+    if (!ON) return false;
+    try {
+      const r = await fetch(U + '/rest/v1/rpc/guard_enter', { method: 'POST', headers: Object.assign({ apikey: K, 'Content-Type': 'application/json' }, /^sb_/.test(K) ? {} : { Authorization: 'Bearer ' + K }), body: JSON.stringify({ p_page: page }) });
+      const j = await r.json().catch(() => null); if (j && j.blocked) { screen(j.ip); return true; }
+    } catch (e) { /* sem rede: o servidor continua a impor o bloqueio */ }
+    return false;
+  }
+  return { enter, screen, isBlk };
+})();
+
 /* ===== Gerador de QR code (norma ISO/IEC 18004, modo byte, correção de erros M, versões 1 a 20). ===== */
 const QR = (() => {
   const RS = [[1, 26, 16], [1, 44, 28], [1, 70, 44], [2, 50, 32], [2, 67, 43], [4, 43, 27], [4, 49, 31], [2, 60, 38, 2, 61, 39], [3, 58, 36, 2, 59, 37], [4, 69, 43, 1, 70, 44], [1, 80, 50, 4, 81, 51], [6, 58, 36, 2, 59, 37], [8, 59, 37, 1, 60, 38], [4, 64, 40, 5, 65, 41], [5, 65, 41, 5, 66, 42], [7, 73, 45, 3, 74, 46], [10, 74, 46, 1, 75, 47], [9, 69, 43, 4, 70, 44], [3, 70, 44, 11, 71, 45], [3, 67, 41, 13, 68, 42]];
@@ -442,7 +472,7 @@ const World = (() => {
     opt = opt || {}; const h = { apikey: KEY, 'Content-Type': 'application/json' }; if (opt.tok) h.Authorization = 'Bearer ' + opt.tok;
     let r; try { r = await fetch(URLB + path, { method: opt.method || 'POST', headers: h, body: opt.body === undefined ? undefined : JSON.stringify(opt.body) }); } catch (e) { const x = new Error('Sem ligação ao servidor.'); x.net = true; throw x; }
     const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = tx; }
-    if (!r.ok) { const x = new Error((j && (j.message || j.msg || j.error_description)) || 'Erro ' + r.status); x.status = r.status; throw x; } return j;
+    if (!r.ok) { const x = new Error((j && (j.message || j.msg || j.error_description)) || 'Erro ' + r.status); x.status = r.status; if (Guard.isBlk(x)) Guard.screen(); throw x; } return j;
   }
   const rpc = (fn, a) => http('/rest/v1/rpc/' + fn, { body: a || {}, tok: S && S.access });
   const core = (fn, a) => rpc(fn, Object.assign({ tok: TOK }, a || {}));
@@ -640,6 +670,7 @@ const World = (() => {
     if (tab === 'inspecao') drawPane();
   }
   window.__core = { World, get M() { return M; }, get EV() { return EV; } };
+  Guard.enter('server-core');
   gate1();
 })();
 
