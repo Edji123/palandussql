@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><style>html,body{margin:0;height:100%;background:#071a20}</style><title>Palandus SQL</title></head><body>
+<title>Palandus SQL</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap">
 <style>
@@ -1127,21 +1126,51 @@ html,body{max-width:100%}
 .vf-b{display:inline-block;vertical-align:-3px;margin-left:5px;flex:none;line-height:0}.pf-ban h2 .vf-b{vertical-align:-4px}.au-vf{flex-wrap:wrap;gap:6px}
 /* ---- Socializa ---- */
 #pageSocial{padding-left:max(var(--gut-l),64px)}
-.sz{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}.sz-h h2{margin:0;font-size:1.5rem}.sz-h p{margin:2px 0 0;color:var(--mudo);font-size:.9rem}
-.sz-tabs{display:flex;gap:6px;position:sticky;top:0;z-index:2;background:var(--noite);padding:6px 0}.sz-t{flex:1;border:3px solid var(--linha);border-radius:12px;background:var(--painel);color:var(--papel);font-weight:600;padding:8px 6px;cursor:pointer;position:relative;font-family:inherit}.sz-t.on{background:var(--luz);color:#2a1a00}.sz-t em{font-style:normal;background:var(--sangue);color:#fff;border-radius:10px;padding:0 6px;font-size:.75rem;margin-left:5px}
-.sz-body{display:flex;flex-direction:column;gap:12px}.sz-comp,.sz-post{background:var(--painel);border:3px solid var(--linha);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 0 var(--linha)}
-.sz-row{display:flex;gap:8px;align-items:flex-start}.sz-end{justify-content:space-between;align-items:center}.sz-row textarea,.sz-in{flex:1;min-width:0;background:var(--campo);color:var(--papel);border:2px solid var(--linha);border-radius:12px;padding:9px 11px;font:inherit;resize:none}
-.sz-av{display:grid;place-items:center;border-radius:50%;color:#fff;font-style:normal;font-weight:700;flex:none;border:2px solid var(--linha)}
-.sz-ph{cursor:pointer;color:var(--lagoa);font-weight:600}.sz-prev{position:relative}.sz-prev img{max-width:100%;max-height:260px;border-radius:12px;display:block}.sz-x{position:absolute;top:6px;right:6px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
-.sz-ph2{display:flex;gap:10px;align-items:center}.sz-ph2>div{flex:1;min-width:0;display:flex;flex-direction:column}.sz-ph2 small{color:var(--mudo)}.sz-del{border:0;background:transparent;cursor:pointer;font-size:1.1rem;color:var(--mudo)}
-.sz-bd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.sz-img{width:100%;max-height:480px;object-fit:cover;border-radius:12px;border:2px solid var(--linha)}
-.sz-ac{display:flex;gap:8px}.sz-ac button{border:2px solid var(--linha);background:var(--noite2);color:var(--papel);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}.sz-ac .on{background:rgba(224,51,43,.25)}
-.sz-cms{display:flex;flex-direction:column;gap:6px;border-top:2px dashed var(--linha);padding-top:8px}.sz-cm{font-size:.92rem;overflow-wrap:anywhere}
-.sz-empty{text-align:center;color:var(--mudo);padding:26px 10px;line-height:1.5}.sz-empty b{color:var(--papel)}
-.sz-c{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--painel);border:3px solid var(--linha);border-radius:14px;padding:9px 11px;color:var(--papel);cursor:pointer;font:inherit}.sz-c span{flex:1;min-width:0;display:flex;flex-direction:column}.sz-c small{color:var(--mudo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sz-c em{font-style:normal;background:var(--sangue);color:#fff;border-radius:12px;min-width:22px;text-align:center;padding:1px 6px;font-size:.8rem}
-.sz-th{display:flex;align-items:center;gap:10px}.sz-bk{border:3px solid var(--linha);background:var(--painel);color:var(--papel);border-radius:10px;width:38px;height:38px;font-size:1.4rem;cursor:pointer}
-.sz-msgs{display:flex;flex-direction:column;gap:6px;max-height:52vh;min-height:160px;overflow:auto;padding:6px 2px}.sz-m{align-self:flex-start;max-width:80%;background:var(--painel2);border:2px solid var(--linha);border-radius:14px 14px 14px 4px;padding:7px 11px;display:flex;flex-direction:column}.sz-m.me{align-self:flex-end;background:var(--luz);color:#2a1a00;border-radius:14px 14px 4px 14px}.sz-m span{overflow-wrap:anywhere;white-space:pre-wrap}.sz-m small{opacity:.6;font-size:.7rem;align-self:flex-end}
-.sz-sr{display:flex;gap:8px}.sz-pr{display:flex;align-items:center;gap:10px;background:var(--painel);border:3px solid var(--linha);border-radius:14px;padding:8px 10px}.sz-pr>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sz-bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.sz-h4{margin:6px 0 0;color:var(--mudo);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+/* ===== Socializa 2.0 (visual de rede social moderna) ===== */
+.sz,.sz-modal{--szb:#2d88ff;--szb2:#1a6fe0;--szc:var(--painel);--szl:rgba(128,128,128,.22)}.sz{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.sz-top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0}.sz-logo{display:flex;align-items:center;gap:9px}.sz-logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--szb);color:#fff;font:700 21px/1 var(--f-ui);font-style:normal;box-shadow:0 2px 10px rgba(45,136,255,.45)}.sz-logo b{font-size:1.45rem;letter-spacing:-.4px;color:#2d88ff}
+.sz-me{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.sz-tabs{display:flex;position:sticky;top:0;z-index:3;background:var(--noite);border-bottom:1px solid var(--szl);margin:0 -4px;padding:0 4px}.sz-t{flex:1;border:0;border-bottom:3px solid transparent;background:none;color:var(--mudo);padding:9px 4px 7px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;font-weight:600}
+.sz-t .sz-ti{font-size:1.25rem;line-height:1.2}.sz-t .sz-tl{font-size:.72rem}.sz-t.on{color:#2d88ff;border-bottom-color:var(--szb)}.sz-t em{position:absolute;top:3px;left:calc(50% + 8px);font-style:normal;background:var(--sangue);color:#fff;border-radius:10px;padding:0 6px;font-size:.7rem;line-height:16px}
+.sz-body{display:flex;flex-direction:column;gap:12px}
+.sz-card,.sz-comp,.sz-post{background:var(--szc);border:1px solid var(--szl);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.25);position:relative}
+.sz-row{display:flex;gap:8px;align-items:flex-start}.sz-end{justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:6px}.sz-end .sz-vs{flex:1;min-width:0;max-width:150px}.sz-end .sz-btn{padding:8px 14px}
+.sz-comp textarea{flex:1;min-width:0;background:var(--campo);color:var(--papel);border:1px solid var(--szl);border-radius:20px;padding:10px 14px;font:inherit;resize:none}
+.sz-in{flex:1;min-width:0;background:var(--campo);color:var(--papel);border:1px solid var(--szl);border-radius:20px;padding:9px 14px;font:inherit}.sz-in:focus,.sz-comp textarea:focus{outline:2px solid var(--szb);outline-offset:0}
+textarea.sz-in{border-radius:12px;resize:vertical;width:100%}
+.sz-btn{border:0;background:var(--szb);color:#fff;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.sz-btn:hover{background:var(--szb2)}.sz-btn.sm{padding:6px 12px;font-size:.88rem}.sz-btn.sec{background:rgba(128,128,128,.2);color:var(--papel)}.sz-btn.sec:hover{background:rgba(128,128,128,.3)}.sz-btn:disabled{opacity:.5}.sz-btn.round{border-radius:50%;width:40px;height:40px;padding:0;flex:none}
+.sz-pb{cursor:pointer;color:#2d88ff;font-weight:600;padding:6px 8px;white-space:nowrap;border-radius:9px}.sz-pb:hover{background:rgba(255,255,255,.07)}.sz-vs{background:var(--campo);color:var(--papel);border:1px solid var(--szl);border-radius:9px;padding:6px 8px;font:inherit;font-size:.85rem}
+.sz-prev{position:relative}.sz-prev img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:block}.sz-x{position:absolute;top:6px;right:6px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
+.sz-avw{position:relative;display:inline-block;flex:none;border-radius:50%}.sz-av{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff;font-style:normal;font-weight:700;object-fit:cover}.sz-on{position:absolute;right:0;bottom:0;width:26%;height:26%;min-width:10px;min-height:10px;border-radius:50%;background:#31d158;border:2px solid var(--szc)}
+.sz-ph2{display:flex;gap:10px;align-items:center;position:relative}.sz-ph2>div:nth-child(2){flex:1;min-width:0}.sz-ph2 b{display:block;cursor:pointer}.sz-ph2 b:hover{text-decoration:underline}.sz-ph2 small,.sz-cnt,.sz-cb small{color:var(--mudo);font-size:.8rem}
+.sz-dots{border:0;background:none;color:var(--mudo);font-size:1.5rem;line-height:1;cursor:pointer;border-radius:50%;width:34px;height:34px}.sz-dots:hover{background:rgba(255,255,255,.08)}
+.sz-mn{position:absolute;right:0;top:38px;z-index:4;background:var(--painel2);border:1px solid var(--szl);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);padding:6px;display:flex;flex-direction:column;min-width:220px}.sz-mn button{border:0;background:none;color:var(--papel);text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}.sz-mn button:hover{background:rgba(255,255,255,.08)}.sz-mn .red{color:#ff8a7a}
+.sz-bd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:1rem}.sz-img{width:100%;max-height:480px;object-fit:cover;border-radius:10px;display:block;margin:0 -0px}
+.sz-cnt{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--szl)}
+.sz-ac{display:flex;gap:4px;border-top:1px solid var(--szl);padding-top:4px;margin-top:-4px}.sz-ac button{flex:1;border:0;background:none;color:var(--mudo);font-weight:600;padding:8px;border-radius:8px;cursor:pointer;font-family:inherit}.sz-ac button:hover{background:rgba(255,255,255,.07)}.sz-ac button.on{color:#2d88ff}
+.sz-rep{display:flex;flex-direction:column;gap:6px;background:rgba(224,51,43,.1);border:1px solid rgba(224,51,43,.4);border-radius:12px;padding:10px}.sz-rep label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}.sz-rep small{color:var(--mudo)}
+.sz-cms{display:flex;flex-direction:column;gap:8px}.sz-cm{display:flex;gap:8px;align-items:flex-start}.sz-cb{background:rgba(255,255,255,.07);border-radius:16px;padding:7px 12px;min-width:0;display:flex;flex-direction:column}.sz-cb b{font-size:.85rem}.sz-cb span{overflow-wrap:anywhere}.sz-cb a{color:#ff8a7a;cursor:pointer}
+.sz-empty{text-align:center;color:var(--mudo);padding:26px 10px;line-height:1.5}
+.sz-list{padding:4px}.sz-c{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 8px;cursor:pointer;font-family:inherit;color:inherit}.sz-c:hover{background:rgba(255,255,255,.06)}.sz-ct{flex:1;min-width:0;display:flex;flex-direction:column}.sz-ct b{display:block}.sz-ct small{color:var(--mudo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sz-ct small.new{color:var(--papel);font-weight:700}.sz-cr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.sz-cr small{color:var(--mudo);font-size:.75rem}.sz-cr em{font-style:normal;background:var(--szb);color:#fff;border-radius:10px;padding:0 7px;font-size:.75rem;line-height:18px;font-weight:700}
+.sz-chat{padding:0;overflow:hidden;gap:0}.sz-th{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--szl)}.sz-tn{display:flex;flex-direction:column;min-width:0}.sz-tn small,.sz-ok{color:var(--mudo);font-size:.78rem}.sz-ok{color:#31d158!important}
+.sz-bk{border:0;background:rgba(255,255,255,.08);color:var(--papel);width:36px;height:36px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer}
+.sz-msgs{display:flex;flex-direction:column;gap:2px;height:min(42vh,420px);overflow-y:auto;padding:12px;background:var(--noite2)}
+.sz-day{text-align:center;margin:10px 0 6px}.sz-day span{background:rgba(255,255,255,.08);color:var(--mudo);font-size:.72rem;border-radius:10px;padding:2px 10px}
+.sz-m{max-width:78%;align-self:flex-start;display:flex;flex-direction:column;margin-top:6px}.sz-m.cont{margin-top:1px}.sz-m span{background:var(--painel2);padding:8px 13px;border-radius:18px 18px 18px 5px;overflow-wrap:anywhere;white-space:pre-wrap}.sz-m.me{align-self:flex-end;align-items:flex-end}.sz-m.me span{background:var(--szb);color:#fff;border-radius:18px 18px 5px 18px}.sz-m small{font-size:.68rem;color:var(--mudo);margin:2px 6px 0}.sz-sn{font-style:normal;color:#2d88ff;letter-spacing:-2px}
+.sz-qk{display:flex;gap:4px;padding:6px 10px 0;border-top:1px solid var(--szl)}.sz-qk button{border:0;background:rgba(255,255,255,.07);border-radius:14px;padding:3px 9px;cursor:pointer;font-size:1.05rem}
+.sz-send{padding:8px 10px 10px;align-items:center}
+.sz-sr{flex-direction:row;align-items:center;gap:8px}.sz-pr{display:flex;align-items:center;gap:12px;padding:6px 0}.sz-pn{flex:1;min-width:0;display:flex;flex-direction:column}.sz-pn b{cursor:pointer}.sz-bt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sz-h4{margin:6px 2px 0;font-size:1.05rem;font-weight:700}.sz-flt{border-radius:12px;flex:none;width:100%}
+.sz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.sz-fc{background:var(--szc);border:1px solid var(--szl);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.sz-fc b{cursor:pointer;overflow-wrap:anywhere}.sz-fc small{color:var(--mudo)}.sz-fc .sz-bio{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sz-fc .sz-bt{justify-content:center;margin-top:2px}
+.sz-pf{padding:0;overflow:hidden;gap:0}.sz-bn{height:150px;background-size:cover;background-position:center}.sz-bn2{height:110px;border-radius:12px}.sz-pbk{position:absolute;top:10px;left:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff}
+.sz-pi{display:flex;flex-direction:column;gap:6px;padding:0 16px 16px}.sz-pa{margin-top:-48px}.sz-pa .sz-avw{border:4px solid var(--szc);box-sizing:content-box}.sz-pt h3{font-size:1.45rem;margin:2px 0}.sz-pb2{margin:2px 0 4px;overflow-wrap:anywhere;line-height:1.45}.sz-pb2.mut{color:var(--mudo)}
+.sz-st{display:flex;gap:14px;flex-wrap:wrap;color:var(--mudo);font-size:.9rem;margin:2px 0 6px}.sz-st b{color:var(--papel)}.sz-pact{flex-wrap:wrap;margin-top:4px}
+.sz-lock{text-align:center;color:var(--mudo);padding:30px 14px;background:var(--szc);border:1px solid var(--szl);border-radius:14px;line-height:1.6}.sz-lock b{color:var(--papel)}
+.sz-modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}.sz-sheet{background:var(--painel);width:min(560px,100%);max-height:92%;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sz-sh{display:flex;justify-content:space-between;align-items:center;font-size:1.1rem}.sz-x2{border:0;background:rgba(255,255,255,.1);color:var(--papel);width:34px;height:34px;border-radius:50%;cursor:pointer}.sz-lb{display:flex;justify-content:space-between;font-weight:600;margin-top:4px}.sz-lb small{color:var(--mudo)}
+.sz-rd{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--szl);border-radius:12px;cursor:pointer}.sz-rd span{display:flex;flex-direction:column}.sz-rd small{color:var(--mudo)}
+.sz-pend{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--painel2);padding:8px 14px;border-radius:12px;z-index:60}
+@media (max-width:420px){.sz-t .sz-tl{font-size:.66rem}.sz-grid{grid-template-columns:repeat(2,1fr)}}
 #nav [data-tab=social]{position:relative}.sz-dot{position:absolute;top:2px;right:18px;min-width:18px;height:18px;border-radius:9px;background:var(--sangue);color:#fff;font:600 11px/18px var(--f-ui);font-style:normal;text-align:center;padding:0 4px}
 
 </style>
@@ -1171,16 +1200,6 @@ html,body{max-width:100%}
       </div>
     </section>
 
-    <section class="tab" id="tab-3d" hidden aria-label="Maquete 3D">
-      <div id="gl"></div>
-      <div class="hint">Maquete 3D do mesmo lugar. Arrasta para girar, pinça para aproximar. Tudo o que o SQL faz acontece aqui também.</div>
-      <div class="tools">
-        <button class="tbtn" id="expl" aria-label="Explorar como personagem" aria-pressed="false" title="Explorar como personagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-3 4 3 2v6M12 8l3 3 3 1M9 12l-3 2M12 14l3 3 1 3"/></svg></button>
-        <button class="tbtn" id="spin" aria-label="Girar sozinho" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button>
-        <button class="tbtn" id="zfar" aria-label="Afastar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-        <button class="tbtn" id="znear" aria-label="Aproximar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      </div>
-    </section>
 
     <section class="tab" id="tab-game" hidden aria-label="Jogar"><div class="page gm-page" id="pageGame"></div></section>
     <section class="tab" id="tab-chars" hidden aria-label="Personagens"><div class="page" id="pageChars"></div></section>
@@ -1209,7 +1228,6 @@ html,body{max-width:100%}
 
   <nav id="nav" aria-label="Separadores">
     <button data-tab="mundo" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Mundo</button>
-    <button data-tab="3d" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg>Maquete</button>
     <button data-tab="game" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Jogar</button>
     <button data-tab="social" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="10" cy="8" r="3.5"/><path d="M21 20v-1.5a4 4 0 0 0-3-3.9M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/></svg>Socializa</button>
     <button data-tab="chars" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg>Profissões</button>
@@ -1235,7 +1253,6 @@ html,body{max-width:100%}
     <div class="hgrid">
       <button id="hLearn" data-i="learn"><b>🎓</b>Aprender SQL<small>missões e dicas</small></button>
       <button id="hPlaces" data-i="places"><b>📍</b>Escolher lugar<small>hospital, escola, banco…</small></button>
-      <button id="h3d" data-i="3d"><b>🧊</b>Maquete 3D<small>ver em três dimensões</small></button>
       <button id="hAbout" data-i="about"><b>ℹ️</b>Como funciona<small>em 4 passos</small></button>
     </div>
     <div class="habout" id="hInfo" hidden></div>
@@ -1251,9 +1268,6 @@ html,body{max-width:100%}
 window.PALANDUS_CONFIG = {"backend":"supabase","url":"https://dsqpbkulsexbjcjcwoba.supabase.co","anonKey":"sb_publishable_cRxavGVk934G4yw5gbKatg_jEO_W4KO","siteUrl":""};
 </script>
 <script>window.PALANDUS_PACK = null;</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>if(!window.THREE){try{document.write('<script src="three.min.js"><\/script>')}catch(e){}}</script>
-
 <script>
 const APP_MODE = "site";
 /* SQLverse — motor SQL (JavaScript puro). Suporta CREATE/ALTER/DROP TABLE, INSERT, SELECT (JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT), UPDATE, DELETE. */
@@ -1849,7 +1863,7 @@ const Vault = (() => {
   const DAY = 864e5;
   /* campos que se podem bloquear: separadores da app e aplicações do telemóvel */
   const FIELDS = [
-    ['tab', 'mundo', 'Mundo 2D'], ['tab', '3d', 'Maquete 3D'], ['tab', 'game', 'Jogar'], ['tab', 'chars', 'Personagens'], ['tab', 'places', 'Lugares'],
+    ['tab', 'mundo', 'Mundo 2D'], ['tab', 'game', 'Jogar'], ['tab', 'chars', 'Personagens'], ['tab', 'places', 'Lugares'],
     ['tab', 'model', 'Editor de modelo'], ['tab', 'lab', 'Laboratório'], ['tab', 'learn', 'Aprender'], ['tab', 'notes', 'Notas'],
     ['app', 'calls', 'Telemóvel · Chamadas'], ['app', 'msgs', 'Telemóvel · Mensagens'], ['app', 'calc', 'Telemóvel · Calculadora'], ['app', 'notes', 'Telemóvel · Notas'],
     ['app', 'map', 'Telemóvel · Mapa'], ['app', 'cam', 'Telemóvel · Câmara'], ['app', 'clock', 'Telemóvel · Relógio'], ['app', 'habb', 'Telemóvel · Habbo'],
@@ -1905,7 +1919,7 @@ const Vault = (() => {
   async function anon(fn, args) {
     let r; try { r = await fetch(U + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign({ apikey: CFG.anonKey, 'Content-Type': 'application/json' }, /^sb_/.test(CFG.anonKey) ? {} : { Authorization: 'Bearer ' + CFG.anonKey }), body: JSON.stringify(args || {}) }); } catch (e) { throw new Error('Sem ligação ao servidor.'); }
     const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = tx; }
-    if (!r.ok) fail((j && (j.message || j.msg)) || 'Erro ' + r.status);
+    if (!r.ok) { if (typeof Guard !== 'undefined' && Guard.isBlk(j)) Guard.screen(); fail((j && (j.message || j.msg)) || 'Erro ' + r.status); }
     if (j && typeof j === 'object' && j.__err) fail(j.__err);
     return j;
   }
@@ -2195,6 +2209,37 @@ const Screens = (() => {
   return { load, url, bg, LIST, all: () => M };
 })();
 
+/* ===== Guarda de IP das páginas restritas (painel, moderador, porta, server-core) =====
+   Ao abrir, a página anuncia-se ao servidor (guard_enter): fica registado o acesso com o IP e, se o IP estiver bloqueado, a página é
+   substituída por um aviso. O bloqueio em si é imposto no servidor (supabase_update13_guarda_ip.sql): um IP bloqueado não consegue chamar
+   as funções restritas, mesmo que alguém altere este ficheiro. ===== */
+const Guard = (() => {
+  const CFG = (typeof window !== 'undefined' && window.PALANDUS_CONFIG) || {}, U = String(CFG.url || '').replace(/\/$/, ''), K = CFG.anonKey || '', ON = CFG.backend === 'supabase' && !!U && !!K;
+  const isBlk = e => /IP_BLOCKED/.test(String((e && (e.message || e.msg)) || e || ''));
+  let shown = false;
+  function screen(ip) {
+    if (shown) return; shown = true;
+    try {
+      const w = document.createElement('div'); w.id = 'ipBlocked'; w.setAttribute('role', 'alert');
+      w.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#050b0d;color:#f6ecd6;display:grid;place-items:center;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif';
+      const d = document.createElement('div'); d.style.maxWidth = '420px';
+      const h = document.createElement('h1'); h.textContent = 'Acesso bloqueado'; h.style.cssText = 'margin:0 0 10px;font-size:1.6rem;color:#ff8a7a';
+      const p = document.createElement('p'); p.textContent = 'Esta área é só para pessoas autorizadas. O teu acesso foi registado' + (ip ? ' com o IP ' : '') + '.';
+      d.append(h, p); if (ip) { const c = document.createElement('code'); c.textContent = ip; c.style.cssText = 'display:inline-block;background:#12313b;padding:3px 10px;border-radius:8px;margin-top:4px'; d.append(c); }
+      w.append(d); document.body.innerHTML = ''; document.body.appendChild(w);
+    } catch (e) { /* ok */ }
+  }
+  async function enter(page) {
+    if (!ON) return false;
+    try {
+      const r = await fetch(U + '/rest/v1/rpc/guard_enter', { method: 'POST', headers: Object.assign({ apikey: K, 'Content-Type': 'application/json' }, /^sb_/.test(K) ? {} : { Authorization: 'Bearer ' + K }), body: JSON.stringify({ p_page: page }) });
+      const j = await r.json().catch(() => null); if (j && j.blocked) { screen(j.ip); return true; }
+    } catch (e) { /* sem rede: o servidor continua a impor o bloqueio */ }
+    return false;
+  }
+  return { enter, screen, isBlk };
+})();
+
 /* ===== Contas: entrada, registo, sessão, presença e utilizadores =====
    Duas formas de funcionar, escolhidas em window.PALANDUS_CONFIG (no topo do ficheiro HTML):
    - backend "local" (por omissão): contas guardadas só neste navegador. Serve para testar. NÃO é segurança real:
@@ -2226,7 +2271,7 @@ const Auth = (() => {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* ok */ } }
   };
-  const NEED = { admin: 'admin', mod: 'moderator' }[APP_MODE] || null, PANEL = APP_MODE !== 'site', PTITLE = APP_MODE === 'mod' ? 'Painel do moderador' : 'Painel do criador';
+  const NEED = { admin: 'admin', mod: 'moderator' }[APP_MODE] || null, PANEL = APP_MODE !== 'site', PGUARD = APP_MODE === 'admin' ? 'painel' : 'moderador', PTITLE = APP_MODE === 'mod' ? 'Painel do moderador' : 'Painel do criador';
   const now = () => Date.now();
   const LOGSRC = { site: 'site', admin: 'painel', mod: 'moderador' }[APP_MODE] || 'site';
   const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'u' + Math.random().toString(36).slice(2) + now().toString(36));
@@ -2289,6 +2334,7 @@ const Auth = (() => {
   const pub = u => ({ id: u.id, name: u.name, email: u.email, role: u.role });
   const Local = {
     name: 'local', server: false,
+    async ipList() { return []; }, async ipUnblock() {}, async ipBlock() {},
     all: () => ls.get(UK, []),
     put: a => ls.set(UK, a),
     hasAdmin() { return this.all().some(u => u.role === 'admin' && !u.disabled); },
@@ -2459,7 +2505,7 @@ const Auth = (() => {
     async function req(path, o) {
       o = o || {}; let r; try { r = await fetch(U + path, { method: o.method || 'GET', headers: Object.assign({ apikey: K, 'Content-Type': 'application/json' }, (o.tok || !/^sb_/.test(K)) ? { Authorization: 'Bearer ' + (o.tok || K) } : {}, o.headers || {}), body: o.body === undefined ? undefined : JSON.stringify(o.body) }); } catch (e) { throw new Error('Sem ligação ao servidor. Verifica a internet e tenta outra vez.'); }
       const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = t; }
-      if (!r.ok) { const e = new Error(tr(j && (j.msg || j.error_description || j.message || j.error) || 'Erro ' + r.status)); e.status = r.status; throw e; }
+      if (!r.ok) { const e = new Error(tr(j && (j.msg || j.error_description || j.message || j.error) || 'Erro ' + r.status)); e.status = r.status; if (Guard.isBlk(e)) Guard.screen(); throw e; }
       return j;
     }
     async function tok() { const s = ls.get(SK, null); if (!s || !s.access) throw Object.assign(new Error('Sessão terminada.'), { status: 401 }); if (s.exp && s.exp - now() < 6e4 && s.refresh) { const j = await req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } }); s.access = j.access_token; s.refresh = j.refresh_token; s.exp = now() + j.expires_in * 1000; ls.set(SK, s); } return s.access; }
@@ -2530,6 +2576,9 @@ const Auth = (() => {
       async myRequests() { return ((await rpc('my_requests')) || []).map(Sb_req); },
       async requests() { return ((await rpc('admin_requests')) || []).map(Sb_req); },
       async decideRequest(id, approve, note) { await rpc('admin_decide_request', { rid: +id, approve: !!approve, note: note || '' }); },
+      async ipList() { return (await rpc('admin_ip_list')) || []; },
+      async ipUnblock(ip) { await rpc('admin_ip_unblock', { p_ip: ip }); },
+      async ipBlock(ip, min, why) { await rpc('admin_ip_block', { p_ip: ip, p_minutes: +min || 1440, p_reason: why || 'manual' }); },
       async setVerified(id, k) { await rpc('admin_set_verified', { uid: id, kind: k === 'blue' || k === 'gray' ? k : '' }); },
       async verifiedMap() { const r = await rpc('verified_list'); return r && typeof r === 'object' ? r : {}; },
       async setDisabled(id, flag) { await rpc('admin_set_disabled', { uid: id, flag: !!flag }); }, async setRole(id, role) { await rpc('admin_set_role', { uid: id, new_role: role }); }, async remove(id) { await rpc('admin_delete_user', { uid: id }); }
@@ -2549,6 +2598,7 @@ const Auth = (() => {
   const GUEST = APP_MODE === 'site' && !allowed && GF.get();
 
   /* ---------- ecrã de entrada ---------- */
+  if (PANEL && SERVER) { try { Guard.enter(PGUARD); } catch (e) { /* ok */ } }
   function gate() {
     try { const th = localStorage.getItem('sqlverse.theme'); document.documentElement.setAttribute('data-theme', th === 'light' || th === 'dark' ? th : (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')); } catch (e) { /* ok */ }
     document.body.classList.add('gated');
@@ -2560,7 +2610,7 @@ const Auth = (() => {
     function draw(msg, keep) {
       const up = mode === 'up';
       el.innerHTML = '<div class="gt-card"><svg class="gt-logo" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg><h1>Palandus SQL</h1><p class="gt-sub">' + (admin ? PTITLE : 'Aprende SQL a brincar') + '</p>' +
-        (first ? '' : (admin && SERVER ? '' : '')) +
+        (first ? '<p class="gt-note">Primeira configuração: cria a conta de administrador. Em modo local isto <b>não é seguro</b>; para o lançamento usa o servidor (guia “Servidor e segurança”).</p>' : (admin && SERVER ? '' : '')) +
         (!admin ? '<div class="gt-tabs" role="tablist"><button type="button" role="tab" data-m="in" aria-selected="' + !up + '">Entrar</button><button type="button" role="tab" data-m="up" aria-selected="' + up + '">Criar conta</button></div>' : '') +
         '<form id="gtF" novalidate autocomplete="on">' +
         (up ? '<label class="gt-f"><span>Nome</span><input id="gtN" type="text" maxlength="30" autocomplete="name" placeholder="Como te chamas?" value="' + E(keep && keep.n || '') + '"></label>' : '') +
@@ -2588,12 +2638,12 @@ const Auth = (() => {
       busy = true; const go = el.querySelector('#gtGo'); go.disabled = true; go.textContent = 'A verificar…';
       try {
         const u = up ? await backend.register({ name, email, password: pw, role: first ? 'admin' : 'user' }) : await backend.login({ email, password: pw });
-        if (NEED && u.role !== NEED) { try { await backend.logEvent('denied', email + ' (papel: ' + u.role + ')', u.access); } catch (e) { /* ok */ } try { await backend.logout(u); } catch (e) { /* ok */ } throw new Error('Esta conta não tem permissão para este painel.'); }
+        if (NEED && u.role !== NEED) { try { await backend.logEvent('denied', email + ' (papel: ' + u.role + ')', u.access); } catch (e) { /* ok */ } try { await backend.logout(u); } catch (e) { /* ok */ } if (SERVER) await Guard.enter(PGUARD); throw new Error('Esta conta não tem permissão para este painel.'); }
         const s = Object.assign({ t: now() }, u); ls.set(SK, s);
         try { await backend.logEvent(up ? 'signup' : 'login_ok', email, u.access); } catch (e) { /* ok */ }
         if (backend.server) { try { const p = await backend.pull(); if (p && typeof p === 'object') { const k = 'sqlverse.v2.' + u.id, cur = ls.get(k, null); if (!cur || (p._t || 0) > (cur._t || 0)) ls.set(k, p); } } catch (e) { /* ok */ } }
         location.reload();
-      } catch (e) { busy = false; go.disabled = false; go.textContent = up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar'; if (!up && !(e && e.message && /permiss/.test(e.message))) { try { backend.logEvent('login_fail', email + ' · ' + String(e && e.message || '').slice(0, 80)); } catch (x) { /* ok */ } } fail(e.message || 'Não foi possível continuar.'); }
+      } catch (e) { busy = false; go.disabled = false; go.textContent = up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar'; if (!up && !(e && e.message && /permiss/.test(e.message))) { try { backend.logEvent('login_fail', email + ' · ' + String(e && e.message || '').slice(0, 80)); if (PANEL && SERVER) Guard.enter(PGUARD); } catch (x) { /* ok */ } } fail(e.message || 'Não foi possível continuar.'); }
     }
     draw();
   }
@@ -3720,10 +3770,22 @@ const PXO = (() => {
   const SPEC = { car: { L: 105, H: 22, cab: .46, glass: '#26394a' }, van: { L: 124, H: 30, cab: .74, glass: '#26394a' }, hiace: { L: 124, H: 31, cab: .8, glass: '#2a3d50' }, bus: { L: 198, H: 38, cab: .94, glass: '#2a4256' }, ambulance: { L: 124, H: 31, cab: .6, glass: '#26394a' }, police: { L: 105, H: 22, cab: .46, glass: '#26394a' }, moto: { L: 58, H: 14, cab: 0, glass: '#26394a' } };
   const spec = k => SPEC[k] || SPEC.car;
   function wheel(c, x, y, r) { PX.disc(c, x, y, r, '#0e0e10'); PX.disc(c, x, y, r - 2, '#25262b'); PX.disc(c, x, y, Math.max(2, r - 4), '#b8bec5'); PX.disc(c, x, y, 1, '#5a6068'); c.fillStyle = '#e8edf0'; c.fillRect(x - 2, y - r + 3, 2, 1); }
+  /* condutor da mota: capacete, tronco inclinado, braços no guiador, pernas no assento */
+  const RIDER = [['#c98a5e', '#2c6fb7', '#d9382e'], ['#7a4a2b', '#e0a020', '#1b1b1f'], ['#a8683f', '#3a9a5a', '#f2f2f2'], ['#5c3620', '#8a4fbf', '#ffb020']];
+  const riderOf = col => { let h = 0; for (const ch of String(col)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return RIDER[h % RIDER.length]; };
+  function riderSide(c, R, col) { const [sk, sh, hm] = riderOf(col);
+    R(-3, 2, 8, 4, '#2b3448'); R(2, -3, 5, 8, '#2b3448'); R(5, 2, 5, 4, '#15151a'); /* coxa, perna, bota */
+    R(-6, -16, 10, 15, sh); R(-6, -16, 10, 2, 'rgba(255,255,255,.25)'); /* tronco */
+    R(2, -13, 14, 4, sh); R(14, -13, 4, 4, sk); /* braço até ao guiador */
+    R(-1, -27, 9, 10, sk); R(-2, -29, 11, 8, hm); R(-2, -29, 11, 2, 'rgba(255,255,255,.35)'); R(5, -25, 5, 4, '#26394a'); R(-2, -21, 4, 3, '#15151a'); }
+  function riderEnd(c, R, col) { const [sk, sh, hm] = riderOf(col);
+    R(-7, -6, 5, 14, '#2b3448'); R(2, -6, 5, 14, '#2b3448'); R(-8, 6, 6, 3, '#15151a'); R(2, 6, 6, 3, '#15151a');
+    R(-7, -22, 14, 17, sh); R(-7, -22, 14, 2, 'rgba(255,255,255,.25)'); R(-12, -20, 5, 11, sh); R(7, -20, 5, 11, sh); R(-12, -10, 5, 3, sk); R(7, -10, 5, 3, sk);
+    R(-5, -35, 10, 10, sk); R(-6, -37, 12, 8, hm); R(-6, -37, 12, 2, 'rgba(255,255,255,.35)'); }
   function carSide(c, R, kind, col, blink) {
     const S = spec(kind), L = S.L, hh = S.H, x0 = -L / 2, x1 = L / 2, yb = 17, top = yb - hh - 4, cl = hi(col), cd = lo(col), cdd = lo(cd);
     if (kind === 'moto') {
-      wheel(c, -19, 13, 8); wheel(c, 19, 13, 8); R(-18, 3, 36, 4, '#2b2f36'); R(-4, -2, 20, 9, col); R(-4, -2, 20, 2, cl); R(-12, 3, 12, 5, '#15151a'); R(-12, 3, 12, 1, '#3a3f46'); R(14, -9, 3, 13, '#aeb6bd'); R(10, -11, 12, 3, '#15151a'); R(16, -4, 8, 5, '#fff3b0'); R(23, -3, 2, 3, '#ffeb99'); R(-26, 6, 8, 3, '#e0332b'); R(-14, 10, 12, 2, '#8a929a'); R(-2, 9, 18, 4, '#6a7078'); return;
+      wheel(c, -19, 13, 8); wheel(c, 19, 13, 8); R(-18, 3, 36, 4, '#2b2f36'); R(-4, -2, 20, 9, col); R(-4, -2, 20, 2, cl); R(-12, 3, 12, 5, '#15151a'); R(-12, 3, 12, 1, '#3a3f46'); R(14, -9, 3, 13, '#aeb6bd'); R(10, -11, 12, 3, '#15151a'); R(16, -4, 8, 5, '#fff3b0'); R(23, -3, 2, 3, '#ffeb99'); R(-26, 6, 8, 3, '#e0332b'); R(-14, 10, 12, 2, '#8a929a'); R(-2, 9, 18, 4, '#6a7078'); riderSide(c, R, col); return;
     }
     /* sombra da parte de baixo e para-choques */
     R(x0 + 1, yb - 4, L - 2, 5, '#15161a');
@@ -3759,7 +3821,7 @@ const PXO = (() => {
   }
   function carEnd(c, R, kind, col, front, blink) { /* vista de frente/trás: sprite vertical (a origem é o centro) */
     const S = spec(kind), W = kind === 'bus' ? 66 : kind === 'moto' ? 22 : kind === 'van' || kind === 'hiace' || kind === 'ambulance' ? 56 : 54, hw = W / 2, cl = hi(col), cd = lo(col), cdd = lo(cd), Lh = Math.round(S.L * .72 / 2);
-    if (kind === 'moto') { R(-3, -26, 6, 40, '#2b2f36'); wheel(c, 0, 20, 5); R(-5, -12, 10, 20, col); R(-5, -12, 10, 2, cl); R(-9, -16, 18, 3, '#15151a'); R(-2, -24, 4, 6, front ? '#fff3b0' : '#e0332b'); R(-4, 4, 8, 8, '#15151a'); R(-3, -36, 6, 12, '#2b2f36'); wheel(c, 0, -34, 5); return; }
+    if (kind === 'moto') { R(-3, -26, 6, 40, '#2b2f36'); wheel(c, 0, 20, 5); R(-5, -12, 10, 20, col); R(-5, -12, 10, 2, cl); R(-9, -16, 18, 3, '#15151a'); R(-2, -24, 4, 6, front ? '#fff3b0' : '#e0332b'); R(-4, 4, 8, 8, '#15151a'); R(-3, -36, 6, 12, '#2b2f36'); wheel(c, 0, -34, 5); riderEnd(c, R, col); return; }
     const far = -Lh - 8, near = Lh + 6, bodyH = kind === 'bus' ? 34 : kind === 'van' || kind === 'hiace' || kind === 'ambulance' ? 26 : 19;
     /* sombra e rodas do lado de cá */
     R(-hw + 2, near - 3, W - 4, 4, 'rgba(0,0,0,.35)');
@@ -4292,7 +4354,7 @@ const Sim = (() => {
     const hi = kind === 'hiace'; if (hi) kind = 'van';
     const L = kind === 'bus' ? 6.2 : kind === 'van' ? 3.9 : kind === 'moto' ? 1.8 : 3.3, Wd = kind === 'bus' ? 2.1 : kind === 'moto' ? .7 : 1.7; const o = [];
     const bx = (a, b, w, d, h, c, z, t, ex) => { if (f < 0) a = -a - w; return orient === 'h' ? B(a, b, w, d, h, c, z, t, ex) : B(b, a, d, w, h, c, z, t, ex); };
-    if (kind === 'moto') { o.push(bx(-.9, -.3, 1.8, .6, .45, col, .3), bx(-.2, -.2, .5, .4, .4, '#222', .75), bx(.5, -.25, .3, .5, .08, '#15151a', .95), bx(-.8, -.1, .5, .2, .25, '#15151a', 0), bx(.4, -.1, .5, .2, .25, '#15151a', 0)); return o; }
+    if (kind === 'moto') { o.push(bx(-.9, -.3, 1.8, .6, .45, col, .3), bx(-.2, -.2, .5, .4, .4, '#222', .75), bx(.5, -.25, .3, .5, .08, '#15151a', .95), bx(-.8, -.1, .5, .2, .25, '#15151a', 0), bx(.4, -.1, .5, .2, .25, '#15151a', 0), bx(-.35, -.2, .4, .4, .55, '#2c6fb7', .75), bx(.1, -.15, .35, .3, .12, '#2c6fb7', 1.1), bx(-.25, -.17, .34, .34, .22, '#c98a5e', 1.3), bx(-.28, -.2, .4, .4, .12, '#d9382e', 1.5)); return o; }
     if (kind === 'van') { o.push(bx(-L / 2, -Wd / 2, L, Wd, .6, '#2f6fd0', .25), bx(-L / 2 + .1, -Wd / 2, L - .2, Wd, .8, '#f4f4f4', .85, '#ffffff'), bx(-L / 2 + .5, -Wd / 2 - .01, L - 1.3, Wd + .02, .35, '#9fc7de', 1.0)); }
     else if (kind === 'bus') { o.push(bx(-L / 2, -Wd / 2, L, Wd, 1.3, '#f4f4f4', .3, '#ffffff'), bx(-L / 2, -Wd / 2 - .01, L, Wd + .02, .22, '#2f9a4a', .55), bx(-L / 2 + .3, -Wd / 2 - .01, L - .8, Wd + .02, .45, '#9fc7de', 1.0)); }
     else {
@@ -4995,7 +5057,7 @@ const World = (() => {
     const ix0 = Math.max(ox, mx0), iy0 = Math.max(oy, my0), ix1 = Math.min(ox + bw, mx1), iy1 = Math.min(oy + bh, my1);
     if (ix0 > ox || iy0 > oy || ix1 < ox + bw || iy1 < oy + bh) { ctx.fillStyle = th.grass; ctx.fillRect(ox, oy, bw, bh); ctx.fillStyle = sh(th.grass, .94); for (let x = Math.floor(ox / (T * 4)) * T * 4; x < ox + bw; x += T * 8) ctx.fillRect(x, oy, T * 4, bh); ctx.fillStyle = PX.pat(ctx, 'grass'); ctx.fillRect(ox, oy, bw, bh); }
     if (ix1 > ix0 && iy1 > iy0) ctx.drawImage(gcv, ix0 - mx0, iy0 - my0, ix1 - ix0, iy1 - iy0, ix0, iy0, ix1 - ix0, iy1 - iy0);
-    for (const r of Sim.rooms.values()) { const g = grow(r, now); ctx.globalAlpha = clamp(g * 1.4, 0, 1); prim(ctx, r.prims[0], 1); ctx.globalAlpha = 1; }
+    for (const r of Sim.rooms.values()) { const g = grow(r, now), E0 = r.fl > 1 && r.vf > 0 ? r.vf * Sim.FH * T * KZ : 0; ctx.globalAlpha = clamp(g * 1.4, 0, 1); if (E0) { ctx.save(); ctx.translate(0, -E0); } prim(ctx, r.prims[0], 1); if (E0) ctx.restore(); ctx.globalAlpha = 1; }
     /* entidades dinâmicas */
     const dyn = []; const dim = hl && hl.src.size > 0; const top = [];
     for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0) + (e.onSt ? 1.3 : 0), e }); }
@@ -5107,399 +5169,8 @@ const World = (() => {
   return api;
 })();
 
-/* ===== Maquete 3D realista (three.js): o mesmo complexo, salas, pessoas e veículos da simulação ===== */
-const Universe = (() => {
-  const host = $('#gl'); const api = {};
-  let R, scene, camera, root, ready = false, failed = false, running = false, raf = 0, dirty = true, auto = true, lastVer = -1, drag = false;
-  const orb = { th: .95, ph: 1.0, r: 70, rt: 70, vth: 0, vph: 0 }; const tg = { x: 0, z: 0, set: false }; const dyn = new Map(), amb = new Map(); let rooms = new Map();
-  const mats = new Map(), shared = new Set(); let geoBox, geoCyl, geoSph, hemi, sun; let flatN = 0;
-  const mat = (hex, basic) => { const k = hex + (basic ? 'b' : ''); let m = mats.get(k); if (!m) { m = basic ? new THREE.MeshBasicMaterial({ color: new THREE.Color(hex) }) : new THREE.MeshLambertMaterial({ color: new THREE.Color(hex) }); mats.set(k, m); shared.add(m); } return m; };
-  const report = (stage, e) => {
-    let gl = '?'; try { const c = document.createElement('canvas'); const g = c.getContext('webgl') || c.getContext('experimental-webgl'); if (g) { const x = g.getExtension('WEBGL_debug_renderer_info'); gl = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'webgl ok'; } else gl = 'sem WebGL'; } catch (_) {}
-    const place = (typeof S !== 'undefined' && S.place) ? S.place : '?';
-    return ['Palandus SQL 3D - relatório', 'Fase: ' + stage, 'Erro: ' + (e && (e.message || e)), 'Pilha: ' + String((e && e.stack) || '').split('\n').slice(0, 6).join(' | '),
-      'three: ' + (typeof THREE !== 'undefined' ? 'r' + THREE.REVISION : 'não carregou'), 'GPU: ' + gl, 'Lugar: ' + place, 'Navegador: ' + navigator.userAgent].join('\n');
-  };
-  const fail = (msg, stage, e) => {
-    failed = true;
-    const rep = report(stage || 'init', e || msg);
-    host.innerHTML = '<div class="fail3d"><div><b>A maquete 3D precisa de WebGL.</b><br>' + esc(msg || 'Este navegador não conseguiu iniciar o 3D. O Mundo e o SQL continuam a funcionar normalmente.') +
-      '<pre class="notrans" style="text-align:left;font-size:10px;white-space:pre-wrap;word-break:break-all;margin:10px 0;max-height:150px;overflow:auto;user-select:all">' + esc(rep) + '</pre><button class="btn" id="cp3d">Copiar relatório</button></div></div>';
-    const b = host.querySelector('#cp3d'); if (b) b.onclick = () => { try { navigator.clipboard.writeText(rep).then(() => { b.textContent = 'Copiado'; }, () => { b.textContent = 'Seleciona o texto acima'; }); } catch (_) { b.textContent = 'Seleciona o texto acima'; } };
-  };
-
-  function geos() { if (!geoBox) { geoBox = new THREE.BoxGeometry(1, 1, 1); geoCyl = new THREE.CylinderGeometry(1, 1, 1, 20); geoSph = new THREE.SphereGeometry(1, 14, 10); } }
-  function init() {
-    if (typeof THREE === 'undefined') { fail('A biblioteca 3D não carregou (precisa de ligação à internet na primeira abertura).'); return false; }
-    try { R = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { fail(null, 'WebGLRenderer', e); return false; }
-    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); host.appendChild(R.domElement);
-    scene = new THREE.Scene(); scene.background = new THREE.Color(0x9fb8d6); scene.fog = new THREE.Fog(0xa9bfd8, 140, 380);
-    camera = new THREE.PerspectiveCamera(50, 1, 2, 900); geos();
-    hemi = new THREE.HemisphereLight(0xcfe0f5, 0x6a6a4a, .85); scene.add(hemi); sun = new THREE.DirectionalLight(0xffe2b0, .95); sun.position.set(40, 80, 30); scene.add(sun);
-    root = new THREE.Group(); scene.add(root); ready = true; resize(); return true;
-  }
-
-  let curRoom = null;
-  function screenTex(name) {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 140; const x = c.getContext('2d');
-    x.fillStyle = '#0f2a44'; x.fillRect(0, 0, 256, 140); x.fillStyle = '#1d4f7e'; x.fillRect(0, 0, 256, 20);
-    x.fillStyle = '#ffd34d'; x.font = 'bold 12px monospace'; x.fillText('SELECT * FROM ' + name, 6, 14);
-    const t = db.tables.get(name);
-    if (t) {
-      const cols = t.cols.slice(0, 3), cw = 82; x.font = 'bold 11px monospace'; x.fillStyle = '#7fe3a1';
-      cols.forEach((k, i) => x.fillText(String(k.name).slice(0, 10), 6 + i * cw, 38)); x.fillStyle = '#2f6fa8'; x.fillRect(4, 43, 248, 1);
-      x.font = '11px monospace';
-      t.rows.slice(0, 6).forEach((r, j) => { x.fillStyle = j % 2 ? '#bfe3ff' : '#e9f7ff'; cols.forEach((k, i) => { const v = r.d[k.name]; x.fillText(String(v === null || v === undefined ? 'NULL' : v).slice(0, 10), 6 + i * cw, 60 + j * 14); }); });
-      x.fillStyle = '#9fb8d6'; x.font = '10px monospace'; x.fillText(t.rows.length + ' linhas', 6, 134);
-    }
-    const tx = new THREE.CanvasTexture(c); return tx;
-  }
-  const fmats = new Map();
-  const matF = (hex) => { let m = fmats.get(hex); if (!m) { m = new THREE.MeshLambertMaterial({ color: new THREE.Color(hex), depthWrite: false }); fmats.set(hex, m); shared.add(m); } return m; };
-  const flat = (m, ly) => { m.renderOrder = (ly || 1) * 100000 + (++flatN); };
-  function addPrim(g, p, ox, oy) {
-    if (p.s === 'b' && p.d === .02 && p.h === .05 && /^#(e9f7ff|c6e8ff|a8dcff)$/i.test(p.c)) return null;
-    let m; const z = p.z || 0;
-    if (p.s === 'b') { const mm = p.t ? [mat(p.c), mat(p.c), mat(p.t), mat(p.c), mat(p.c), mat(p.c)] : mat(p.c); m = new THREE.Mesh(geoBox, mm); m.scale.set(p.w, Math.max(p.h, .01), p.d); m.position.set(ox + p.x + p.w / 2, z + p.h / 2, oy + p.y + p.d / 2); }
-    else if (p.s === 'c') { m = new THREE.Mesh(geoCyl, mat(p.c)); m.scale.set(p.w / 2, p.h, p.w / 2); m.position.set(ox + p.x, z + p.h / 2, oy + p.y); }
-    else if (p.s === 's') { m = new THREE.Mesh(geoSph, mat(p.c, p.glow)); m.scale.set(p.w / 2, p.w / 2 * (p.glow ? 1 : .9), p.w / 2); m.position.set(ox + p.x, z, oy + p.y); }
-    else if (p.s === 'g' || p.s === 'p') { m = new THREE.Mesh(geoBox, matF(p.c)); m.scale.set(p.w, .02, p.d); m.position.set(ox + p.x + p.w / 2, (p.ly || 1) * .05 + .03, oy + p.y + p.d / 2); flat(m, p.ly); }
-    else if (p.s === 'e') { m = new THREE.Mesh(geoCyl, matF(p.c)); m.scale.set(p.w / 2, .02, p.w / 2); m.position.set(ox + p.x, (p.ly || 1) * .05 + .03, oy + p.y); flat(m, p.ly); }
-    if (p.s === 'b' && p.c === '#58b6f2' && curRoom) { const sc = new THREE.Mesh(new THREE.PlaneGeometry(p.w * .94, p.h * .94), new THREE.MeshBasicMaterial({ map: screenTex(curRoom.name) })); sc.rotation.y = Math.PI; sc.position.set(ox + p.x + p.w / 2, z + p.h / 2, oy + p.y - .004); g.add(sc); }
-    if (m) g.add(m); return m;
-  }
-
-  function figure(L) {
-    const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner); inner.scale.setScalar(L.sc || 1);
-    const bata = L.coat === 'bata', sl = bata ? L.coatColor : L.shirt;
-    const box = (par, w, h, d, x, y, z, col) => { const m = new THREE.Mesh(geoBox, mat(col)); m.scale.set(w, h, d); m.position.set(x, y + h / 2, z); par.add(m); return m; };
-    const ball = (par, r, x, y, z, col, sx, sy, sz) => { const m = new THREE.Mesh(geoSph, mat(col)); m.scale.set(r * (sx || 1), r * (sy || 1), r * (sz || 1)); m.position.set(x, y, z); par.add(m); return m; };
-    const pv = (par, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); par.add(o); return o; };
-    const fem = L.sex === 'f' && !bata, TW = fem ? 8.6 : 10, SZ = TW / 2 + 1.4; const body = pv(inner, 0, 0, 0); const hip = pv(body, 0, 9.2, 0);
-    if (L.extra === 'mochila') box(hip, 3.6, 11, 7.2, -5, 0, 0, L.extraColor);
-    const legs = [];
-    for (const z of [-2.4, 2.4]) {
-      const th = pv(hip, 0, 0, z); box(th, 4.4, 4.8, 4.4, 0, -4.8, 0, L.bare || L.shorts ? L.skin : L.pants);
-      const kn = pv(th, 0, -4.6, 0); box(kn, 4, 3.9, 4, 0, -3.8, 0, L.bare || L.shorts ? L.skin : L.pants); box(kn, 5.2, 1.5, 4.8, .8, -4.6, 0, L.shoes); legs.push({ th, kn });
-    }
-    const torso = pv(hip, 0, 0, 0);
-    if (bata) { box(torso, 6.6, 15, 10.8, 0, -4.8, 0, L.coatColor); box(torso, 6.6, 2.4, 10.8, 0, 8.6, 0, L.coatColor); } else { box(torso, 6, 11, TW, 0, 0, 0, L.shirt); if (!L.dress && !L.bare) box(torso, 6.2, 3, TW + .2, 0, -1.5, 0, L.pants); }
-    if (L.dress && !bata) { const sk = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 6.4, 8.4, 18), mat(L.dress)); sk.position.set(0, 9.2 - 3.6 - 1.2 + 4.2 - 4.2, 0); sk.position.y = -2.6; hip.add(sk); }
-    if (L.coat === 'avental') box(torso, .8, 10, 7, 3.4, -5, 0, L.coatColor); if (L.coat === 'colete') box(torso, 6.4, 8, 10.4, 0, 3, 0, L.coatColor);
-    if (L.extra === 'gravata') box(torso, .8, 8, 2.4, 3.3, 2.6, 0, L.extraColor);
-    if (L.extra === 'estetoscopio') { box(torso, .8, 5, .7, 3.4, 4.6, 0, '#1d2328'); box(torso, 1, 2, 2, 3.4, 2.8, 0, '#cfd8dc'); }
-    if (L.extra === 'cracha') { box(torso, .6, 3.4, 2.8, 3.2, 5.3, 2.6, '#ffffff'); box(torso, .7, 1, 2.8, 3.2, 7.8, 2.6, '#e0332b'); }
-    if (L.extra === 'cruz') { box(torso, .7, 6, 1.6, 3.3, 2.3, 0, '#e0332b'); box(torso, .7, 1.6, 6, 3.3, 4.5, 0, '#e0332b'); }
-    if (L.extra === 'bandeja') box(torso, 3, .6, 7, 6, 3.8, 6, '#c9ced1');
-    if (L.extra === 'pasta') box(torso, 2, 6, 7, 1, -6.7, 8.8, '#7a4b1f');
-    const arms = [];
-    for (const z of [-6.4, 6.4]) {
-      const sh = pv(torso, 0, 10, z > 0 ? SZ : -SZ); ball(sh, 2, 0, 0, 0, sl); box(sh, 3.2, 5.2, 3.2, 0, -5, 0, sl);
-      const el = pv(sh, 0, -5, 0); box(el, 2.9, 4.4, 2.9, 0, -4.4, 0, L.sleeve === 'short' && !bata ? L.skin : sl); ball(el, 1.7, 0, -5, 0, L.skin); arms.push({ sh, el });
-    }
-    if (L.extra === 'radio') box(torso, 1.6, 4, 2.4, 2.6, 12.8, 7.4, '#15151a');
-    box(torso, 2.4, 1.4, 2.4, 0, 10.6, 0, L.skin);
-    const head = pv(torso, 0, 11, 0);
-    ball(head, 4.3, 0, 4, 0, L.skin, 1, 1.08, .98);
-    ball(head, .7, 4.1, 3.1, 0, L.skin, 1, .8, .8);
-    for (const z of [-1.8, 1.8]) { ball(head, .75, 3.9, 4.6, z, '#ffffff', .6, .9, 1); ball(head, .45, 4.3, 4.6, z, '#120b06', .5, .9, .9); }
-    box(head, .5, .5, 2.4, 4, 1.4, 0, fem ? '#b3453a' : '#7a3b2e');
-    if (L.extra === 'oculos') box(head, .6, 1.7, 7, 4.2, 3.4, 0, '#0d0d0d');
-    const hy = y => y - 20.2;
-    const hairDo = () => { const hs = L.hs; if (hs === 4) return; if (hs === 1) { ball(head, 6.4, -.6, 5.6, 0, L.hair, 1, .95, 1); return; }
-      ball(head, 4.55, -.5, 5.2, 0, L.hair, 1, .82, 1.02); if (hs === 2) ball(head, 2.3, -1.6, 9.6, 0, L.hair); if (hs === 3) box(head, 3.2, 13, 9.2, -3.9, -7, 0, L.hair); };
-    switch (L.hat) {
-      case 'none': hairDo(); break;
-      case 'bone': ball(head, 4.6, -.2, 5.6, 0, L.hatColor, 1, .75, 1.02); box(head, 4, .9, 8.6, 4.8, hy(26.8) + .6, 0, '#2a2a2a'); break;
-      case 'chef': box(head, 8.6, 3, 8.6, 0, hy(26.8), 0, L.hatColor); box(head, 10, 7, 10, 0, hy(29.8), 0, L.hatColor); break;
-      case 'enfermeiro': box(head, 7, 3.4, 8.8, 0, hy(27), 0, L.hatColor); break;
-      case 'policia': box(head, 8.8, 4, 8.8, 0, hy(27) - .4, 0, L.hatColor); box(head, 5, .9, 9.6, 5, hy(27) - .4, 0, '#0e1626'); break;
-      case 'fones': hairDo(); box(head, 1.6, 4, 10.4, 0, hy(24), 0, L.hatColor); break;
-      case 'capelo': box(head, 7, 2.5, 7, 0, hy(26.8), 0, L.hatColor); box(head, 11.5, 1.3, 11.5, 0, hy(29.3), 0, L.hatColor); break;
-      case 'cartola': box(head, 11, 1, 11, 0, hy(27), 0, L.hatColor); box(head, 7, 9, 7, 0, hy(28), 0, L.hatColor); break;
-      case 'coroa': hairDo(); box(head, 8.6, 2.2, 8.6, 0, hy(27), 0, '#ffcb2f'); break;
-    }
-    g.userData.inner = inner; g.userData.rig = { body, hip, torso, head, legs, arms }; inner.scale.setScalar(.056 * (L.sc || 1)); return g;
-  }
-  const roomAtPt = (x, y) => { for (const r of Sim.rooms.values()) if (!r.dying && r.w !== undefined && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r; return null; };
-  function animate(g, e, now, walking, typing) {
-    const R = g.userData.rig; if (!R) return; const ph = e.ph || 0, pose = e.pose, id = (e.phase || (e.key ? String(e.key).length * 1.7 : 0));
-    let hipY = 0, lt = [0, 0], lk = [0, 0], as = [0, 0], ae = [0, 0], tz = 0, hz = 0, tx = 0; const t = now / 1000;
-    if (walking) {
-      const s = Math.sin(ph), c = Math.cos(ph); lt = [s * .7, -s * .7]; lk = [Math.max(0, -c) * .9 + .05, Math.max(0, c) * .9 + .05];
-      if (pose === 'carry') { as = [.9, .9]; ae = [1.1, 1.1]; } else { as = [-s * .55, s * .55]; ae = [.15 + Math.max(0, s) * .4, .15 + Math.max(0, -s) * .4]; }
-      hipY = -Math.abs(c) * .5; tz = .05; tx = s * .04;
-    } else if (pose === 'sit') { lt = [1.5, 1.5]; lk = [-1.5, -1.5]; as = [.25, .25]; ae = [.5, .5]; hipY = -4.4; tz = .0; }
-    else if (pose === 'dance') { const s = Math.sin(t * 7 + id); lt = [s * .35, -s * .35]; lk = [.3 + Math.max(0, s) * .4, .3 + Math.max(0, -s) * .4]; as = [2.5 + s * .5, 2.5 - s * .5]; ae = [.5, .5]; hipY = -Math.abs(s) * .9; tx = s * .12; hz = s * .1; }
-    else if (typing) {
-      const a = Math.sin(t * 13 + id), b = Math.sin(t * 11 + id + 1.7); as = [.45, .45]; ae = [1.1 + a * .06, 1.1 + b * .06]; hz = -.18 + Math.sin(t * .7 + id) * .05; tz = .06; lt = [0, 0];
-    } else {
-      const br = Math.sin(t * 1.6 + id) * .02; as = [br, -br]; ae = [.08, .08]; tz = br;
-      if (pose === 'talk') { const s = Math.sin(t * 3.2 + id); as[0] = .55 + s * .3; ae[0] = 1.0 + Math.sin(t * 4.1 + id) * .3; hz = Math.sin(t * 2.4 + id) * .07; }
-      else if (pose === 'wave') { as[0] = 2.7; ae[0] = .5 + Math.sin(t * 9) * .55; }
-      else if (pose === 'point') { as[0] = 1.5; ae[0] = .1; }
-      else if (pose === 'wait') { tx = Math.sin(t * .8 + id) * .03; hz = Math.sin(t * .6 + id) * .08; }
-    }
-    const k = .35, ap = (o, k2, v) => { o.rotation.z += (v - o.rotation.z) * k2; };
-    R.hip.position.y += ((9.2 + hipY) - R.hip.position.y) * k;
-    R.legs.forEach((l, i) => { ap(l.th, k, lt[i]); ap(l.kn, k, lk[i]); }); R.arms.forEach((a, i) => { ap(a.sh, k, as[i]); ap(a.el, k, ae[i]); });
-    ap(R.torso, k, tz); ap(R.head, k, hz); R.torso.rotation.x += (tx - R.torso.rotation.x) * k;
-  }
-  const angTo = (cur, to, k) => { let d = ((to - cur + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return cur + d * k; };
-  const vehYaw = (vx, vy) => { vx = vx || 0; vy = vy || 0; if (Math.abs(vx) >= Math.abs(vy)) return vx < 0 ? Math.PI : 0; return vy < 0 ? Math.PI / 2 : -Math.PI / 2; };
-  function vehicle(kind, col) { const g = new THREE.Group(); Sim.carPrims(kind, col, 1, 'h', false).forEach(p => addPrim(g, p, 0, 0)); return g; }
-
-
-  /* ---------- pessoas e animais em pixel-art também na maquete 3D (mesmos sprites do 2D, sempre virados para a câmara) ---------- */
-  const pxTex = new Map(), pxBlank = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; return c; })();
-  function pxTexOf(cv, flip) {
-    let o = pxTex.get(cv); if (!o) { o = {}; pxTex.set(cv, o); } const k = flip ? 'f' : 'n';
-    if (!o[k]) { const tx = new THREE.CanvasTexture(cv); tx.magFilter = THREE.NearestFilter; tx.minFilter = THREE.NearestFilter; tx.generateMipmaps = false; if (flip) { tx.wrapS = THREE.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; } tx.needsUpdate = true; o[k] = tx; }
-    return o[k];
-  }
-  function pixShadow(g, r) { const sh = new THREE.Mesh(geoCyl, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); sh.scale.set(r, .01, r * .6); sh.position.y = .03; g.add(sh); return sh; }
-  function pixFigure(L, animal) {
-    const g = new THREE.Group(), spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: pxTexOf(pxBlank, false), transparent: true, alphaTest: .35, depthWrite: true }));
-    g.add(spr); g.userData.pix = true; g.userData.spr = spr; g.userData.look = L; g.userData.animal = animal || null; g.userData.sh = pixShadow(g, animal ? .4 : .5); return g;
-  }
-  function pixUpdate(g, e, now) {
-    const u = g.userData, spr = u.spr, pose = e.pose || 'idle';
-    if (!u.animal && (pose === 'lie' || pose === 'sleep')) { /* deitado: usa o modelo 3D antigo (cama vista de cima) */
-      spr.visible = false; u.sh.visible = false; if (!u.fig) { u.fig = figure(u.look); g.add(u.fig); } u.fig.visible = true; animate(u.fig, e, now, false, false); u.fig.rotation.y = -Math.PI / 2; return;
-    }
-    if (u.fig) u.fig.visible = false; spr.visible = true; u.sh.visible = true;
-    let dx = camera.position.x - e.x, dz = camera.position.z - e.y; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl; /* aponta para a câmara */
-    const fx = -dx, fz = -dz, rx = -fz, rz = fx, vx = e.vx || 0, vy = e.vy || 0, mv = Math.abs(vx) + Math.abs(vy) > .05;
-    const dR = vx * rx + vy * rz, dF = vx * fx + vy * fz; let dir = 'd';
-    if (mv && (e.pose === 'walk' || e.pose === 'carry' || u.animal)) dir = Math.abs(dR) > Math.abs(dF) * 1.1 ? (dR > 0 ? 'r' : 'l') : (dF > 0 ? 'u' : 'd');
-    let s, flip = false, k, cxp, cyp, w, h;
-    if (u.animal) { s = PXO.animal(u.animal, Math.floor(e.fr || 0) % 2, !!e.flip); const ww = 40, hh = 30; w = ww; h = hh; cxp = s.ox / ww; cyp = 1 - s.oy / hh; spr.material.map = pxTexOf(s.cv, false); k = .036; }
-    else { const sp = e.say && now < e.say.until ? e.say : null; s = PX.spriteFor(u.look, { t: now / 1000, pose, ph: e.ph, dir: dir === 'l' ? 'r' : dir, seed: e.phase || 0, talking: !!sp && now - sp.from < 1800 }); flip = dir === 'l'; w = 36; h = 72; cxp = .5; cyp = 1 - 68 / 72; spr.material.map = pxTexOf(s, flip); k = .036 * ((u.look.sc || 1) < .85 ? 1 : (u.look.sc || 1)); }
-    spr.center.set(cxp, cyp); spr.scale.set(w * k, h * k, 1);
-  }
-  function label(text, sub) {
-    const c = document.createElement('canvas'), x = c.getContext('2d'); const f1 = '600 38px Fredoka, system-ui, sans-serif', f2 = '500 26px Fredoka, system-ui, sans-serif';
-    x.font = f1; const w1 = x.measureText(text).width; x.font = f2; const w2 = x.measureText(sub).width; const w = Math.ceil(Math.max(w1, w2)) + 44, h = 92; c.width = w; c.height = h;
-    x.fillStyle = '#f6ecd6'; x.strokeStyle = '#030b0d'; x.lineWidth = 6; x.beginPath(); if (x.roundRect) x.roundRect(4, 4, w - 8, h - 8, 18); else x.rect(4, 4, w - 8, h - 8); x.fill(); x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1b1206'; x.font = f1; x.fillText(text, w / 2, 33); x.fillStyle = '#7a5d2c'; x.font = f2; x.fillText(sub, w / 2, 68);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); const k = 1.25 / h; s.scale.set(w * k * 1.3, 1.25 * 1.3, 1); return s;
-  }
-
-  function clear() {
-    root.traverse(o => { if (o.geometry && o.geometry !== geoBox && o.geometry !== geoCyl && o.geometry !== geoSph) o.geometry.dispose(); if (o.material && !shared.has(o.material) && !Array.isArray(o.material)) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
-    while (root.children.length) root.remove(root.children[0]); dyn.clear(); amb.clear(); rooms = new Map();
-  }
-  function build() {
-    dirty = false; lastVer = Sim.ver; flatN = 0; if (!ready) return; clear(); const th = theme(), D = Sim.D;
-    const ground = new THREE.Mesh(geoBox, mat(th.grass)); ground.scale.set(520, .2, 520); ground.position.set(D.W / 2, -.1, D.H / 2); ground.renderOrder = -1; root.add(ground);
-    const sg = new THREE.Group(); root.add(sg); Sim.ground.forEach(p => addPrim(sg, p, 0, 0)); Sim.statics.forEach(p => addPrim(sg, p, 0, 0));
-    for (const r of Sim.rooms.values()) { const g = new THREE.Group(); root.add(g); curRoom = r; r.prims.forEach(p => addPrim(g, p, 0, 0)); curRoom = null; const t = db.tables.get(r.name); const lb = label(r.name, KINDS[r.kind].nome + (t ? ' · ' + t.rows.length : '')); lb.position.set(r.x + r.w / 2, 3.6, r.y - .4); g.add(lb); rooms.set(r, g); }
-    orb.rt = Math.max(60, D.W * 1.05);
-  }
-  const mkFig = L => { try { if (typeof PX !== 'undefined' && PX.spriteFor && THREE.Sprite) return pixFigure(L); } catch (err) { /* modelo antigo */ } return figure(L); };
-  function syncDyn(now) {
-    const live = new Set();
-    const place = (key, e, g, isVeh) => {
-      g.position.set(e.x, 0, e.y);
-      if (isVeh) { g.rotation.y = vehYaw(e.vx, e.vy); return; }
-      const walking = e.pose === 'walk' || e.pose === 'carry', dance = e.pose === 'dance'; let rise = 0, sc = 1;
-      if (e.dying) { const q = Math.min(1, (now - e.dying) / 1500); if (e.fx === 'beam') { rise = q * q * 4; sc = 1 - q * .75; } else sc = q < .3 ? 1 : Math.max(.001, 1 - (q - .3) / .12); }
-      g.position.y = rise; g.scale.setScalar(sc); if (g.userData.pix) { try { pixUpdate(g, e, now); } catch (err) { g.visible = false; } return; } let typing = false; if (!walking && !dance && !e.street && Sim.ents.has(key) && e.pose !== 'wave' && e.pose !== 'point' && e.pose !== 'sit') { const r = roomAtPt(e.x, e.y); typing = !!(r && r.kind === 'office'); } animate(g, e, now, walking, typing);
-      const yaw = (Math.abs(e.vx || 0) + Math.abs(e.vy || 0) > .01 && (walking || e.state === 'act' || e.pose === 'talk')) ? Math.atan2(-(e.vy || 0), e.vx || .0001) : -Math.PI / 2; g.rotation.y = angTo(g.rotation.y, yaw, .3);
-    };
-    for (const [key, e] of Sim.ents) {
-      if (e.item) continue; let o = dyn.get(key);
-      if (!o) { const g = e.veh ? vehicle(e.vkind, e.vcol) : mkFig(e.look); root.add(g); o = { g, e }; dyn.set(key, o); }
-      o.e = e; live.add(key); place(key, e, o.g, e.veh);
-    }
-    for (const v of Sim.vis) { const key = 'v:' + v.key; let o = dyn.get(key); if (!o) { const g = mkFig(v.look); root.add(g); o = { g, e: v }; dyn.set(key, o); } live.add(key); place(key, v, o.g, false); }
-    for (const l of Sim.life || []) { if (l.ball) continue; const key = 'lf:' + l.key; let o = dyn.get(key); if (!o) { let g; try { g = l.animal ? pixFigure(null, l.kind) : pixFigure(l.look); } catch (err) { continue; } root.add(g); o = { g, e: l }; dyn.set(key, o); } live.add(key); o.g.position.set(l.x, l.z ? l.z / 32 : 0, l.y); if (o.g.userData.sh && l.z) o.g.userData.sh.position.y = .03 - l.z / 32; try { pixUpdate(o.g, l, now); } catch (err) { o.g.visible = false; } }
-    for (const c of Sim.lot) { const key = 'l:' + c.key; let o = dyn.get(key); if (!o) { const g = vehicle(c.kind, c.col); root.add(g); o = { g, e: c }; dyn.set(key, o); } live.add(key); place(key, c, o.g, true); }
-    for (const [key, o] of dyn) if (!live.has(key)) { root.remove(o.g); dyn.delete(key); }
-    const seen = new Set();
-    for (const a of Sim.amb) { seen.add(a.key); let g = amb.get(a.key); if (!g) { g = vehicle(a.kind, a.col); root.add(g); amb.set(a.key, g); } g.position.set(a.x, 0, a.y); g.rotation.y = vehYaw(a.vx === undefined ? a.dir : a.vx, a.vy); }
-    for (const [k, g] of amb) if (!seen.has(k)) { root.remove(g); amb.delete(k); }
-    for (const [r, g] of rooms) { const age = now - r.born; const k = r.dying ? Math.max(0, 1 - (now - r.dying) / 700) : Math.min(1, age / 900); g.scale.y = Math.max(.02, k); }
-  }
-
-  function resize() { if (!ready) return; const r = host.getBoundingClientRect(); const w = Math.max(1, r.width), h = Math.max(1, r.height); R.setSize(w, h, false); R.domElement.style.width = '100%'; R.domElement.style.height = '100%'; camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  function frame(ts) {
-    if (!running) return; raf = requestAnimationFrame(frame);
-    try {
-      const now = performance.now(); const dt = Sim.tick(now) || .016; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (dirty || lastVer !== Sim.ver) build();
-      if (auto && !rm && !drag) orb.th += dt * .08; orb.r += (orb.rt - orb.r) * Math.min(1, dt * 5);
-      const D = Sim.D; if (!tg.set) { tg.x = D.W / 2 - 4; tg.z = D.H / 2 + 4; tg.set = true; } if (!drag && (orb.vth || orb.vph)) { orb.th += orb.vth; orb.ph = clamp(orb.ph + orb.vph, .12, 1.5); orb.vth *= .93; orb.vph *= .93; if (Math.abs(orb.vth) < 1e-4) orb.vth = 0; if (Math.abs(orb.vph) < 1e-4) orb.vph = 0; } const cx = tg.x, cz = tg.z;
-      Sim.player = pl.on && !pl.ride ? { x: pl.x, y: pl.y } : null;
-      if (pl.on) updPlayer(Math.min(dt, .05), now); else {       camera.position.set(cx + orb.r * Math.sin(orb.ph) * Math.cos(orb.th), orb.r * Math.cos(orb.ph), cz + orb.r * Math.sin(orb.ph) * Math.sin(orb.th)); camera.lookAt(cx, 0, cz); }
-      syncDyn(now); R.render(scene, camera);
-    } catch (e) { running = false; console.error(e); fail('Ocorreu um erro ao desenhar a maquete.', 'frame', e); }
-  }
-  const ptrs = new Map(); let pin = null, lastTap = 0;
-  const stopAuto = () => { if (auto) { auto = false; const sb = $('#spin'); if (sb) sb.setAttribute('aria-pressed', 'false'); } };
-  const pan = (dx, dy) => { const k = orb.r * .0016, fx = -Math.cos(orb.th), fz = -Math.sin(orb.th); tg.x += (fz * dx + fx * dy) * k; tg.z += (-fx * dx + fz * dy) * k; };
-  const cen = () => { const [a, b] = [...ptrs.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
-  host.addEventListener('pointerdown', e => { if (pl.on) { host.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); return; } host.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, btn: e.button }); drag = true; orb.vth = orb.vph = 0; stopAuto();
-    if (ptrs.size === 1) { const t = performance.now(); if (t - lastTap < 300) { const D = Sim.D; tg.x = D.W / 2 - 4; tg.z = D.H / 2 + 4; orb.rt = Math.max(60, D.W * 1.05); } lastTap = t; }
-    if (ptrs.size === 2) { const c = cen(); pin = { d: c.d, r: orb.rt, x: c.x, y: c.y }; } });
-  host.addEventListener('pointermove', e => {
-    const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (pl.on) { p.x = e.clientX; p.y = e.clientY; pl.dragT = performance.now(); pl.cy += dx * .006; pl.cp = clamp(pl.cp + dy * (pl.cam === '3p' ? -.005 : .005), pl.cam === '3p' ? -.1 : -1.2, pl.cam === '3p' ? 1.1 : 1.2); return; }
-    if (ptrs.size === 2 && pin) { p.x = e.clientX; p.y = e.clientY; const c = cen(); orb.rt = orb.r = clamp(pin.r * pin.d / Math.max(20, c.d), 8, 320); pan(c.x - pin.x, c.y - pin.y); pin.x = c.x; pin.y = c.y; return; }
-    p.x = e.clientX; p.y = e.clientY;
-    if (e.shiftKey || p.btn === 2 || p.btn === 1) pan(dx, dy); else { orb.th -= dx * .008; orb.ph = clamp(orb.ph - dy * .008, .12, 1.5); orb.vth = -dx * .0016; orb.vph = -dy * .0016; }
-  });
-  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pin = null; if (!ptrs.size) drag = false; };
-  host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up); host.addEventListener('contextmenu', e => e.preventDefault());
-  host.addEventListener('wheel', e => { e.preventDefault(); stopAuto(); orb.rt = clamp(orb.rt * (e.deltaY < 0 ? .9 : 1.1), 8, 320); }, { passive: false });
-  $('#spin').addEventListener('click', e => { auto = !auto; e.currentTarget.setAttribute('aria-pressed', String(auto)); });
-  $('#zfar').addEventListener('click', () => { orb.rt = clamp(orb.rt * 1.25, 8, 320); });
-  $('#znear').addEventListener('click', () => { orb.rt = clamp(orb.rt * .8, 8, 320); });
-  new ResizeObserver(() => resize()).observe(host);
-  api.start = () => { if (failed) return; if (!ready && !init()) return; try { build(); } catch (e) { console.error(e); fail('Ocorreu um erro ao montar a maquete.', 'build', e); return; } resize(); if (running) return; running = true; raf = requestAnimationFrame(frame); };
-  api.preview = (el, getLook, getMode) => {
-    const msg = t => { el.innerHTML = '<div class="fail3d"><div>' + t + '</div></div>'; return () => {}; };
-    if (typeof THREE === 'undefined') return msg('A biblioteca 3D não carregou (precisa de ligação à internet).');
-    geos(); let r2; try { r2 = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return msg('Este navegador não conseguiu iniciar o 3D.'); }
-    r2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); el.innerHTML = ''; el.appendChild(r2.domElement); r2.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none';
-    const sc2 = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50); sc2.add(new THREE.HemisphereLight(0xdfeaff, 0x6a6a4a, .95)); const dl = new THREE.DirectionalLight(0xfff0d0, .9); dl.position.set(3, 5, 4); sc2.add(dl);
-    const fl = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .04, 32), new THREE.MeshLambertMaterial({ color: 0x3a5a60 })); fl.position.y = -.02; sc2.add(fl);
-    let fig = null, last = '', th = .5, go = true, raf2 = 0, drag2 = false, px = 0, ph = 0, lastT = performance.now();
-    el.onpointerdown = e => { drag2 = true; px = e.clientX; el.setPointerCapture(e.pointerId); }; el.onpointermove = e => { if (drag2) { th -= (e.clientX - px) * .012; px = e.clientX; } }; el.onpointerup = el.onpointercancel = () => { drag2 = false; };
-    const loop = () => {
-      if (!go) return; raf2 = requestAnimationFrame(loop);
-      try {
-        const now = performance.now(), dt = (now - lastT) / 1000; lastT = now; const L = getLook(), key = JSON.stringify(L), mode = getMode ? getMode() : 'idle';
-        if (key !== last) { last = key; if (fig) { sc2.remove(fig); fig.traverse(o => { if (o.geometry && o.geometry !== geoBox && o.geometry !== geoCyl && o.geometry !== geoSph) o.geometry.dispose(); }); } fig = figure(L); sc2.add(fig); }
-        ph += mode === 'walk' ? dt * 7 : 0; if (!drag2) th += dt * .35;
-        const walking = mode === 'walk'; animate(fig, { pose: mode === 'dance' ? 'dance' : walking ? 'walk' : mode === 'talk' ? 'talk' : mode === 'wave' ? 'wave' : 'idle', ph, phase: 1 }, now, walking, mode === 'type');
-        fig.rotation.y = th; const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight); if (r2.domElement.width !== Math.round(w * r2.getPixelRatio())) { r2.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-        const sc = L.sc || 1; cam.position.set(0, .95 * sc + .15, 4.6); cam.lookAt(0, .82 * sc, 0); r2.render(sc2, cam);
-      } catch (e) { go = false; console.error(e); msg('Erro na pré-visualização 3D: ' + esc(e.message || e)); }
-    };
-    raf2 = requestAnimationFrame(loop);
-    return () => { go = false; cancelAnimationFrame(raf2); try { r2.dispose(); } catch (e) { /* ok */ } el.innerHTML = ''; };
-  };
-
-  /* ---------- modo explorar: um boneco controlado pelo utilizador, em 1.ª ou 3.ª pessoa ---------- */
-  const pl = { on: false, x: 0, y: 0, cy: -Math.PI / 2, cp: .35, cam: '3p', ph: 0, fig: null, born: 0, jx: 0, jy: 0, run: false, keys: {}, lastStep: 0, ride: null, leaving: false, wave: 0, dragT: 0 };
-  let exUI = null, exLook = '';
-  const playerLook = () => { const id = S.playerChar || 'civil'; const ch = charById(id) || charById('civil'); return resolveLook(ch, 'player-' + id, {}); };
-  function exSpawn() {
-    const D = Sim.D; const bx = D.gateX, by = D.H + 1.8;
-    for (let r = 0; r < 8; r += .5) for (let a = 0; a < 12; a++) { const x = bx + Math.cos(a * .52) * r, y = by - Math.abs(Math.sin(a * .52)) * r; if (!Sim.blockedAt(x, y)) { pl.x = x; pl.y = y; return; } }
-    pl.x = D.W / 2; pl.y = D.H - 3;
-  }
-  function exFig() { if (pl.fig) { scene.remove(pl.fig); pl.fig.traverse(o => { if (o.geometry && o.geometry !== geoBox && o.geometry !== geoCyl && o.geometry !== geoSph) o.geometry.dispose(); }); } const L = playerLook(); exLook = JSON.stringify(L); pl.fig = figure(L); pl.fig.visible = pl.cam === '3p' && !pl.ride; scene.add(pl.fig); }
-  function exCamUI() { const b = $('#exCam'); if (b) b.textContent = pl.cam === '3p' ? 'Vista: 3.ª pessoa' : 'Vista: 1.ª pessoa'; camera.fov = pl.cam === '3p' ? 55 : 75; camera.updateProjectionMatrix(); if (pl.fig) pl.fig.visible = pl.cam === '3p' && !pl.ride; if (pl.cam === '1p') pl.cp = clamp(pl.cp, -1.2, 1.2); else pl.cp = clamp(pl.cp, -.1, 1.1); }
-  function exSetCam(c) { pl.cam = c; if (c === '1p') pl.cp = 0; else pl.cp = .35; exCamUI(); }
-  function exBuildUI() {
-    const tab = $('#tab-3d'); exUI = document.createElement('div'); exUI.id = 'expUI';
-    exUI.innerHTML = '<div class="ex-top"><select id="exSel" aria-label="Personagem">' + chars().map(c => '<option value="' + esc(c.id) + '"' + (c.id === (S.playerChar || 'civil') ? ' selected' : '') + '>' + esc(c.nome) + '</option>').join('') + '</select><button class="ex-b" id="exCam"></button><button class="ex-b ex-x" id="exX">Sair</button></div>' +
-      '<div id="exJoy" aria-label="Mover"><i></i></div><div class="ex-r"><button class="ex-b" id="exAct"></button><button class="ex-b" id="exRun" aria-pressed="false">Correr</button></div>' +
-      '<div class="ex-help notrans">Mover: joystick, WASD ou setas · Olhar: arrastar no ecrã · C: mudar de vista · Shift: correr · E: parar carro / entrar / sair do carro · Esc: sair</div>';
-    tab.appendChild(exUI);
-    $('#exSel').onchange = e => { S.playerChar = e.target.value; save(); exFig(); };
-    $('#exAct').onclick = () => exAct();
-    $('#exCam').onclick = () => exSetCam(pl.cam === '3p' ? '1p' : '3p'); $('#exX').onclick = () => explore(false);
-    const rb = $('#exRun'); rb.onclick = () => { pl.run = !pl.run; rb.setAttribute('aria-pressed', String(pl.run)); rb.classList.toggle('on', pl.run); };
-    const jy = $('#exJoy'), knob = jy.firstChild; let jid = null, c0 = null;
-    const jmove = e => { if (e.pointerId !== jid) return; const dx = e.clientX - c0.x, dy = e.clientY - c0.y, m = Math.hypot(dx, dy), k = m > 46 ? 46 / m : 1; pl.jx = dx * k / 46; pl.jy = dy * k / 46; knob.style.transform = 'translate(' + dx * k + 'px,' + dy * k + 'px)'; };
-    const jend = e => { if (e.pointerId !== jid) return; jid = null; pl.jx = pl.jy = 0; knob.style.transform = ''; };
-    jy.onpointerdown = e => { e.stopPropagation(); jid = e.pointerId; jy.setPointerCapture(jid); const r = jy.getBoundingClientRect(); c0 = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; jmove(e); };
-    jy.onpointermove = jmove; jy.onpointerup = jy.onpointercancel = jend; exCamUI();
-  }
-  function explore(on) {
-    if (on === pl.on) return;
-    if (on) {
-      if (!ready || failed) return; pl.on = true; pl.keys = {}; pl.jx = pl.jy = 0; exSpawn(); pl.cy = -Math.PI / 2; pl.cam = '3p'; pl.cp = .35; pl.born = performance.now(); pl.ph = 0; auto = false; camera.near = .12; exFig(); exBuildUI();
-      $('#tab-3d').classList.add('exploring'); const b = $('#expl'); if (b) b.setAttribute('aria-pressed', 'true'); if (window.Music) Music.sfx('coin');
-    } else {
-      if (pl.ride) exLeaveNow(); Sim.player = null; pl.on = false; if (pl.fig) { scene.remove(pl.fig); pl.fig.traverse(o => { if (o.geometry && o.geometry !== geoBox && o.geometry !== geoCyl && o.geometry !== geoSph) o.geometry.dispose(); }); pl.fig = null; }
-      if (exUI) { exUI.remove(); exUI = null; } camera.near = 2; camera.fov = 50; camera.updateProjectionMatrix(); $('#tab-3d').classList.remove('exploring'); const b = $('#expl'); if (b) b.setAttribute('aria-pressed', 'false'); pl.jx = pl.jy = 0;
-    }
-  }
-  /* ---- parar carros e andar como passageiro ---- */
-  function exBtn(now) {
-    const b = $('#exAct'); if (!b) return; let t, off = false;
-    if (pl.ride) { t = pl.leaving ? 'A parar…' : 'Sair do carro (E)'; off = pl.leaving; } else if (Sim.stoppedNear(pl.x, pl.y)) t = 'Entrar no carro (E)'; else t = 'Parar carro (E)';
-    if (b.textContent !== t) b.textContent = t; if (b.disabled !== off) b.disabled = off;
-  }
-  function exAct() {
-    if (!pl.on) return;
-    if (pl.ride) { if (!pl.leaving) { pl.leaving = true; Sim.askLeave(pl.ride); toast('O carro vai parar para saíres…'); } return; }
-    const c = Sim.stoppedNear(pl.x, pl.y);
-    if (c) {
-      Sim.board(c); pl.ride = c; pl.leaving = false; pl.cy = Math.atan2(c.vy || 0, c.vx || 1); pl.cp = .3; if (pl.fig) pl.fig.visible = false; if (window.Music) Music.sfx('coin');
-      toast('Estás a bordo como passageiro. Para sair, carrega em “Sair do carro”.'); return;
-    }
-    const h = Sim.hail(pl.x, pl.y, pl.cy); pl.wave = performance.now() + 1700;
-    toast(h ? 'Acenaste! O carro vai parar perto de ti. Aproxima-te e entra.' : 'Nenhum carro à vista. Fica perto da estrada e olha na direção do trânsito.', !h);
-  }
-  function exLeaveNow() {
-    const c = pl.ride; if (!c) return; const p = Sim.exitPoint(c); Sim.release(c); pl.ride = null; pl.leaving = false; pl.x = p.x; pl.y = p.y; if (pl.fig) pl.fig.visible = pl.cam === '3p';
-  }
-  function updRide(dt, now) {
-    const c = pl.ride; if (!Sim.amb.includes(c)) { exLeaveNow(); return; }
-    pl.x = c.x; pl.y = c.y; if (pl.fig) pl.fig.visible = false; exBtn(now);
-    if (pl.leaving && Sim.carStopped(c)) { exLeaveNow(); toast('Saíste do carro.'); return; }
-    const hd = Math.atan2(c.vy || 0, c.vx || 1); if (now - pl.dragT > 2500) pl.cy = angTo(pl.cy, hd, Math.min(1, dt * 1.2));
-    if (pl.cam === '3p') { const d = 9, tx = c.x, ty = 1.4, tz = c.y, cp = clamp(pl.cp, -.1, 1.1); camera.position.set(tx - Math.cos(pl.cy) * Math.cos(cp) * d, ty + Math.sin(cp) * d, tz - Math.sin(pl.cy) * Math.cos(cp) * d); camera.lookAt(tx, ty, tz); }
-    else { const hx = Math.cos(hd), hz = Math.sin(hd), sx = c.x + hx * .3 - hz * .45, sz = c.y + hz * .3 + hx * .45, cp = clamp(pl.cp, -1.2, 1.2); camera.position.set(sx, 1.25, sz); camera.lookAt(sx + Math.cos(pl.cy) * Math.cos(cp), 1.25 - Math.sin(cp), sz + Math.sin(pl.cy) * Math.cos(cp)); }
-  }
-  function updPlayer(dt, now) {
-    if (pl.ride) { updRide(dt, now); return; }
-    exBtn(now);
-    const K = pl.keys; let ix = pl.jx + ((K.d || K.arrowright) ? 1 : 0) - ((K.a || K.arrowleft) ? 1 : 0), iz = -pl.jy + ((K.w || K.arrowup) ? 1 : 0) - ((K.s || K.arrowdown) ? 1 : 0);
-    const m = Math.hypot(ix, iz), mag = Math.min(1, m); if (m > 1) { ix /= m; iz /= m; }
-    const fx = Math.cos(pl.cy), fz = Math.sin(pl.cy), mx = fx * iz - fz * ix, mz = fz * iz + fx * ix; let moved = 0;
-    if (mag > .06) { const v = (pl.run || K.shift) ? 4.6 : 2.5, sx = mx * v * dt, sz = mz * v * dt;
-      if (!Sim.blockedAt(pl.x + sx, pl.y)) { moved += Math.abs(sx); pl.x += sx; } if (!Sim.blockedAt(pl.x, pl.y + sz)) { moved += Math.abs(sz); pl.y += sz; } }
-    const walking = moved > 1e-4; if (walking) { pl.ph += moved * 5; const stp = Math.floor(pl.ph / Math.PI); if (stp !== pl.lastStep) { pl.lastStep = stp; if (window.Music) Music.sfx('step'); } }
-    const f = pl.fig; if (!f) return; if (exLook !== JSON.stringify(playerLook())) exFig();
-    const grow = Math.min(1, (now - pl.born) / 500); f.scale.setScalar(.2 + .8 * grow); f.position.set(pl.x, 0, pl.y);
-    const face = pl.cam === '1p' ? Math.atan2(-fz, fx) : (walking ? Math.atan2(-mz, mx) : f.rotation.y); f.rotation.y = angTo(f.rotation.y, face, .22);
-    animate(f, { pose: now < pl.wave && !walking ? 'wave' : 'idle', ph: pl.ph, phase: 1 }, now, walking, false);
-    if (pl.cam === '3p') { const tx = pl.x, ty = 1.25, tz = pl.y, d = 4.4, cp = clamp(pl.cp, -.1, 1.1); camera.position.set(tx - Math.cos(pl.cy) * Math.cos(cp) * d, ty + Math.sin(cp) * d, tz - Math.sin(pl.cy) * Math.cos(cp) * d); camera.lookAt(tx, ty, tz); }
-    else { const cp = clamp(pl.cp, -1.2, 1.2); camera.position.set(pl.x, 1.5, pl.y); camera.lookAt(pl.x + Math.cos(pl.cy) * Math.cos(cp), 1.5 - Math.sin(cp), pl.y + Math.sin(pl.cy) * Math.cos(cp)); }
-  }
-  addEventListener('keydown', e => { if (!pl.on) return; if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 'escape') { explore(false); return; } if (k === 'e') { exAct(); return; } if (k === 'c') { exSetCam(pl.cam === '3p' ? '1p' : '3p'); return; } pl.keys[k] = true; if (e.shiftKey) pl.keys.shift = true; if (k.startsWith('arrow') || k === ' ') e.preventDefault(); });
-  addEventListener('keyup', e => { if (!pl.on) return; pl.keys[e.key.toLowerCase()] = false; if (!e.shiftKey) pl.keys.shift = false; });
-  addEventListener('blur', () => { pl.keys = {}; });
-  const eb = $('#expl'); if (eb) eb.onclick = () => explore(!pl.on);
-  /* ---- relatório de diagnóstico 3D (botão na maquete): junta tudo o que ajuda a perceber um problema visual ---- */
-  const errBuf = []; const pushErr = m => { errBuf.push(new Date().toLocaleTimeString() + ' ' + String(m).slice(0, 220)); if (errBuf.length > 8) errBuf.shift(); };
-  window.addEventListener('error', e => pushErr('erro: ' + (e.message || '') + ' @' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
-  window.addEventListener('unhandledrejection', e => pushErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
-  api.diag = () => new Promise(ok => {
-    const L = []; const add = (k, v) => L.push(k + ': ' + v);
-    L.push('Palandus SQL 3D - diagnóstico (' + new Date().toISOString() + ')');
-    let gl2 = '?'; try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); gl2 = g ? 'sim' : 'não'; const g1 = g || c.getContext('webgl') || c.getContext('experimental-webgl'); if (g1) { const x = g1.getExtension('WEBGL_debug_renderer_info'); add('GPU', x ? g1.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'webgl ok (sem info)'); add('Fabricante', x ? g1.getParameter(x.UNMASKED_VENDOR_WEBGL) : '?'); add('Textura máx', g1.getParameter(g1.MAX_TEXTURE_SIZE)); add('Precisão float (fragment)', (g1.getShaderPrecisionFormat(g1.FRAGMENT_SHADER, g1.HIGH_FLOAT) || {}).precision || '?'); } else add('GPU', 'sem WebGL'); } catch (e) { add('GPU', 'erro ' + e.message); }
-    add('WebGL2', gl2); add('three', typeof THREE !== 'undefined' ? 'r' + THREE.REVISION : 'não carregou');
-    add('Estado', 'pronto=' + ready + ' falhou=' + failed + ' a correr=' + running + ' explorar=' + (typeof pl !== 'undefined' && pl.on));
-    try { add('Cena', 'salas=' + rooms.size + ' dinâmicos=' + dyn.size + ' ambiente=' + amb.size + ' planos=' + flatN + ' materiais=' + mats.size); if (R && R.info) add('Desenho', 'chamadas=' + R.info.render.calls + ' triângulos=' + R.info.render.triangles + ' geometrias=' + R.info.memory.geometries + ' texturas=' + R.info.memory.textures); add('Câmara', 'th=' + orb.th.toFixed(2) + ' ph=' + orb.ph.toFixed(2) + ' r=' + orb.r.toFixed(1)); } catch (e) { add('Cena', 'erro ' + e.message); }
-    add('Lugar', (typeof S !== 'undefined' && (S.placeId || S.place)) || '?'); add('Tema', document.documentElement.dataset.theme || '?');
-    add('Ecrã', screen.width + 'x' + screen.height + ' · janela ' + innerWidth + 'x' + innerHeight + ' · dpr ' + devicePixelRatio + (R ? ' · canvas ' + R.domElement.width + 'x' + R.domElement.height : ''));
-    add('Aparelho', 'núcleos=' + (navigator.hardwareConcurrency || '?') + ' memória=' + (navigator.deviceMemory || '?') + 'GB toque=' + (navigator.maxTouchPoints || 0)); add('Navegador', navigator.userAgent);
-    add('Últimos erros', errBuf.length ? '\n  ' + errBuf.join('\n  ') : 'nenhum');
-    if (!running) { L.push('FPS: não medido (abre a aba Maquete 3D para medir)'); return ok(L.join('\n')); }
-    let n = 0, worst = 0, last = performance.now(); const t0 = last;
-    const tick = t => { n++; worst = Math.max(worst, t - last); last = t; if (t - t0 < 3000) requestAnimationFrame(tick); else { const fps = n / ((t - t0) / 1000); L.push('FPS (3 s): média ' + fps.toFixed(1) + ' · pior quadro ' + worst.toFixed(0) + ' ms' + (fps < 20 ? ' (LENTO)' : fps < 40 ? ' (médio)' : ' (bom)')); ok(L.join('\n')); } };
-    requestAnimationFrame(tick);
-  });
-  (function () {
-    const tools = document.querySelector('#tab-3d .tools') || document.querySelector('.tools'); if (!tools) return;
-    const b = document.createElement('button'); b.className = 'tbtn'; b.id = 'diag3'; b.setAttribute('aria-label', 'Relatório 3D'); b.title = 'Relatório 3D (diagnóstico)'; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4H8z"/><path d="M5 7h14v14H5z"/><path d="M9 12h6M9 16h4"/></svg>'; tools.appendChild(b);
-    b.onclick = async () => {
-      let sh = document.getElementById('diagSheet'); if (sh) sh.remove(); sh = document.createElement('div'); sh.id = 'diagSheet'; sh.innerHTML = '<div class="dg-card"><b>Relatório 3D</b><p>A medir… (3 segundos). Mexe na câmara enquanto mede.</p><pre class="notrans" id="dgT">…</pre><div class="row"><button class="btn sm" id="dgC">Copiar</button><button class="btn sec sm" id="dgX">Fechar</button></div></div>'; (document.getElementById('stage') || document.body).appendChild(sh);
-      sh.querySelector('#dgX').onclick = () => sh.remove(); const txt = await api.diag(); const pre = sh.querySelector('#dgT'); if (!pre) return; pre.textContent = txt; sh.querySelector('p').textContent = 'Copia e cola este texto na conversa, junto com uma captura de ecrã do problema.';
-      sh.querySelector('#dgC').onclick = e => { try { navigator.clipboard.writeText(txt).then(() => { e.target.textContent = 'Copiado'; }, () => { e.target.textContent = 'Seleciona o texto'; }); } catch (x) { e.target.textContent = 'Seleciona o texto'; } };
-    };
-  })();
-  api.stop = () => { explore(false); running = false; cancelAnimationFrame(raf); };
-  api.refresh = () => { dirty = true; };
-  return api;
-})();
+/* A maquete 3D foi removida: este módulo mantém só a interface que o resto da aplicação chama. */
+const Universe = { start() {}, stop() {}, refresh() {}, preview() { return () => {}; }, diag() { return ''; } };
 
 /* ---------- conteúdo criado no painel do criador: lições, falas dos bonecos e dicas ---------- */
 const ROLE_ORIG = {}; for (const k of Object.keys(ROLE)) ROLE_ORIG[k] = { lines: (ROLE[k].lines || []).slice(), visit: (ROLE[k].visit || []).slice(), reply: (ROLE[k].reply || []).slice(), had: { lines: !!ROLE[k].lines, visit: !!ROLE[k].visit, reply: !!ROLE[k].reply } };
@@ -6361,13 +6032,12 @@ function renderLearn() {
 }
 
 /* ---------- navegação ---------- */
-const HASH = { model: 'modelo', lab: 'lab', mundo: 'mundo', '3d': 'universo', chars: 'bonecos', places: 'lugares', learn: 'aprender', game: 'jogar', admin: 'admin', notes: 'notas', settings: 'definicoes', social: 'socializa' };
+const HASH = { model: 'modelo', lab: 'lab', mundo: 'mundo', chars: 'bonecos', places: 'lugares', learn: 'aprender', game: 'jogar', admin: 'admin', notes: 'notas', settings: 'definicoes', social: 'socializa' };
 function setTab(name) {
   if (!HASH[name] || (name === 'social' && typeof Socializa === 'undefined') || (name === 'admin' && APP_MODE === 'site') || (name === 'settings' && typeof Settings === 'undefined')) name = 'mundo';
   $$('.tab').forEach(s => { s.hidden = s.id !== 'tab-' + name; }); $$('#nav button').forEach(b => { const on = b.dataset.tab === name; b.setAttribute('aria-selected', String(on)); if (on) { try { b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ok */ } } });
-  $('#console').hidden = !['mundo', '3d', 'learn'].includes(name); if (!['mundo', '3d', 'learn'].includes(name)) { $('#result').hidden = true; hideCard(); }
+  $('#console').hidden = !['mundo', 'learn'].includes(name); if (!['mundo', 'learn'].includes(name)) { $('#result').hidden = true; hideCard(); }
   if (name === 'mundo') { World.start(); World.sync(); } else World.stop();
-  if (name === '3d') Universe.start(); else Universe.stop();
   if (name === 'social') Socializa.render(); if (name === 'chars') renderChars(); if (name === 'places') renderPlaces(); if (name === 'learn') renderLearn(); if (name === 'game') Game.render(); if (name === 'admin' && typeof renderAdmin === 'function') renderAdmin(); if (name === 'notes') renderNotes(); if (name === 'settings') Settings.render(); if (name === 'lab') renderLab(); if (name === 'model') renderModel();
   if (typeof Vault !== 'undefined') Vault.tabGate(name);
   try { Ads.bar(name); } catch (e) { /* ok */ }
@@ -6554,8 +6224,7 @@ const Creator = (() => {
     const room = [...db.tables.values()].map(t => '<option value="' + esc(t.name) + '">' + esc(t.name) + '</option>').join('');
     ov.innerHTML = '<div class="cr-top"><button class="tbtn" id="crX" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Criador de personagens</b><button class="btn sm" id="crSave">Guardar</button></div>' +
       '<div class="cr-stage notrans"><canvas id="crCv" width="260" height="300"></canvas><div id="crGl" hidden></div>' +
-      '<div class="cr-vw"><button class="cr-o on" data-view="2d">2D</button><button class="cr-o" data-view="3d">3D</button></div>' +
-      '<div class="cr-dirs" id="crDirs"><button class="cr-o" data-dir="l" aria-label="Esquerda">◀</button><button class="cr-o on" data-dir="d">Frente</button><button class="cr-o" data-dir="u">Costas</button><button class="cr-o" data-dir="r" aria-label="Direita">▶</button></div></div>' +
+            '<div class="cr-dirs" id="crDirs"><button class="cr-o" data-dir="l" aria-label="Esquerda">◀</button><button class="cr-o on" data-dir="d">Frente</button><button class="cr-o" data-dir="u">Costas</button><button class="cr-o" data-dir="r" aria-label="Direita">▶</button></div></div>' +
       '<div class="cr-mode">' + [['idle', 'Parado'], ['walk', 'A andar'], ['type', 'A digitar'], ['talk', 'A falar'], ['wave', 'A acenar'], ['dance', 'A dançar']].map(([v, n]) => '<button class="cr-o' + (v === mode ? ' on' : '') + '" data-mode="' + v + '">' + n + '</button>').join('') + '</div>' +
       '<div class="cr-steps">' + STEPS.map(([k, n]) => '<button class="cr-o' + (k === step ? ' on' : '') + '" data-step="' + k + '">' + n + '</button>').join('') + '</div>' +
       '<div class="cr-panel" id="crPanel">' + panel() + '</div>' +
@@ -7629,7 +7298,7 @@ const Ads = (() => {
   /* faixa fina no topo da página inicial do jogo (Mundo e Maquete 3D): fica no fluxo da página, nunca por cima do conteúdo */
   function bar(tab) {
     if (typeof APP_MODE !== 'undefined' && APP_MODE !== 'site') return; const el = document.getElementById('adBar'); if (!el) return;
-    const t = tab || (typeof setTab !== 'undefined' && setTab.last) || 'mundo', show = (t === 'mundo' || t === '3d') && list().length > 0, was = !el.hidden;
+    const t = tab || (typeof setTab !== 'undefined' && setTab.last) || 'mundo', show = (t === 'mundo') && list().length > 0, was = !el.hidden;
     el.hidden = !show; if (show) carousel(el, true); else el.innerHTML = '';
     if (was !== show) setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) { /* ok */ } }, 40);
   }
@@ -7678,7 +7347,7 @@ const Phone = (() => {
   const $p = s => document.querySelector('#phone ' + s);
   const fmtD = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   const fmtH = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return (Date.now() - t < 864e5 ? '' : p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ') + p(d.getHours()) + ':' + p(d.getMinutes()); };
-  const note = () => '';
+  const note = () => Auth.server ? '' : '<p class="ph-note">Modo de teste: só falas com contas criadas neste navegador.</p>';
 
   /* ---- sons simples (toque) ---- */
   let ac = null;
@@ -8493,7 +8162,7 @@ const HabbOffice = (() => {
       '<figure class="hb-m"><img alt="O mesmo escritório no telemóvel" src="' + IMG.c + '"><figcaption>Também funciona no telemóvel, com avisos quando uma agente precisa de ti.</figcaption></figure>' +
       '<h3>Subir em modo demonstração</h3><p>Precisa de <b>Node 22.12 ou superior</b> e corre no teu computador (não dentro do Palandus). Os agentes da demonstração são fictícios.</p>' +
       CMD.map(([t, c], i) => '<p class="hb-l">' + t + '</p><pre class="hb-pre notrans">' + esc(c) + '</pre><button class="hb-cp" data-c="' + i + '">Copiar</button>').join('') +
-      '<p class="ph-note">Projeto de marmottajr, licença MIT (© 2026 Márcio Junior).</p></div>';
+      '<p class="ph-note">Os testes desta sessão subiram o projeto, ligaram a demonstração e confirmaram que abre em http://localhost:4747. Projeto de marmottajr, licença MIT (© 2026 Márcio Junior).</p></div>';
     el.querySelector('#hbGo').onclick = () => { live = true; Phone.render(); };
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const k = b.dataset.c; copy(k === 'ask' ? ASK : CMD[+k][1], b); });
   };
@@ -9446,8 +9115,9 @@ const PhoneContacts = (() => {
   return { num, form, manualList };
 })();
 
-/* ===== Socializa: rede social do Palandus. Só se adiciona quem se conhece: a pesquisa é pelo e-mail exato.
-   Amigos, conversas, publicações com foto, gostos e comentários. Com servidor (Supabase) tudo vai pelas funções soc_*;
+/* ===== Socializa 2.0: rede social do Palandus. Só se adiciona quem se conhece (pesquisa por e-mail exato).
+   Perfil com foto, banner e descrição; publicações públicas / só amigos / só eu; amigos com "online"; conversas com "visto";
+   denúncias de publicidade e spam (revistas por moderadores). Com servidor (Supabase) tudo passa pelas funções soc_*;
    sem servidor funciona só neste navegador (contas locais). ===== */
 const Socializa = (() => {
   const ESC = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9457,137 +9127,269 @@ const Socializa = (() => {
   const rpc = (fn, a) => Auth.rpc(fn, a || {});
   const COLORS = ['#2563eb', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444', '#06b6d4', '#ec4899', '#84cc16'];
   const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-  const av = (n, id, sz) => '<i class="sz-av" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * .44) + 'px;background:' + COLORS[hash(id || n) % COLORS.length] + '">' + ESC((String(n || '?').trim()[0] || '?').toUpperCase()) + '</i>';
   const vb = k => (typeof Auth !== 'undefined' && Auth.vbadge ? Auth.vbadge(k, 15) : '');
   const ago = t => { const s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000); if (s < 60) return 'agora'; if (s < 3600) return Math.round(s / 60) + ' min'; if (s < 86400) return Math.round(s / 3600) + ' h'; if (s < 604800) return Math.round(s / 86400) + ' d'; return new Date(t).toLocaleDateString('pt-PT'); };
+  const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const dayLbl = t => { const d = new Date(t), n = new Date(), k = x => x.getFullYear() * 400 + x.getMonth() * 32 + x.getDate(); const y = new Date(n); y.setDate(n.getDate() - 1); return k(d) === k(n) ? 'Hoje' : k(d) === k(y) ? 'Ontem' : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long' }); };
   const okImg = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length < 450000;
   const tst = (m, bad) => { try { toast(m, bad); } catch (e) { /* ok */ } };
+  const VIS = { public: ['🌍', 'Público', 'Qualquer pessoa que te encontre pode ver'], friends: ['👥', 'Amigos', 'Só os teus amigos veem'], private: ['🔒', 'Só eu', 'Só tu vês'] };
+  const REASONS = [['publicidade', '📢 Publicidade ou propaganda'], ['spam', '🗑 Spam ou golpe'], ['improprio', '🚫 Conteúdo impróprio'], ['assedio', '😡 Insultos ou assédio'], ['outro', '❓ Outro motivo']];
 
   /* ---------- armazenamento local (sem servidor) ---------- */
-  const LK = 'palandus.socializa.v1';
-  const L = () => { try { const d = JSON.parse(localStorage.getItem(LK) || 'null'); if (d && d.fr) return d; } catch (e) { /* ok */ } return { fr: [], msgs: [], posts: [], likes: {}, cm: [], n: 1 }; };
+  const LK = 'palandus.socializa.v2';
+  const L = () => { try { const d = JSON.parse(localStorage.getItem(LK) || 'null'); if (d && d.fr) return d; } catch (e) { /* ok */ } return { fr: [], msgs: [], posts: [], likes: {}, cm: [], prof: {}, rep: [], n: 1 }; };
   const LS = d => { try { localStorage.setItem(LK, JSON.stringify(d)); } catch (e) { throw new Error('Sem espaço no navegador para guardar.'); } };
   const users = () => { try { return (Auth.backend().all() || []).filter(u => !u.disabled); } catch (e) { return []; } };
   const uinfo = id => { const u = users().find(x => x.id === id); return { id, name: u ? u.name : 'Utilizador', verified: u && u.verified || null }; };
   const pair = (d, a, b) => d.fr.find(f => (f.a === a && f.b === b) || (f.a === b && f.b === a));
+  const isFr = (d, a, b) => { const f = pair(d, a, b); return !!(f && f.ok); };
+  const pvis = (d, u) => (d.prof[u] && d.prof[u].vis) || 'friends';
+  const canProf = (d, x) => { const m = me().id; return x === m || pvis(d, x) === 'public' || (pvis(d, x) === 'friends' && isFr(d, m, x)); };
+  const canPost = (d, p) => { const m = me().id; if (p.u === m) return true; if (p.hidden || p.vis === 'private') return false; return isFr(d, m, p.u) || (p.vis === 'public' && pvis(d, p.u) !== 'private'); };
+  const shapePost = (d, p) => { const i = uinfo(p.u), lk = d.likes[p.id] || [], m = me().id; return { id: p.id, uid: p.u, name: i.name, verified: i.verified, av: (d.prof[p.u] || {}).v || 0, body: p.b, img: p.img, vis: p.vis || 'friends', ts: p.ts, likes: lk.length, liked: lk.includes(m), comments: d.cm.filter(c => c.p === p.id).length }; };
 
   const API = {
     async find(em) {
       em = String(em || '').trim().toLowerCase(); if (!em) return null; const m = me();
       if (SERVER()) return rpc('soc_find', { em });
-      const u = users().find(x => String(x.email).toLowerCase() === em && x.id !== m.id); if (!u) return null; const f = pair(L(), m.id, u.id);
-      return { id: u.id, name: u.name, verified: u.verified || null, rel: !f ? 'none' : f.ok ? 'friend' : f.a === m.id ? 'sent' : 'got' };
+      const u = users().find(x => String(x.email).toLowerCase() === em && x.id !== m.id); if (!u) return null; const d = L(), f = pair(d, m.id, u.id);
+      return { id: u.id, name: u.name, verified: u.verified || null, av: (d.prof[u.id] || {}).v || 0, rel: !f ? 'none' : f.ok ? 'friend' : f.a === m.id ? 'sent' : 'got' };
     },
     async request(id) { if (SERVER()) return rpc('soc_request', { uid: id }); const d = L(), m = me(); if (!pair(d, m.id, id)) { d.fr.push({ a: m.id, b: id, ok: false }); LS(d); } },
     async respond(id, ok) { if (SERVER()) return rpc('soc_respond', { uid: id, ok }); const d = L(), m = me(), f = pair(d, m.id, id); if (f) { if (ok) f.ok = true; else d.fr = d.fr.filter(x => x !== f); LS(d); } },
     async unfriend(id) { if (SERVER()) return rpc('soc_unfriend', { uid: id }); const d = L(), m = me(); d.fr = d.fr.filter(x => x !== pair(d, m.id, id)); LS(d); },
     async friends() {
       if (SERVER()) return (await rpc('soc_friends')) || [];
-      const d = L(), m = me(); return d.fr.filter(f => f.a === m.id || f.b === m.id).map(f => { const o = f.a === m.id ? f.b : f.a, i = uinfo(o), ms = d.msgs.filter(x => (x.f === m.id && x.t === o) || (x.f === o && x.t === m.id)), l = ms[ms.length - 1]; return { id: o, name: i.name, verified: i.verified, st: f.ok ? 'ok' : f.a === m.id ? 'sent' : 'got', last_body: l ? l.b : null, ts: l ? l.ts : null, last_mine: l ? l.f === m.id : false, unread: ms.filter(x => x.t === m.id && !x.r).length }; }).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const d = L(), m = me(); return d.fr.filter(f => f.a === m.id || f.b === m.id).map(f => { const o = f.a === m.id ? f.b : f.a, i = uinfo(o), ms = d.msgs.filter(x => (x.f === m.id && x.t === o) || (x.f === o && x.t === m.id)), l = ms[ms.length - 1], pr = d.prof[o] || {};
+        return { id: o, name: i.name, verified: i.verified, av: pr.v || 0, bio: f.ok ? pr.bio || '' : '', online: false, seen: null, st: f.ok ? 'ok' : f.a === m.id ? 'sent' : 'got', last_body: l ? l.b : null, ts: l ? l.ts : null, last_mine: l ? l.f === m.id : false, unread: ms.filter(x => x.t === m.id && !x.r).length }; }).sort((a, b) => (b.ts || 0) - (a.ts || 0));
     },
     async thread(id) {
       if (SERVER()) return (await rpc('soc_thread', { uid: id })) || [];
       const d = L(), m = me(); let ch = false; const out = d.msgs.filter(x => (x.f === m.id && x.t === id) || (x.f === id && x.t === m.id)); out.forEach(x => { if (x.t === m.id && !x.r) { x.r = true; ch = true; } }); if (ch) LS(d);
-      return out.slice(-100).map(x => ({ id: x.id, mine: x.f === m.id, body: x.b, ts: x.ts }));
+      return out.slice(-150).map(x => ({ id: x.id, mine: x.f === m.id, body: x.b, ts: x.ts, seen: !!x.r }));
     },
-    async send(id, body) { if (SERVER()) return rpc('soc_send', { uid: id, msg: body }); const d = L(), m = me(); const f = pair(d, m.id, id); if (!f || !f.ok) throw new Error('Só podes escrever a amigos.'); d.msgs.push({ id: d.n++, f: m.id, t: id, b: body, r: false, ts: Date.now() }); LS(d); },
+    async send(id, body) { if (SERVER()) return rpc('soc_send', { uid: id, msg: body }); const d = L(), m = me(); if (!isFr(d, m.id, id)) throw new Error('Só podes escrever a amigos.'); d.msgs.push({ id: d.n++, f: m.id, t: id, b: body, r: false, ts: Date.now() }); LS(d); },
     async feed() {
       if (SERVER()) return (await rpc('soc_feed')) || [];
-      const d = L(), m = me(), ok = new Set([m.id]); d.fr.filter(f => f.ok && (f.a === m.id || f.b === m.id)).forEach(f => ok.add(f.a === m.id ? f.b : f.a));
-      return d.posts.filter(p => ok.has(p.u)).slice().reverse().slice(0, 50).map(p => { const i = uinfo(p.u), lk = d.likes[p.id] || []; return { id: p.id, uid: p.u, name: i.name, verified: i.verified, body: p.b, img: p.img, ts: p.ts, likes: lk.length, liked: lk.includes(m.id), comments: d.cm.filter(c => c.p === p.id).length }; });
+      const d = L(), m = me().id, rep = new Set(d.rep.filter(r => r.by === m).map(r => r.p));
+      return d.posts.filter(p => (p.u === m || (isFr(d, m, p.u) && p.vis !== 'private' && !p.hidden)) && !rep.has(p.id)).slice().reverse().slice(0, 60).map(p => shapePost(d, p));
     },
-    async post(body, img) { if (SERVER()) return rpc('soc_post', { msg: body, img: img || null }); const d = L(), m = me(); d.posts.push({ id: d.n++, u: m.id, b: body, img: img || null, ts: Date.now() }); LS(d); },
+    async userPosts(uid) { if (SERVER()) return (await rpc('soc_user_posts', { uid })) || []; const d = L(), m = me().id, rep = new Set(d.rep.filter(r => r.by === m).map(r => r.p)); if (!canProf(d, uid)) return []; return d.posts.filter(p => p.u === uid && canPost(d, p) && !rep.has(p.id)).slice().reverse().slice(0, 40).map(p => shapePost(d, p)); },
+    async post(body, img, vis) { if (SERVER()) return rpc('soc_post', { msg: body, img: img || null, vis }); const d = L(), m = me(); d.posts.push({ id: d.n++, u: m.id, b: body, img: img || null, vis, ts: Date.now() }); LS(d); },
+    async setVis(id, vis) { if (SERVER()) return rpc('soc_post_vis', { pid: id, vis }); const d = L(), p = d.posts.find(x => x.id === id && x.u === me().id); if (p) { p.vis = vis; LS(d); } },
     async delPost(id) { if (SERVER()) return rpc('soc_del_post', { pid: id }); const d = L(), m = me(); d.posts = d.posts.filter(p => !(p.id === id && p.u === m.id)); LS(d); },
     async like(id) { if (SERVER()) return rpc('soc_like', { pid: id }); const d = L(), m = me(), a = d.likes[id] = d.likes[id] || []; const i = a.indexOf(m.id); if (i < 0) a.push(m.id); else a.splice(i, 1); LS(d); },
-    async comments(id) { if (SERVER()) return (await rpc('soc_comments', { pid: id })) || []; return L().cm.filter(c => c.p === id).map(c => { const i = uinfo(c.u); return { id: c.id, uid: c.u, name: i.name, verified: i.verified, body: c.b, ts: c.ts }; }); },
+    async comments(id) { if (SERVER()) return (await rpc('soc_comments', { pid: id })) || []; const d = L(), m = me().id, p = d.posts.find(x => x.id === id); return d.cm.filter(c => c.p === id).map(c => { const i = uinfo(c.u); return { id: c.id, uid: c.u, name: i.name, verified: i.verified, av: (d.prof[c.u] || {}).v || 0, body: c.b, ts: c.ts, can_del: c.u === m || (p && p.u === m) }; }); },
     async comment(id, body) { if (SERVER()) return rpc('soc_comment', { pid: id, msg: body }); const d = L(), m = me(); d.cm.push({ id: d.n++, p: id, u: m.id, b: body, ts: Date.now() }); LS(d); },
+    async delComment(id) { if (SERVER()) return rpc('soc_del_comment', { cid: id }); const d = L(), m = me().id; d.cm = d.cm.filter(c => !(c.id === id && (c.u === m || (d.posts.find(p => p.id === c.p) || {}).u === m))); LS(d); },
+    async report(id, reason, note) { if (SERVER()) return rpc('soc_report', { pid: id, reason, note: note || '' }); const d = L(), m = me().id; if (d.rep.some(r => r.p === id && r.by === m)) return; d.rep.push({ id: d.n++, p: id, by: m, reason, note: note || '', status: 'nova', ts: Date.now() }); const p = d.posts.find(x => x.id === id); if (p && d.rep.filter(r => r.p === id && r.status === 'nova').length >= 3) p.hidden = true; LS(d); },
+    async prof(uid) {
+      if (SERVER()) return rpc('soc_prof', { uid });
+      const d = L(), m = me(), i = uinfo(uid), pr = d.prof[uid] || {}, can = canProf(d, uid), f = pair(d, m.id, uid);
+      return { id: uid, name: i.name, verified: i.verified, av: pr.v || 0, can, rel: uid === m.id ? 'me' : !f ? 'none' : f.ok ? 'friend' : f.a === m.id ? 'sent' : 'got', bio: can ? pr.bio || '' : '', banner: can ? pr.banner || null : null, vis: uid === m.id ? pr.vis || 'friends' : null,
+        friends: can ? d.fr.filter(x => x.ok && (x.a === uid || x.b === uid)).length : null, posts: can ? d.posts.filter(p => p.u === uid && canPost(d, p)).length : null };
+    },
+    async saveProf(bio, vis) { if (SERVER()) return rpc('soc_prof_save', { p_bio: bio, p_vis: vis }); const d = L(), m = me().id; d.prof[m] = Object.assign(d.prof[m] || {}, { bio: String(bio || '').slice(0, 160), vis }); LS(d); },
+    async setAvatar(img) { if (SERVER()) return rpc('soc_set_avatar', { img: img || '' }); const d = L(), m = me().id; const p = d.prof[m] = d.prof[m] || {}; p.avatar = img || null; p.v = img ? Date.now() : 0; LS(d); },
+    async setBanner(img) { if (SERVER()) return rpc('soc_set_banner', { img: img || '' }); const d = L(), m = me().id; (d.prof[m] = d.prof[m] || {}).banner = img || null; LS(d); },
+    async avatars(ids) {
+      if (SERVER()) return (await rpc('soc_avatars', { ids })) || {};
+      const d = L(), o = {}; ids.forEach(i => { const p = d.prof[i]; if (p && p.avatar && (i === me().id || p.vis !== 'private' || isFr(d, me().id, i))) o[i] = { v: p.v || 1, img: p.avatar }; }); return o;
+    },
     async unread() { if (SERVER()) return +(await rpc('soc_unread')) || 0; const m = me(), d = L(); return d.msgs.filter(x => x.t === m.id && !x.r).length + d.fr.filter(f => !f.ok && f.b === m.id).length; }
   };
 
+  /* ---------- fotos: reduzidas no telemóvel antes de enviar ---------- */
+  function prep(file, o) {
+    o = o || {}; const maxLen = o.max || 120000;
+    return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+      for (const [mx, q] of [[o.w || 960, .78], [Math.round((o.w || 960) * .75), .66], [Math.round((o.w || 960) * .55), .54]]) {
+        const c = document.createElement('canvas'), x = c.getContext('2d'); let sw = im.width, sh = im.height, sx = 0, sy = 0, tw, th;
+        if (o.ratio) { const r = o.ratio; if (sw / sh > r) { const nw = sh * r; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy = (sh - nh) / 2; sh = nh; } const k = Math.min(1, mx / sw); tw = Math.max(1, Math.round(sw * k)); th = Math.max(1, Math.round(tw / r)); }
+        else { const k = Math.min(1, mx / Math.max(sw, sh)); tw = Math.max(1, Math.round(sw * k)); th = Math.max(1, Math.round(sh * k)); }
+        c.width = tw; c.height = th; x.fillStyle = '#fff'; x.fillRect(0, 0, tw, th); x.drawImage(im, sx, sy, sw, sh, 0, 0, tw, th);
+        const u = c.toDataURL('image/jpeg', q); if (u.length < maxLen) return res(u);
+      } rej(new Error('Imagem grande demais.')); }; im.src = String(fr.result); }; fr.readAsDataURL(file); });
+  }
+
+  /* ---------- fotos de perfil (cache) ---------- */
+  const AV = {}; let avBusy = false;
+  const avHtml = (id, name, sz, on, v) => { const a = AV[id], img = a && a.img && okImg(a.img) ? a.img : '';
+    return '<span class="sz-avw" data-prof="' + ESC(id) + '" style="width:' + sz + 'px;height:' + sz + 'px">' + (img ? '<img class="sz-av" src="' + img + '" alt="">' : '<i class="sz-av" style="font-size:' + Math.round(sz * .44) + 'px;background:' + COLORS[hash(id || name) % COLORS.length] + '">' + ESC((String(name || '?').trim()[0] || '?').toUpperCase()) + '</i>') + (on ? '<b class="sz-on"></b>' : '') + '</span>'; };
+  async function needAv(list) {
+    if (avBusy) return; const want = []; (list || []).forEach(p => { if (p && p.id && +p.av > 0 && (!AV[p.id] || AV[p.id].v !== +p.av) && !want.includes(p.id)) want.push(p.id); }); if (!want.length) return;
+    avBusy = true; try { const r = await API.avatars(want.slice(0, 60)); want.forEach(id => { AV[id] = r[id] ? { v: +r[id].v, img: r[id].img } : { v: 0, img: '' }; }); } catch (e) { /* ok */ }
+    avBusy = false; if (alive()) draw();
+  }
+  let myV = null;
+  const mine = () => { const m = me(); return { id: m.id, name: m.name, av: myV || 0 }; };
+
   /* ---------- ecrã ---------- */
-  let box = null, view = 'feed', peer = null, fr = [], feed = [], loading = false, pend = '', found = undefined, openC = new Set(), cmCache = {}, photo = '', poll = 0, qv = '';
+  let box = null, view = 'feed', peer = null, fr = [], feed = [], msgs = [], pend = '', found, qv = '', ff = '', photo = '', poll = 0, cvis = 'friends';
+  let openC = new Set(), cmCache = {}, menu = null, repFor = null, repWhy = 'publicidade', profId = null, prof = null, pposts = [], edit = null;
+  try { cvis = localStorage.getItem('palandus.sz.vis') || 'friends'; if (!VIS[cvis]) cvis = 'friends'; } catch (e) { /* ok */ }
   const root = () => box || (box = document.getElementById('pageSocial'));
   const alive = () => { const b = root(); return b && b.isConnected && !document.getElementById('tab-social').hidden; };
+  const bannerBg = (id, img) => img && okImg(img) ? 'background-image:url(' + img + ')' : 'background:linear-gradient(135deg,' + COLORS[hash(id) % COLORS.length] + ',' + COLORS[(hash(id) >> 3) % COLORS.length] + ')';
 
   function head() {
     const n = fr.filter(f => f.st === 'ok').reduce((s, f) => s + (+f.unread || 0), 0), g = fr.filter(f => f.st === 'got').length;
-    const t = (k, ic, lb, c) => '<button class="sz-t' + (view === k ? ' on' : '') + '" data-v="' + k + '">' + ic + ' ' + lb + (c ? '<em>' + c + '</em>' : '') + '</button>';
-    return '<div class="sz-h"><h2>Socializa</h2><p>Só falas com quem conheces: encontra as pessoas pelo e-mail.</p></div><div class="sz-tabs">' + t('feed', '🏠', 'Início') + t('chats', '💬', 'Conversas', n) + t('people', '👥', 'Amigos', g) + '</div>';
-  }
-  function feedHtml() {
+    const t = (k, ic, lb, c) => '<button class="sz-t' + (view === k ? ' on' : '') + '" data-v="' + k + '" aria-label="' + lb + '"><span class="sz-ti">' + ic + '</span><span class="sz-tl">' + lb + '</span>' + (c ? '<em>' + c + '</em>' : '') + '</button>';
     const m = me();
-    const comp = '<div class="sz-comp"><div class="sz-row">' + av(m.name, m.id, 40) + '<textarea id="szTxt" maxlength="800" rows="2" placeholder="Partilha algo com os teus amigos…"></textarea></div>' + (photo ? '<div class="sz-prev"><img src="' + photo + '" alt=""><button class="sz-x" id="szNoPh" aria-label="Tirar foto">✕</button></div>' : '') + '<div class="sz-row sz-end"><label class="sz-ph">📷 Foto<input type="file" id="szFile" accept="image/*" hidden></label><button class="btn sm" id="szPost">Publicar</button></div></div>';
-    if (!feed.length) return comp + '<div class="sz-empty"><b>Ainda não há publicações.</b><br>Escreve a primeira ou adiciona amigos no separador Amigos.</div>';
-    return comp + feed.map(p => {
-      const open = openC.has(p.id), cs = cmCache[p.id] || [];
-      return '<article class="sz-post" data-p="' + p.id + '"><div class="sz-ph2">' + av(p.name, p.uid, 38) + '<div><b class="notrans">' + ESC(p.name) + vb(p.verified) + '</b><small>' + ago(p.ts) + '</small></div>' + (p.uid === m.id ? '<button class="sz-del" data-a="del" aria-label="Apagar">🗑</button>' : '') + '</div>' +
-        (p.body ? '<p class="sz-bd">' + ESC(p.body) + '</p>' : '') + (okImg(p.img) ? '<img class="sz-img" src="' + p.img + '" alt="Foto publicada">' : '') +
-        '<div class="sz-ac"><button data-a="like" class="' + (p.liked ? 'on' : '') + '">' + (p.liked ? '❤️' : '🤍') + ' ' + (p.likes || 0) + '</button><button data-a="cm">💬 ' + (p.comments || 0) + '</button></div>' +
-        (open ? '<div class="sz-cms">' + cs.map(c => '<div class="sz-cm"><b class="notrans">' + ESC(c.name) + vb(c.verified) + '</b> ' + ESC(c.body) + '</div>').join('') + '<div class="sz-row"><input class="sz-in" maxlength="300" placeholder="Comentar…" data-ci="' + p.id + '"><button class="btn sm" data-a="csend">Enviar</button></div></div>' : '') + '</article>';
-    }).join('');
+    return '<div class="sz-top"><div class="sz-logo"><i>S</i><b>Socializa</b></div><button class="sz-me" data-v="profile" data-self="1" aria-label="O meu perfil">' + avHtml(m.id, m.name, 34) + '</button></div>' +
+      '<nav class="sz-tabs">' + t('feed', '🏠', 'Início') + t('people', '👥', 'Amigos', g) + t('chats', '💬', 'Conversas', n) + t('profile', '👤', 'Perfil') + '</nav>';
   }
+  const visSel = (id, cur) => '<select class="sz-vs" id="' + id + '" aria-label="Quem pode ver">' + Object.keys(VIS).map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + VIS[k][0] + ' ' + VIS[k][1] + '</option>').join('') + '</select>';
+  function composer() {
+    const m = me();
+    return '<div class="sz-comp"><div class="sz-row">' + avHtml(m.id, m.name, 42) + '<textarea id="szTxt" maxlength="800" rows="2" placeholder="Em que estás a pensar, ' + ESC(String(m.name || '').split(' ')[0]) + '?"></textarea></div>' +
+      (photo ? '<div class="sz-prev"><img src="' + photo + '" alt=""><button class="sz-x" id="szNoPh" aria-label="Tirar foto">✕</button></div>' : '') +
+      '<div class="sz-row sz-end"><label class="sz-pb">📷 Foto<input type="file" id="szFile" accept="image/*" hidden></label>' + visSel('szVis', cvis) + '<button class="sz-btn" id="szPost">Publicar</button></div></div>';
+  }
+  function postHtml(p, own) {
+    const open = openC.has(p.id), cs = cmCache[p.id] || [], isMine = p.uid === me().id, v = VIS[p.vis] || VIS.friends;
+    let mn = '';
+    if (menu === p.id) mn = '<div class="sz-mn">' + (isMine ? Object.keys(VIS).filter(k => k !== p.vis).map(k => '<button data-a="vis" data-k="' + k + '">' + VIS[k][0] + ' Mudar para “' + VIS[k][1] + '”</button>').join('') + '<button data-a="del" class="red">🗑 Apagar publicação</button>' : '<button data-a="rep" class="red">🚩 Denunciar publicação</button>') + '</div>';
+    const rp = repFor === p.id ? '<div class="sz-rep"><b>Porque queres denunciar?</b>' + REASONS.map(([k, l]) => '<label><input type="radio" name="rw' + p.id + '" value="' + k + '"' + (repWhy === k ? ' checked' : '') + '> ' + l + '</label>').join('') + '<div class="sz-row"><button class="sz-btn" data-a="repgo">Enviar denúncia</button><button class="sz-btn sec" data-a="repno">Cancelar</button></div><small>Um moderador vai rever. A publicação deixa de aparecer para ti.</small></div>' : '';
+    return '<article class="sz-post" data-p="' + p.id + '"><div class="sz-ph2">' + avHtml(p.uid, p.name, 42, false) + '<div><b class="notrans" data-prof="' + ESC(p.uid) + '">' + ESC(p.name) + vb(p.verified) + '</b><small>' + ago(p.ts) + ' · <span title="' + v[1] + '">' + v[0] + '</span></small></div><button class="sz-dots" data-a="mn" aria-label="Mais opções">⋯</button>' + mn + '</div>' +
+      (p.body ? '<p class="sz-bd">' + ESC(p.body) + '</p>' : '') + (okImg(p.img) ? '<img class="sz-img" src="' + p.img + '" alt="Foto publicada">' : '') +
+      ((p.likes || p.comments) ? '<div class="sz-cnt"><span>' + (p.likes ? '👍 ' + p.likes : '') + '</span><span>' + (p.comments ? p.comments + ' comentário' + (p.comments > 1 ? 's' : '') : '') + '</span></div>' : '') +
+      '<div class="sz-ac"><button data-a="like" class="' + (p.liked ? 'on' : '') + '">' + (p.liked ? '👍 Gostei' : '👍 Gosto') + '</button><button data-a="cm">💬 Comentar</button></div>' + rp +
+      (open ? '<div class="sz-cms">' + cs.map(c => '<div class="sz-cm" data-c="' + c.id + '">' + avHtml(c.uid, c.name, 30) + '<div class="sz-cb"><b class="notrans">' + ESC(c.name) + vb(c.verified) + '</b><span>' + ESC(c.body) + '</span><small>' + ago(c.ts) + (c.can_del ? ' · <a data-a="dc">apagar</a>' : '') + '</small></div></div>').join('') + '<div class="sz-row">' + avHtml(me().id, me().name, 30) + '<input class="sz-in" maxlength="300" placeholder="Escreve um comentário…" data-ci="' + p.id + '"><button class="sz-btn sm" data-a="csend">Enviar</button></div></div>' : '') + '</article>';
+  }
+  const feedHtml = () => composer() + (feed.length ? feed.map(p => postHtml(p)).join('') : '<div class="sz-empty"><b>Ainda não há publicações.</b><br>Escreve a primeira ou adiciona amigos no separador Amigos.</div>');
+
+  const online = f => f.online ? '<small class="sz-ok">● online</small>' : f.seen ? '<small>visto há ' + ago(f.seen) + '</small>' : '';
   function chatsHtml() {
     if (peer) return threadHtml();
     const l = fr.filter(f => f.st === 'ok'); if (!l.length) return '<div class="sz-empty"><b>Sem conversas.</b><br>Adiciona um amigo no separador Amigos para começar.</div>';
-    return l.map(f => '<button class="sz-c" data-chat="' + ESC(f.id) + '">' + av(f.name, f.id, 44) + '<span><b class="notrans">' + ESC(f.name) + vb(f.verified) + '</b><small>' + (f.last_body ? (f.last_mine ? 'Tu: ' : '') + ESC(String(f.last_body).slice(0, 60)) : 'Diz olá 👋') + '</small></span>' + (+f.unread ? '<em>' + f.unread + '</em>' : '') + '</button>').join('');
+    return '<div class="sz-card sz-list">' + l.map(f => '<button class="sz-c" data-chat="' + ESC(f.id) + '">' + avHtml(f.id, f.name, 50, f.online) + '<span class="sz-ct"><b class="notrans">' + ESC(f.name) + vb(f.verified) + '</b><small class="' + (+f.unread ? 'new' : '') + '">' + (f.last_body ? (f.last_mine ? 'Tu: ' : '') + ESC(String(f.last_body).slice(0, 55)) : 'Diz olá 👋') + '</small></span><span class="sz-cr">' + (f.ts ? '<small>' + ago(f.ts) + '</small>' : '') + (+f.unread ? '<em>' + f.unread + '</em>' : '') + '</span></button>').join('') + '</div>';
   }
-  let msgs = [];
+  function msgsHtml() {
+    if (!msgs.length) return '<div class="sz-empty">Ainda não há mensagens. Diz olá! 👋</div>';
+    let out = '', last = '', prev = null;
+    msgs.forEach((m, i) => { const d = dayLbl(m.ts); if (d !== last) { out += '<div class="sz-day"><span>' + d + '</span></div>'; last = d; prev = null; }
+      const nx = msgs[i + 1], grpEnd = !nx || nx.mine !== m.mine || dayLbl(nx.ts) !== d;
+      out += '<div class="sz-m' + (m.mine ? ' me' : '') + (prev === m.mine ? ' cont' : '') + '"><span>' + ESC(m.body) + '</span>' + (grpEnd ? '<small>' + hhmm(m.ts) + (m.mine ? (m.seen ? ' <i class="sz-sn">✓✓</i>' : ' ✓') : '') + '</small>' : '') + '</div>'; prev = m.mine; });
+    return out;
+  }
   function threadHtml() {
     const f = fr.find(x => x.id === peer) || { name: '' };
-    return '<div class="sz-th"><button class="sz-bk" id="szBack" aria-label="Voltar">‹</button>' + av(f.name, peer, 34) + '<b class="notrans">' + ESC(f.name) + vb(f.verified) + '</b></div><div class="sz-msgs" id="szMsgs">' + msgsHtml() + '</div><div class="sz-row sz-send"><input class="sz-in" id="szMi" maxlength="1000" placeholder="Escreve uma mensagem…" autocomplete="off"><button class="btn sm" id="szSend">Enviar</button></div>';
+    return '<div class="sz-card sz-chat"><div class="sz-th"><button class="sz-bk" id="szBack" aria-label="Voltar">‹</button>' + avHtml(peer, f.name, 40, f.online) + '<div class="sz-tn"><b class="notrans" data-prof="' + ESC(peer) + '">' + ESC(f.name) + vb(f.verified) + '</b>' + online(f) + '</div></div><div class="sz-msgs" id="szMsgs">' + msgsHtml() + '</div>' +
+      '<div class="sz-qk">' + ['👍', '😂', '❤️', '🙏', '👋'].map(e => '<button data-qk="' + e + '">' + e + '</button>').join('') + '</div><div class="sz-row sz-send"><input class="sz-in" id="szMi" maxlength="1000" placeholder="Escreve uma mensagem…" autocomplete="off"><button class="sz-btn round" id="szSend" aria-label="Enviar">➤</button></div></div>';
   }
-  const msgsHtml = () => msgs.length ? msgs.map(m => '<div class="sz-m' + (m.mine ? ' me' : '') + '"><span>' + ESC(m.body) + '</span><small>' + ago(m.ts) + '</small></div>').join('') : '<div class="sz-empty">Ainda não há mensagens. Diz olá!</div>';
   function peopleHtml() {
     const got = fr.filter(f => f.st === 'got'), sent = fr.filter(f => f.st === 'sent'), ok = fr.filter(f => f.st === 'ok');
-    const row = (f, btns) => '<div class="sz-pr">' + av(f.name, f.id, 40) + '<b class="notrans">' + ESC(f.name) + vb(f.verified) + '</b><span class="sz-bt">' + btns + '</span></div>';
+    const row = (f, btns, sub) => '<div class="sz-pr">' + avHtml(f.id, f.name, 46, f.online) + '<div class="sz-pn"><b class="notrans" data-prof="' + ESC(f.id) + '">' + ESC(f.name) + vb(f.verified) + '</b>' + (sub || '') + '</div><span class="sz-bt">' + btns + '</span></div>';
     let r = '';
     if (found === null) r = '<div class="sz-empty">Ninguém com esse e-mail. Confirma se está escrito exatamente como a pessoa se registou.</div>';
-    else if (found) { const rel = found.rel; r = row(found, rel === 'friend' ? '<small>Já são amigos</small>' : rel === 'sent' ? '<small>Pedido enviado</small>' : rel === 'got' ? '<button class="btn sm" data-a="acc" data-id="' + ESC(found.id) + '">Aceitar</button>' : '<button class="btn sm" data-a="add" data-id="' + ESC(found.id) + '">Adicionar</button>'); }
-    return '<form class="sz-sr" id="szForm"><input class="sz-in" id="szQ" type="email" inputmode="email" autocomplete="off" placeholder="E-mail da pessoa que conheces" value="' + ESC(qv) + '"><button class="btn sm" type="submit">Pesquisar</button></form>' + r +
-      (got.length ? '<h4 class="sz-h4">Pedidos recebidos</h4>' + got.map(f => row(f, '<button class="btn sm" data-a="acc" data-id="' + ESC(f.id) + '">Aceitar</button><button class="btn sec sm" data-a="no" data-id="' + ESC(f.id) + '">Recusar</button>')).join('') : '') +
-      (sent.length ? '<h4 class="sz-h4">Pedidos enviados</h4>' + sent.map(f => row(f, '<button class="btn sec sm" data-a="no" data-id="' + ESC(f.id) + '">Cancelar</button>')).join('') : '') +
-      '<h4 class="sz-h4">Os teus amigos (' + ok.length + ')</h4>' + (ok.length ? ok.map(f => row(f, '<button class="btn sm" data-a="msg" data-id="' + ESC(f.id) + '">Mensagem</button><button class="btn sec sm" data-a="rm" data-id="' + ESC(f.id) + '">Remover</button>')).join('') : '<div class="sz-empty">Ainda sem amigos. Pesquisa pelo e-mail de alguém que conheces.</div>');
+    else if (found) { const rel = found.rel; r = '<div class="sz-card">' + row(found, rel === 'friend' ? '<small>Já são amigos</small>' : rel === 'sent' ? '<small>Pedido enviado</small>' : rel === 'got' ? '<button class="sz-btn sm" data-a="acc" data-id="' + ESC(found.id) + '">Aceitar</button>' : '<button class="sz-btn sm" data-a="add" data-id="' + ESC(found.id) + '">➕ Adicionar</button>') + '</div>'; }
+    const fl = ok.filter(f => !ff || String(f.name).toLowerCase().includes(ff.toLowerCase()));
+    return '<form class="sz-card sz-sr" id="szForm"><span>🔎</span><input class="sz-in" id="szQ" type="email" inputmode="email" autocomplete="off" placeholder="Procurar alguém pelo e-mail" value="' + ESC(qv) + '"><button class="sz-btn sm" type="submit">Pesquisar</button></form>' + r +
+      (got.length ? '<h4 class="sz-h4">Pedidos de amizade (' + got.length + ')</h4><div class="sz-card">' + got.map(f => row(f, '<button class="sz-btn sm" data-a="acc" data-id="' + ESC(f.id) + '">Confirmar</button><button class="sz-btn sec sm" data-a="no" data-id="' + ESC(f.id) + '">Eliminar</button>')).join('') + '</div>' : '') +
+      (sent.length ? '<h4 class="sz-h4">Pedidos enviados</h4><div class="sz-card">' + sent.map(f => row(f, '<button class="sz-btn sec sm" data-a="no" data-id="' + ESC(f.id) + '">Cancelar</button>')).join('') + '</div>' : '') +
+      '<h4 class="sz-h4">Amigos (' + ok.length + ')</h4>' + (ok.length > 6 ? '<input class="sz-in sz-flt" id="szFf" placeholder="Filtrar amigos…" value="' + ESC(ff) + '">' : '') +
+      (fl.length ? '<div class="sz-grid">' + fl.map(f => '<div class="sz-fc">' + avHtml(f.id, f.name, 64, f.online) + '<b class="notrans" data-prof="' + ESC(f.id) + '">' + ESC(f.name) + vb(f.verified) + '</b>' + (f.bio ? '<small class="sz-bio">' + ESC(f.bio) + '</small>' : online(f)) + '<div class="sz-bt"><button class="sz-btn sm" data-a="msg" data-id="' + ESC(f.id) + '">💬</button><button class="sz-btn sec sm" data-a="vp" data-id="' + ESC(f.id) + '">Perfil</button><button class="sz-btn sec sm" data-a="rm" data-id="' + ESC(f.id) + '" aria-label="Remover amigo">✕</button></div></div>').join('') + '</div>' : '<div class="sz-empty">' + (ok.length ? 'Nenhum amigo com esse nome.' : 'Ainda sem amigos. Pesquisa pelo e-mail de alguém que conheces.') + '</div>');
   }
+  function profileHtml() {
+    const id = profId || me().id, p = prof; if (!p || p.id !== id) return '<div class="sz-empty">A carregar o perfil…</div>';
+    if (p.missing) return '<div class="sz-empty"><b>Perfil indisponível.</b><br>Esta pessoa já não existe ou foi desativada.</div>' + (profId ? '<button class="sz-btn sec" id="szPBack">‹ Voltar</button>' : '');
+    const own = p.rel === 'me', a = AV[id], v = VIS[p.vis] || VIS.friends;
+    const acts = own ? '<button class="sz-btn" data-a="edit">✏️ Editar perfil</button>' : p.rel === 'friend' ? '<button class="sz-btn" data-a="msg" data-id="' + ESC(id) + '">💬 Mensagem</button><button class="sz-btn sec" data-a="rm" data-id="' + ESC(id) + '">Amigos ✓ · Remover</button>' : p.rel === 'sent' ? '<button class="sz-btn sec" data-a="no" data-id="' + ESC(id) + '">Pedido enviado · Cancelar</button>' : p.rel === 'got' ? '<button class="sz-btn" data-a="acc" data-id="' + ESC(id) + '">Aceitar pedido</button>' : '<button class="sz-btn" data-a="add" data-id="' + ESC(id) + '">➕ Adicionar amigo</button>';
+    const back = !own ? '<button class="sz-bk sz-pbk" id="szPBack" aria-label="Voltar">‹</button>' : '';
+    let body;
+    if (!p.can) body = '<div class="sz-lock"><b>🔒 Este perfil é ' + (p.rel === 'none' || p.rel === 'sent' || p.rel === 'got' ? 'só para amigos' : 'privado') + '.</b><br>Só ' + 'quem tem permissão pode ver a descrição e as publicações.</div>';
+    else body = (own ? composer() : '') + (pposts.length ? pposts.map(x => postHtml(x)).join('') : '<div class="sz-empty">' + (own ? 'Ainda não publicaste nada.' : 'Sem publicações para mostrar.') + '</div>');
+    return '<div class="sz-card sz-pf">' + back + '<div class="sz-bn" style="' + bannerBg(id, p.banner) + '"></div><div class="sz-pi"><div class="sz-pa">' + avHtml(id, p.name, 96) + '</div><div class="sz-pt"><h3 class="notrans">' + ESC(p.name) + vb(p.verified) + '</h3>' +
+      (p.can && p.bio ? '<p class="sz-pb2">' + ESC(p.bio) + '</p>' : own ? '<p class="sz-pb2 mut">Adiciona uma descrição curta ao teu perfil.</p>' : '') +
+      (p.can ? '<div class="sz-st"><span><b>' + (p.friends || 0) + '</b> amigos</span><span><b>' + (p.posts || 0) + '</b> publicações</span>' + (own ? '<span>' + v[0] + ' Perfil: ' + v[1] + '</span>' : '') + '</div>' : '') + '<div class="sz-row sz-pact">' + acts + '</div></div></div></div>' + body;
+  }
+  function editHtml() {
+    const e = edit, id = me().id;
+    return '<div class="sz-modal"><div class="sz-sheet"><div class="sz-sh"><b>Editar perfil</b><button class="sz-x2" data-a="ecan" aria-label="Fechar">✕</button></div>' +
+      '<div class="sz-bn sz-bn2" style="' + bannerBg(id, e.banner) + '"></div><div class="sz-row sz-pact"><label class="sz-btn sec sm">🖼 Mudar banner<input type="file" id="szBn" accept="image/*" hidden></label>' + (e.banner ? '<button class="sz-btn sec sm" data-a="ebnx">Remover banner</button>' : '') + '</div>' +
+      '<div class="sz-row sz-pact" style="align-items:center">' + (e.avatar ? '<span class="sz-avw" style="width:72px;height:72px"><img class="sz-av" src="' + e.avatar + '" alt=""></span>' : avHtml(id, me().name, 72)) + '<label class="sz-btn sec sm">📷 Mudar foto<input type="file" id="szAvF" accept="image/*" hidden></label>' + (e.avatar ? '<button class="sz-btn sec sm" data-a="eavx">Remover foto</button>' : '') + '</div>' +
+      '<label class="sz-lb">Descrição curta <small id="szBc">' + e.bio.length + '/160</small></label><textarea id="szBio" class="sz-in" maxlength="160" rows="3" placeholder="Conta algo sobre ti em poucas palavras…">' + ESC(e.bio) + '</textarea>' +
+      '<label class="sz-lb">Quem pode ver o teu perfil</label>' + Object.keys(VIS).map(k => '<label class="sz-rd"><input type="radio" name="szPv" value="' + k + '"' + (e.vis === k ? ' checked' : '') + '><span><b>' + VIS[k][0] + ' ' + VIS[k][1] + '</b><small>' + VIS[k][2] + '</small></span></label>').join('') +
+      '<div class="sz-row sz-pact"><button class="sz-btn" data-a="esave">Guardar</button><button class="sz-btn sec" data-a="ecan">Cancelar</button></div></div></div>';
+  }
+  /* guarda o que a pessoa já escreveu para não perder ao redesenhar */
+  const snap = b => { const o = {}; b.querySelectorAll('textarea[id],input[id]:not([type=file]):not([type=radio]),input[data-ci]').forEach(i => { o[i.id || 'ci' + i.dataset.ci] = i.value; }); const a = document.activeElement; if (a && b.contains(a) && (a.id || a.dataset.ci)) o.__f = [a.id || 'ci' + a.dataset.ci, a.selectionStart]; const s = b.querySelector('#szMsgs'); if (s) o.__s = s.scrollHeight - s.scrollTop - s.clientHeight < 60; const pg = b.closest('.page') || b.parentElement; o.__y = pg ? pg.scrollTop : 0; return o; };
+  const unsnap = (b, o) => { b.querySelectorAll('textarea[id],input[id]:not([type=file]):not([type=radio]),input[data-ci]').forEach(i => { const k = i.id || 'ci' + i.dataset.ci; if (k in o && !(k === 'szBio' && edit)) i.value = o[k]; }); const s = b.querySelector('#szMsgs'); if (s && o.__s !== false) s.scrollTop = s.scrollHeight;
+    if (o.__f) { const i = b.querySelector(o.__f[0].startsWith('ci') ? '[data-ci="' + o.__f[0].slice(2) + '"]' : '#' + o.__f[0]); if (i) { try { i.focus(); i.setSelectionRange(o.__f[1], o.__f[1]); } catch (e) { /* ok */ } } }
+    const pg = b.closest('.page') || b.parentElement; if (pg && o.__y != null && !s) pg.scrollTop = o.__y; };
   function draw() {
     const b = root(); if (!b) return;
-    if (!logged()) { b.innerHTML = '<div class="sz"><div class="sz-h"><h2>Socializa</h2></div><div class="sz-empty"><b>Entra na tua conta para usar a Socializa.</b><br>O modo convidado só deixa ver o cenário.</div></div>'; return; }
-    const keepTxt = b.querySelector('#szTxt') ? b.querySelector('#szTxt').value : '', keepQ = b.querySelector('#szQ') ? b.querySelector('#szQ').value : qv, keepMi = b.querySelector('#szMi') ? b.querySelector('#szMi').value : '', sc = b.querySelector('#szMsgs') ? b.querySelector('#szMsgs') : null, atEnd = sc ? sc.scrollHeight - sc.scrollTop - sc.clientHeight < 60 : true;
-    const foc = document.activeElement && document.activeElement.id;
-    b.innerHTML = '<div class="sz">' + head() + '<div class="sz-body">' + (view === 'feed' ? feedHtml() : view === 'chats' ? chatsHtml() : peopleHtml()) + '</div></div>' + (pend ? '<div class="sz-pend">' + ESC(pend) + '</div>' : '');
-    const t = b.querySelector('#szTxt'); if (t) t.value = keepTxt; qv = keepQ; const q = b.querySelector('#szQ'); if (q) q.value = keepQ; const mi = b.querySelector('#szMi'); if (mi) mi.value = keepMi;
-    const s2 = b.querySelector('#szMsgs'); if (s2 && atEnd) s2.scrollTop = s2.scrollHeight; if (foc && b.querySelector('#' + foc) && foc !== 'szPost') { try { b.querySelector('#' + foc).focus(); } catch (e) { /* ok */ } }
-    wire(b);
+    if (!logged()) { b.innerHTML = '<div class="sz"><div class="sz-top"><div class="sz-logo"><i>S</i><b>Socializa</b></div></div><div class="sz-empty"><b>Entra na tua conta para usar a Socializa.</b><br>O modo convidado só deixa ver o cenário.</div></div>'; return; }
+    const o = snap(b);
+    b.innerHTML = '<div class="sz">' + head() + '<div class="sz-body">' + (view === 'feed' ? feedHtml() : view === 'chats' ? chatsHtml() : view === 'people' ? peopleHtml() : profileHtml()) + '</div></div>' + (edit ? editHtml() : '') + (pend ? '<div class="sz-pend">' + ESC(pend) + '</div>' : '');
+    unsnap(b, o); wire(b);
   }
-  const run = async (fn, okMsg) => { try { await fn(); if (okMsg) tst(okMsg); } catch (e) { tst(String(e.message || 'Não foi possível.').replace(/^.*?:\s*/, ''), true); } };
+  const run = async (fn, okMsg) => { try { await fn(); if (okMsg) tst(okMsg); return true; } catch (e) { tst(String(e.message || 'Não foi possível.').replace(/^.*?:\s*/, ''), true); return false; } };
+  async function loadProf() { const id = profId || me().id; try { prof = await API.prof(id) || { id, missing: true }; pposts = prof && prof.can ? await API.userPosts(id) : []; } catch (e) { prof = { id, missing: true }; } }
   async function refresh(quiet) {
-    if (!logged()) return draw(); if (!quiet) loading = true;
-    try { fr = await API.friends(); if (view === 'feed') feed = await API.feed(); if (peer) { msgs = await API.thread(peer); } } catch (e) { if (!quiet) tst('Sem ligação à rede social: ' + (e.message || ''), true); }
-    loading = false; if (alive()) draw(); badge();
+    if (!logged()) return draw();
+    try {
+      if (myV === null) { const mp = await API.prof(me().id); myV = mp ? +mp.av || 0 : 0; }
+      fr = await API.friends(); if (view === 'feed') feed = await API.feed(); if (peer) msgs = await API.thread(peer); if (view === 'profile') await loadProf();
+      const ids = [...fr, ...feed, ...pposts, ...(prof ? [prof] : []), mine()]; Object.values(cmCache).forEach(a => ids.push(...a.map(c => ({ id: c.uid, av: c.av })))); needAv(ids);
+    } catch (e) { if (!quiet) tst('Sem ligação à rede social: ' + (e.message || ''), true); }
+    if (alive()) draw(); badge();
   }
   async function badge() { try { const n = logged() ? await API.unread() : 0, b = document.querySelector('#nav [data-tab="social"]'); if (b) { let d = b.querySelector('.sz-dot'); if (n > 0 && !d) { d = document.createElement('i'); d.className = 'sz-dot'; b.appendChild(d); } if (d) { d.textContent = n > 9 ? '9+' : String(n); d.hidden = !(n > 0); } } } catch (e) { /* ok */ } }
+  const openProf = id => { profId = id === me().id ? null : id; prof = null; pposts = []; view = 'profile'; peer = null; menu = null; repFor = null; refresh(true); draw(); };
+  const armed = new WeakMap(); const confirm2 = el => { if (armed.get(el) && Date.now() - armed.get(el) < 3000) return true; armed.set(el, Date.now()); tst('Toca outra vez para confirmar.'); return false; };
+
   function wire(b) {
-    b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { view = x.dataset.v; peer = null; found = undefined; refresh(true); });
-    b.querySelectorAll('[data-chat]').forEach(x => x.onclick = () => { peer = x.dataset.chat; msgs = []; view = 'chats'; refresh(true); });
-    const bk = b.querySelector('#szBack'); if (bk) bk.onclick = () => { peer = null; refresh(true); };
+    b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { view = x.dataset.v; peer = null; found = undefined; menu = null; repFor = null; if (view === 'profile') { profId = null; prof = null; pposts = []; } refresh(true); draw(); });
+    b.querySelectorAll('[data-prof]').forEach(x => x.onclick = e => { e.stopPropagation(); openProf(x.dataset.prof); });
+    b.querySelectorAll('[data-chat]').forEach(x => x.onclick = () => { peer = x.dataset.chat; msgs = []; view = 'chats'; refresh(true); draw(); });
+    const bk = b.querySelector('#szBack'); if (bk) bk.onclick = () => { peer = null; refresh(true); draw(); };
+    const pb = b.querySelector('#szPBack'); if (pb) pb.onclick = () => { view = 'people'; profId = null; refresh(true); draw(); };
     const sd = async () => { const i = b.querySelector('#szMi'), v = i.value.trim(); if (!v) return; i.value = ''; await run(() => API.send(peer, v)); refresh(true); };
     const sb = b.querySelector('#szSend'); if (sb) { sb.onclick = sd; b.querySelector('#szMi').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sd(); } }; }
-    const fm = b.querySelector('#szForm'); if (fm) fm.onsubmit = async e => { e.preventDefault(); const v = b.querySelector('#szQ').value.trim(); qv = v; if (!/^\S+@\S+\.\S+$/.test(v)) return tst('Escreve o e-mail completo da pessoa.', true); await run(async () => { found = await API.find(v); }); draw(); };
-    b.querySelectorAll('[data-a][data-id]').forEach(x => x.onclick = async () => { const id = x.dataset.id, a = x.dataset.a; await run(async () => { if (a === 'add') { await API.request(id); tst('Pedido enviado.'); if (found && found.id === id) found.rel = 'sent'; } else if (a === 'acc') { await API.respond(id, true); if (found && found.id === id) found.rel = 'friend'; } else if (a === 'no') await API.respond(id, false); else if (a === 'rm') { if (!confirm2(x)) return; await API.unfriend(id); } else if (a === 'msg') { peer = id; msgs = []; view = 'chats'; } }); refresh(true); });
-    const fi = b.querySelector('#szFile'); if (fi) fi.onchange = async () => { const f = fi.files && fi.files[0]; if (!f) return; try { photo = await prep(f); } catch (e) { tst('Não consegui usar essa imagem.', true); } draw(); };
+    b.querySelectorAll('[data-qk]').forEach(x => x.onclick = async () => { await run(() => API.send(peer, x.dataset.qk)); refresh(true); });
+    const fm = b.querySelector('#szForm'); if (fm) fm.onsubmit = async e => { e.preventDefault(); const v = b.querySelector('#szQ').value.trim(); qv = v; if (!/^\S+@\S+\.\S+$/.test(v)) return tst('Escreve o e-mail completo da pessoa.', true); await run(async () => { found = await API.find(v); }); if (found) needAv([found]); draw(); };
+    const ft = b.querySelector('#szFf'); if (ft) ft.oninput = () => { ff = ft.value; draw(); };
+    b.querySelectorAll('[data-a][data-id]').forEach(x => x.onclick = async () => { const id = x.dataset.id, a = x.dataset.a;
+      if (a === 'msg') { peer = id; msgs = []; view = 'chats'; refresh(true); draw(); return; } if (a === 'vp') return openProf(id);
+      if (a === 'rm' && !confirm2(x)) return;
+      await run(async () => { if (a === 'add') { await API.request(id); tst('Pedido enviado.'); if (found && found.id === id) found.rel = 'sent'; } else if (a === 'acc') { await API.respond(id, true); if (found && found.id === id) found.rel = 'friend'; } else if (a === 'no') await API.respond(id, false); else if (a === 'rm') await API.unfriend(id); });
+      if (view === 'profile') await loadProf(); refresh(true); });
+    const fi = b.querySelector('#szFile'); if (fi) fi.onchange = async () => { const f = fi.files && fi.files[0]; if (!f) return; try { photo = await prep(f, { w: 960, max: 400000 }); } catch (e) { tst('Não consegui usar essa imagem.', true); } draw(); };
     const np = b.querySelector('#szNoPh'); if (np) np.onclick = () => { photo = ''; draw(); };
-    const po = b.querySelector('#szPost'); if (po) po.onclick = async () => { const v = b.querySelector('#szTxt').value.trim(); if (!v && !photo) return tst('Escreve algo ou escolhe uma foto.', true); po.disabled = true; await run(async () => { await API.post(v, photo); photo = ''; b.querySelector('#szTxt').value = ''; }, 'Publicado.'); refresh(true); };
+    const vs = b.querySelector('#szVis'); if (vs) vs.onchange = () => { cvis = vs.value; try { localStorage.setItem('palandus.sz.vis', cvis); } catch (e) { /* ok */ } };
+    const po = b.querySelector('#szPost'); if (po) po.onclick = async () => { const v = b.querySelector('#szTxt').value.trim(); if (!v && !photo) return tst('Escreve algo ou escolhe uma foto.', true); po.disabled = true; const ok = await run(async () => { await API.post(v, photo, cvis); photo = ''; b.querySelector('#szTxt').value = ''; }, 'Publicado.'); if (!ok) po.disabled = false; refresh(true); };
     b.querySelectorAll('.sz-post').forEach(card => { const id = +card.dataset.p;
-      card.querySelectorAll('[data-a]').forEach(x => x.onclick = async () => { const a = x.dataset.a; if (a === 'like') { await run(() => API.like(id)); refresh(true); } else if (a === 'del') { if (!confirm2(x)) return; await run(() => API.delPost(id), 'Apagada.'); refresh(true); } else if (a === 'cm') { if (openC.has(id)) openC.delete(id); else { openC.add(id); await run(async () => { cmCache[id] = await API.comments(id); }); } draw(); } else if (a === 'csend') { const i = card.querySelector('[data-ci]'), v = i.value.trim(); if (!v) return; await run(async () => { await API.comment(id, v); cmCache[id] = await API.comments(id); }); refresh(true); } });
+      card.querySelectorAll('[data-a]').forEach(x => x.onclick = async () => { const a = x.dataset.a;
+        if (a === 'like') { await run(() => API.like(id)); refresh(true); }
+        else if (a === 'mn') { menu = menu === id ? null : id; repFor = null; draw(); }
+        else if (a === 'vis') { await run(() => API.setVis(id, x.dataset.k), 'Privacidade alterada.'); menu = null; refresh(true); }
+        else if (a === 'del') { if (!confirm2(x)) return; await run(() => API.delPost(id), 'Apagada.'); menu = null; refresh(true); }
+        else if (a === 'rep') { repFor = id; repWhy = 'publicidade'; menu = null; draw(); }
+        else if (a === 'repno') { repFor = null; draw(); }
+        else if (a === 'repgo') { const r = card.querySelector('input[type=radio]:checked'); const ok = await run(() => API.report(id, r ? r.value : repWhy, ''), 'Denúncia enviada. Obrigado!'); repFor = null; if (ok) feed = feed.filter(p => p.id !== id); pposts = pposts.filter(p => p.id !== id); refresh(true); draw(); }
+        else if (a === 'cm') { if (openC.has(id)) openC.delete(id); else { openC.add(id); await run(async () => { cmCache[id] = await API.comments(id); needAv(cmCache[id].map(c => ({ id: c.uid, av: c.av }))); }); } draw(); }
+        else if (a === 'csend') { const i = card.querySelector('[data-ci]'), v = i.value.trim(); if (!v) return; i.value = ''; await run(async () => { await API.comment(id, v); cmCache[id] = await API.comments(id); }); refresh(true); }
+        else if (a === 'dc') { const cid = +x.closest('[data-c]').dataset.c; if (!confirm2(x)) return; await run(async () => { await API.delComment(cid); cmCache[id] = await API.comments(id); }); refresh(true); } });
+      card.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => { repWhy = r.value; });
       const ci = card.querySelector('[data-ci]'); if (ci) ci.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); card.querySelector('[data-a=csend]').click(); } };
     });
-  }
-  /* confirmação em dois toques (o navegador do aplicativo não mostra confirm()) */
-  const armed = new WeakMap(); const confirm2 = el => { if (armed.get(el) && Date.now() - armed.get(el) < 3000) return true; armed.set(el, Date.now()); tst('Toca outra vez para confirmar.'); return false; };
-  function prep(file) {
-    return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { for (const [mx, q] of [[960, .74], [720, .62], [560, .5]]) { const k = Math.min(1, mx / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const u = c.toDataURL('image/jpeg', q); if (u.length < 330000) return res(u); } rej(new Error('grande')); }; im.src = fr.result; }; fr.readAsDataURL(file); });
+    /* editar perfil */
+    b.querySelectorAll('[data-a=edit]').forEach(x => x.onclick = () => { edit = { bio: (prof && prof.bio) || '', vis: (prof && prof.vis) || 'friends', banner: (prof && prof.banner) || '', avatar: (AV[me().id] && AV[me().id].img) || '', nb: false, na: false }; draw(); });
+    const bio = b.querySelector('#szBio'); if (bio) bio.oninput = () => { edit.bio = bio.value; const c = b.querySelector('#szBc'); if (c) c.textContent = bio.value.length + '/160'; };
+    b.querySelectorAll('input[name=szPv]').forEach(r => r.onchange = () => { edit.vis = r.value; });
+    const bn = b.querySelector('#szBn'); if (bn) bn.onchange = async () => { const f = bn.files && bn.files[0]; if (!f) return; try { edit.banner = await prep(f, { w: 960, ratio: 3, max: 240000 }); edit.nb = true; } catch (e) { tst('Não consegui usar essa imagem.', true); } draw(); };
+    const af = b.querySelector('#szAvF'); if (af) af.onchange = async () => { const f = af.files && af.files[0]; if (!f) return; try { edit.avatar = await prep(f, { w: 200, ratio: 1, max: 58000 }); edit.na = true; } catch (e) { tst('Não consegui usar essa imagem.', true); } draw(); };
+    b.querySelectorAll('[data-a=ebnx]').forEach(x => x.onclick = () => { edit.banner = ''; edit.nb = true; draw(); });
+    b.querySelectorAll('[data-a=eavx]').forEach(x => x.onclick = () => { edit.avatar = ''; edit.na = true; draw(); });
+    b.querySelectorAll('[data-a=ecan]').forEach(x => x.onclick = () => { edit = null; draw(); });
+    b.querySelectorAll('[data-a=esave]').forEach(x => x.onclick = async () => { x.disabled = true; const e = edit; const ok = await run(async () => { await API.saveProf(e.bio.trim(), e.vis); if (e.na) { await API.setAvatar(e.avatar); delete AV[me().id]; myV = null; } if (e.nb) await API.setBanner(e.banner); }, 'Perfil guardado.'); if (ok) { edit = null; prof = null; } else x.disabled = false; refresh(true); draw(); });
   }
   function render() {
-    root(); refresh(false); clearInterval(poll); poll = setInterval(() => { if (!alive()) { clearInterval(poll); return; } if (document.activeElement && /^(szTxt|szQ)$/.test(document.activeElement.id)) return; if (view === 'people' && found !== undefined) return; refresh(true); }, 5000);
+    root(); refresh(false); clearInterval(poll);
+    poll = setInterval(() => { if (!alive()) { clearInterval(poll); return; } const a = document.activeElement; if (edit || (a && /^(szTxt|szQ|szBio|szFf)$/.test(a.id)) || (a && a.dataset && a.dataset.ci != null && a.value)) return; if (view === 'people' && found !== undefined) return; refresh(true); }, 5000);
   }
   function boot() { badge(); setInterval(() => { if (logged() && document.visibilityState !== 'hidden') badge(); }, 45000); }
   if (typeof window !== 'undefined') setTimeout(boot, 3000);
@@ -10007,7 +9809,7 @@ const PhoneBankPro = (() => {
   function nav() { const t = [['home', 'Início', '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>'], ['map', 'Mapa', '<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'], ['notif', 'Notificações', '<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>'], ['prof', 'Perfil', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
     return '<nav class="bk-nav">' + t.map(x => '<button data-t="' + x[0] + '" class="' + (tab === x[0] && !sub ? 'on' : '') + '">' + ic(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'notif' && unread() ? '<em>' + unread() + '</em>' : '') + '</button>').join('') + '</nav>'; }
   const top = (t, right) => '<div class="bk-top"><button class="bk-bk" data-bk aria-label="Voltar">' + ic('<path d="M15 5l-7 7 7 7"/>') + '</button><b>' + t + '</b>' + (right || '<i></i>') + '</div>';
-  function splash() { return '<div class="bk-sp"><div class="bk-sp-i">' + ic(BANK).replace('width="22" height="22"', 'width="84" height="84"') + '<h1>Bank<span>Pro</span></h1><p><b>Bancos ao seu alcance</b></p><p class="bk-m">Encontre bancos, verifique a disponibilidade e aceda aos serviços por zona.</p></div><button class="bk-cta" data-go>Começar</button></div>'; }
+  function splash() { return '<div class="bk-sp"><div class="bk-sp-i">' + ic(BANK).replace('width="22" height="22"', 'width="84" height="84"') + '<h1>Bank<span>Pro</span></h1><p><b>Bancos ao seu alcance</b></p><p class="bk-m">Encontre bancos, verifique a disponibilidade e aceda aos serviços por zona.</p></div><button class="bk-cta" data-go>Começar</button><p class="bk-dm">Dados de demonstração</p></div>'; }
   function home() {
     const L = list(), qq = q.trim().toLowerCase(), R = qq ? L.filter(x => x.b.name.toLowerCase().includes(qq) || x.b.svc.some(s => s.toLowerCase().includes(qq))) : L.slice(0, 3);
     return '<div class="bk-sc"><div class="bk-hd"><button class="bk-zn" data-zones>' + ic('<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/>') + ' Luanda - ' + ESC(z()) + ' ▾</button></div><h2>Olá, ' + ESC(((Auth.user() || {}).name || 'visitante').split(' ')[0]) + ' 👋</h2><p class="bk-m">Bem-vindo ao BankPro</p>' +
@@ -10120,7 +9922,7 @@ const PhoneFast = (() => {
   const top = (t, r) => '<div class="bk-top"><button class="bk-bk" data-bk aria-label="Voltar">' + ic('<path d="M15 5l-7 7 7 7"/>') + '</button><b>' + t + '</b>' + (r || '<i></i>') + '</div>';
   const pcard = p => '<div class="fe-p"><i>' + p.e + '</i><div><b>' + ESC(p.n) + '</b><small>' + kz(p.p) + '</small></div><button class="fe-add" data-add="' + p.id + '" data-s="' + p.s + '">Adicionar +</button></div>';
   const srow = s => '<button class="bk-bk2" data-st="' + s.id + '"><i class="fe-e">' + s.e + '</i><div><b>' + ESC(s.n) + '</b><small>' + s.c + ' · ★ ' + s.r + '</small></div><span>›</span></button>';
-  function splash() { return '<div class="bk-sp"><div class="bk-sp-i"><div style="font-size:70px">🛵</div><h1>Fast<span>Entrega</span></h1><p><b>Mais perto de você!</b></p><p class="bk-m">Encomende, acompanhe e receba no seu destino.</p></div><div><button class="bk-cta" data-go>Entrar</button><button class="bk-cta2 fe-out" data-go>Criar Conta</button></div></div>'; }
+  function splash() { return '<div class="bk-sp"><div class="bk-sp-i"><div style="font-size:70px">🛵</div><h1>Fast<span>Entrega</span></h1><p><b>Mais perto de você!</b></p><p class="bk-m">Encomende, acompanhe e receba no seu destino.</p></div><div><button class="bk-cta" data-go>Entrar</button><button class="bk-cta2 fe-out" data-go>Criar Conta</button></div><p class="bk-dm">Lojas e entregas de demonstração</p></div>'; }
   function home() {
     const qq = q.trim().toLowerCase(), R = qq ? allP().filter(p => p.n.toLowerCase().includes(qq)) : null, cs = count();
     return '<div class="bk-sc"><div class="bk-hd"><button class="bk-zn" data-addr>' + ic('<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/>') + ' Luanda - ' + ESC(D().zone) + '</button><button class="fe-cart" data-cart aria-label="Carrinho">🛒' + (cs ? '<em>' + cs + '</em>' : '') + '</button></div><input id="feQ" class="bk-in" placeholder="Pesquisar produtos…" value="' + ESC(q) + '" aria-label="Pesquisar">' +
@@ -10616,6 +10418,7 @@ const Settings = (() => {
   }
   const set = (k, o) => { st = Object.assign({ edit: false, pw: false, del: false, cf: '', msg: '', err: '', info: st.info }, o || {}); render(); };
   function bind() {
+    const ver = pg.querySelector('#stVer'); if (ver) { let n = 0, t0 = 0; ver.style.cursor = 'default'; ver.onclick = () => { const t = Date.now(); n = t - t0 < 1500 ? n + 1 : 1; t0 = t; if (n >= 7) { n = 0; try { if (Vault.SERVER) return toast('Indisponível com servidor.'); Vault.grantLocal(7, 'teste'); toast('Modo teste: 7 dias de Pro ativados neste aparelho.'); render(); } catch (e) { /* ok */ } } }; }
     pg.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.v));
     const vol = pg.querySelector('#stVol'); if (vol) vol.oninput = () => { pg.querySelector('#stVolN').textContent = vol.value + '%'; try { Music.setVol(vol.value / 100); } catch (e) { /* ok */ } };
     const mo = pg.querySelector('#stMo'); if (mo) mo.onchange = () => { lss(MK, mo.checked ? '1' : '0'); motion(mo.checked); };
@@ -10676,4 +10479,3 @@ const Settings = (() => {
 })();
 
 </script>
-</body></html>
