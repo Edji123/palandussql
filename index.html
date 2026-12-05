@@ -3571,7 +3571,7 @@ const PX = (() => {
     o = o || {}; spriteForRef = spriteFor; const t = o.t || 0, pose = o.pose || 'idle', sd = o.seed || 0, dir = o.dir || 'd', d = dir === 'l' || dir === 'r' ? 'r' : dir;
     if (pose === 'lie' || pose === 'sleep') {
       const key = ['lie', L.skin, L.hair, L.shirt, L.hs, L.sex, L.age, L.sc < .85 ? 'k' : '', o.blanket || '', pose, o.bandage ? 1 : 0].join('|'); let s = cache.get(key);
-      if (!s) { s = buildLie(L, { blanket: o.blanket, sleep: pose === 'sleep' || (Math.floor(t * .4 + sd) % 3 === 0), bandage: o.bandage }); cache.set(key, s); } return s;
+      if (!s) { if (cache.size > 2200) evict(); s = buildLie(L, { blanket: o.blanket, sleep: pose === 'sleep' || (Math.floor(t * .4 + sd) % 3 === 0), bandage: o.bandage }); cache.set(key, s); } s._u = performance.now(); return s;
     }
     const walk = pose === 'walk' || pose === 'carry', side = d === 'r', ph = o.ph || 0, swq = walk ? Math.round(Math.sin(ph) * 2) / 2 : 0, dance = pose === 'dance';
     let aR = Math.sin(t * 1.6 + sd) * .04 + .08, aL = -Math.sin(t * 1.6 + sd) * .04 - .08, kR = 1, kL = 1, prop = o.prop || null;
@@ -3602,10 +3602,13 @@ const PX = (() => {
     const by = walk ? (Math.abs(Math.sin(ph)) > .6 ? -1 : 0) : dance ? -Math.round(Math.abs(Math.sin(t * 7 + sd)) * 2) : (Math.sin(t * 1.4 + sd) > .55 ? -1 : 0);
     const ox = dance ? Math.round(Math.sin(t * 7 + sd) * 1.4) : (pose === 'cough' && Math.floor(t * .55 + sd) % 3 === 0 ? Math.round(Math.sin(t * 34)) : 0);
     const talk = o.talking ? (Math.floor(t * 8 + sd) % 3) : 0, blink = (Math.floor(t * 1.0 + sd * 3) % 4 === 0 && (t * 1.0 + sd * 3) % 1 < .12);
-    const key = [L.skin, L.hair, L.shirt, L.pants, L.shoes, L.hat, L.hatColor, L.coat, L.coatColor, L.extra, L.extraColor, L.hs, L.sex, L.dress, L.age, L.sc < .85 ? 'k' : '', L.bare ? 1 : '', L.shorts ? 1 : '', L.sleeve, d, pose === 'sit' ? 's' : '', swq, by, ox, q(aR).toFixed(2), q(aL).toFixed(2), kR.toFixed(2), kL.toFixed(2), talk, blink ? 1 : 0, pose === 'carry' ? 'c' : '', prop || ''].join('|');
-    let s = cache.get(key); if (!s) { if (cache.size > 2200) cache.clear(); s = build(L, d, { sit: pose === 'sit', sw: swq, by, ox, aR: q(aR), aL: q(aL), kR, kL, talk, blink, pose, prop }); cache.set(key, s); }
-    return s;
+    const sg = L.skin + L.hair + L.shirt + L.pants + L.hat + L.coat + L.dress; if (L._kg !== sg || !L._ks) { L._kg = sg; L._ks = [L.skin, L.hair, L.shirt, L.pants, L.shoes, L.hat, L.hatColor, L.coat, L.coatColor, L.extra, L.extraColor, L.hs, L.sex, L.dress, L.age, L.sc < .85 ? 'k' : '', L.bare ? 1 : '', L.shorts ? 1 : '', L.sleeve].join('|'); }
+    const key = L._ks + '|' + [d, pose === 'sit' ? 's' : '', swq, by, ox, q(aR).toFixed(2), q(aL).toFixed(2), kR.toFixed(2), kL.toFixed(2), talk, blink ? 1 : 0, pose === 'carry' ? 'c' : '', prop || ''].join('|');
+    let s = cache.get(key); if (!s) { if (cache.size > 2200) evict(); s = build(L, d, { sit: pose === 'sit', sw: swq, by, ox, aR: q(aR), aL: q(aL), kR, kL, talk, blink, pose, prop }); cache.set(key, s); }
+    s._u = performance.now(); return s;
   }
+  /* limpeza gradual da cache: apaga primeiro o que não se usa há 8 s; só se ainda estiver cheia apaga os 25 % mais antigos (evita o pico de recriar tudo de uma vez) */
+  function evict() { const lim = performance.now() - 8000; for (const [k, v] of cache) if (!(v._u > lim)) cache.delete(k); if (cache.size > 1900) { let r = Math.ceil(cache.size * .25); for (const k of cache.keys()) { if (r-- <= 0) break; cache.delete(k); } } }
   function person(c, x, y, L, o) {
     o = o || {}; const dir = o.dir || 'd', z = o.z || 0, sc = L.sc || 1;
     const k = Math.max(1, Math.round((o.s || .9) / sc / .9));
@@ -4622,6 +4625,7 @@ const Sim = (() => {
     sim.nav = { NW, NH, grids, raw };
   }
   sim.blockedAt = (x, y) => { if (!sim.nav) navBuild(); const { NW, NH, grids } = sim.nav, i = Math.floor((x - NX0) / NS), j = Math.floor((y - NY0) / NS); if (i < 1 || j < 1 || i >= NW - 1 || j >= NH - 1) return true; return !!grids[0][j * NW + i]; };
+  let navS = null, navC = null, navF = null, navGen = 0, navBudget = 0;
   function navPath(x0, y0, x1, y1, vk) {
     if (!sim.nav) navBuild(); const { NW, NH, grids } = sim.nav, g = grids[vk];
     const cx = x => Math.floor((x - NX0) / NS), cy = y => Math.floor((y - NY0) / NS);
@@ -4629,20 +4633,20 @@ const Sim = (() => {
     const FR = 3; const blocked = (i, j) => g[j * NW + i] && !((Math.abs(i - sx) <= FR && Math.abs(j - sy) <= FR) || (Math.abs(i - gx) <= FR && Math.abs(j - gy) <= FR));
     const los = (ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, n = Math.ceil(Math.hypot(dx, dy) / (NS * .5)); for (let k = 1; k < n; k++) { const i = cx(ax + dx * k / n), j = cy(ay + dy * k / n); if (blocked(i, j)) return false; } return true; };
     if (los(x0, y0, x1, y1)) return null;
-    const cost = new Float32Array(NW * NH).fill(1e9), from = new Int32Array(NW * NH).fill(-1), start = sy * NW + sx, goal = gy * NW + gx; cost[start] = 0;
+    const NN = NW * NH; if (!navS || navS.length !== NN) { navS = new Uint32Array(NN); navC = new Float32Array(NN); navF = new Int32Array(NN); navGen = 0; } if (++navGen >= 4294967295) { navS.fill(0); navGen = 1; } const stp = navS, gen = navGen, cost = navC, from = navF, start = sy * NW + sx, goal = gy * NW + gx; stp[start] = gen; cost[start] = 0; from[start] = -1;
     const heap = [[0, start]]; const push = it => { heap.push(it); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
     const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
     const hh = (i, j) => { const dx = Math.abs(i - gx), dy = Math.abs(j - gy); return (dx + dy) + (1.414 - 2) * Math.min(dx, dy); };
     let it = 0, found = false;
     while (heap.length && it++ < 40000) { const cur = pop()[1]; if (cur === goal) { found = true; break; } const ci = cur % NW, cj = (cur / NW) | 0, cc = cost[cur];
-      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= NW || nj >= NH || blocked(ni, nj)) continue; if (di && dj && (blocked(ci + di, cj) || blocked(ci, cj + dj))) continue; const nc = cc + (di && dj ? 1.414 : 1), id = nj * NW + ni; if (nc < cost[id]) { cost[id] = nc; from[id] = cur; push([nc + hh(ni, nj), id]); } } }
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= NW || nj >= NH || blocked(ni, nj)) continue; if (di && dj && (blocked(ci + di, cj) || blocked(ci, cj + dj))) continue; const nc = cc + (di && dj ? 1.414 : 1), id = nj * NW + ni; if (stp[id] !== gen || nc < cost[id]) { stp[id] = gen; cost[id] = nc; from[id] = cur; push([nc + hh(ni, nj), id]); } } }
     if (!found) return null;
     const pts = []; for (let c = goal; c !== start && c >= 0; c = from[c]) pts.push({ x: NX0 + ((c % NW) + .5) * NS, y: NY0 + (((c / NW) | 0) + .5) * NS }); pts.reverse();
     const out = []; let ax = x0, ay = y0, k = 0; while (k < pts.length) { let j = pts.length - 1; while (j > k && !los(ax, ay, pts[j].x, pts[j].y)) j--; out.push({ x: pts[j].x, y: pts[j].y }); ax = pts[j].x; ay = pts[j].y; k = j + 1; }
     out.pop(); return out;
   }
   function step(e, dt, sp) {
-    if (!e.path.length) return true; if (e.nvT !== e.path[0]) { e.nvT = e.path[0]; const np = navPath(e.x, e.y, e.path[0].x, e.path[0].y, (e.veh || e.bayI !== undefined) ? 1 : 0); if (np && np.length) { const tt = e.path[0]; e.path.splice(0, 1, ...np, tt); e.nvT = np[0]; } }
+    if (!e.path.length) return true; if (e.nvT !== e.path[0]) { if (navBudget <= 0) return false; navBudget--; e.nvT = e.path[0]; const np = navPath(e.x, e.y, e.path[0].x, e.path[0].y, (e.veh || e.bayI !== undefined) ? 1 : 0); if (np && np.length) { const tt = e.path[0]; e.path.splice(0, 1, ...np, tt); e.nvT = np[0]; } }
     const t = e.path[0], dx = t.x - e.x, dy = t.y - e.y, d = Math.hypot(dx, dy) || 1e-6, final = e.path.length === 1;
     if (t.fz !== undefined) { if (e.sgT !== t) { e.sgT = t; e.sgD = d; e.sgF = e.fz || 0; } e.fz = e.sgF + (t.fz - e.sgF) * (1 - Math.min(1, d / (e.sgD || 1))); e.onSt = !!t.st; } else e.onSt = false;
     const want = final ? Math.min(sp, .45 + d * 1.7) : sp; e.v = (e.v || 0) + (want - (e.v || 0)) * Math.min(1, dt * 7);
@@ -4895,7 +4899,7 @@ const Sim = (() => {
     if (!sim.last) sim.last = now; let dt = Math.min(.06, (now - sim.last) / 1000); sim.last = now; if (dt <= 0) return dt; update(dt, now); return dt;
   }
   function update(dt, now) {
-    const D = sim.D; sim.clock = (sim.clock + dt * .0667) % 24;
+    const D = sim.D; sim.clock = (sim.clock + dt * .0667) % 24; navBudget = 8;
     for (const [key, e] of sim.ents) {
       if (e.veh) {
         if (e.path.length) { const done = step(e, dt, e.state === 'drive' && e.y > D.H ? 6.5 : 3.4); if (done && !e.dying) { e.state = 'park'; e.vx = 0; e.vy = -1; } }
@@ -5075,11 +5079,12 @@ const World = (() => {
     const ix0 = Math.max(ox, mx0), iy0 = Math.max(oy, my0), ix1 = Math.min(ox + bw, mx1), iy1 = Math.min(oy + bh, my1);
     if (ix0 > ox || iy0 > oy || ix1 < ox + bw || iy1 < oy + bh) { ctx.fillStyle = th.grass; ctx.fillRect(ox, oy, bw, bh); ctx.fillStyle = sh(th.grass, .94); for (let x = Math.floor(ox / (T * 4)) * T * 4; x < ox + bw; x += T * 8) ctx.fillRect(x, oy, T * 4, bh); ctx.fillStyle = PX.pat(ctx, 'grass'); ctx.fillRect(ox, oy, bw, bh); }
     if (ix1 > ix0 && iy1 > iy0) ctx.drawImage(gcv, ix0 - mx0, iy0 - my0, ix1 - ix0, iy1 - iy0, ix0, iy0, ix1 - ix0, iy1 - iy0);
-    for (const r of Sim.rooms.values()) { const g = grow(r, now), E0 = r.fl > 1 && r.vf > 0 ? r.vf * Sim.FH * T * KZ : 0; ctx.globalAlpha = clamp(g * 1.4, 0, 1); if (E0) { ctx.save(); ctx.translate(0, -E0); } prim(ctx, r.prims[0], 1); if (E0) ctx.restore(); ctx.globalAlpha = 1; }
+    for (const r of Sim.rooms.values()) { if (r.fl > 1 && r.vf > 0) continue; const g = grow(r, now); ctx.globalAlpha = clamp(g * 1.4, 0, 1); prim(ctx, r.prims[0], 1); ctx.globalAlpha = 1; }
     /* entidades dinâmicas */
     const dyn = []; const dim = hl && hl.src.size > 0; const top = [];
     for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0) + (e.onSt ? 1.3 : 0), e }); }
     for (const r of Sim.rooms.values()) if (r.fl > 1 && r.vf > 0 && !r.dying) dyn.push({ k: r.y + r.h + .35, fac: r });
+    for (const r of Sim.rooms.values()) if (r.fl > 1 && r.vf > 0) { if (r._fkP !== r.prims) { r._fkP = r.prims; let m = r.y; for (const p of r.prims) if (p.s !== 'g' && !p.g2 && p.k < m) m = p.k; r._fk = m - .01; } dyn.push({ k: r._fk, flr: r }); }
     for (const a of Sim.amb) dyn.push({ k: a.y + .9, a });
     for (const c of Sim.lot) dyn.push({ k: c.y + .9, a: c });
     for (const v of Sim.vis) dyn.push({ k: v.y, e: v, vis: true });
@@ -5094,7 +5099,7 @@ const World = (() => {
       if (e.dying) { const q = clamp((now - e.dying) / 1500, 0, 1); if (e.fx === 'beam') { z += q * q * 95; sc = 1 - q * .75; al = 1 - q * q; } else al = q < .3 ? 1 : Math.max(0, 1 - (q - .3) / .12); }
       if (e.fromGate && age < 1000 && !RM) { const q = age / 1000, gx = e.bx * T, gy = SY(e.by, 0); ctx.strokeStyle = ha('#7fe3a1', 1 - q); ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 10 + q * 26, 5 + q * 13, 0, 0, 6.283); ctx.stroke(); }
       const dir = Math.abs(e.vx || 0) > Math.abs(e.vy || 1) * 1.1 ? (e.vx > 0 ? 'r' : 'l') : ((e.vy === undefined ? 1 : e.vy) >= 0 ? 'd' : 'u'); const sp = e.say && now < e.say.until ? e.say : null;
-      if (al > 0) drawPerson(ctx, px, py, e.look, { s: .9 * sc * (e.look.sc || 1), pose: e.pose || 'idle', ph: e.ph, dir, t: RM ? 0 : t, talking: !!sp && now - sp.from < 1800, alpha: al, z, seed: e.phase || 0 });
+      if (al > 0) drawPerson(ctx, px, py, e.look, { s: .9 * sc * (e.look.sc || 1), pose: e.pose || 'idle', ph: cam.z < .6 && e.ph ? (Math.floor(e.ph / 1.3) % 2 ? 1.5708 : 0) : e.ph, dir, t: RM ? 0 : t, talking: !!sp && now - sp.from < 1800, alpha: al, z, seed: e.phase || 0 });
       if (e.dying && !RM) fxDraw(e, px, py, now);
       if (inHl) mark(px, py - 62, now);
       const k = Math.max(1, .75 / cam.z), tz = z + 2;
@@ -5119,6 +5124,7 @@ const World = (() => {
     };
     const drawDyn = d => {
       if (d.fac) { drawFacade(d.fac); return; }
+      if (d.flr) { const r = d.flr, g = roomG.get(r), E0 = r.vf * Sim.FH * T * KZ; ctx.globalAlpha = clamp(g * 1.4, 0, 1); ctx.save(); ctx.translate(0, -E0); prim(ctx, r.prims[0], 1); ctx.restore(); ctx.globalAlpha = 1; return; }
       if (d.a && (d.a.x * T < vx0 - 130 || d.a.x * T > vx1 + 130 || SY(d.a.y, 0) < vy0 - 60 || SY(d.a.y, 0) > vy1 + 150)) return;
       if (d.a) { const a = d.a; if (a.state) drawVeh(ctx, a.kind, a.col, a.x, a.y, a.vx, a.vy, a.kind === 'police' && Math.floor(now / 350) % 2 === 0, 1); else drawVeh(ctx, a.kind, a.col, a.x, a.y, a.dir, 0, false, 1); return; }
       if (d.l) { const l = d.l, px = l.x * T, py = SY(l.y, 0); if (l.animal) { PX.ell(ctx, px, py + 1, 8, 3, 'rgba(0,0,0,.28)'); PXO.blit(ctx, PXO.animal(l.kind, Math.floor(l.fr || 0) % 2, !!l.flip), px, py - (l.z || 0)); } else if (l.ball) { PX.ell(ctx, px, py + 1, 4, 2, 'rgba(0,0,0,.3)'); PX.disc(ctx, px, py - l.z, 4, '#1b1b1b'); PX.disc(ctx, px, py - l.z, 3, '#f4f4f4'); ctx.fillStyle = '#222'; ctx.fillRect(Math.round(px) - 1, Math.round(py - l.z) - 1, 2, 2); } else person(l, px, py, clamp((now - l.born) / 260, 0, 1), 0, false); return; }
