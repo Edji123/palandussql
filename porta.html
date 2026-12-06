@@ -1175,6 +1175,28 @@ textarea.sz-in{border-radius:12px;resize:vertical;width:100%}
 #nav [data-tab=social]{position:relative}.sz-dot{position:absolute;top:2px;right:18px;min-width:18px;height:18px;border-radius:9px;background:var(--sangue);color:#fff;font:600 11px/18px var(--f-ui);font-style:normal;text-align:center;padding:0 4px}
 
 .ph-in:has(>.mv){padding:0;overflow:hidden}.mv{position:relative;flex:1;height:100%;min-height:0;background:#0b1536}.mv iframe{width:100%;height:100%;border:0;display:block}.mv-ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#a9bdee;background:#0b1536;padding:20px;line-height:1.5}
+/* ===== App Sub-redes ===== */
+.sn-tabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none}.sn-tb{flex:1;min-width:max-content;padding:8px 12px;border-radius:999px;border:0;background:var(--pc);color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-tb.on{background:#0f766e;color:#fff}
+.sn-body{flex:1;min-height:0;overflow:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:10px;color:var(--pt)}
+.sn-card{background:var(--pc);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sn-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--pm)}.sn-f input,.sn-f textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #28383d;background:#0003;color:var(--pt);font:inherit;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-f input:focus,.sn-f textarea:focus{outline:0;border-color:#14b8a6}.sn-f textarea{resize:vertical}
+.sn-go{width:100%;min-height:46px}.sn-hint{color:var(--pm);font-size:12px}.sn-link{background:none;border:0;color:var(--pm);text-decoration:underline;font:inherit;cursor:pointer;align-self:center}
+.sn-err{background:#ef44441f;border:1px solid #ef4444;border-radius:12px;padding:10px 12px;margin:0}.sn-okm{background:#2fbf7122;border:1px solid #2fbf71;border-radius:12px;padding:10px 12px;margin:0}.sn-bad{color:#f87171}.sn-note{margin:0;color:var(--pm);font-size:13px}
+.sn-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sn-sum div{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}.sn-sum small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.sn-sum b{font-size:clamp(12px,3.6vw,14px);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.sn-h3{margin:6px 0 0;font-size:15px}
+.sn-sl{display:flex;flex-direction:column;gap:10px}.sn-st{background:var(--pc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.sn-st h4{margin:0;font-size:14px;color:#2dd4bf}.sn-st p{margin:0;font-size:13px;line-height:1.5}.sn-st small{font-size:13px;line-height:1.6}
+.sn-b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(10px,3.3vw,13px);background:#0005;border-radius:8px;padding:7px 8px;white-space:nowrap;overflow-x:auto;letter-spacing:.02em}.sn-n{color:#5eead4;font-weight:700}.sn-h{color:#fbbf24;font-style:normal}.sn-d{color:var(--pm)}
+.sn-op{align-self:flex-start;font-size:11px;font-weight:800;color:var(--pm);letter-spacing:.08em;padding-left:6px}
+.sn-seg{display:flex;gap:6px}.sn-sb{flex:1;padding:9px 6px;border-radius:12px;border:2px solid #28383d;background:none;color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-sb.on{border-color:#14b8a6;color:#5eead4;background:#14b8a61a}
+.sn-tw{overflow-x:auto;border-radius:12px}.sn-t{border-collapse:collapse;width:100%;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-t th{background:#0f766e;color:#fff;text-align:left;padding:6px 8px;white-space:nowrap}.sn-t td{padding:6px 8px;border-bottom:1px solid #ffffff14;white-space:nowrap}
+.sn-score{color:var(--pm);font-size:13px}.sn-q{margin:0;font-size:16px;line-height:1.6}.sn-big{font-size:22px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#5eead4}.sn-tips p{margin:0;font-size:13px;line-height:1.5}
+
+/* ===== Pagamentos: código de ativação ===== */
+.vl-codebox{flex-basis:100%;display:flex;flex-direction:column;gap:6px;background:#2fbf7118;border:1px solid var(--ok);border-radius:12px;padding:10px;margin-top:6px}.vl-codebox span{font-size:.85rem}.vl-codebox code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(.78rem,3.6vw,1rem);letter-spacing:.03em;overflow-wrap:anywhere;user-select:all}.vl-codebox .row{display:flex;gap:8px;flex-wrap:wrap}
+#vlPayDot.hot{background:#2fbf71;box-shadow:0 0 0 3px #2fbf7155;animation:vlHot 1.2s ease-in-out infinite}@keyframes vlHot{50%{transform:scale(1.35)}}
+
+/* durante uma lição do jogo, os botões flutuantes (telemóvel, pagamentos) não tapam as respostas */
+body:has(#gm) #phBtn, body:has(#gm) #vlPayBtn, body:has(#gm) #phSide { display: none !important; }
 
 </style>
 <div id="vaultApp"></div>
@@ -1369,7 +1391,7 @@ const Vault = (() => {
     const s = sess(); if (!s) fail('Entra na tua conta primeiro.');
     if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); if (r && r.__err) fail(r.__err); await refresh(); return { until: Date.parse(r.until) }; }
     const d = db(), x = d.serials.find(z => z.code === c);
-    if (!x || x.used) { a.push(now()); ls.set(RK, a); fail(x ? 'Este código já foi usado.' : 'Código não encontrado.'); }
+    if (!x || x.used || (x.for && x.for !== s.id)) { a.push(now()); ls.set(RK, a); fail(!x ? 'Código não encontrado.' : x.used ? 'Este código já foi usado.' : 'Este código foi emitido para outra conta.'); }
     x.used = true; x.by = s.id; x.byName = s.name || ''; x.usedAt = now(); const sub = extend(d, s.id, s.name, x.days, x.plan); save(d); M = sub; fire(); return { until: sub.until };
   }
   const cleanProof = p => { p = String(p || ''); if (!/^data:(image\/(jpeg|png|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(p)) fail('Anexa o comprovativo (imagem ou PDF).'); if (p.length > 420000) fail('O comprovativo é grande demais (máx. ~300 KB).'); return p; };
@@ -1386,8 +1408,8 @@ const Vault = (() => {
   }
   async function myPays() {
     const s = sess(); if (!s) return [];
-    if (SERVER) return ((await userRpc('vault_my_pays')) || []).map(x => ({ id: String(x.id), plan: x.plan, method: x.method, amount: x.amount, at: Date.parse(x.at), status: x.status, note2: x.note2 || '' }));
-    return db().pays.filter(x => x.uid === s.id).map(x => ({ id: x.id, plan: x.plan, method: x.method, amount: x.amount, at: x.at, status: x.status, note2: x.note2 }));
+    if (SERVER) return ((await userRpc('vault_my_pays')) || []).map(x => ({ id: String(x.id), plan: x.plan, method: x.method, amount: x.amount, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', code: x.code || '' }));
+    const d = db(); return d.pays.filter(x => x.uid === s.id).map(x => { const sr = x.code && d.serials.find(z => z.code === x.code); return { id: x.id, plan: x.plan, method: x.method, amount: x.amount, at: x.at, status: x.status, note2: x.note2, code: x.status === 'aprovado' && sr && !sr.used ? x.code : '' }; });
   }
 
   /* ---------- operações das 3 chaves (cada uma existe igual no servidor: vault_do) ---------- */
@@ -1415,7 +1437,7 @@ const Vault = (() => {
       case 'proof': return ls.get(K + '.p.' + a.id, '');
       case 'payDecide': {
         const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status !== 'pendente') fail('Este pedido já foi decidido.');
-        if (a.ok) { const pid = a.plan || x.plan, days = planDays(d, pid); if (!days) fail('Escolhe o plano a ativar.'); extend(d, x.uid, x.uname, days, pid); d.serials.unshift({ id: rid().slice(0, 10), code: genCode(), days, plan: pid, note: 'Pagamento de ' + x.uname, at: now(), used: true, by: x.uid, byName: x.uname, usedAt: now(), src: 'pagamento' }); x.status = 'aprovado'; x.plan = pid; } else x.status = 'recusado';
+        if (a.ok) { const pid = a.plan || x.plan, days = planDays(d, pid); if (!days) fail('Escolhe o plano a ativar.'); const code = genCode(); d.serials.unshift({ id: rid().slice(0, 10), code, days, plan: pid, note: 'Pagamento de ' + x.uname, at: now(), used: false, for: x.uid, payId: x.id, src: 'pagamento' }); x.status = 'aprovado'; x.plan = pid; x.code = code; } else x.status = 'recusado';
         x.note2 = t(a.note, 200); x.decidedAt = now(); return x;
       }
       case 'payDel': { const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status === 'pendente') fail('Decide o pedido antes de apagar.'); d.pays = d.pays.filter(z => z.id !== a.id); ls.del(K + '.p.' + a.id); return true; }
@@ -1458,7 +1480,7 @@ const Vault = (() => {
   }
   /* painel admin (sessão de administrador, sem chaves): ver pedidos e decidir */
   const adm = {
-    async pays() { if (SERVER) return ((await userRpc('vault_admin_pays')) || []).map(x => ({ id: String(x.id), uname: x.uname, uid: x.uid, plan: x.plan, method: x.method, name: x.name, phone: x.phone, email: x.email, amount: x.amount, ref: x.ref, note: x.note, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', hasProof: true })); need('admin'); return lop(db(), 'pays'); },
+    async pays() { if (SERVER) return ((await userRpc('vault_admin_pays')) || []).map(x => ({ id: String(x.id), uname: x.uname, uid: x.uid, plan: x.plan, method: x.method, name: x.name, phone: x.phone, email: x.email, amount: x.amount, ref: x.ref, note: x.note, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', hasProof: true, code: x.code || '', codeUsed: !!x.code_used })); need('admin'); { const d = db(); return lop(d, 'pays').map(x => Object.assign({}, x, { codeUsed: !!(x.code && (d.serials.find(z => z.code === x.code) || {}).used) })); } },
     async proof(id) { if (SERVER) return userRpc('vault_admin_proof', { pid: +id }); need('admin'); return lop(db(), 'proof', { id }); },
     async decide(id, ok, plan, note) { if (SERVER) return userRpc('vault_admin_decide', { pid: +id, ok: !!ok, plan: plan || '', note: note || '' }); need('admin'); const d = db(), r = lop(d, 'payDecide', { id, ok, plan, note }); save(d); return r; },
     async plans() { await refresh(false); return P.plans; }
@@ -1637,13 +1659,13 @@ const copy = (txt, ok) => { const fb = () => { const t = document.createElement(
     let pays = []; try { pays = await H.do('pays'); } catch (e) { toast(e.message, true); }
     const ps = st.state.plans, meths = st.state.methods, pend = pays.filter(p => p.status === 'pendente'), done = pays.filter(p => p.status !== 'pendente');
     const card = p => '<div class="box au-u vl-pay" data-id="' + esc(p.id) + '"><div class="au-top"><b>' + esc(p.name) + '</b><span class="au-b' + (p.status === 'recusado' ? ' red' : '') + '">' + esc(p.status) + '</span></div><div class="au-m">Conta: ' + esc(p.uname) + ' · ' + esc(p.phone) + ' · ' + esc(p.email) + '</div><div class="au-m">' + esc(V.planName(p.plan)) + ' · ' + esc(p.method) + (p.amount ? ' · ' + V.money(p.amount) : '') + (p.ref ? ' · ref ' + esc(p.ref) : '') + ' · ' + V.fmtDT(p.at) + '</div>' + (p.note ? '<div class="au-m">Nota: ' + esc(p.note) + '</div>' : '') + (p.note2 ? '<div class="au-m">Decisão: ' + esc(p.note2) + '</div>' : '') + (p.hasProof ? '<button class="btn sec sm" data-pr="' + esc(p.id) + '">Ver comprovativo</button><div class="vl-proof" id="pf' + esc(p.id) + '" hidden></div>' : '') +
-      (p.status === 'pendente' ? '<div class="vl-dec"><label class="f"><span>Ativar plano</span><select data-pl>' + ps.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.plan ? ' selected' : '') + '>' + esc(x.name) + ' · ' + x.days + ' d</option>').join('') + '</select></label><label class="f"><span>Nota (opcional)</span><input data-nt maxlength="200"></label><div class="row"><button class="btn sm" data-ok="' + esc(p.id) + '">Aprovar e ativar</button><button class="btn sec sm red" data-no="' + esc(p.id) + '">Recusar</button></div></div>' : '<button class="btn sec sm red" data-del="' + esc(p.id) + '">Apagar registo</button>') + '</div>';
+      (p.status === 'pendente' ? '<div class="vl-dec"><label class="f"><span>Plano do código</span><select data-pl>' + ps.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.plan ? ' selected' : '') + '>' + esc(x.name) + ' · ' + x.days + ' d</option>').join('') + '</select></label><label class="f"><span>Nota (opcional)</span><input data-nt maxlength="200"></label><div class="row"><button class="btn sm" data-ok="' + esc(p.id) + '">Aprovar e enviar código</button><button class="btn sec sm red" data-no="' + esc(p.id) + '">Recusar</button></div></div>' : '<button class="btn sec sm red" data-del="' + esc(p.id) + '">Apagar registo</button>') + '</div>';
     box.innerHTML = '<h3>Pedidos à espera (' + pend.length + ')</h3><div class="au-list">' + (pend.length ? pend.map(card).join('') : '<p class="lead">Nada por decidir.</p>') + '</div>' +
       '<div class="box"><h3>Métodos de pagamento</h3><p class="lead">É isto que os utilizadores veem no botão de pagamentos.</p>' + (meths.length ? meths.map(m => '<div class="vl-meth"><div><b>' + esc(m.name) + '</b> ' + pill(m.on === false, 'oculto', 'visível') + '<pre>' + esc(m.details) + '</pre></div><div class="row"><button class="btn sec sm" data-mt="' + esc(m.id) + '">' + (m.on === false ? 'Mostrar' : 'Ocultar') + '</button><button class="btn sec sm red" data-md="' + esc(m.id) + '">Remover</button></div></div>').join('') : '<p class="lead">Ainda sem métodos.</p>') +
       '<h4>Adicionar método</h4><label class="f"><span>Nome</span><input id="mtN" maxlength="40" placeholder="ex.: Transferência BAI, Multicaixa Express, Unitel Money"></label><label class="f"><span>Tipo</span><select id="mtK"><option value="banco">Banco</option><option value="carteira">Carteira móvel</option><option value="outro">Outro</option></select></label><label class="f"><span>Dados para pagar</span><textarea class="in" id="mtD" rows="3" maxlength="400" placeholder="IBAN / número / nome do titular"></textarea></label><button class="btn sm" id="mtAdd">Adicionar</button></div>' +
       '<h3>Histórico</h3><div class="au-list">' + (done.length ? done.slice(0, 40).map(card).join('') : '<p class="lead">Vazio.</p>') + '</div>';
     $$('[data-pr]', box).forEach(b => b.onclick = async () => { const w = $('#pf' + b.dataset.pr, box); if (!w.hidden) { w.hidden = true; return; } try { const d = await H.do('proof', { id: b.dataset.pr }); w.innerHTML = String(d).startsWith('data:image') ? '<img alt="Comprovativo" src="' + esc(d) + '">' : '<a class="btn sec sm" target="_blank" rel="noopener" href="' + esc(d) + '">Abrir PDF</a>'; w.hidden = false; } catch (e) { toast(e.message, true); } });
-    const dec = (id, ok) => { const c = $('.vl-pay[data-id="' + id + '"]', box); return go('payDecide', { id, ok, plan: $('[data-pl]', c).value, note: $('[data-nt]', c).value }, ok ? 'Aprovado: plano ativado.' : 'Recusado.').then(main).catch(() => {}); };
+    const dec = (id, ok) => { const c = $('.vl-pay[data-id="' + id + '"]', box); return go('payDecide', { id, ok, plan: $('[data-pl]', c).value, note: $('[data-nt]', c).value }, ok ? 'Aprovado: código gerado para o utilizador.' : 'Recusado.').then(main).catch(() => {}); };
     $$('[data-ok]', box).forEach(b => b.onclick = () => dec(b.dataset.ok, true)); $$('[data-no]', box).forEach(b => b.onclick = () => dec(b.dataset.no, false));
     $$('[data-del]', box).forEach(b => b.onclick = async () => { await go('payDel', { id: b.dataset.del }, 'Apagado.'); main(); });
     $('#mtAdd', box).onclick = async () => { try { await go('methodAdd', { name: $('#mtN').value, kind: $('#mtK').value, details: $('#mtD').value }, 'Método adicionado.'); main(); } catch (e) { /* aviso */ } };

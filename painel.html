@@ -1175,6 +1175,28 @@ textarea.sz-in{border-radius:12px;resize:vertical;width:100%}
 #nav [data-tab=social]{position:relative}.sz-dot{position:absolute;top:2px;right:18px;min-width:18px;height:18px;border-radius:9px;background:var(--sangue);color:#fff;font:600 11px/18px var(--f-ui);font-style:normal;text-align:center;padding:0 4px}
 
 .ph-in:has(>.mv){padding:0;overflow:hidden}.mv{position:relative;flex:1;height:100%;min-height:0;background:#0b1536}.mv iframe{width:100%;height:100%;border:0;display:block}.mv-ld{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#a9bdee;background:#0b1536;padding:20px;line-height:1.5}
+/* ===== App Sub-redes ===== */
+.sn-tabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none}.sn-tb{flex:1;min-width:max-content;padding:8px 12px;border-radius:999px;border:0;background:var(--pc);color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-tb.on{background:#0f766e;color:#fff}
+.sn-body{flex:1;min-height:0;overflow:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:10px;color:var(--pt)}
+.sn-card{background:var(--pc);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sn-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--pm)}.sn-f input,.sn-f textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #28383d;background:#0003;color:var(--pt);font:inherit;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-f input:focus,.sn-f textarea:focus{outline:0;border-color:#14b8a6}.sn-f textarea{resize:vertical}
+.sn-go{width:100%;min-height:46px}.sn-hint{color:var(--pm);font-size:12px}.sn-link{background:none;border:0;color:var(--pm);text-decoration:underline;font:inherit;cursor:pointer;align-self:center}
+.sn-err{background:#ef44441f;border:1px solid #ef4444;border-radius:12px;padding:10px 12px;margin:0}.sn-okm{background:#2fbf7122;border:1px solid #2fbf71;border-radius:12px;padding:10px 12px;margin:0}.sn-bad{color:#f87171}.sn-note{margin:0;color:var(--pm);font-size:13px}
+.sn-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sn-sum div{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}.sn-sum small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.sn-sum b{font-size:clamp(12px,3.6vw,14px);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.sn-h3{margin:6px 0 0;font-size:15px}
+.sn-sl{display:flex;flex-direction:column;gap:10px}.sn-st{background:var(--pc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.sn-st h4{margin:0;font-size:14px;color:#2dd4bf}.sn-st p{margin:0;font-size:13px;line-height:1.5}.sn-st small{font-size:13px;line-height:1.6}
+.sn-b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(10px,3.3vw,13px);background:#0005;border-radius:8px;padding:7px 8px;white-space:nowrap;overflow-x:auto;letter-spacing:.02em}.sn-n{color:#5eead4;font-weight:700}.sn-h{color:#fbbf24;font-style:normal}.sn-d{color:var(--pm)}
+.sn-op{align-self:flex-start;font-size:11px;font-weight:800;color:var(--pm);letter-spacing:.08em;padding-left:6px}
+.sn-seg{display:flex;gap:6px}.sn-sb{flex:1;padding:9px 6px;border-radius:12px;border:2px solid #28383d;background:none;color:var(--pm);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.sn-sb.on{border-color:#14b8a6;color:#5eead4;background:#14b8a61a}
+.sn-tw{overflow-x:auto;border-radius:12px}.sn-t{border-collapse:collapse;width:100%;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}.sn-t th{background:#0f766e;color:#fff;text-align:left;padding:6px 8px;white-space:nowrap}.sn-t td{padding:6px 8px;border-bottom:1px solid #ffffff14;white-space:nowrap}
+.sn-score{color:var(--pm);font-size:13px}.sn-q{margin:0;font-size:16px;line-height:1.6}.sn-big{font-size:22px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#5eead4}.sn-tips p{margin:0;font-size:13px;line-height:1.5}
+
+/* ===== Pagamentos: código de ativação ===== */
+.vl-codebox{flex-basis:100%;display:flex;flex-direction:column;gap:6px;background:#2fbf7118;border:1px solid var(--ok);border-radius:12px;padding:10px;margin-top:6px}.vl-codebox span{font-size:.85rem}.vl-codebox code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:clamp(.78rem,3.6vw,1rem);letter-spacing:.03em;overflow-wrap:anywhere;user-select:all}.vl-codebox .row{display:flex;gap:8px;flex-wrap:wrap}
+#vlPayDot.hot{background:#2fbf71;box-shadow:0 0 0 3px #2fbf7155;animation:vlHot 1.2s ease-in-out infinite}@keyframes vlHot{50%{transform:scale(1.35)}}
+
+/* durante uma lição do jogo, os botões flutuantes (telemóvel, pagamentos) não tapam as respostas */
+body:has(#gm) #phBtn, body:has(#gm) #vlPayBtn, body:has(#gm) #phSide { display: none !important; }
 
 </style>
 <div id="app">
@@ -1986,7 +2008,7 @@ const Vault = (() => {
     const s = sess(); if (!s) fail('Entra na tua conta primeiro.');
     if (SERVER) { const r = await userRpc('vault_redeem', { code: c }); if (r && r.__err) fail(r.__err); await refresh(); return { until: Date.parse(r.until) }; }
     const d = db(), x = d.serials.find(z => z.code === c);
-    if (!x || x.used) { a.push(now()); ls.set(RK, a); fail(x ? 'Este código já foi usado.' : 'Código não encontrado.'); }
+    if (!x || x.used || (x.for && x.for !== s.id)) { a.push(now()); ls.set(RK, a); fail(!x ? 'Código não encontrado.' : x.used ? 'Este código já foi usado.' : 'Este código foi emitido para outra conta.'); }
     x.used = true; x.by = s.id; x.byName = s.name || ''; x.usedAt = now(); const sub = extend(d, s.id, s.name, x.days, x.plan); save(d); M = sub; fire(); return { until: sub.until };
   }
   const cleanProof = p => { p = String(p || ''); if (!/^data:(image\/(jpeg|png|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(p)) fail('Anexa o comprovativo (imagem ou PDF).'); if (p.length > 420000) fail('O comprovativo é grande demais (máx. ~300 KB).'); return p; };
@@ -2003,8 +2025,8 @@ const Vault = (() => {
   }
   async function myPays() {
     const s = sess(); if (!s) return [];
-    if (SERVER) return ((await userRpc('vault_my_pays')) || []).map(x => ({ id: String(x.id), plan: x.plan, method: x.method, amount: x.amount, at: Date.parse(x.at), status: x.status, note2: x.note2 || '' }));
-    return db().pays.filter(x => x.uid === s.id).map(x => ({ id: x.id, plan: x.plan, method: x.method, amount: x.amount, at: x.at, status: x.status, note2: x.note2 }));
+    if (SERVER) return ((await userRpc('vault_my_pays')) || []).map(x => ({ id: String(x.id), plan: x.plan, method: x.method, amount: x.amount, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', code: x.code || '' }));
+    const d = db(); return d.pays.filter(x => x.uid === s.id).map(x => { const sr = x.code && d.serials.find(z => z.code === x.code); return { id: x.id, plan: x.plan, method: x.method, amount: x.amount, at: x.at, status: x.status, note2: x.note2, code: x.status === 'aprovado' && sr && !sr.used ? x.code : '' }; });
   }
 
   /* ---------- operações das 3 chaves (cada uma existe igual no servidor: vault_do) ---------- */
@@ -2032,7 +2054,7 @@ const Vault = (() => {
       case 'proof': return ls.get(K + '.p.' + a.id, '');
       case 'payDecide': {
         const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status !== 'pendente') fail('Este pedido já foi decidido.');
-        if (a.ok) { const pid = a.plan || x.plan, days = planDays(d, pid); if (!days) fail('Escolhe o plano a ativar.'); extend(d, x.uid, x.uname, days, pid); d.serials.unshift({ id: rid().slice(0, 10), code: genCode(), days, plan: pid, note: 'Pagamento de ' + x.uname, at: now(), used: true, by: x.uid, byName: x.uname, usedAt: now(), src: 'pagamento' }); x.status = 'aprovado'; x.plan = pid; } else x.status = 'recusado';
+        if (a.ok) { const pid = a.plan || x.plan, days = planDays(d, pid); if (!days) fail('Escolhe o plano a ativar.'); const code = genCode(); d.serials.unshift({ id: rid().slice(0, 10), code, days, plan: pid, note: 'Pagamento de ' + x.uname, at: now(), used: false, for: x.uid, payId: x.id, src: 'pagamento' }); x.status = 'aprovado'; x.plan = pid; x.code = code; } else x.status = 'recusado';
         x.note2 = t(a.note, 200); x.decidedAt = now(); return x;
       }
       case 'payDel': { const x = d.pays.find(z => z.id === a.id); if (!x) fail('Pedido não encontrado.'); if (x.status === 'pendente') fail('Decide o pedido antes de apagar.'); d.pays = d.pays.filter(z => z.id !== a.id); ls.del(K + '.p.' + a.id); return true; }
@@ -2075,7 +2097,7 @@ const Vault = (() => {
   }
   /* painel admin (sessão de administrador, sem chaves): ver pedidos e decidir */
   const adm = {
-    async pays() { if (SERVER) return ((await userRpc('vault_admin_pays')) || []).map(x => ({ id: String(x.id), uname: x.uname, uid: x.uid, plan: x.plan, method: x.method, name: x.name, phone: x.phone, email: x.email, amount: x.amount, ref: x.ref, note: x.note, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', hasProof: true })); need('admin'); return lop(db(), 'pays'); },
+    async pays() { if (SERVER) return ((await userRpc('vault_admin_pays')) || []).map(x => ({ id: String(x.id), uname: x.uname, uid: x.uid, plan: x.plan, method: x.method, name: x.name, phone: x.phone, email: x.email, amount: x.amount, ref: x.ref, note: x.note, at: Date.parse(x.at), status: x.status, note2: x.note2 || '', hasProof: true, code: x.code || '', codeUsed: !!x.code_used })); need('admin'); { const d = db(); return lop(d, 'pays').map(x => Object.assign({}, x, { codeUsed: !!(x.code && (d.serials.find(z => z.code === x.code) || {}).used) })); } },
     async proof(id) { if (SERVER) return userRpc('vault_admin_proof', { pid: +id }); need('admin'); return lop(db(), 'proof', { id }); },
     async decide(id, ok, plan, note) { if (SERVER) return userRpc('vault_admin_decide', { pid: +id, ok: !!ok, plan: plan || '', note: note || '' }); need('admin'); const d = db(), r = lop(d, 'payDecide', { id, ok, plan, note }); save(d); return r; },
     async plans() { await refresh(false); return P.plans; }
@@ -3555,7 +3577,7 @@ const PX = (() => {
     o = o || {}; spriteForRef = spriteFor; const t = o.t || 0, pose = o.pose || 'idle', sd = o.seed || 0, dir = o.dir || 'd', d = dir === 'l' || dir === 'r' ? 'r' : dir;
     if (pose === 'lie' || pose === 'sleep') {
       const key = ['lie', L.skin, L.hair, L.shirt, L.hs, L.sex, L.age, L.sc < .85 ? 'k' : '', o.blanket || '', pose, o.bandage ? 1 : 0].join('|'); let s = cache.get(key);
-      if (!s) { s = buildLie(L, { blanket: o.blanket, sleep: pose === 'sleep' || (Math.floor(t * .4 + sd) % 3 === 0), bandage: o.bandage }); cache.set(key, s); } return s;
+      if (!s) { if (cache.size > 2200) evict(); s = buildLie(L, { blanket: o.blanket, sleep: pose === 'sleep' || (Math.floor(t * .4 + sd) % 3 === 0), bandage: o.bandage }); cache.set(key, s); } s._u = performance.now(); return s;
     }
     const walk = pose === 'walk' || pose === 'carry', side = d === 'r', ph = o.ph || 0, swq = walk ? Math.round(Math.sin(ph) * 2) / 2 : 0, dance = pose === 'dance';
     let aR = Math.sin(t * 1.6 + sd) * .04 + .08, aL = -Math.sin(t * 1.6 + sd) * .04 - .08, kR = 1, kL = 1, prop = o.prop || null;
@@ -3586,10 +3608,13 @@ const PX = (() => {
     const by = walk ? (Math.abs(Math.sin(ph)) > .6 ? -1 : 0) : dance ? -Math.round(Math.abs(Math.sin(t * 7 + sd)) * 2) : (Math.sin(t * 1.4 + sd) > .55 ? -1 : 0);
     const ox = dance ? Math.round(Math.sin(t * 7 + sd) * 1.4) : (pose === 'cough' && Math.floor(t * .55 + sd) % 3 === 0 ? Math.round(Math.sin(t * 34)) : 0);
     const talk = o.talking ? (Math.floor(t * 8 + sd) % 3) : 0, blink = (Math.floor(t * 1.0 + sd * 3) % 4 === 0 && (t * 1.0 + sd * 3) % 1 < .12);
-    const key = [L.skin, L.hair, L.shirt, L.pants, L.shoes, L.hat, L.hatColor, L.coat, L.coatColor, L.extra, L.extraColor, L.hs, L.sex, L.dress, L.age, L.sc < .85 ? 'k' : '', L.bare ? 1 : '', L.shorts ? 1 : '', L.sleeve, d, pose === 'sit' ? 's' : '', swq, by, ox, q(aR).toFixed(2), q(aL).toFixed(2), kR.toFixed(2), kL.toFixed(2), talk, blink ? 1 : 0, pose === 'carry' ? 'c' : '', prop || ''].join('|');
-    let s = cache.get(key); if (!s) { if (cache.size > 2200) cache.clear(); s = build(L, d, { sit: pose === 'sit', sw: swq, by, ox, aR: q(aR), aL: q(aL), kR, kL, talk, blink, pose, prop }); cache.set(key, s); }
-    return s;
+    const sg = L.skin + L.hair + L.shirt + L.pants + L.hat + L.coat + L.dress; if (L._kg !== sg || !L._ks) { L._kg = sg; L._ks = [L.skin, L.hair, L.shirt, L.pants, L.shoes, L.hat, L.hatColor, L.coat, L.coatColor, L.extra, L.extraColor, L.hs, L.sex, L.dress, L.age, L.sc < .85 ? 'k' : '', L.bare ? 1 : '', L.shorts ? 1 : '', L.sleeve].join('|'); }
+    const key = L._ks + '|' + [d, pose === 'sit' ? 's' : '', swq, by, ox, q(aR).toFixed(2), q(aL).toFixed(2), kR.toFixed(2), kL.toFixed(2), talk, blink ? 1 : 0, pose === 'carry' ? 'c' : '', prop || ''].join('|');
+    let s = cache.get(key); if (!s) { if (cache.size > 2200) evict(); s = build(L, d, { sit: pose === 'sit', sw: swq, by, ox, aR: q(aR), aL: q(aL), kR, kL, talk, blink, pose, prop }); cache.set(key, s); }
+    s._u = performance.now(); return s;
   }
+  /* limpeza gradual da cache: apaga primeiro o que não se usa há 8 s; só se ainda estiver cheia apaga os 25 % mais antigos (evita o pico de recriar tudo de uma vez) */
+  function evict() { const lim = performance.now() - 8000; for (const [k, v] of cache) if (!(v._u > lim)) cache.delete(k); if (cache.size > 1900) { let r = Math.ceil(cache.size * .25); for (const k of cache.keys()) { if (r-- <= 0) break; cache.delete(k); } } }
   function person(c, x, y, L, o) {
     o = o || {}; const dir = o.dir || 'd', z = o.z || 0, sc = L.sc || 1;
     const k = Math.max(1, Math.round((o.s || .9) / sc / .9));
@@ -4606,6 +4631,7 @@ const Sim = (() => {
     sim.nav = { NW, NH, grids, raw };
   }
   sim.blockedAt = (x, y) => { if (!sim.nav) navBuild(); const { NW, NH, grids } = sim.nav, i = Math.floor((x - NX0) / NS), j = Math.floor((y - NY0) / NS); if (i < 1 || j < 1 || i >= NW - 1 || j >= NH - 1) return true; return !!grids[0][j * NW + i]; };
+  let navS = null, navC = null, navF = null, navGen = 0, navBudget = 0;
   function navPath(x0, y0, x1, y1, vk) {
     if (!sim.nav) navBuild(); const { NW, NH, grids } = sim.nav, g = grids[vk];
     const cx = x => Math.floor((x - NX0) / NS), cy = y => Math.floor((y - NY0) / NS);
@@ -4613,20 +4639,20 @@ const Sim = (() => {
     const FR = 3; const blocked = (i, j) => g[j * NW + i] && !((Math.abs(i - sx) <= FR && Math.abs(j - sy) <= FR) || (Math.abs(i - gx) <= FR && Math.abs(j - gy) <= FR));
     const los = (ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, n = Math.ceil(Math.hypot(dx, dy) / (NS * .5)); for (let k = 1; k < n; k++) { const i = cx(ax + dx * k / n), j = cy(ay + dy * k / n); if (blocked(i, j)) return false; } return true; };
     if (los(x0, y0, x1, y1)) return null;
-    const cost = new Float32Array(NW * NH).fill(1e9), from = new Int32Array(NW * NH).fill(-1), start = sy * NW + sx, goal = gy * NW + gx; cost[start] = 0;
+    const NN = NW * NH; if (!navS || navS.length !== NN) { navS = new Uint32Array(NN); navC = new Float32Array(NN); navF = new Int32Array(NN); navGen = 0; } if (++navGen >= 4294967295) { navS.fill(0); navGen = 1; } const stp = navS, gen = navGen, cost = navC, from = navF, start = sy * NW + sx, goal = gy * NW + gx; stp[start] = gen; cost[start] = 0; from[start] = -1;
     const heap = [[0, start]]; const push = it => { heap.push(it); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
     const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
     const hh = (i, j) => { const dx = Math.abs(i - gx), dy = Math.abs(j - gy); return (dx + dy) + (1.414 - 2) * Math.min(dx, dy); };
     let it = 0, found = false;
     while (heap.length && it++ < 40000) { const cur = pop()[1]; if (cur === goal) { found = true; break; } const ci = cur % NW, cj = (cur / NW) | 0, cc = cost[cur];
-      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= NW || nj >= NH || blocked(ni, nj)) continue; if (di && dj && (blocked(ci + di, cj) || blocked(ci, cj + dj))) continue; const nc = cc + (di && dj ? 1.414 : 1), id = nj * NW + ni; if (nc < cost[id]) { cost[id] = nc; from[id] = cur; push([nc + hh(ni, nj), id]); } } }
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= NW || nj >= NH || blocked(ni, nj)) continue; if (di && dj && (blocked(ci + di, cj) || blocked(ci, cj + dj))) continue; const nc = cc + (di && dj ? 1.414 : 1), id = nj * NW + ni; if (stp[id] !== gen || nc < cost[id]) { stp[id] = gen; cost[id] = nc; from[id] = cur; push([nc + hh(ni, nj), id]); } } }
     if (!found) return null;
     const pts = []; for (let c = goal; c !== start && c >= 0; c = from[c]) pts.push({ x: NX0 + ((c % NW) + .5) * NS, y: NY0 + (((c / NW) | 0) + .5) * NS }); pts.reverse();
     const out = []; let ax = x0, ay = y0, k = 0; while (k < pts.length) { let j = pts.length - 1; while (j > k && !los(ax, ay, pts[j].x, pts[j].y)) j--; out.push({ x: pts[j].x, y: pts[j].y }); ax = pts[j].x; ay = pts[j].y; k = j + 1; }
     out.pop(); return out;
   }
   function step(e, dt, sp) {
-    if (!e.path.length) return true; if (e.nvT !== e.path[0]) { e.nvT = e.path[0]; const np = navPath(e.x, e.y, e.path[0].x, e.path[0].y, (e.veh || e.bayI !== undefined) ? 1 : 0); if (np && np.length) { const tt = e.path[0]; e.path.splice(0, 1, ...np, tt); e.nvT = np[0]; } }
+    if (!e.path.length) return true; if (e.nvT !== e.path[0]) { if (navBudget <= 0) return false; navBudget--; e.nvT = e.path[0]; const np = navPath(e.x, e.y, e.path[0].x, e.path[0].y, (e.veh || e.bayI !== undefined) ? 1 : 0); if (np && np.length) { const tt = e.path[0]; e.path.splice(0, 1, ...np, tt); e.nvT = np[0]; } }
     const t = e.path[0], dx = t.x - e.x, dy = t.y - e.y, d = Math.hypot(dx, dy) || 1e-6, final = e.path.length === 1;
     if (t.fz !== undefined) { if (e.sgT !== t) { e.sgT = t; e.sgD = d; e.sgF = e.fz || 0; } e.fz = e.sgF + (t.fz - e.sgF) * (1 - Math.min(1, d / (e.sgD || 1))); e.onSt = !!t.st; } else e.onSt = false;
     const want = final ? Math.min(sp, .45 + d * 1.7) : sp; e.v = (e.v || 0) + (want - (e.v || 0)) * Math.min(1, dt * 7);
@@ -4879,7 +4905,7 @@ const Sim = (() => {
     if (!sim.last) sim.last = now; let dt = Math.min(.06, (now - sim.last) / 1000); sim.last = now; if (dt <= 0) return dt; update(dt, now); return dt;
   }
   function update(dt, now) {
-    const D = sim.D; sim.clock = (sim.clock + dt * .0667) % 24;
+    const D = sim.D; sim.clock = (sim.clock + dt * .0667) % 24; navBudget = 8;
     for (const [key, e] of sim.ents) {
       if (e.veh) {
         if (e.path.length) { const done = step(e, dt, e.state === 'drive' && e.y > D.H ? 6.5 : 3.4); if (done && !e.dying) { e.state = 'park'; e.vx = 0; e.vy = -1; } }
@@ -5059,11 +5085,12 @@ const World = (() => {
     const ix0 = Math.max(ox, mx0), iy0 = Math.max(oy, my0), ix1 = Math.min(ox + bw, mx1), iy1 = Math.min(oy + bh, my1);
     if (ix0 > ox || iy0 > oy || ix1 < ox + bw || iy1 < oy + bh) { ctx.fillStyle = th.grass; ctx.fillRect(ox, oy, bw, bh); ctx.fillStyle = sh(th.grass, .94); for (let x = Math.floor(ox / (T * 4)) * T * 4; x < ox + bw; x += T * 8) ctx.fillRect(x, oy, T * 4, bh); ctx.fillStyle = PX.pat(ctx, 'grass'); ctx.fillRect(ox, oy, bw, bh); }
     if (ix1 > ix0 && iy1 > iy0) ctx.drawImage(gcv, ix0 - mx0, iy0 - my0, ix1 - ix0, iy1 - iy0, ix0, iy0, ix1 - ix0, iy1 - iy0);
-    for (const r of Sim.rooms.values()) { const g = grow(r, now), E0 = r.fl > 1 && r.vf > 0 ? r.vf * Sim.FH * T * KZ : 0; ctx.globalAlpha = clamp(g * 1.4, 0, 1); if (E0) { ctx.save(); ctx.translate(0, -E0); } prim(ctx, r.prims[0], 1); if (E0) ctx.restore(); ctx.globalAlpha = 1; }
+    for (const r of Sim.rooms.values()) { if (r.fl > 1 && r.vf > 0) continue; const g = grow(r, now); ctx.globalAlpha = clamp(g * 1.4, 0, 1); prim(ctx, r.prims[0], 1); ctx.globalAlpha = 1; }
     /* entidades dinâmicas */
     const dyn = []; const dim = hl && hl.src.size > 0; const top = [];
     for (const e of Sim.ents.values()) { if (e.inCar || Sim.hidden(e)) continue; if (e.item) { dyn.push({ k: e.hy + .3, e }); continue; } dyn.push({ k: e.y + (e.veh ? .9 : 0) + (e.onSt ? 1.3 : 0), e }); }
     for (const r of Sim.rooms.values()) if (r.fl > 1 && r.vf > 0 && !r.dying) dyn.push({ k: r.y + r.h + .35, fac: r });
+    for (const r of Sim.rooms.values()) if (r.fl > 1 && r.vf > 0) { if (r._fkP !== r.prims) { r._fkP = r.prims; let m = r.y; for (const p of r.prims) if (p.s !== 'g' && !p.g2 && p.k < m) m = p.k; r._fk = m - .01; } dyn.push({ k: r._fk, flr: r }); }
     for (const a of Sim.amb) dyn.push({ k: a.y + .9, a });
     for (const c of Sim.lot) dyn.push({ k: c.y + .9, a: c });
     for (const v of Sim.vis) dyn.push({ k: v.y, e: v, vis: true });
@@ -5078,7 +5105,7 @@ const World = (() => {
       if (e.dying) { const q = clamp((now - e.dying) / 1500, 0, 1); if (e.fx === 'beam') { z += q * q * 95; sc = 1 - q * .75; al = 1 - q * q; } else al = q < .3 ? 1 : Math.max(0, 1 - (q - .3) / .12); }
       if (e.fromGate && age < 1000 && !RM) { const q = age / 1000, gx = e.bx * T, gy = SY(e.by, 0); ctx.strokeStyle = ha('#7fe3a1', 1 - q); ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(gx, gy, 10 + q * 26, 5 + q * 13, 0, 0, 6.283); ctx.stroke(); }
       const dir = Math.abs(e.vx || 0) > Math.abs(e.vy || 1) * 1.1 ? (e.vx > 0 ? 'r' : 'l') : ((e.vy === undefined ? 1 : e.vy) >= 0 ? 'd' : 'u'); const sp = e.say && now < e.say.until ? e.say : null;
-      if (al > 0) drawPerson(ctx, px, py, e.look, { s: .9 * sc * (e.look.sc || 1), pose: e.pose || 'idle', ph: e.ph, dir, t: RM ? 0 : t, talking: !!sp && now - sp.from < 1800, alpha: al, z, seed: e.phase || 0 });
+      if (al > 0) drawPerson(ctx, px, py, e.look, { s: .9 * sc * (e.look.sc || 1), pose: e.pose || 'idle', ph: cam.z < .6 && e.ph ? (Math.floor(e.ph / 1.3) % 2 ? 1.5708 : 0) : e.ph, dir, t: RM ? 0 : t, talking: !!sp && now - sp.from < 1800, alpha: al, z, seed: e.phase || 0 });
       if (e.dying && !RM) fxDraw(e, px, py, now);
       if (inHl) mark(px, py - 62, now);
       const k = Math.max(1, .75 / cam.z), tz = z + 2;
@@ -5103,6 +5130,7 @@ const World = (() => {
     };
     const drawDyn = d => {
       if (d.fac) { drawFacade(d.fac); return; }
+      if (d.flr) { const r = d.flr, g = roomG.get(r), E0 = r.vf * Sim.FH * T * KZ; ctx.globalAlpha = clamp(g * 1.4, 0, 1); ctx.save(); ctx.translate(0, -E0); prim(ctx, r.prims[0], 1); ctx.restore(); ctx.globalAlpha = 1; return; }
       if (d.a && (d.a.x * T < vx0 - 130 || d.a.x * T > vx1 + 130 || SY(d.a.y, 0) < vy0 - 60 || SY(d.a.y, 0) > vy1 + 150)) return;
       if (d.a) { const a = d.a; if (a.state) drawVeh(ctx, a.kind, a.col, a.x, a.y, a.vx, a.vy, a.kind === 'police' && Math.floor(now / 350) % 2 === 0, 1); else drawVeh(ctx, a.kind, a.col, a.x, a.y, a.dir, 0, false, 1); return; }
       if (d.l) { const l = d.l, px = l.x * T, py = SY(l.y, 0); if (l.animal) { PX.ell(ctx, px, py + 1, 8, 3, 'rgba(0,0,0,.28)'); PXO.blit(ctx, PXO.animal(l.kind, Math.floor(l.fr || 0) % 2, !!l.flip), px, py - (l.z || 0)); } else if (l.ball) { PX.ell(ctx, px, py + 1, 4, 2, 'rgba(0,0,0,.3)'); PX.disc(ctx, px, py - l.z, 4, '#1b1b1b'); PX.disc(ctx, px, py - l.z, 3, '#f4f4f4'); ctx.fillStyle = '#222'; ctx.fillRect(Math.round(px) - 1, Math.round(py - l.z) - 1, 2, 2); } else person(l, px, py, clamp((now - l.born) / 260, 0, 1), 0, false); return; }
@@ -6693,6 +6721,290 @@ const GX = (() => {
   return { units };
 })();
 
+/* ===== Aventura SQL: unidades 9 a 17 (continuação do game_data.js). Mesma convenção: a PRIMEIRA opção é a correta; a ordem é baralhada ao jogar. ===== */
+(() => {
+  const mc = (q, o, e) => ({ t: 'mc', q, o, e });
+  const fill = (q, s, o, e) => ({ t: 'fill', q, s, o, e });
+  const tf = (q, a, e) => ({ t: 'tf', q, a, e });
+  const ord = (q, w, x, e) => ({ t: 'ord', q, w, x: x || [], e });
+  const pair = (q, p, e) => ({ t: 'pair', q, p, e });
+  const typ = (q, a, e) => ({ t: 'type', q, a, e });
+  const st = (who, say, o, e) => ({ who, say, o, e });
+  const P = (n, ch) => ({ n, ch });
+
+  GX.units.push(
+    /* ---------- 9 ---------- */
+    { id: 'u9', title: 'Funções de texto e números', color: '#2b70c9', dark: '#1f5aa8',
+      guide: 'As <b>funções</b> transformam valores dentro do SELECT. Texto: <code>UPPER(nome)</code> (maiúsculas), <code>LOWER</code> (minúsculas), <code>LENGTH(nome)</code> (nº de letras), <code>TRIM</code> (tira espaços das pontas), <code>SUBSTR(nome, 1, 3)</code> (corta) e <code>REPLACE(texto, \'a\', \'b\')</code> (troca). Para juntar textos: <code>nome || \' \' || apelido</code> (em alguns sistemas, <code>CONCAT</code>). Números: <code>ROUND(x, 2)</code>, <code>ABS(x)</code> e contas com + − * / e % (resto). Podes criar colunas novas: <code>preco * qtd AS total</code>.',
+      lessons: [
+        { id: 'l1', t: 'Funções de texto', ex: [
+          mc('Que função passa um texto para maiúsculas?', ['UPPER', 'LOWER', 'LENGTH', 'TRIM'], 'UPPER("ana") dá ANA.'),
+          mc('O que devolve LENGTH("Luanda")?', ['6', '7', '1', 'Luanda'], 'LENGTH conta os caracteres: L-u-a-n-d-a são 6.'),
+          fill('Completa para ver os nomes em minúsculas.', 'SELECT ___(nome) FROM alunos;', ['LOWER', 'UPPER', 'ROUND'], 'LOWER converte para minúsculas.'),
+          tf('TRIM serve para tirar os espaços do início e do fim de um texto.', true, 'Sim: TRIM("  ola  ") dá "ola".'),
+          pair('Liga cada função de texto ao que faz.', [['UPPER', 'Maiúsculas'], ['LOWER', 'Minúsculas'], ['LENGTH', 'Conta os caracteres'], ['TRIM', 'Tira espaços das pontas']])] },
+        { id: 'l2', t: 'Cortar e juntar texto', ex: [
+          mc('Que operador junta textos em SQL padrão?', ['||', '&&', '+++', '=>'], 'Em SQL padrão, || junta textos. (Alguns sistemas usam CONCAT().)'),
+          ord('Monta o comando que mostra nome e apelido juntos.', ['SELECT', 'nome', '||', "' '", '||', 'apelido', 'FROM', 'clientes', ';'], ['+', 'WHERE']),
+          mc('SUBSTR("Angola", 1, 3) devolve...', ['Ang', 'ola', 'Angol', 'A'], 'Começa na posição 1 e leva 3 caracteres: Ang.'),
+          tf("REPLACE('a-b-c', '-', '/') devolve 'a/b/c'.", true, 'REPLACE troca todas as ocorrências do 2.º texto pelo 3.º.'),
+          typ('Escreve a função que corta parte de um texto (começa por S):', ['SUBSTR', 'SUBSTRING'], 'SUBSTR (ou SUBSTRING em alguns sistemas).')] },
+        { id: 'l3', t: 'Contas e ROUND', ex: [
+          mc('O que devolve ROUND(3.14159, 2)?', ['3.14', '3', '3.1', '3.15'], 'ROUND(x, 2) arredonda a 2 casas decimais: 3.14.'),
+          mc('Para mostrar o total de cada venda (preço vezes quantidade) usas...', ['SELECT preco * qtd AS total FROM vendas;', 'SELECT preco x qtd FROM vendas;', 'SELECT TOTAL(preco, qtd) FROM vendas;', 'SELECT preco qtd FROM vendas AS total;'], 'Podes fazer contas no SELECT e dar nome com AS.'),
+          mc('O que devolve ABS(-15)?', ['15', '-15', '0', '1'], 'ABS dá o valor absoluto, sem sinal.'),
+          fill('Completa: preço com 10% de desconto.', 'SELECT preco * ___ AS novo FROM produtos;', ['0.9', '0.1', '10'], 'Pagar 90% é multiplicar por 0.9.'),
+          mc('O que devolve 17 % 5 (resto da divisão)?', ['2', '3', '12', '0'], '17 = 3×5 + 2. O resto é 2.')] }],
+      adv: { id: 'adv', t: 'Os preços da Tia Rosa', scene: 'market', cast: [P('Tia Rosa', 'vendedor'), P('Nito', 'cliente')],
+        steps: [
+          st(0, 'Quero mostrar os nomes dos produtos em maiúsculas. Que função uso?', ['UPPER(nome)', 'LENGTH(nome)', 'ROUND(nome)'], 'UPPER passa para maiúsculas.'),
+          st(1, 'Alguns nomes têm espaços a mais no início. Como limpo?', ['TRIM(nome)', 'REPLACE(nome)', 'ABS(nome)'], 'TRIM tira espaços das pontas.'),
+          st(0, 'Quero o preço com IVA de 14%. Qual é a conta?', ['preco * 1.14', 'preco + 14', 'preco / 1.14'], 'Somar 14% é multiplicar por 1.14.'),
+          st(1, 'O resultado tem muitas casas decimais. Como fica com 2?', ['ROUND(preco * 1.14, 2)', 'ABS(preco * 1.14)', 'LENGTH(preco)'], 'ROUND com 2 casas decimais.'),
+          st(0, 'Quero mostrar "Produto: banana" juntando texto. Como junto?', ["'Produto: ' || nome", "'Produto: ' & nome", "'Produto: ' ; nome"], 'O operador || junta textos.')] } },
+
+    /* ---------- 10 ---------- */
+    { id: 'u10', title: 'NULL, COALESCE e CASE', color: '#ff7a45', dark: '#d9602f',
+      guide: '<b>NULL</b> quer dizer "sem valor" (não é zero nem texto vazio). Não se compara com =: usa <code>IS NULL</code> e <code>IS NOT NULL</code>. <code>COALESCE(x, y)</code> devolve o primeiro valor que não é NULL, por exemplo <code>COALESCE(nota, 0)</code>. <code>NULLIF(a, b)</code> dá NULL se a for igual a b (útil contra divisões por zero). <code>CASE WHEN ... THEN ... ELSE ... END</code> cria uma coluna com regras: <code>CASE WHEN nota &gt;= 10 THEN \'Passou\' ELSE \'Chumbou\' END</code>.',
+      lessons: [
+        { id: 'l1', t: 'Valores NULL', ex: [
+          mc('O que significa NULL?', ['Valor em falta (sem valor)', 'O número zero', 'Um texto vazio', 'Um erro da base'], 'NULL é a ausência de valor; não é zero nem texto vazio.'),
+          mc('Como achas os alunos sem telefone (NULL)?', ['WHERE telefone IS NULL', 'WHERE telefone = NULL', 'WHERE telefone = 0', "WHERE telefone = ''"], 'Com NULL usa-se sempre IS NULL.'),
+          tf('WHERE x = NULL encontra as linhas em que x é NULL.', false, 'Comparar com = nunca dá verdadeiro. Usa IS NULL.'),
+          fill('Completa para mostrar quem TEM e-mail.', 'SELECT nome FROM clientes WHERE email ___;', ['IS NOT NULL', '= NULL', '<> NULL'], 'IS NOT NULL deixa só as linhas com valor.'),
+          mc('COUNT(coluna) conta...', ['Só as linhas em que a coluna não é NULL', 'Todas as linhas', 'Só as linhas NULL', 'As colunas'], 'COUNT(coluna) ignora os NULL; COUNT(*) conta todas as linhas.')] },
+        { id: 'l2', t: 'COALESCE e NULLIF', ex: [
+          mc('O que devolve COALESCE(NULL, NULL, 5, 9)?', ['5', '9', 'NULL', '14'], 'Devolve o primeiro valor que não é NULL: 5.'),
+          fill('Troca os NULL da nota por 0.', 'SELECT COALESCE(nota, ___) FROM alunos;', ['0', 'NULL', 'nota'], 'O segundo valor é o substituto quando o primeiro é NULL.'),
+          tf('COALESCE aceita mais de dois valores.', true, 'Pode ter quantos quiseres: devolve o primeiro que não é NULL.'),
+          mc('NULLIF(a, b) devolve NULL quando...', ['a é igual a b', 'a é maior que b', 'b é NULL', 'a é NULL'], 'NULLIF(10, 10) dá NULL.'),
+          mc('Para evitar divisão por zero em total / qtd usas...', ['total / NULLIF(qtd, 0)', 'total / ABS(qtd)', 'total / COALESCE(qtd)', 'total / LENGTH(qtd)'], 'NULLIF(qtd, 0) dá NULL se qtd for 0, e dividir por NULL não dá erro.')] },
+        { id: 'l3', t: 'CASE WHEN', ex: [
+          ord('Monta o CASE.', ['SELECT', 'nome,', 'CASE', 'WHEN', 'nota', '>=', '10', 'THEN', "'Passou'", 'ELSE', "'Chumbou'", 'END', 'FROM', 'alunos', ';'], ['IF', 'ENDIF']),
+          mc('Com que palavra termina um CASE?', ['END', 'STOP', 'CLOSE', 'FINISH'], 'CASE ... END.'),
+          tf('CASE verifica as condições por ordem e usa a primeira que for verdadeira.', true, 'A primeira WHEN verdadeira ganha; se nenhuma for, usa o ELSE.'),
+          mc('Se nenhum WHEN for verdadeiro e não houver ELSE, o CASE devolve...', ['NULL', '0', 'Erro', 'O primeiro THEN'], 'Sem ELSE, o resultado é NULL.'),
+          fill('Completa o CASE.', "SELECT CASE WHEN idade >= 18 THEN 'adulto' ___ 'menor' END FROM pessoas;", ['ELSE', 'OR', 'ALSO'], 'ELSE trata todos os outros casos.')] }],
+      adv: { id: 'adv', t: 'Fichas incompletas', scene: 'hospital', cast: [P('Dr. Pedro', 'medico'), P('Enfermeira Eva', 'enfermeiro')],
+        steps: [
+          st(0, 'Alguns pacientes não têm telefone registado. Como os encontro?', ['WHERE telefone IS NULL', 'WHERE telefone = NULL', 'WHERE telefone = 0'], 'Com NULL usa-se IS NULL.'),
+          st(1, 'Na lista quero ver "sem contacto" em vez de vazio. O que uso?', ["COALESCE(telefone, 'sem contacto')", "telefone = 'sem contacto'", 'NULLIF(telefone)'], 'COALESCE troca o NULL por outro valor.'),
+          st(0, 'Quero classificar a temperatura: acima de 38 é "febre", senão "normal".', ["CASE WHEN temp > 38 THEN 'febre' ELSE 'normal' END", "IF temp > 38 'febre'", "WHEN temp > 38 'febre' END"], 'CASE WHEN ... THEN ... ELSE ... END.'),
+          st(1, 'Quantos pacientes têm e-mail registado?', ['COUNT(email)', 'COUNT(NULL)', 'SUM(email)'], 'COUNT(coluna) só conta valores que não são NULL.'),
+          st(0, 'A média por consulta dá erro quando não há consultas. Como evito dividir por zero?', ['total / NULLIF(n, 0)', 'total / 0', 'total * NULLIF'], 'NULLIF devolve NULL em vez de zero.')] } },
+
+    /* ---------- 11 ---------- */
+    { id: 'u11', title: 'Datas e tempo', color: '#14b8a6', dark: '#0f8f81',
+      guide: 'As datas escrevem-se no formato <b>AAAA-MM-DD</b> (ano-mês-dia), por exemplo <code>\'2026-12-06\'</code>. Esse formato ordena-se bem e compara-se com <code>&gt;</code>, <code>&lt;</code> e <code>BETWEEN</code>. <code>CURRENT_DATE</code> dá a data de hoje. Para tirar o ano ou o mês: <code>EXTRACT(YEAR FROM data)</code> (PostgreSQL) ou <code>strftime(\'%Y\', data)</code> (SQLite). Podes agrupar por mês para ver as vendas mês a mês.',
+      lessons: [
+        { id: 'l1', t: 'Guardar datas', ex: [
+          mc('Qual é o formato de data mais usado em SQL?', ['AAAA-MM-DD (2026-12-06)', 'DD/MM/AAAA (06/12/2026)', 'MM-AAAA-DD', 'DD.AAAA.MM'], 'Ano-mês-dia. É o formato ISO, que ordena corretamente.'),
+          mc('Que tipo guarda uma data (sem hora)?', ['DATE', 'INTEGER', 'BOOLEAN', 'REAL'], 'DATE guarda a data; TIMESTAMP guarda data e hora.'),
+          tf('Um TIMESTAMP guarda a data e também a hora.', true, 'Sim: data e hora.'),
+          pair('Liga cada tipo ao valor que guarda.', [['DATE', '2026-12-06'], ['TIME', '14:30:00'], ['TIMESTAMP', '2026-12-06 14:30:00'], ['INTEGER', '2026']]),
+          mc('Como se escreve a data de 6 de dezembro de 2026 num INSERT?', ["'2026-12-06'", '06/12/2026', '2026.12.06', "'6 de dezembro'"], 'Entre aspas e em formato AAAA-MM-DD.')] },
+        { id: 'l2', t: 'Filtrar por datas', ex: [
+          ord('Monta: consultas depois de 1 de janeiro de 2026.', ['SELECT', '*', 'FROM', 'consultas', 'WHERE', 'data', '>', "'2026-01-01'", ';'], ['<', 'HAVING']),
+          mc('Que condição mostra as vendas de janeiro de 2026?', ["WHERE data BETWEEN '2026-01-01' AND '2026-01-31'", "WHERE data = 'janeiro'", 'WHERE data LIKE janeiro', 'WHERE data IN 2026-01'], 'BETWEEN com a primeira e a última data do mês.'),
+          mc('Para ver primeiro as consultas mais recentes usas...', ['ORDER BY data DESC', 'ORDER BY data ASC', 'GROUP BY data', 'LIMIT data'], 'DESC ordena do maior (mais recente) para o menor.'),
+          tf('CURRENT_DATE devolve a data de hoje.', true, 'Sim.'),
+          fill('Completa: consultas de hoje.', 'SELECT * FROM consultas WHERE data = ___;', ['CURRENT_DATE', 'TODAY', "'hoje'"], 'CURRENT_DATE é a data atual.')] },
+        { id: 'l3', t: 'Ano, mês e relatórios', ex: [
+          mc('Como tiras o ano de uma data em PostgreSQL?', ['EXTRACT(YEAR FROM data)', 'YEAR_OF(data)', 'SUBSTR(ano, data)', 'GETYEAR = data'], 'EXTRACT(YEAR FROM data).'),
+          mc('No SQLite, que função devolve o ano de uma data?', ["strftime('%Y', data)", 'EXTRACT(ano)', 'DATEYEAR(data)', 'YEAR_ONLY(data)'], "strftime formata a data; %Y é o ano."),
+          tf('Podes usar GROUP BY com o mês para ver o total de vendas mês a mês.', true, 'Sim: agrupas pelo mês e usas SUM.'),
+          mc('Para contar consultas por ano, agrupas por...', ['o ano extraído da data', 'a coluna id', 'a hora', 'o nome do médico'], 'GROUP BY ano (extraído da data) e COUNT(*).'),
+          typ('Escreve o nome que dá a data de hoje (duas palavras ligadas por _):', ['CURRENT_DATE'], 'CURRENT_DATE.')] }],
+      adv: { id: 'adv', t: 'Os testes do período', scene: 'school', cast: [P('Prof. Mateus', 'professor'), P('Ana', 'aluno')],
+        steps: [
+          st(0, 'Guardámos a data de cada teste. Em que formato a escrevo?', ["'2026-03-15'", "'15 de março'", "'15/03'"], 'AAAA-MM-DD.'),
+          st(1, 'Quero os testes de 1 de setembro a 15 de dezembro. Qual é a condição?', ["data BETWEEN '2026-09-01' AND '2026-12-15'", "data = 'setembro'", 'data IN (setembro, dezembro)'], 'BETWEEN com as duas datas.'),
+          st(0, 'Quero ver primeiro os testes mais recentes.', ['ORDER BY data DESC', 'ORDER BY data ASC', 'GROUP BY data'], 'DESC ordena do mais recente para o mais antigo.'),
+          st(1, 'E os testes de hoje?', ['WHERE data = CURRENT_DATE', "WHERE data = 'hoje'", 'WHERE data = NOW(0)'], 'CURRENT_DATE é a data de hoje.'),
+          st(0, 'Quero quantos testes houve em cada mês.', ['GROUP BY o mês da data e COUNT(*)', 'ORDER BY mês', 'WHERE COUNT(*)'], 'Agrupas pelo mês extraído da data.')] } },
+
+    /* ---------- 12 ---------- */
+    { id: 'u12', title: 'Subconsultas', color: '#7fb82a', dark: '#5f8f1c',
+      guide: 'Uma <b>subconsulta</b> é um SELECT dentro de outro, entre parênteses. <code>SELECT nome FROM alunos WHERE nota &gt; (SELECT AVG(nota) FROM alunos);</code> mostra quem está acima da média. Com <code>IN (SELECT ...)</code> comparas com uma lista; com <code>EXISTS (SELECT ...)</code> verificas se há pelo menos uma linha. Também podes usar uma subconsulta no <code>FROM</code>, como se fosse uma tabela, dando-lhe um apelido.',
+      lessons: [
+        { id: 'l1', t: 'Subconsulta com um valor', ex: [
+          mc('O que é uma subconsulta?', ['Um SELECT dentro de outro comando', 'Uma tabela temporária apagada', 'Uma chave estrangeira', 'Um tipo de dados'], 'É um SELECT entre parênteses usado dentro de outro comando.'),
+          ord('Monta: alunos com nota acima da média.', ['SELECT', 'nome', 'FROM', 'alunos', 'WHERE', 'nota', '>', '(SELECT', 'AVG(nota)', 'FROM', 'alunos)', ';'], ['HAVING', 'GROUP']),
+          mc('(SELECT MAX(preco) FROM produtos) devolve...', ['Um único valor: o maior preço', 'Todos os produtos', 'Uma coluna de nomes', 'Nada'], 'Esta subconsulta devolve um só valor.'),
+          fill('Produtos mais caros que a média.', 'SELECT nome FROM produtos WHERE preco > (SELECT ___(preco) FROM produtos);', ['AVG', 'COUNT', 'DISTINCT'], 'AVG calcula a média.'),
+          tf('Uma subconsulta tem de estar entre parênteses.', true, 'Sim.')] },
+        { id: 'l2', t: 'IN com subconsulta', ex: [
+          mc('Que comando mostra os pacientes que têm consultas (consultas tem paciente_id)?', ['SELECT nome FROM pacientes WHERE id IN (SELECT paciente_id FROM consultas);', 'SELECT nome FROM pacientes WHERE id = consultas;', 'SELECT nome FROM pacientes IN consultas;', 'SELECT nome FROM consultas WHERE id IN pacientes;'], 'IN compara com a lista devolvida pela subconsulta.'),
+          mc('NOT IN (SELECT ...) serve para...', ['Excluir os valores da lista', 'Incluir só os da lista', 'Contar a lista', 'Ordenar a lista'], 'NOT IN deixa de fora os valores que estão na lista.'),
+          tf('Com IN, a subconsulta pode devolver vários valores.', true, 'Sim: devolve uma lista.'),
+          fill('Clientes que fizeram compras.', 'SELECT nome FROM clientes WHERE id ___ (SELECT cliente_id FROM compras);', ['IN', 'LIKE', 'BETWEEN'], 'IN compara com a lista.'),
+          mc('Se a lista de um NOT IN tiver um NULL, o que costuma acontecer?', ['Não devolve linhas (resultado vazio)', 'Devolve tudo', 'Dá erro de sintaxe', 'Ignora o NULL sempre'], 'x NOT IN (..., NULL) nunca é verdadeiro. Filtra os NULL na subconsulta.')] },
+        { id: 'l3', t: 'EXISTS e subconsulta no FROM', ex: [
+          mc('O que verifica EXISTS (SELECT ...)?', ['Se a subconsulta devolve pelo menos uma linha', 'Se a tabela existe', 'Se há NULL', 'Quantas linhas há'], 'EXISTS é verdadeiro se houver pelo menos uma linha.'),
+          mc('Para achar médicos SEM consultas usas...', ['WHERE NOT EXISTS (SELECT 1 FROM consultas c WHERE c.medico_id = m.id)', 'WHERE EXISTS medicos', 'WHERE consultas = 0', 'WHERE id NOT LIKE consultas'], 'NOT EXISTS verifica que não há nenhuma consulta desse médico.'),
+          tf('Podes usar uma subconsulta no FROM, dando-lhe um apelido.', true, 'Sim: FROM (SELECT ...) AS t.'),
+          ord('Monta: média das médias por turma.', ['SELECT', 'AVG(m)', 'FROM', '(SELECT', 'AVG(nota)', 'AS', 'm', 'FROM', 'alunos', 'GROUP', 'BY', 'turma)', 'AS', 't', ';'], ['WHERE', 'HAVING']),
+          typ('Escreve a palavra que verifica se existe pelo menos uma linha:', ['EXISTS'], 'EXISTS.')] }],
+      adv: { id: 'adv', t: 'Contas acima da média', scene: 'bank', cast: [P('Gerente Nelson', 'gerente'), P('Cliente Zeca', 'cliente')],
+        steps: [
+          st(0, 'Quero as contas com saldo acima da média, sem saber a média. Como faço?', ['Com uma subconsulta: WHERE saldo > (SELECT AVG(saldo) FROM contas)', 'Com DELETE', 'Com ORDER BY saldo'], 'A subconsulta calcula a média.'),
+          st(1, 'Quero os clientes que têm pelo menos um empréstimo.', ['WHERE id IN (SELECT cliente_id FROM emprestimos)', 'WHERE emprestimos = 1', 'WHERE id = emprestimos'], 'IN com subconsulta.'),
+          st(0, 'E os que NÃO têm nenhum empréstimo?', ['WHERE NOT EXISTS (SELECT 1 FROM emprestimos e WHERE e.cliente_id = c.id)', 'WHERE emprestimos IS 0', 'WHERE IN NOT emprestimos'], 'NOT EXISTS (ou NOT IN) deixa de fora quem tem empréstimos.'),
+          st(1, 'Que palavra pergunta "existe pelo menos uma linha?"', ['EXISTS', 'HAS', 'FOUND'], 'EXISTS.'),
+          st(0, 'Posso usar um SELECT no lugar de uma tabela?', ['Sim, no FROM com um apelido', 'Não, nunca', 'Só no DELETE'], 'FROM (SELECT ...) AS t.')] } },
+
+    /* ---------- 13 ---------- */
+    { id: 'u13', title: 'Mais JOINs e conjuntos', color: '#f472b6', dark: '#d1558f',
+      guide: 'Além de INNER e LEFT, há <b>RIGHT JOIN</b> (mantém todas as da direita), <b>FULL JOIN</b> (mantém as duas) e <b>CROSS JOIN</b> (todas as combinações). Num <b>self join</b> uma tabela liga-se a ela mesma com dois apelidos (funcionário e chefe). Os operadores de conjuntos juntam resultados: <code>UNION</code> (sem repetidos), <code>UNION ALL</code> (com repetidos), <code>INTERSECT</code> (o que é comum) e <code>EXCEPT</code> (o que está na 1.ª e não na 2.ª). As duas consultas têm de ter o mesmo número de colunas.',
+      lessons: [
+        { id: 'l1', t: 'RIGHT, FULL e CROSS', ex: [
+          mc('O que mantém um RIGHT JOIN?', ['Todas as linhas da tabela da direita', 'Todas as da esquerda', 'Só as comuns', 'Nenhuma'], 'RIGHT mantém sempre a direita.'),
+          mc('O que mostra um FULL JOIN?', ['Todas as linhas das duas tabelas, com ou sem correspondência', 'Só as comuns', 'Só a esquerda', 'Só a direita'], 'FULL junta tudo; onde não há correspondência aparece NULL.'),
+          mc('Um CROSS JOIN entre 3 cores e 4 tamanhos dá quantas linhas?', ['12', '7', '3', '4'], 'Todas as combinações: 3 × 4 = 12.'),
+          pair('Liga cada JOIN ao que mantém.', [['INNER', 'Só as correspondências'], ['LEFT', 'Todas da esquerda'], ['RIGHT', 'Todas da direita'], ['FULL', 'Todas das duas']]),
+          tf('Um LEFT JOIN de A com B dá o mesmo que um RIGHT JOIN de B com A.', true, 'Sim: só muda a ordem em que escreves as tabelas.')] },
+        { id: 'l2', t: 'Self join', ex: [
+          mc('O que é um self join?', ['Juntar uma tabela com ela própria', 'Juntar duas bases de dados', 'Apagar duplicados', 'Criar um índice'], 'A mesma tabela usada duas vezes, com apelidos diferentes.'),
+          mc('Para que servem os apelidos (f, c) num self join?', ['Distinguir as duas "cópias" da tabela', 'Acelerar a consulta', 'Apagar colunas', 'Criar chave primária'], 'Sem apelidos a base não sabe qual cópia usas.'),
+          ord('Monta: funcionário e nome do chefe (chefe_id aponta para funcionarios.id).', ['SELECT', 'f.nome,', 'c.nome', 'FROM', 'funcionarios', 'f', 'JOIN', 'funcionarios', 'c', 'ON', 'f.chefe_id', '=', 'c.id', ';'], ['WHERE', 'UNION']),
+          tf('Num self join, a coluna chefe_id liga-se ao id da mesma tabela.', true, 'É uma chave estrangeira para a própria tabela.'),
+          mc('Funcionários sem chefe (chefe_id NULL) desaparecem num JOIN normal. Para os manter usas...', ['LEFT JOIN', 'CROSS JOIN', 'UNION ALL', 'GROUP BY'], 'LEFT JOIN mantém todos os da esquerda.')] },
+        { id: 'l3', t: 'UNION, INTERSECT e EXCEPT', ex: [
+          mc('Qual a diferença entre UNION e UNION ALL?', ['UNION tira os repetidos; UNION ALL mantém-nos', 'São iguais', 'UNION ALL tira os repetidos', 'UNION só junta colunas'], 'UNION ALL é mais rápido porque não procura repetidos.'),
+          mc('Que operador mostra só o que existe nas duas consultas?', ['INTERSECT', 'UNION', 'EXCEPT', 'JOIN ALL'], 'INTERSECT é a interseção.'),
+          mc('A EXCEPT B devolve...', ['O que está em A mas não em B', 'O que está em B mas não em A', 'Tudo', 'Só o comum'], 'EXCEPT subtrai B de A.'),
+          tf('As duas consultas de um UNION têm de ter o mesmo número de colunas.', true, 'Sim, e com tipos compatíveis.'),
+          ord('Monta: nomes de médicos e de pacientes numa só lista.', ['SELECT', 'nome', 'FROM', 'medicos', 'UNION', 'SELECT', 'nome', 'FROM', 'pacientes', ';'], ['JOIN', 'GROUP'])] }],
+      adv: { id: 'adv', t: 'As listas de suspeitos', scene: 'police', cast: [P('Agente Sílvia', 'policial'), P('Inspetor Dino', 'policial')],
+        steps: [
+          st(0, 'Tenho duas listas de suspeitos, de duas esquadras. Quero tudo numa só, sem repetidos.', ['UNION', 'JOIN', 'GROUP BY'], 'UNION junta e tira os repetidos.'),
+          st(1, 'E se eu quiser manter os repetidos?', ['UNION ALL', 'EXCEPT', 'CROSS'], 'UNION ALL mantém tudo.'),
+          st(0, 'Quero os nomes que aparecem nas duas listas.', ['INTERSECT', 'UNION', 'EXCEPT'], 'INTERSECT mostra o que é comum.'),
+          st(1, 'Quero os da lista 1 que não estão na lista 2.', ['EXCEPT', 'INTERSECT', 'UNION ALL'], 'EXCEPT subtrai.'),
+          st(0, 'Cada agente tem um chefe na mesma tabela. Como mostro agente e chefe?', ['Self join com dois apelidos', 'UNION ALL', 'COUNT(*)'], 'A tabela liga-se a ela mesma.')] } },
+
+    /* ---------- 14 ---------- */
+    { id: 'u14', title: 'Regras e normalização', color: '#3d82d6', dark: '#2c66ad',
+      guide: 'As <b>restrições</b> protegem os dados: <code>NOT NULL</code> (obrigatório), <code>UNIQUE</code> (sem repetidos), <code>DEFAULT</code> (valor por defeito), <code>CHECK (idade &gt;= 0)</code> (regra) e <code>PRIMARY KEY</code> / <code>FOREIGN KEY</code>. Relação <b>1:N</b>: uma turma tem muitos alunos (a chave estrangeira fica no lado N). Relação <b>N:N</b>: precisa de uma tabela de junção (alunos ↔ disciplinas). A <b>normalização</b> evita repetir informação: 1FN (um só valor em cada célula), 2FN e 3FN (cada coluna depende só da chave).',
+      lessons: [
+        { id: 'l1', t: 'Restrições', ex: [
+          mc('Que restrição impede valores vazios numa coluna?', ['NOT NULL', 'UNIQUE', 'DEFAULT', 'CHECK'], 'NOT NULL torna a coluna obrigatória.'),
+          mc('Que restrição impede dois utilizadores com o mesmo e-mail?', ['UNIQUE', 'DEFAULT', 'NOT NULL', 'LIMIT'], 'UNIQUE não deixa repetir valores.'),
+          fill('A idade nunca pode ser negativa.', 'CREATE TABLE pessoas (id INTEGER PRIMARY KEY, idade INTEGER ___ (idade >= 0));', ['CHECK', 'LIKE', 'HAVING'], 'CHECK define uma regra que cada linha tem de cumprir.'),
+          mc('Para o estado começar como "novo" sem o indicares, usas...', ["estado TEXT DEFAULT 'novo'", "estado TEXT NOT 'novo'", "estado TEXT = 'novo'", "estado TEXT CHECK 'novo'"], 'DEFAULT define o valor por defeito.'),
+          tf('Uma chave primária não pode ser NULL nem repetida.', true, 'É única e obrigatória.')] },
+        { id: 'l2', t: 'Relações 1:N e N:N', ex: [
+          mc('Uma turma tem muitos alunos. Onde fica a chave estrangeira?', ['Na tabela alunos (turma_id)', 'Na tabela turmas (aluno_id)', 'Em nenhuma', 'Nas duas'], 'No lado "muitos": cada aluno aponta para a sua turma.'),
+          mc('Alunos e disciplinas (muitos para muitos) precisam de...', ['Uma tabela de junção (inscricoes)', 'Uma coluna com várias disciplinas', 'Um índice', 'Uma vista'], 'A tabela de junção guarda pares (aluno_id, disciplina_id).'),
+          tf('Guardar várias disciplinas numa só célula ("mat, fis, qui") é boa prática.', false, 'Viola a 1.ª forma normal: cada célula deve ter um só valor.'),
+          mc('ON DELETE CASCADE numa chave estrangeira faz...', ['Apagar também as linhas filhas quando se apaga a linha pai', 'Impedir sempre de apagar', 'Copiar a linha', 'Ordenar as linhas'], 'Se apagas a turma, os alunos ligados também são apagados.'),
+          pair('Liga cada relação ao exemplo.', [['1:1', 'Pessoa e o seu bilhete de identidade'], ['1:N', 'Turma e os seus alunos'], ['N:N', 'Alunos e disciplinas'], ['FK', 'Aponta para a PK de outra tabela']])] },
+        { id: 'l3', t: 'Normalização', ex: [
+          mc('Para que serve a normalização?', ['Evitar repetição e erros nos dados', 'Tornar a base mais bonita', 'Apagar tabelas', 'Criar utilizadores'], 'Cada facto fica guardado num só sítio.'),
+          mc('Qual destes é um problema de dados repetidos?', ['Escrever o nome e a morada do cliente em todas as suas compras', 'Ter uma chave primária', 'Ter dois tipos de dados', 'Usar JOIN'], 'Se o cliente mudar de morada, tens de alterar muitas linhas e podes esquecer alguma.'),
+          tf('Na 3FN, as colunas dependem só da chave e não de outras colunas que não são chave.', true, 'Sim: sem dependências "escondidas" entre colunas normais.'),
+          mc('Uma tabela compras repete cliente_nome e cliente_morada em cada linha. Deve ser dividida em...', ['clientes e compras', 'Mais colunas na mesma tabela', 'Uma vista', 'Um índice'], 'O cliente vai para uma tabela própria e a compra aponta para ele.'),
+          tf('A 1FN exige uma só informação em cada célula.', true, 'Sim.')] }],
+      adv: { id: 'adv', t: 'A secretaria organizada', scene: 'school', cast: [P('Diretora Marta', 'diretor'), P('Prof. Lino', 'professor')],
+        steps: [
+          st(0, 'O e-mail de cada aluno não pode repetir. Que restrição uso?', ['UNIQUE', 'DEFAULT', 'LIMIT'], 'UNIQUE não deixa repetir.'),
+          st(1, 'A nota tem de estar entre 0 e 20.', ['CHECK (nota BETWEEN 0 AND 20)', 'UNIQUE (nota)', 'DEFAULT (nota)'], 'CHECK define a regra.'),
+          st(0, 'Um aluno tem muitas disciplinas e uma disciplina tem muitos alunos. Que tabela falta?', ['Uma tabela de junção', 'Mais colunas em alunos', 'Uma vista'], 'N:N pede tabela de junção.'),
+          st(1, 'Escrevi a morada do aluno em todas as suas notas. Qual é o problema?', ['Repetição: se mudar, tenho de alterar muitas linhas', 'Nenhum', 'A base fica sempre mais rápida'], 'Dados repetidos dão erros. Normaliza.'),
+          st(0, 'Se apagar uma turma, quero que as suas inscrições desapareçam também.', ['ON DELETE CASCADE', 'ON DELETE SKIP', 'DROP COLUMN'], 'CASCADE apaga também as linhas filhas.')] } },
+
+    /* ---------- 15 ---------- */
+    { id: 'u15', title: 'Índices, vistas e desempenho', color: '#d19a12', dark: '#a8780a',
+      guide: 'Um <b>índice</b> é como o índice de um livro: ajuda a base a achar linhas depressa. <code>CREATE INDEX idx_nome ON alunos(nome);</code> ajuda em WHERE, JOIN e ORDER BY, mas ocupa espaço e torna INSERT/UPDATE um pouco mais lentos. Uma <b>vista</b> (<code>CREATE VIEW</code>) é uma consulta guardada com nome, usada como uma tabela. Para páginas de resultados usa <code>LIMIT</code> e <code>OFFSET</code>. Evita <code>SELECT *</code> quando só precisas de algumas colunas e usa <code>EXPLAIN</code> para ver como a base executa a consulta.',
+      lessons: [
+        { id: 'l1', t: 'Índices', ex: [
+          mc('Para que serve um índice?', ['Achar linhas mais depressa', 'Guardar cópias de segurança', 'Apagar linhas', 'Criar tabelas'], 'Funciona como o índice de um livro.'),
+          ord('Monta: índice na coluna email de clientes.', ['CREATE', 'INDEX', 'idx_email', 'ON', 'clientes(email)', ';'], ['TABLE', 'VIEW']),
+          tf('Criar muitos índices torna os INSERT e UPDATE um pouco mais lentos.', true, 'Cada índice também tem de ser atualizado.'),
+          mc('Em que colunas costuma compensar criar índice?', ['As muito usadas em WHERE e JOIN', 'Todas, sempre', 'Só as de texto curto', 'Nenhuma'], 'Nas que são muito pesquisadas ou usadas para ligar tabelas.'),
+          mc('A chave primária normalmente já tem...', ['Um índice automático', 'Uma vista', 'Um CHECK', 'Nada'], 'As bases criam um índice para a chave primária.')] },
+        { id: 'l2', t: 'Vistas', ex: [
+          mc('O que é uma vista (VIEW)?', ['Uma consulta guardada com um nome', 'Uma cópia física da tabela', 'Um tipo de dados', 'Um utilizador'], 'Usa-se como se fosse uma tabela, mas é uma consulta.'),
+          ord('Monta: vista com os pacientes adultos.', ['CREATE', 'VIEW', 'adultos', 'AS', 'SELECT', '*', 'FROM', 'pacientes', 'WHERE', 'idade', '>=', '18', ';'], ['INDEX', 'TABLE']),
+          tf('Uma vista pode esconder colunas sensíveis a certos utilizadores.', true, 'Mostra só as colunas escolhidas.'),
+          mc('Como se consulta uma vista chamada adultos?', ['SELECT * FROM adultos;', 'VIEW adultos;', 'OPEN adultos;', 'CALL adultos;'], 'Como se fosse uma tabela.'),
+          mc('Para apagar a vista adultos usas...', ['DROP VIEW adultos;', 'DELETE VIEW adultos;', 'REMOVE adultos;', 'DROP TABLE adultos;'], 'DROP VIEW.')] },
+        { id: 'l3', t: 'Boas práticas', ex: [
+          mc('Para ver só os primeiros 10 resultados usas...', ['LIMIT 10', 'FIRST 10 BY', 'COUNT 10', 'HEAD = 10'], 'LIMIT 10 (em alguns sistemas, TOP 10).'),
+          mc('Para a 2.ª página de 10 resultados usas...', ['LIMIT 10 OFFSET 10', 'LIMIT 20', 'OFFSET 2', 'LIMIT 10 OFFSET 0'], 'OFFSET salta os 10 primeiros.'),
+          tf('SELECT * é sempre a melhor escolha em aplicações reais.', false, 'Pedir só as colunas necessárias poupa tempo e dados.'),
+          mc('Que comando mostra como a base vai executar uma consulta?', ['EXPLAIN', 'PRINT', 'LOOKUP', 'TRACE ONLY'], 'EXPLAIN mostra o plano de execução.'),
+          mc('Qual consulta é mais eficiente para achar o cliente de id 5?', ['SELECT nome FROM clientes WHERE id = 5;', 'SELECT * FROM clientes;', 'SELECT * FROM clientes ORDER BY nome;', 'SELECT COUNT(*) FROM clientes;'], 'Filtra e pede só o necessário; a chave primária tem índice.')] }],
+      adv: { id: 'adv', t: 'O mercado cheio de produtos', scene: 'market', cast: [P('Mãe Joana', 'vendedor'), P('Kiala', 'civil')],
+        steps: [
+          st(0, 'A pesquisa por nome de produto está lenta com milhares de produtos. O que ajuda?', ['Criar um índice na coluna nome', 'Apagar a tabela', 'Usar mais SELECT *'], 'O índice acelera as pesquisas.'),
+          st(1, 'Todos os dias faço a mesma consulta longa de vendas. Como a guardo?', ['Com uma vista (CREATE VIEW)', 'Com DROP', 'Com OFFSET'], 'A vista é uma consulta guardada.'),
+          st(0, 'No ecrã só cabem 10 produtos de cada vez. O que uso?', ['LIMIT 10 OFFSET ...', 'GROUP BY 10', 'HAVING 10'], 'LIMIT e OFFSET fazem páginas.'),
+          st(1, 'Preciso só do nome e do preço. O que devo evitar escrever?', ['SELECT * (pede colunas a mais)', 'SELECT nome, preco', 'WHERE id = 1'], 'Pede só as colunas de que precisas.'),
+          st(0, 'Quero perceber porque é que uma consulta é lenta.', ['EXPLAIN', 'COMMIT', 'TRUNCATE'], 'EXPLAIN mostra o plano.')] } },
+
+    /* ---------- 16 ---------- */
+    { id: 'u16', title: 'Transações e segurança', color: '#9b5dd6', dark: '#7a43b0',
+      guide: 'Uma <b>transação</b> junta vários comandos que têm de acontecer <b>todos ou nenhum</b>. <code>BEGIN;</code> começa, <code>COMMIT;</code> confirma e <code>ROLLBACK;</code> desfaz tudo. Garante as propriedades <b>ACID</b>: Atomicidade, Consistência, Isolamento e Durabilidade. Na <b>segurança</b>: nunca juntes texto do utilizador diretamente ao SQL (<b>SQL injection</b>); usa consultas parametrizadas. Dá a cada utilizador só os poderes de que precisa (<code>GRANT</code>, <code>REVOKE</code>) e faz <b>cópias de segurança</b>, testando o restauro.',
+      lessons: [
+        { id: 'l1', t: 'Transações', ex: [
+          mc('O que garante uma transação?', ['Todos os comandos acontecem, ou nenhum', 'Que a base fica mais rápida', 'Que ninguém lê os dados', 'Que as tabelas são apagadas'], 'É tudo ou nada.'),
+          ord('Monta uma transação que tira 100 do saldo.', ['BEGIN;', 'UPDATE', 'contas', 'SET', 'saldo', '=', 'saldo', '-', '100;', 'COMMIT;'], ['ROLLBACK;', 'DROP']),
+          mc('Que comando desfaz tudo o que foi feito na transação?', ['ROLLBACK', 'COMMIT', 'SAVE', 'UNDO ALL'], 'ROLLBACK volta ao estado de antes do BEGIN.'),
+          mc('Que comando confirma e guarda definitivamente a transação?', ['COMMIT', 'ROLLBACK', 'BEGIN', 'CLOSE'], 'COMMIT confirma.'),
+          pair('ACID: liga a letra ao significado.', [['A', 'Atomicidade: tudo ou nada'], ['C', 'Consistência: regras sempre cumpridas'], ['I', 'Isolamento: transações não se atrapalham'], ['D', 'Durabilidade: o confirmado fica guardado']])] },
+        { id: 'l2', t: 'Segurança e SQL injection', ex: [
+          mc('O que é SQL injection?', ['Inserir SQL malicioso através de dados escritos pelo utilizador', 'Um tipo de índice', 'Uma cópia de segurança', 'Um erro de JOIN'], 'O atacante escreve SQL num campo e a aplicação executa-o sem verificar.'),
+          mc('Qual é a melhor defesa contra SQL injection?', ['Consultas parametrizadas', 'Juntar o texto do utilizador à consulta', 'Desligar a base de dados', 'Usar SELECT *'], 'Os parâmetros são tratados como dados, nunca como comandos.'),
+          tf('Uma palavra-passe deve ser guardada em texto simples na base de dados.', false, 'Guarda apenas o hash (com sal), nunca o texto.'),
+          mc('O princípio do menor privilégio significa...', ['Dar a cada utilizador só as permissões de que precisa', 'Dar todas as permissões a todos', 'Não ter utilizadores', 'Usar uma só conta'], 'Se uma conta for comprometida, o estrago é menor.'),
+          fill('Dá permissão de leitura a um utilizador.', 'GRANT ___ ON alunos TO leitor;', ['SELECT', 'DROP', 'DELETE'], 'GRANT SELECT permite só ler.')] },
+        { id: 'l3', t: 'Cópias e comandos perigosos', ex: [
+          mc('Qual é a diferença entre DELETE sem WHERE e DROP TABLE?', ['DELETE apaga as linhas; DROP apaga a própria tabela', 'São iguais', 'DROP apaga só uma linha', 'DELETE apaga a base de dados'], 'DELETE esvazia a tabela; DROP remove-a inteira.'),
+          tf('Antes de um UPDATE ou DELETE importante, convém testar o WHERE com um SELECT.', true, 'Assim vês que linhas serão afetadas.'),
+          mc('Uma cópia de segurança só é boa se...', ['Já testaste o restauro', 'Estiver no mesmo computador', 'Nunca for atualizada', 'For muito pequena'], 'Uma cópia nunca restaurada pode falhar quando precisares.'),
+          mc('Onde é mais seguro guardar as cópias?', ['Noutro local (outro disco ou nuvem)', 'No mesmo disco da base', 'Na mesma pasta', 'Só no telemóvel'], 'Se o disco avariar, perdes tudo se a cópia estiver lá.'),
+          typ('Escreve o comando que desfaz uma transação:', ['ROLLBACK', 'ROLLBACK;'], 'ROLLBACK.')] }],
+      adv: { id: 'adv', t: 'O cofre do banco', scene: 'bank', cast: [P('Gerente Nelson', 'gerente'), P('Cliente Zeca', 'cliente')],
+        steps: [
+          st(0, 'Vou transferir dinheiro: tirar de uma conta e pôr noutra. E se falhar a meio?', ['Uso uma transação para ser tudo ou nada', 'Deixo assim', 'Apago as contas'], 'Transação: ou tudo, ou nada.'),
+          st(1, 'Deu tudo certo. Como guardo definitivamente?', ['COMMIT', 'ROLLBACK', 'BEGIN'], 'COMMIT confirma.'),
+          st(0, 'Houve um erro a meio. Como volto atrás?', ['ROLLBACK', 'COMMIT', 'DROP'], 'ROLLBACK desfaz.'),
+          st(1, 'O site junta o texto escrito pelo cliente diretamente na consulta. Qual é o risco?', ['SQL injection', 'Mais velocidade', 'Nenhum'], 'Alguém pode escrever SQL malicioso.'),
+          st(0, 'Como me protejo?', ['Consultas parametrizadas e menor privilégio', 'Dar permissões a todos', 'Apagar os registos'], 'Parâmetros e poucas permissões.')] } },
+
+    /* ---------- 17 ---------- */
+    { id: 'u17', title: 'Mestre SQL: desafio final', color: '#1fa876', dark: '#168259',
+      guide: 'Chegou a hora de juntar tudo: <b>SELECT</b> + <b>WHERE</b> + <b>JOIN</b> + <b>GROUP BY</b> + <b>HAVING</b> + <b>ORDER BY</b>, subconsultas, CASE e funções. Lê com calma o que a consulta pede, escolhe as tabelas, liga-as, filtra, agrupa e ordena. Se der erro, confere vírgulas, parênteses, nomes de colunas e a ordem das cláusulas: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.',
+      lessons: [
+        { id: 'l1', t: 'Escrever consultas', ex: [
+          mc('medicos(id, nome) e consultas(id, medico_id). Nome de cada médico e número de consultas (incluindo zero):', ['SELECT m.nome, COUNT(c.id) FROM medicos m LEFT JOIN consultas c ON c.medico_id = m.id GROUP BY m.id, m.nome;', 'SELECT nome, COUNT(*) FROM medicos;', 'SELECT m.nome FROM medicos m GROUP BY COUNT(*);', 'SELECT COUNT(nome) FROM consultas JOIN;'], 'LEFT JOIN mantém os médicos sem consultas (contagem 0); GROUP BY por médico.'),
+          mc('Os 3 produtos mais caros:', ['SELECT nome, preco FROM produtos ORDER BY preco DESC LIMIT 3;', 'SELECT nome, preco FROM produtos ORDER BY preco LIMIT 3;', 'SELECT TOP preco FROM produtos;', 'SELECT MAX(preco) LIMIT 3;'], 'Ordena do maior para o menor e limita a 3.'),
+          ord('Monta: média de nota por turma, só médias acima de 12, da maior para a menor.', ['SELECT', 'turma,', 'AVG(nota)', 'FROM', 'alunos', 'GROUP', 'BY', 'turma', 'HAVING', 'AVG(nota)', '>', '12', 'ORDER', 'BY', 'AVG(nota)', 'DESC', ';'], ['WHERE', 'LIMIT']),
+          mc('Pacientes com mais de 60 anos, por ordem alfabética:', ['SELECT nome FROM pacientes WHERE idade > 60 ORDER BY nome;', 'SELECT nome FROM pacientes ORDER BY nome WHERE idade > 60;', 'SELECT nome WHERE idade > 60 FROM pacientes;', 'SELECT nome FROM pacientes HAVING idade > 60 ORDER;'], 'WHERE vem antes de ORDER BY.'),
+          tf('WHERE filtra linhas antes de agrupar; HAVING filtra depois de agrupar.', true, 'Sim.')] },
+        { id: 'l2', t: 'Encontrar o erro', ex: [
+          mc('Qual é o erro em: SELECT nome idade FROM alunos;', ['Falta a vírgula entre nome e idade', 'Falta o WHERE', 'Falta o GROUP BY', 'FROM está a mais'], 'As colunas separam-se com vírgula.'),
+          mc('Qual é o erro em: SELECT * FROM alunos WHERE nota = NULL;', ['Deve ser IS NULL', 'Falta o ORDER BY', 'Falta o DISTINCT', 'Não há erro'], 'Com NULL usa-se IS NULL.'),
+          mc('Qual é o erro em: SELECT turma, nome, COUNT(*) FROM alunos GROUP BY turma;', ['nome não está no GROUP BY nem dentro de uma função', 'COUNT está errado', 'Falta HAVING', 'turma não existe'], 'As colunas do SELECT têm de estar no GROUP BY ou dentro de funções de agregação.'),
+          mc('Qual é o perigo em: DELETE FROM pacientes;', ['Sem WHERE apaga todas as linhas', 'DELETE não existe', 'Falta VALUES', 'Falta a coluna'], 'Sem WHERE, o DELETE apaga tudo!'),
+          mc('Qual é o erro em: SELECT * FROM alunos HAVING nota > 10;', ['HAVING sem GROUP BY: devia ser WHERE', 'Falta a vírgula', 'Falta ORDER BY', 'Não há erro'], 'Para filtrar linhas usa-se WHERE.')] },
+        { id: 'l3', t: 'Projeto: a clínica', ex: [
+          mc('pacientes(id, nome) e consultas(id, paciente_id, valor). Total pago por cada paciente:', ['SELECT p.nome, SUM(c.valor) FROM pacientes p JOIN consultas c ON c.paciente_id = p.id GROUP BY p.id, p.nome;', 'SELECT nome, SUM(valor) FROM pacientes;', 'SELECT SUM(valor) FROM consultas GROUP BY nome;', 'SELECT p.nome, valor FROM pacientes, consultas;'], 'JOIN liga as tabelas e GROUP BY soma por paciente.'),
+          mc('Pacientes que nunca tiveram consulta:', ['SELECT nome FROM pacientes WHERE id NOT IN (SELECT paciente_id FROM consultas);', 'SELECT nome FROM pacientes WHERE id IN consultas;', 'SELECT nome FROM consultas WHERE paciente_id IS NULL;', 'SELECT nome FROM pacientes ORDER BY consultas;'], 'NOT IN com subconsulta deixa de fora quem tem consultas.'),
+          mc('Marcar cada consulta como "cara" (valor acima de 5000) ou "normal":', ["SELECT id, CASE WHEN valor > 5000 THEN 'cara' ELSE 'normal' END FROM consultas;", "SELECT id, IF valor > 5000 'cara' FROM consultas;", "SELECT id, valor > 5000 AS 'cara' ELSE 'normal';", 'SELECT CASE id, valor FROM consultas;'], 'CASE WHEN ... THEN ... ELSE ... END.'),
+          mc('Aumentar 10% ao valor de todas as consultas de 2026:', ["UPDATE consultas SET valor = valor * 1.1 WHERE data >= '2026-01-01' AND data <= '2026-12-31';", 'UPDATE consultas valor * 1.1;', 'UPDATE valor SET consultas = 1.1;', 'SELECT valor * 1.1 FROM consultas WHERE 2026;'], 'UPDATE ... SET ... WHERE, com o intervalo de datas.'),
+          typ('Escreve a palavra que une resultados sem repetidos:', ['UNION'], 'UNION.')] }],
+      adv: { id: 'adv', t: 'A prova final no hospital', scene: 'hospital', cast: [P('Dra. Lia', 'medico'), P('Tomás', 'paciente')],
+        steps: [
+          st(0, 'Última missão! Quero a lista de médicos com o número de consultas, incluindo quem tem zero. Que JOIN uso?', ['LEFT JOIN a partir de medicos', 'INNER JOIN', 'CROSS JOIN'], 'LEFT JOIN mantém todos os médicos.'),
+          st(1, 'E só os médicos com mais de 20 consultas?', ['HAVING COUNT(*) > 20', 'WHERE COUNT(*) > 20', 'LIMIT 20'], 'HAVING filtra grupos.'),
+          st(0, 'Quero apagar os registos de teste. O que faço primeiro?', ['Testar o WHERE com um SELECT e usar uma transação', 'DELETE sem WHERE', 'DROP DATABASE'], 'Confirma o que vais apagar e usa transação.'),
+          st(1, 'A consulta de pacientes está lenta. Que ideias tenho?', ['Criar um índice e pedir só as colunas necessárias', 'Apagar a tabela', 'Usar mais SELECT *'], 'Índice e menos colunas.'),
+          st(0, 'Parabéns! O que ganhaste com este curso?', ['Competências para consultar, juntar, agrupar e proteger dados', 'Nada', 'Só o SELECT'], 'Sabes agora SQL do básico ao avançado!')] } }
+  );
+})();
+
 /* ===== Unidades personalizadas do jogo: criadas no painel do criador, aparecem na aba Jogar =====
    Guardadas em S.gameUnits (como texto-fonte). GX.all() junta as unidades de fábrica com as personalizadas.
    Formato (uma linha por exercício; campos separados por | ; explicação depois de " // "):
@@ -7787,11 +8099,13 @@ const AdmPay = (() => {
     try { [pays, plans] = await Promise.all([V.adm.pays(), V.adm.plans()]); } catch (e) { box.innerHTML = '<p class="ga-bad">' + esc(e.message || 'Falhou.') + '</p>'; return; }
     const pend = pays.filter(p => p.status === 'pendente'), done = pays.filter(p => p.status !== 'pendente').slice(0, 30);
     const card = p => '<div class="box au-u vl-pay" data-id="' + esc(p.id) + '"><div class="au-top"><b class="notrans">' + esc(p.name) + '</b><span class="au-b' + (p.status === 'recusado' ? ' red' : '') + '">' + esc(p.status) + '</span></div><div class="au-m notrans">Conta: ' + esc(p.uname) + ' · ' + esc(p.phone) + ' · ' + esc(p.email) + '</div><div class="au-m">' + esc(V.planName(p.plan)) + ' · ' + esc(p.method) + (p.amount ? ' · ' + V.money(p.amount) : '') + (p.ref ? ' · ref ' + esc(p.ref) : '') + ' · ' + V.fmtDT(p.at) + '</div>' + (p.note ? '<div class="au-m notrans">Nota: ' + esc(p.note) + '</div>' : '') + (p.note2 ? '<div class="au-m notrans">Decisão: ' + esc(p.note2) + '</div>' : '') +
+      (p.code ? '<div class="vl-codebox"><span>' + (p.codeUsed ? 'Código já usado pelo utilizador (plano ativo)' : 'Código enviado ao utilizador (ainda não usado). Podes também mandar-lho por WhatsApp:') + '</span><code>' + esc(p.code) + '</code><button type="button" class="btn sec sm" data-cc="' + esc(p.code) + '">Copiar</button></div>' : '') +
       (p.hasProof ? '<button class="btn sec sm" data-pr="' + esc(p.id) + '">Ver comprovativo</button><div class="vl-proof" id="ap' + esc(p.id) + '" hidden></div>' : '') +
-      (p.status === 'pendente' ? '<div class="vl-dec"><label class="f"><span>Ativar plano</span><select data-pl>' + plans.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.plan ? ' selected' : '') + '>' + esc(x.name) + ' · ' + x.days + ' d</option>').join('') + '</select></label><label class="f"><span>Nota (opcional)</span><input data-nt maxlength="200"></label><div class="row"><button class="btn sm" data-ok="' + esc(p.id) + '">Aprovar e ativar</button><button class="btn sec sm red" data-no="' + esc(p.id) + '">Recusar</button></div></div>' : '') + '</div>';
+      (p.status === 'pendente' ? '<div class="vl-dec"><label class="f"><span>Plano do código</span><select data-pl>' + plans.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.plan ? ' selected' : '') + '>' + esc(x.name) + ' · ' + x.days + ' d</option>').join('') + '</select></label><label class="f"><span>Nota (opcional)</span><input data-nt maxlength="200"></label><div class="row"><button class="btn sm" data-ok="' + esc(p.id) + '">Aprovar e enviar código</button><button class="btn sec sm red" data-no="' + esc(p.id) + '">Recusar</button></div></div>' : '') + '</div>';
     box.innerHTML = '<p class="lead">Pedidos enviados pelos utilizadores no botão de pagamentos. Os métodos, os preços, os códigos e os bloqueios gerem-se na <b>Porta dos Fundos</b> (3 chaves).</p><h3>À espera (' + pend.length + ')</h3><div class="au-list">' + (pend.length ? pend.map(card).join('') : '<p class="lead">Nada por decidir.</p>') + '</div><h3>Recentes</h3><div class="au-list">' + (done.length ? done.map(card).join('') : '<p class="lead">Vazio.</p>') + '</div>';
     $$('[data-pr]', box).forEach(b => b.onclick = async () => { const w = $('#ap' + b.dataset.pr, box); if (!w.hidden) { w.hidden = true; return; } try { const d = await V.adm.proof(b.dataset.pr); w.innerHTML = String(d).startsWith('data:image') ? '<img alt="Comprovativo" src="' + esc(d) + '">' : '<a class="btn sec sm" target="_blank" rel="noopener" href="' + esc(d) + '">Abrir PDF</a>'; w.hidden = false; } catch (e) { toast(e.message || 'Falhou.', true); } });
-    const dec = async (id, ok) => { const c = $('.vl-pay[data-id="' + id + '"]', box); try { await V.adm.decide(id, ok, $('[data-pl]', c).value, $('[data-nt]', c).value); toast(ok ? 'Aprovado: plano ativado.' : 'Recusado.'); open(box); } catch (e) { toast(e.message || 'Falhou.', true); } };
+    $$('[data-cc]', box).forEach(b => b.onclick = () => { try { navigator.clipboard.writeText(b.dataset.cc).then(() => toast('Código copiado.'), () => toast('Seleciona e copia o código.', true)); } catch (e) { toast('Seleciona e copia o código.', true); } });
+    const dec = async (id, ok) => { const c = $('.vl-pay[data-id="' + id + '"]', box); try { await V.adm.decide(id, ok, $('[data-pl]', c).value, $('[data-nt]', c).value); toast(ok ? 'Aprovado: código gerado e enviado ao utilizador.' : 'Recusado.'); open(box); } catch (e) { toast(e.message || 'Falhou.', true); } };
     $$('[data-ok]', box).forEach(b => b.onclick = () => dec(b.dataset.ok, true)); $$('[data-no]', box).forEach(b => b.onclick = () => dec(b.dataset.no, false));
   }
   return { open };
