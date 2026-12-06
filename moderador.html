@@ -7696,11 +7696,14 @@ const AdmMarket = (() => {
   const KEY = 'sqlverse.market', E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => 'Kz ' + Math.round(+n || 0).toLocaleString('pt-PT'), when = t => new Date(t).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const ST = { ativo: 'À venda', reservado: 'Reservado', vendido: 'Vendido', oculto: 'Oculto pela equipa', removido: 'Removido' };
-  let q = '', cf = '';
+  let q = '', cf = '', SD = null;
+  const SRV = () => !!(typeof Auth !== 'undefined' && Auth.server), rpc = (f, x) => Auth.rpc(f, x || {});
+  async function srvLoad() { const r = (await rpc('staff_mk_list')) || { items: [], orders: 0 }; const items = (r.items || []).map(i => ({ id: i.id, title: i.title, price: i.price, st: i.st, at: i.at, seller: { id: i.seller_id, name: i.seller_name }, nrep: i.reports || 0 })); const reports = []; items.forEach(i => { for (let k = 0; k < i.nrep; k++) reports.push({ item: i.id, at: i.at }); }); return { items, orders: new Array(+r.orders || 0).fill(0), reports }; }
   const ld = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.items)) { d.orders = d.orders || []; d.reports = d.reports || []; return d; } } catch (e) { /* ok */ } return null; };
   const sv = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ok */ } };
-  function open(box, isAdmin) {
-    const D = ld(); if (!D) { box.innerHTML = '<div class="box"><h3>Marketplace</h3><p class="lead">Ainda não há dados. Aparecem quando alguém abrir a app Marketplace no telemóvel.</p></div>'; return; }
+  async function open(box, isAdmin, cached) {
+    let D; if (SRV()) { try { if (!cached || !SD) { box.innerHTML = '<div class="box"><p class="lead">A carregar…</p></div>'; SD = await srvLoad(); } D = SD; } catch (e) { box.innerHTML = '<div class="box"><h3>Marketplace</h3><p class="lead">Não foi possível carregar o Marketplace do servidor' + (e && e.message ? ' (' + E(e.message) + ')' : '') + '. Confirma que correste o update 17 no Supabase.</p></div>'; return; } } else D = ld();
+    if (!D) { box.innerHTML = '<div class="box"><h3>Marketplace</h3><p class="lead">Ainda não há dados. Aparecem quando alguém abrir a app Marketplace no telemóvel.</p></div>'; return; }
     const by = {}; D.reports.forEach(r => { (by[r.item] = by[r.item] || []).push(r); });
     const rep = Object.keys(by).map(id => ({ it: D.items.find(i => i.id === id), n: by[id].length, last: Math.max(...by[id].map(r => r.at)) })).filter(x => x.it && x.it.st !== 'removido').sort((a, b) => b.n - a.n);
     const nq = q.toLowerCase(), L = D.items.filter(i => i.st !== 'removido' && (!nq || (i.title + ' ' + i.seller.name).toLowerCase().includes(nq)));
@@ -7709,6 +7712,12 @@ const AdmMarket = (() => {
     box.innerHTML = '<div class="box"><h3>Marketplace</h3><p class="lead">' + D.items.filter(i => i.st === 'ativo').length + ' à venda · ' + D.items.filter(i => i.st === 'vendido').length + ' vendidos · ' + D.items.filter(i => i.st === 'oculto').length + ' ocultos · ' + D.orders.length + ' pedidos · ' + D.reports.length + ' denúncias. Ocultar tira o anúncio da app e é reversível.' + (isAdmin ? '' : ' Remover de vez só o administrador.') + '</p></div>' +
       '<div class="box"><h3>Denúncias (' + rep.length + ' anúncios)</h3>' + (rep.length ? rep.map(x => row(x.it, x.n)).join('') : '<p class="lead">Sem denúncias.</p>') + '</div>' +
       '<div class="box"><h3>Todos os anúncios (' + L.length + ')</h3><label class="f"><span>Pesquisar</span><input id="mkAq" maxlength="40" value="' + E(q) + '" placeholder="título ou vendedor"></label>' + (L.length ? L.slice(0, 60).map(i => row(i, (by[i.id] || []).length)).join('') : '<p class="lead">Nada encontrado.</p>') + '</div>';
+    if (SRV()) {
+      const ACT = { 'data-hd': 'ocultar', 'data-sh': 'mostrar', 'data-dis': 'dispensar', 'data-rm': 'remover' };
+      Object.keys(ACT).forEach(at => box.querySelectorAll('[' + at + ']').forEach(b => b.onclick = async () => { const id = b.getAttribute(at); if (at === 'data-rm' && cf !== id) { cf = id; return open(box, isAdmin, true); } cf = ''; try { await rpc('staff_mk_act', { iid: id, act: ACT[at] }); } catch (e) { SD = null; box.innerHTML = '<div class="box"><p class="lead">' + E((e && e.message) || 'Não foi possível.') + '</p></div>'; setTimeout(() => open(box, isAdmin), 1600); return; } open(box, isAdmin); }));
+      const inp0 = box.querySelector('#mkAq'); inp0.oninput = () => { q = inp0.value; const p = inp0.selectionStart; open(box, isAdmin, true).then(() => { const n = box.querySelector('#mkAq'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) { /* ok */ } } }); };
+      return;
+    }
     const f = (a, fn) => box.querySelectorAll('[' + a + ']').forEach(b => b.onclick = () => { const d = ld(), it = d.items.find(i => i.id === b.getAttribute(a)); if (it) fn(d, it); });
     f('data-hd', (d, it) => { it.st = 'oculto'; sv(d); open(box, isAdmin); }); f('data-sh', (d, it) => { it.st = 'ativo'; sv(d); open(box, isAdmin); });
     f('data-dis', (d, it) => { d.reports = d.reports.filter(r => r.item !== it.id); sv(d); open(box, isAdmin); });

@@ -9932,6 +9932,23 @@ const PhoneMarket = (() => {
     D(10, 'Mochila escolar resistente', 'mod', 9000, 'novo', 'Huambo', 'Impermeável, com compartimento para portátil.', '🎒', 'Desporto & Cia', 100)]; };
   function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.items)) { d.orders = d.orders || []; d.reports = d.reports || []; return d; } } catch (e) { /* ok */ } const d = { items: demo(), orders: [], reports: [], seeded: 1 }; save(d); return d; }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* cheio */ } }
+  /* ---- modo servidor: artigos, pedidos e denúncias ficam no Supabase (update 17); sem servidor continua local ---- */
+  const SRV = () => !!(typeof Auth !== 'undefined' && Auth.server), rpc = (f, a) => Auth.rpc(f, a || {});
+  const mapItem = i => ({ id: i.id, seller: { id: i.seller_id, name: i.seller_name }, title: i.title, cat: i.cat, price: i.price, cond: i.cond, city: i.city, desc: i.descr, img: i.thumb || '', hasImg: !!i.has_img, at: i.at, st: i.st });
+  const mapOrder = o => ({ id: o.id, item: o.item, title: o.title, price: o.price, buyer: { id: o.buyer_id, name: o.buyer_name }, seller: { id: o.seller_id, name: o.seller_name }, st: o.st, at: o.at });
+  let fetchedAt = 0, fetching = null, loading = false;
+  function fetchM() {
+    if (fetching) return fetching;
+    fetching = Promise.all([rpc('mk_list'), rpc('mk_orders')]).then(([li, od]) => {
+      const old = {}; ((M && M.items) || []).forEach(x => { if (x._full) old[x.id] = x; });
+      M = { items: (li || []).map(mapItem).map(x => old[x.id] ? Object.assign(x, { img: old[x.id].img, _full: 1 }) : x), orders: (od || []).map(mapOrder), reports: [] };
+      fetchedAt = Date.now(); fetching = null;
+    }, e => { fetching = null; throw e; });
+    return fetching;
+  }
+  const errMsg = e => (e && e.message && !/fetch|network|Failed/i.test(e.message)) ? e.message : 'Sem ligação ao servidor. Tenta outra vez.';
+  async function act(fn, ok) { try { await fn(); if (ok) tst(ok); await fetchM(); } catch (e) { tst(errMsg(e)); } draw(); }
+  const rescale = (url, max, q) => new Promise((ok, no) => { const im = new Image(); im.onerror = no; im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', q)); }; im.src = url; });
   const tst = m => { const d = document.createElement('div'); d.className = 'ct-toast'; d.textContent = m; (el && el.parentNode || document.body).appendChild(d); setTimeout(() => d.remove(), 2200); };
   let el = null, M = null, tab = 'exp', cat = 'todos', q = '', sort = 'rec', sel = null, form = null, photo = '', sub = 'art', cf = '';
   const fav = () => { const d = U.D(); d.mfav = d.mfav || {}; return d; };
@@ -9945,7 +9962,7 @@ const PhoneMarket = (() => {
     wrap('<div class="ph-h"><b>Marketplace</b><span class="ct-n">' + L.length + '</span></div><label class="ph-s"><input id="mkQ" type="search" maxlength="40" placeholder="Pesquisar artigos…" autocomplete="off"></label>' +
       '<div class="mk-cats">' + CATS.map(c => '<button data-cat="' + c[0] + '" class="' + (cat === c[0] ? 'on' : '') + '"><i>' + c[2] + '</i>' + c[1] + '</button>').join('') + '</div>' +
       '<div class="mk-so"><select id="mkS"><option value="rec"' + (sort === 'rec' ? ' selected' : '') + '>Mais recentes</option><option value="baixo"' + (sort === 'baixo' ? ' selected' : '') + '>Preço: menor</option><option value="alto"' + (sort === 'alto' ? ' selected' : '') + '>Preço: maior</option></select></div>' +
-      (L.length ? '<div class="mk-g">' + L.map(card).join('') + '</div>' : '<p class="ph-e">Nenhum artigo encontrado.</p>'));
+      (L.length ? '<div class="mk-g">' + L.map(card).join('') + '</div>' : '<p class="ph-e">' + (loading ? 'A carregar…' : SRV() && !M.items.length ? 'Ainda não há artigos. Toca em Vender e publica o primeiro!' : 'Nenhum artigo encontrado.') + '</p>'));
     const inp = el.querySelector('#mkQ'); inp.value = q; inp.oninput = () => { q = inp.value; const p = inp.selectionStart; explore(); const n = el.querySelector('#mkQ'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) { /* ok */ } };
     el.querySelector('#mkS').onchange = e => { sort = e.target.value; explore(); }; el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat; explore(); }); binds();
   }
@@ -9960,12 +9977,13 @@ const PhoneMarket = (() => {
       '<p class="mk-ds notrans">' + ESC(it.desc) + '</p><div class="mk-sl"><i class="ct-av" style="width:36px;height:36px;background:' + (real ? '#2563eb' : '#64748b') + '">' + ESC((it.seller.name || '?')[0].toUpperCase()) + '</i><div><b class="notrans">' + ESC(it.seller.name) + '</b><small>' + (real ? 'Utilizador Palandus' : 'Vendedor de demonstração') + '</small></div></div>' +
       (mine ? '<p class="ph-note">Este artigo é teu. Gere-o em <b>Meus</b>.</p>' : '<div class="mk-ac">' + (my ? '<button class="ms-go off" disabled>Pedido ' + (my.st === 'aceite' ? 'aceite' : 'enviado') + '</button>' : '<button class="ms-go" id="mkBuy"' + (it.st === 'ativo' ? '' : ' disabled') + '>Fazer pedido de compra</button>') + '<button id="mkMsg" class="mk-2' + (real ? '' : ' off') + '">💬 Mensagem</button><button id="mkCall" class="mk-2' + (real ? '' : ' off') + '">📞 Ligar</button></div><p class="ph-note">O pagamento e a entrega combinam-se diretamente entre comprador e vendedor. Encontra-te em local seguro e confere o artigo antes de pagar.</p><button class="mk-rp" id="mkRp">' + (cf === 'rp' ? 'Confirmar denúncia' : '⚑ Denunciar anúncio') + '</button>') + '</div>', false);
     const g = i => el.querySelector(i);
+    if (SRV() && it.hasImg && !it._full) { it._full = 1; rpc('mk_img', { iid: it.id }).then(v => { if (v) it.img = v; if (el && sel === it.id) detail(); }, () => {}); }
     g('#mkBk').onclick = () => { sel = null; cf = ''; draw(); };
     g('#mkFv').onclick = () => { const d = fav(); if (d.mfav[it.id]) delete d.mfav[it.id]; else d.mfav[it.id] = 1; U.saveD(d); detail(); };
-    if (g('#mkBuy')) g('#mkBuy').onclick = () => { if (!me().id) return tst('Inicia sessão.'); const o = { id: rid(), item: it.id, title: it.title, price: it.price, buyer: { id: me().id, name: me().name || 'Utilizador' }, seller: it.seller, st: 'pendente', at: Date.now() }; M.orders.unshift(o); M.orders = M.orders.slice(0, 300); save(M); tst('Pedido enviado ao vendedor.'); if (it.demo) setTimeout(() => { const x = M.orders.find(z => z.id === o.id); if (x && x.st === 'pendente') { x.st = 'aceite'; save(M); } }, 1500); detail(); };
+    if (g('#mkBuy')) g('#mkBuy').onclick = () => { if (!me().id) return tst('Inicia sessão.'); if (SRV()) return act(() => rpc('mk_order', { iid: it.id }), 'Pedido enviado ao vendedor.'); const o = { id: rid(), item: it.id, title: it.title, price: it.price, buyer: { id: me().id, name: me().name || 'Utilizador' }, seller: it.seller, st: 'pendente', at: Date.now() }; M.orders.unshift(o); M.orders = M.orders.slice(0, 300); save(M); tst('Pedido enviado ao vendedor.'); if (it.demo) setTimeout(() => { const x = M.orders.find(z => z.id === o.id); if (x && x.st === 'pendente') { x.st = 'aceite'; save(M); } }, 1500); detail(); };
     const u = it.seller; if (g('#mkMsg')) g('#mkMsg').onclick = () => real ? Phone.chatWith(u.id, u.name) : tst('Vendedor de demonstração: sem conta para conversar.');
     if (g('#mkCall')) g('#mkCall').onclick = () => real ? Phone.callTo(u.id, u.name) : tst('Vendedor de demonstração: sem conta para ligar.');
-    if (g('#mkRp')) g('#mkRp').onclick = () => { if (cf !== 'rp') { cf = 'rp'; return detail(); } M.reports.unshift({ id: rid(), item: it.id, by: me().id, at: Date.now() }); M.reports = M.reports.slice(0, 200); save(M); cf = ''; tst('Denúncia enviada à equipa.'); detail(); };
+    if (g('#mkRp')) g('#mkRp').onclick = () => { if (cf !== 'rp') { cf = 'rp'; return detail(); } if (SRV()) { cf = ''; return act(() => rpc('mk_report', { iid: it.id }), 'Denúncia enviada à equipa.'); } M.reports.unshift({ id: rid(), item: it.id, by: me().id, at: Date.now() }); M.reports = M.reports.slice(0, 200); save(M); cf = ''; tst('Denúncia enviada à equipa.'); detail(); };
   }
   function sell() {
     const e = form || {}; const isE = !!e.id;
@@ -9982,6 +10000,11 @@ const PhoneMarket = (() => {
       if (t.length < 3) return er.textContent = 'Escreve o título.'; if (!(pr > 0) || pr > 99999999) return er.textContent = 'Preço inválido.'; if (d.length < 5) return er.textContent = 'Escreve uma descrição.';
       const mineN = M.items.filter(i => i.seller.id === me().id && i.st === 'ativo' && i.id !== e.id).length; if (!isE && mineN >= 20) return er.textContent = 'Máximo de 20 artigos ativos.';
       const o = { title: t, price: pr, cat: g('#mkK').value, cond: g('#mkC').value, city: y, desc: d };
+      if (SRV()) { const btn = g('#mkF button[type=submit]'); btn.disabled = true; er.textContent = '';
+        (async () => { try { const body = { title: o.title, price: o.price, cat: o.cat, cond: o.cond, city: o.city, descr: o.desc }; if (isE) body.id = e.id;
+          if (photo) { let im = photo; if (im.length > 150000) im = await rescale(im, 420, .6); body.img = im; body.thumb = await rescale(im, 160, .6); }
+          await rpc('mk_publish', { p: body }); form = null; photo = ''; tab = 'mine'; sub = 'art'; await fetchM(); draw(); tst(isE ? 'Artigo alterado.' : 'Artigo publicado!'); }
+        catch (x) { btn.disabled = false; er.textContent = errMsg(x); } })(); return; }
       if (isE) { const it = M.items.find(i => i.id === e.id); if (!it || it.seller.id !== me().id) return; Object.assign(it, o); if (photo) it.img = photo; } else M.items.unshift(Object.assign({ id: rid(), seller: { id: me().id, name: me().name || 'Utilizador' }, at: Date.now(), st: 'ativo', img: photo || '' }, o));
       save(M); form = null; photo = ''; tab = 'mine'; sub = 'art'; draw(); tst(isE ? 'Artigo alterado.' : 'Artigo publicado!'); };
   }
@@ -9998,13 +10021,20 @@ const PhoneMarket = (() => {
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub = b.dataset.sub; cf = ''; mine(); });
     const it = k => M.items.find(i => i.id === k && i.seller.id === id), od = k => M.orders.find(o => o.id === k && o.seller.id === id);
     el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { form = it(b.dataset.ed); photo = ''; tab = 'sell'; draw(); });
-    el.querySelectorAll('[data-sold]').forEach(b => b.onclick = () => { const x = it(b.dataset.sold); if (x && x.st !== 'oculto') { x.st = x.st === 'vendido' ? 'ativo' : 'vendido'; save(M); } mine(); });
-    el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (cf !== 'rm' + b.dataset.rm) { cf = 'rm' + b.dataset.rm; return mine(); } const x = it(b.dataset.rm); if (x) { x.st = 'removido'; save(M); } cf = ''; mine(); });
-    el.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { const o = od(b.dataset.ok); if (o) { o.st = 'aceite'; const x = M.items.find(i => i.id === o.item); if (x && x.st === 'ativo') x.st = 'reservado'; save(M); } mine(); });
-    el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { const o = od(b.dataset.no); if (o) { o.st = 'recusado'; save(M); } mine(); });
-    el.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const o = od(b.dataset.done); if (o) { o.st = 'concluido'; const x = M.items.find(i => i.id === o.item); if (x) x.st = 'vendido'; save(M); } mine(); });
+    el.querySelectorAll('[data-sold]').forEach(b => b.onclick = () => { const x = it(b.dataset.sold); if (SRV()) { if (x && x.st !== 'oculto') act(() => rpc('mk_set_status', { iid: x.id, s: x.st === 'vendido' ? 'ativo' : 'vendido' })); return; } if (x && x.st !== 'oculto') { x.st = x.st === 'vendido' ? 'ativo' : 'vendido'; save(M); } mine(); });
+    el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (cf !== 'rm' + b.dataset.rm) { cf = 'rm' + b.dataset.rm; return mine(); } const x = it(b.dataset.rm); cf = ''; if (SRV()) { if (x) act(() => rpc('mk_set_status', { iid: x.id, s: 'removido' })); return; } if (x) { x.st = 'removido'; save(M); } mine(); });
+    el.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { const o = od(b.dataset.ok); if (SRV()) { if (o) act(() => rpc('mk_order_act', { oid: o.id, act: 'aceitar' })); return; } if (o) { o.st = 'aceite'; const x = M.items.find(i => i.id === o.item); if (x && x.st === 'ativo') x.st = 'reservado'; save(M); } mine(); });
+    el.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { const o = od(b.dataset.no); if (SRV()) { if (o) act(() => rpc('mk_order_act', { oid: o.id, act: 'recusar' })); return; } if (o) { o.st = 'recusado'; save(M); } mine(); });
+    el.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const o = od(b.dataset.done); if (SRV()) { if (o) act(() => rpc('mk_order_act', { oid: o.id, act: 'concluir' })); return; } if (o) { o.st = 'concluido'; const x = M.items.find(i => i.id === o.item); if (x) x.st = 'vendido'; save(M); } mine(); });
   }
-  function draw() { if (!el) return; M = load(); if (sel) return detail(); if (tab === 'fav') return favs(); if (tab === 'sell') return sell(); if (tab === 'mine') return mine(); explore(); }
+  function view() { if (sel) return detail(); if (tab === 'fav') return favs(); if (tab === 'sell') return sell(); if (tab === 'mine') return mine(); explore(); }
+  function draw() {
+    if (!el) return;
+    if (!SRV()) { M = load(); return view(); }
+    if (!M) { M = { items: [], orders: [], reports: [] }; loading = true; }
+    view();
+    if (!fetching && Date.now() - fetchedAt > 10000) fetchM().then(() => { loading = false; if (el && tab !== 'sell') view(); }, e => { loading = false; if (el) { tst(errMsg(e)); if (tab !== 'sell') view(); } });
+  }
   Phone.register({ id: 'market', name: 'Marketplace', color: '#ea580c', icon: I('<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/>'), open(e) { el = e; draw(); }, back() { if (sel) { sel = null; cf = ''; draw(); return true; } if (form) { form = null; photo = ''; tab = 'mine'; draw(); return true; } if (tab !== 'exp') { tab = 'exp'; draw(); return true; } return false; } });
   return { load };
 })();
@@ -10832,6 +10862,77 @@ const VaultPay = (() => {
   return { open, close };
 })();
 
+/* Sincronização dos dados pessoais com o servidor (contactos, fotos, progresso de leitura, áudio).
+   Só corre com servidor e sessão iniciada. Local = cópia rápida; servidor = cópia segura entre aparelhos.
+   Política: se só o servidor mudou, ganha o servidor; se só o local mudou, envia; se os dois mudaram, junta (merge). */
+const UserSync = (() => {
+  const LIM = 5500000;
+  const hs = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h + ':' + s.length; };
+  const jp = s => { try { return JSON.parse(s); } catch (e) { return undefined; } };
+  /* junta dois valores JSON: listas sem repetidos (por id, senão por conteúdo), objetos chave a chave (local ganha nos valores simples) */
+  function merge(srv, loc) {
+    if (Array.isArray(srv) && Array.isArray(loc)) {
+      const seen = new Set(), out = [];
+      for (const x of loc.concat(srv)) { const k = x && typeof x === 'object' && x.id != null ? 'i' + x.id : JSON.stringify(x); if (!seen.has(k)) { seen.add(k); out.push(x); } }
+      if (out.length && out.every(x => x && typeof x === 'object' && typeof x.at === 'number')) out.sort((a, b) => b.at - a.at === 0 ? 0 : (a.me !== undefined ? a.at - b.at : b.at - a.at));
+      return out;
+    }
+    if (srv && loc && typeof srv === 'object' && typeof loc === 'object' && !Array.isArray(srv) && !Array.isArray(loc)) {
+      const o = Object.assign({}, srv); for (const k of Object.keys(loc)) o[k] = k in srv ? merge(srv[k], loc[k]) : loc[k]; return o;
+    }
+    return loc === undefined ? srv : loc;
+  }
+  function make(env) {
+    const { ls, rpc, uid, log } = env;
+    const keys = () => { const u = uid(); return u ? { phone: 'sqlverse.phone.' + u, photos: 'sqlverse.photos.' + u, bookprog: 'sqlverse.bookprog', audio: 'sqlverse.audio' } : null; };
+    const MK = () => 'sqlverse.usync.' + uid();
+    const meta = () => jp(ls.get(MK()) || '{}') || {};
+    const setMeta = m => ls.set(MK(), JSON.stringify(m));
+    let busy = false, last = '';
+    const cap = (name, s) => { if (name === 'photos') { const a = jp(s); if (Array.isArray(a)) { a.sort((x, y) => (y.at || 0) - (x.at || 0)); return JSON.stringify(a.slice(0, 12)); } } return s; };
+    async function pushKey(name, str, m) {
+      if (str.length > LIM) { log('sync', name + ' demasiado grande para o servidor'); return; }
+      const v = jp(str); if (v === undefined) return;
+      const t = await rpc('ud_push', { k: name, v });
+      m[name] = { h: hs(str), t: Number(t) || Date.now() }; setMeta(m);
+    }
+    async function pull(force) {
+      const K = keys(); if (!K) return; const srv = (await rpc('ud_pull', {})) || {}; const m = meta();
+      for (const name of Object.keys(K)) {
+        const lk = K[name], ls0 = ls.get(lk), s = srv[name], mm = m[name];
+        const lh = ls0 == null ? null : hs(ls0);
+        if (!s) { if (ls0 != null && (!mm || lh !== mm.h)) { const c = cap(name, ls0); if (c !== ls0) ls.set(lk, c); await pushKey(name, c, m); } continue; }
+        const sstr = JSON.stringify(s.v);
+        if (ls0 == null) { ls.set(lk, sstr); m[name] = { h: hs(sstr), t: s.t }; setMeta(m); continue; }
+        if (mm && mm.t >= s.t && lh === mm.h) continue;                    /* tudo igual */
+        if (mm && lh === mm.h) { ls.set(lk, sstr); m[name] = { h: hs(sstr), t: s.t }; setMeta(m); continue; } /* só o servidor mudou */
+        if (mm && s.t <= mm.t) { const c = cap(name, ls0); if (c !== ls0) ls.set(lk, c); await pushKey(name, c, m); continue; } /* só o local mudou */
+        const merged = cap(name, JSON.stringify(merge(s.v, jp(ls0))));   /* os dois mudaram, ou primeira vez neste aparelho */
+        ls.set(lk, merged); await pushKey(name, merged, m);
+      }
+    }
+    async function flush() {
+      const K = keys(); if (!K) return; const m = meta();
+      for (const name of Object.keys(K)) { const v = ls.get(K[name]); if (v == null) continue; if (!m[name] || hs(v) !== m[name].h) { const c = cap(name, v); if (c !== v) ls.set(K[name], c); await pushKey(name, c, m); } }
+    }
+    async function tick(n) { if (busy) return; busy = true; try { if (n % 4 === 0) await pull(); else await flush(); } catch (e) { log('sync', String(e && e.message || e).slice(0, 120)); } busy = false; }
+    return { pull, flush, tick, merge };
+  }
+  function start() {
+    try {
+      if (typeof Auth === 'undefined' || !Auth.server || !Auth.user() || Auth.user().role === 'guest' || Auth.user().id === 'convidado') return;
+      const env = { ls: { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* cheio */ } } }, rpc: (f, a) => Auth.rpc(f, a), uid: () => (Auth.user() || {}).id, log: (k, m) => { try { log(k, m); } catch (e) { /* ok */ } } };
+      const U = make(env); let n = 0; U.tick(0);
+      setInterval(() => U.tick(++n), 15000);
+      addEventListener('pagehide', () => { try { U.flush(); } catch (e) { /* ok */ } });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) U.flush().catch(() => {}); });
+      return U;
+    } catch (e) { /* ok */ }
+  }
+  return { make, merge, start, hs };
+})();
+if (typeof module !== 'undefined') module.exports = UserSync;
+
 /* ===== tema claro / escuro (guardado no navegador) ===== */
 const Theme = (() => {
   const K = 'sqlverse.theme'; let cur = 'dark';
@@ -10962,6 +11063,8 @@ const Settings = (() => {
 /* ===== último passo do arranque do site: abre o separador pedido no endereço (#jogar, #maquete…) =====
    Tem de correr depois de todos os módulos (Game, Social…) estarem definidos. */
 (function () { const k = window.__startTab; if (k && k !== 'mundo' && k !== 'admin') { try { setTab(k); } catch (e) { console.error(e); } } })();
+
+try { if (typeof UserSync !== 'undefined') UserSync.start(); } catch (e) { /* ok */ }
 
 /* ===== Modo convidado: o cenário fica visível mas nada responde (inert); só se pode sair ===== */
 (function () {
