@@ -2747,6 +2747,10 @@ const BASE = [
   C('policial', 'Polícia', { shirt: '#2d4f9e', pants: '#1c2f5c', hat: 'policia', hatColor: '#1c2f5c', extra: 'radio' }),
   C('detido', 'Detido', { shirt: '#ff8c1a', pants: '#ff8c1a' }),
   C('seguranca', 'Segurança', { shirt: '#1b1b22', pants: '#1b1b22', hat: 'bone', hatColor: '#1b1b22', extra: 'radio' }),
+  C('sondador', 'Sondador', { shirt: '#ff7a1a', pants: '#2b3448', hat: 'bone', hatColor: '#ffd21a', coat: 'colete', coatColor: '#d9e04a', extra: 'radio' }),
+  C('geologo', 'Geólogo', { shirt: '#d9c48a', pants: '#3a3a44', hat: 'bone', hatColor: '#ffd21a', extra: 'oculos' }),
+  C('agente_esp', 'Agente especial', { shirt: '#1f2430', pants: '#161a22', hat: 'bone', hatColor: '#161a22', coat: 'colete', coatColor: '#2a2f3a', extra: 'radio' }),
+  C('comandante', 'Comandante', { shirt: '#222833', pants: '#161a22', hat: 'policia', hatColor: '#161a22', extra: 'radio' }),
   C('farmaceutico', 'Farmacêutico', { shirt: '#ffffff', pants: '#445066', coat: 'bata', coatColor: '#f4f7f7', extra: 'cracha' }),
   C('recepcionista', 'Recepcionista', { shirt: '#7b3fa0', pants: '#2b2b3a', extra: 'cracha' }),
   C('bibliotecario', 'Bibliotecário', { shirt: '#8b5a2b', pants: '#3a3a44', extra: 'oculos' }),
@@ -2804,7 +2808,7 @@ function rowTraits(t, r) {
 }
 const rowLookKey = (t, r) => S.placeId + ':' + t.name + '#' + r.id;
 const lookFor = (t, r) => Object.assign({}, rowTraits(t, r), S.rowLook[rowLookKey(t, r)] || {});
-const GUESS = [[/medic|doutor|doctor/, 'medico'], [/enfermeir/, 'enfermeiro'], [/pacient|doente|internad/, 'paciente'], [/alun|estudant/, 'aluno'], [/professor|docente/, 'professor'], [/diretor/, 'diretor'], [/gerente|organizad/, 'gerente'], [/cantineir/, 'cantineiro'], [/cozinheir|chef|padeir/, 'cozinheiro'], [/gar[cç]o|empregad/, 'garcom'], [/policia|agente|guarda/, 'policial'], [/detid|preso|prisioneir/, 'detido'], [/seguran/, 'seguranca'], [/farmac/, 'farmaceutico'], [/recepc/, 'recepcionista'], [/bibliotec/, 'bibliotecario'], [/motorista|condutor/, 'motorista'], [/vendedor|caixa/, 'vendedor'], [/\bdjs?\b|music/, 'dj'], [/convidad|noiv/, 'convidado'], [/cliente|hospede|leitor|visitante|utente/, 'cliente'], [/funcion|staff/, 'funcionario'], [/engenheir|programador|dev\b/, 'engenheiro'], [/designer/, 'designer'], [/analist/, 'analista'], [/executiv|diretoria|administra/, 'executivo'], [/moderador/, 'moderador']];
+const GUESS = [[/sondador|perfurador/, 'sondador'], [/geolog/, 'geologo'], [/comandante|comiss[aá]rio|inspetor/, 'comandante'], [/medic|doutor|doctor/, 'medico'], [/enfermeir/, 'enfermeiro'], [/pacient|doente|internad/, 'paciente'], [/alun|estudant/, 'aluno'], [/professor|docente/, 'professor'], [/diretor/, 'diretor'], [/gerente|organizad/, 'gerente'], [/cantineir/, 'cantineiro'], [/cozinheir|chef|padeir/, 'cozinheiro'], [/gar[cç]o|empregad/, 'garcom'], [/policia|agente|guarda/, 'policial'], [/detid|preso|prisioneir/, 'detido'], [/seguran/, 'seguranca'], [/farmac/, 'farmaceutico'], [/recepc/, 'recepcionista'], [/bibliotec/, 'bibliotecario'], [/motorista|condutor/, 'motorista'], [/vendedor|caixa/, 'vendedor'], [/\bdjs?\b|music/, 'dj'], [/convidad|noiv/, 'convidado'], [/cliente|hospede|leitor|visitante|utente/, 'cliente'], [/funcion|staff/, 'funcionario'], [/engenheir|programador|dev\b/, 'engenheiro'], [/designer/, 'designer'], [/analist/, 'analista'], [/executiv|diretoria|administra/, 'executivo'], [/moderador/, 'moderador']];
 
 /* ---------- papéis: o que cada profissão faz no dia a dia ---------- */
 /* pose = o que faz no seu posto; lines = frases soltas; visit = o que diz ao visitar alguém; duty = rotinas possíveis
@@ -2825,6 +2829,10 @@ const ROLE = {
   cantineiro: { pose: 'cook', lines: ['Quem quer sandes?', 'Sumo gelado!', 'Próximo!'], visit: ['Aqui tem, bom apetite!', 'Mais alguma coisa?'], walk: 'carry', duty: ['others', 'others', 'kids', 'court'] },
   garcom: { pose: 'write', walk: 'carry', lines: ['O que vai ser?', 'Já trago!', 'Bom apetite!'], visit: ['Aqui está o seu pedido.', 'Bom apetite!', 'Mais alguma coisa?'], duty: ['others', 'others', 'kids', 'court'] },
   policial: { pose: 'point', lines: ['Documentos, por favor.', 'Tudo calmo.', 'Câmbio, central.'], visit: ['Nome completo?', 'Mantenha a calma.'], reply: ['Sim, senhor agente.'], duty: ['patrol', 'patrol', 'others', 'kids'] },
+  sondador: { pose: 'write', lines: ['Pressão estável.', 'Mais dois metros de furo!', 'Capacete posto, pessoal!', 'Atenção à lama!'], visit: ['Segurança primeiro.', 'Já verificou o capacete?'], reply: ['Entendido, chefe.'], duty: ['patrol', 'others', 'court'] },
+  geologo: { pose: 'write', lines: ['Esta amostra é promissora.', 'Rocha porosa a 2800 metros.', 'A analisar o núcleo.'], visit: ['Veja esta amostra.', 'Os dados são animadores.'], duty: ['others', 'court', 'kids'] },
+  agente_esp: { pose: 'point', lines: ['Perímetro seguro.', 'Câmbio, base.', 'Equipa em posição.', 'Aguardo ordens.'], visit: ['Identifique-se.', 'Mantenha-se atrás da linha.'], reply: ['Positivo, comandante.'], duty: ['patrol', 'patrol', 'others'] },
+  comandante: { pose: 'point', lines: ['Quero relatório em cinco minutos.', 'Equipa Alfa, avançar.', 'Sem margem para erro.'], visit: ['Relatório, agente.', 'Bom trabalho ontem.'], reply: ['Continue.'], duty: ['others', 'patrol', 'court'] },
   detido: { pose: 'wait', lines: ['Eu sou inocente!', 'Quando saio daqui?', '…'], visit: ['Agente, posso falar?'], duty: ['pace', 'pace', 'pace', 'parent'] },
   seguranca: { pose: 'wait', lines: ['Tudo sob controlo.', 'Identificação, por favor.'], visit: ['Está tudo bem?'], duty: ['patrol', 'patrol', 'court'] },
   farmaceutico: { pose: 'write', lines: ['Duas vezes ao dia.', 'Tem receita?'], visit: ['Tome depois da refeição.'], duty: ['kids', 'court', 'others'] },
@@ -2857,6 +2865,8 @@ const THEMES = {
   hotel: { nome: 'Hotel', grass: '#78a860', paving: '#d9cdb5', wall: '#f4ead8', feature: 'pool', defKind: 'lobby' },
   biblioteca: { nome: 'Biblioteca', grass: '#7aa05c', paving: '#cbbfa5', wall: '#ece1c8', feature: 'garden', defKind: 'shelf' },
   tech: { nome: 'Empresa de tecnologia', grass: '#78a86a', paving: '#c8ccd2', wall: '#eaeef4', feature: 'garden', defKind: 'office' },
+  sondas: { nome: 'Plataforma de sondas', grass: '#a89f6a', paving: '#9b978c', wall: '#e8dcc0', feature: 'rig', defKind: 'office' },
+  policia_esp: { nome: 'Polícia Especial', grass: '#6f8f58', paving: '#aeb2ba', wall: '#cfd5df', feature: 'helipad', defKind: 'office' },
   generico: { nome: 'Personalizado', grass: '#7fa05c', paving: '#cdbfa3', wall: '#ece4d2', feature: 'garden', defKind: 'office' }
 };
 const KINDS = {
@@ -3007,6 +3017,75 @@ CREATE TABLE viaturas (
 INSERT INTO agentes VALUES (1, 'Cabo Manuel', 'Cabo', 420000), (2, 'Sargento Bela', 'Sargento', 560000), (3, 'Agente Dino', 'Agente', 350000);
 INSERT INTO detidos VALUES (1, 'Jorge', 'Excesso de velocidade', 1), (2, 'Ruth', 'Falta de documentos', 2), (3, 'Cláudio', 'Briga na rua', 3);
 INSERT INTO viaturas VALUES (1, 'Toyota Hilux', 'LD-45-12-AA', 1), (2, 'Toyota Corolla', 'LD-77-30-BB', 2);` },
+  { id: 'sondas', theme: 'sondas', nome: 'Sondas Petrolíferas Kwanza', desc: 'Sondas, equipas de perfuração, equipamentos e incidentes.', kinds: { sondas: 'shelf', equipamentos: 'shelf', incidentes: 'shelf', trabalhadores: 'office' }, looks: { trabalhadores: 'sondador' }, script: `CREATE TABLE sondas (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  tipo TEXT,
+  bloco TEXT,
+  profundidade_m INTEGER,
+  estado TEXT
+);
+CREATE TABLE trabalhadores (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  funcao TEXT,
+  salario INTEGER,
+  sonda_id INTEGER REFERENCES sondas(id)
+);
+CREATE TABLE equipamentos (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  estado TEXT,
+  custo INTEGER,
+  sonda_id INTEGER REFERENCES sondas(id)
+);
+CREATE TABLE incidentes (
+  id INTEGER PRIMARY KEY,
+  descricao TEXT,
+  gravidade INTEGER,
+  sonda_id INTEGER REFERENCES sondas(id)
+);
+INSERT INTO sondas VALUES (1, 'Sonda Kwanza 1', 'offshore', 'Bloco 15', 2800, 'ativa'), (2, 'Sonda Soyo 2', 'onshore', 'Bloco 3', 1900, 'ativa'), (3, 'Sonda Cabinda 3', 'offshore', 'Bloco 0', 3100, 'manutencao'), (4, 'Sonda Luanda 4', 'offshore', 'Bloco 17', 3500, 'ativa');
+INSERT INTO trabalhadores VALUES (1, 'Eng. Domingos', 'Engenheiro de perfuração', 1450000, 1), (2, 'Sondador Paulo', 'Sondador', 980000, 1), (3, 'Geóloga Mariana', 'Geóloga', 1250000, 2), (4, 'Técnico Bento', 'Técnico de lamas', 760000, 3), (5, 'Soldador Isaías', 'Soldador', 690000, 4), (6, 'Médica Ana', 'Médica de bordo', 1180000, 4);
+INSERT INTO equipamentos VALUES (1, 'Broca tricone', 'boa', 850000, 1), (2, 'Bomba de lamas', 'avariada', 2400000, 3), (3, 'Válvula BOP', 'boa', 9800000, 1), (4, 'Guincho principal', 'boa', 3100000, 2), (5, 'Gerador diesel', 'em revisão', 1700000, 4), (6, 'Sistema de rádio', 'boa', 420000, 2);
+INSERT INTO incidentes VALUES (1, 'Fuga de lama no tanque', 2, 3), (2, 'Queda de pressão no poço', 3, 1), (3, 'Falha de gerador', 1, 4), (4, 'Corte leve numa mão', 1, 2);` },
+  { id: 'policia_esp', theme: 'policia_esp', nome: 'Departamento de Polícia Especial', desc: 'Unidades de elite, operações, detidos e esquadrão aéreo.', kinds: { unidades: 'shelf', operacoes: 'shelf' }, looks: { agentes: 'agente_esp' }, script: `CREATE TABLE unidades (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  especialidade TEXT,
+  efetivo INTEGER
+);
+CREATE TABLE agentes (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  patente TEXT,
+  salario INTEGER,
+  unidade_id INTEGER REFERENCES unidades(id)
+);
+CREATE TABLE operacoes (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  tipo TEXT,
+  resultado TEXT,
+  unidade_id INTEGER REFERENCES unidades(id)
+);
+CREATE TABLE detidos (
+  id INTEGER PRIMARY KEY,
+  nome TEXT NOT NULL,
+  motivo TEXT,
+  agente_id INTEGER REFERENCES agentes(id)
+);
+CREATE TABLE viaturas (
+  id INTEGER PRIMARY KEY,
+  modelo TEXT,
+  matricula TEXT,
+  unidade_id INTEGER REFERENCES unidades(id)
+);
+INSERT INTO unidades VALUES (1, 'Intervenção Rápida', 'Resposta a emergências', 42), (2, 'Anticrime Organizado', 'Crime organizado', 30), (3, 'Operações Especiais', 'Resgate de reféns', 24), (4, 'Brigada Cinotécnica', 'Deteção com cães', 12), (5, 'Esquadrão Aéreo', 'Patrulha e resgate aéreo', 8);
+INSERT INTO agentes VALUES (1, 'Comissário Fernandes', 'Comissário', 1350000, 1), (2, 'Subcomissário Tavares', 'Subcomissário', 1100000, 2), (3, 'Inspetor Lucas', 'Inspetor', 920000, 3), (4, 'Agente Nzinga', 'Agente', 640000, 1), (5, 'Piloto Sebastião', 'Piloto', 1250000, 5), (6, 'Agente Domingas', 'Agente', 620000, 4);
+INSERT INTO operacoes VALUES (1, 'Operação Muralha', 'Intervenção', 'Sucesso', 1), (2, 'Operação Águia', 'Resgate aéreo', 'Sucesso', 5), (3, 'Operação Rede', 'Crime organizado', 'Em curso', 2), (4, 'Operação Farol', 'Resgate de reféns', 'Falhada', 3), (5, 'Operação Faro', 'Deteção', 'Sucesso', 4);
+INSERT INTO detidos VALUES (1, 'Garcia', 'Tráfico de armas', 2), (2, 'Nelson', 'Rapto', 3), (3, 'Silva', 'Fuga à justiça', 1);
+INSERT INTO viaturas VALUES (1, 'Toyota Land Cruiser blindado', 'LD-90-01-PE', 1), (2, 'Mercedes Sprinter tática', 'LD-90-02-PE', 3), (3, 'Toyota Hilux', 'LD-90-03-PE', 2);` },
   { id: 'cantina', theme: 'cantina', nome: 'Cantina da Escola', desc: 'Cantineiros, pratos do dia e alunos com saldo.', script: `CREATE TABLE cantineiros (
   id INTEGER PRIMARY KEY,
   nome TEXT NOT NULL,
@@ -4286,7 +4365,7 @@ const I18N = (() => {
 
 /* ===== simulação: complexo murado, salas, mobília, pessoas e veículos (comum ao 2D e ao 3D) ===== */
 const Sim = (() => {
-  const sim = { rooms: new Map(), ents: new Map(), amb: [], ground: [], statics: [], D: { W: 40, H: 30, gateX: 13, roadY: 33.5, x0: 15, rowW: 20 }, loading: true, last: 0, ambT: 0, ver: 0, bays: [], lot: [], vis: [], benches: [], clock: 9.2, evT: 40, lotT: 12, seeded: false, onEvent: null };
+  const sim = { rooms: new Map(), ents: new Map(), amb: [], ground: [], statics: [], D: { W: 40, H: 30, gateX: 13, roadY: 33.5, x0: 15, rowW: 20 }, loading: true, last: 0, ambT: 0, ver: 0, bays: [], lot: [], vis: [], benches: [], air: [], homes: [], clock: 9.2, evT: 40, lotT: 12, seeded: false, onEvent: null };
   const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
   const B = (x, y, w, d, h, c, z, t, o) => Object.assign({ s: 'b', x, y, w, d, h, c, z: z || 0, t }, o);
   const Cy = (x, y, r, h, c, z, o) => Object.assign({ s: 'c', x, y, w: r * 2, d: r * 2, h, c, z: z || 0 }, o);
@@ -4397,7 +4476,7 @@ const Sim = (() => {
     o.push(bx(L / 2 - .08, -Wd / 2 + .12, .1, .3, .16, '#fff3b0', .38), bx(L / 2 - .08, Wd / 2 - .42, .1, .3, .16, '#fff3b0', .38));
     return o;
   }
-  function vehKind(t) { return /ambulan/.test(t.name) ? 'ambulance' : /viatur|policia/.test(t.name) || curPlace().theme === 'policia' ? 'police' : /moto/.test(t.name) ? 'moto' : /autocarro/.test(t.name) ? 'bus' : /taxi|candongueiro/.test(t.name) ? 'van' : 'car'; }
+  function vehKind(t) { return /ambulan/.test(t.name) ? 'ambulance' : /viatur|policia/.test(t.name) || /^policia/.test(curPlace().theme) ? 'police' : /moto/.test(t.name) ? 'moto' : /autocarro/.test(t.name) ? 'bus' : /taxi|candongueiro/.test(t.name) ? 'van' : 'car'; }
   const CARC = ['#c0392b', '#2f6fd0', '#e8e8e8', '#1b1b22', '#e0a020', '#2f9a4a', '#8a8f94', '#7a3a8a'];
 
   /* ---------- layout do complexo ---------- */
@@ -4471,17 +4550,28 @@ const Sim = (() => {
     else if (f === 'terrace') { ground.push(G(fx, fy, 9, 6.6, '#dcc9a0', 2)); for (const [ux, uy] of [[3, 5.4], [7, 5.4], [5, 8.4]].map(a => [a[0] + .4, a[1] - 1.5])) st.push(Cy(ux, uy, .8, .7, '#b07a40'), Cy(ux, uy, .08, 2.3, '#8a8f94'), Cy(ux, uy, 1.5, .1, '#e0332b', 2.3), Cy(ux - 1.1, uy + .3, .3, .45, '#f4f4f4'), Cy(ux + 1.1, uy + .3, .3, .45, '#f4f4f4')); }
     else if (f === 'pool') { ground.push(G(fx, fy, 9, 6.6, '#e8dfc9', 2), G(fx + .8, fy + .8, 7.4, 5, '#4fc3e8', 2)); st.push(B(fx + .2, fy + 5.8, 1.6, .6, .45, '#e8e8e8')); }
     else if (f === 'tent') { ground.push(G(fx, fy, 9, 6.6, '#e6d4e6', 2)); for (const [ux, uy] of [[1.8, 4], [8.8, 4], [1.8, 8.6], [8.8, 8.6]]) st.push(Cy(ux, uy, .1, 2.6, '#8a8f94')); st.push(Cy(5.3, 6.3, 3.9, .12, '#f1e6f7', 2.6), Sp(3.5, 6.3, .2, 2.4, '#ff7fb0', { glow: true }), Sp(5.3, 6.3, .2, 2.4, '#ffcb2f', { glow: true }), Sp(7.1, 6.3, .2, 2.4, '#7fe3a1', { glow: true })); }
+    else if (f === 'rig') { /* torre de perfuração (sonda) */
+      const cx = 5.9, cy = 6.3; ground.push(G(fx, fy, 9, 6.6, '#8d8a80', 2), G(cx - 1.3, cy - 1.0, 2.6, 2.0, '#5d5a52', 2));
+      for (const [lx, ly] of [[-.8, -.6], [.8, -.6], [-.8, .6], [.8, .6]]) st.push(Cy(cx + lx, cy + ly, .08, 5.0, '#d9381e'));
+      for (const zz of [1.1, 2.4, 3.6]) st.push(B(cx - .85, cy - .65, 1.7, .08, .1, '#eceae4', zz), B(cx - .85, cy + .57, 1.7, .08, .1, '#eceae4', zz), B(cx - .85, cy - .65, .08, 1.3, .1, '#eceae4', zz), B(cx + .77, cy - .65, .08, 1.3, .1, '#eceae4', zz));
+      st.push(Cy(cx, cy, .1, 4.6, '#6e747c'), B(cx - .5, cy - .4, 1.0, .8, .45, '#b02b17', 5.0), Sp(cx, cy, .2, 5.7, '#ff4a2b', { glow: true }),
+        Cy(3.2, 8.6, .9, 1.4, '#d9d3c0'), Cy(3.2, 8.6, .9, .12, '#9a9488', 1.4), B(7.4, 8.2, 2.4, .35, .35, '#9aa2ad'), B(7.4, 8.7, 2.4, .35, .35, '#8a929c'), B(7.6, 8.45, 2.0, .3, .35, '#a8b0b9', .35), B(8.6, 3.8, 1.4, 1.0, .9, '#e0a020'), B(8.6, 3.8, 1.4, 1.0, .1, '#b57f12', .9)); }
+    else if (f === 'helipad') { /* heliporto com helicóptero estacionado */
+      ground.push(G(fx, fy, 9, 6.6, '#4b5058', 2), E(5.9, 6.5, 2.7, '#5a6068', 2), G(5.0, 5.5, .28, 2.0, '#f4f4f4', 2), G(6.5, 5.5, .28, 2.0, '#f4f4f4', 2), G(5.0, 6.35, 1.78, .28, '#f4f4f4', 2));
+      st.push(B(8.8, 3.6, .5, .5, 1.2, '#c9ced1'), B(8.7, 3.5, .7, .7, .2, '#e0332b', 1.2));
+      const hx = 5.9, hy = 6.5; st.push(...g2([B(hx - .9, hy - .45, 1.8, .9, .7, '#1f2430', .25), B(hx - .55, hy - .42, .9, .84, .35, '#9fc7de', .75), B(hx - 2.0, hy - .12, 1.2, .24, .2, '#1f2430', .55), B(hx - 2.0, hy - .3, .12, .6, .5, '#2f6fd0', .6), B(hx - .15, hy - .06, .3, .12, .3, '#15151a', .95), B(hx - 2.0, hy - .08, 4.0, .16, .05, '#2b2f36', 1.25), B(hx - .08, hy - 2.0, .16, 4.0, .05, '#2b2f36', 1.3), B(hx - .8, hy - .6, 1.6, .08, .06, '#15151a', 0), B(hx - .8, hy + .52, 1.6, .08, .06, '#15151a', 0)])); }
     else if (f === 'flag') { ground.push(G(fx, fy, 9, 6.6, '#bdbab0', 2)); st.push(Cy(5.5, 6, .1, 5.5, '#c9ced1'), B(5.6, 5.9, 1.8, .06, .9, '#e0332b', 4.5), B(5.6, 5.89, 1.8, .06, .3, '#15151a', 4.2)); }
     else { st.push(...tree(3, 5.5, 1.1), ...tree(7.6, 7.2, 1), ...bench(3.2, 8.6)); }
     /* árvores fora do muro */
     for (let i = 0; i < 0; i++) { const h = hash('t' + i); const band = h % 4; const rx = (h >>> 4) % 1000 / 1000, ry = (h >>> 12) % 1000 / 1000; let x, y; if (band === 0) { x = -20 + rx * (W + 40); y = -17.5 + ry * 6; } else if (band === 1) { x = -21 + rx * 9; y = -12 + ry * (H + 20); } else if (band === 2) { x = W + 12 + rx * 9; y = -12 + ry * (H + 20); } else { x = -20 + rx * (W + 40); y = roadY + 9.5 + ry * 6; } st.push(...tree(x, y, .9 + (h % 5) * .1)); }
-    const gcol = { hospital: '#1f8a7a', escola: '#2f6fd0', banco: '#1f3a6a', restaurante: '#b0442b', policia: '#1c2f5c', cantina: '#c9822a', salao: '#7a3a8a' }[th.id || curPlace().theme] || '#2f6fd0';
+    const gcol = { hospital: '#1f8a7a', escola: '#2f6fd0', banco: '#1f3a6a', restaurante: '#b0442b', policia: '#1c2f5c', policia_esp: '#161a22', sondas: '#c9822a', cantina: '#c9822a', salao: '#7a3a8a' }[th.id || curPlace().theme] || '#2f6fd0';
     st.push(X('gate', gateX, H + .35, String(curPlace().nome || '').slice(0, 20).toUpperCase() + '|' + gcol, H + .35), X('bin', gateX - 3.0, H + 1.0, '', H + 1.0), X('bin', gateX + 3.0, H + 1.0, '', H + 1.0), X('tlight', gateX - 3.6, roadY - .6, 2, roadY - .6), X('tlight', gateX + 3.6, yb + .7, 2, yb + .7));
     /* bairro à volta: ruas, passeios e edifícios (só decoração; fora do mapa de colisões) */
     ground.push(G(-18, yb + .16, W + 36, 2.0, '#cbc8bd', 1));
     let bi = 0; const bsz = (i, a, b) => a + (hash('bs' + i) % (b - a)); const KB = ['shop', 'shop', 'house', 'apt', 'house', 'shop'];
     const putB = (x, yb2, w, hh) => { st.push(X('bld', x, yb2, [w, hh, 20, bi, KB[hash('kb' + bi) % KB.length]].join(','), yb2)); bi++; };
-    for (let x = -17; x < W + 15;) { const w = bsz(bi, 100, 168); putB(x, yb + 4.3, w, 44); x += w / 32 + .45; }
+    sim.homes = [];
+    for (let x = -17; x < W + 15;) { const w = bsz(bi, 100, 168); sim.homes.push({ x: x + w / 64, y: yb + 4.15 }); putB(x, yb + 4.3, w, 44); x += w / 32 + .45; }
     for (let x = -19; x < W + 17;) { const w = bsz(bi, 110, 190); putB(x, -12.0, w, bsz(bi + 9, 56, 108)); x += w / 32 + .5; if (hash('g' + bi) % 3 === 0) { st.push(...palm(x + .4, -12.0)); x += 1.4; } }
     for (let y = -4; y < yb + 1; y += 5.4) { const w = bsz(bi, 120, 200); putB(-12.0 - w / 32, y + 2.2, w, bsz(bi + 7, 60, 112)); }
     for (let y = -4; y < yb + 1; y += 5.4) { const w = bsz(bi, 120, 200); putB(W + 12.0, y + 2.2, w, bsz(bi + 7, 60, 112)); }
@@ -4614,7 +4704,7 @@ const Sim = (() => {
     if (e.role.walk === 'carry') e.walkPose = 'carry'; startStops(e, stops);
   }
   function fireEvent(now) {
-    const NAMES = { escola: 'Toque do recreio', hospital: 'Hora da visita', banco: 'Pausa para o café', restaurante: 'Pausa do pessoal', policia: 'Troca de turno', cantina: 'Hora do almoço', salao: 'Hora de dançar' };
+    const NAMES = { escola: 'Toque do recreio', hospital: 'Hora da visita', banco: 'Pausa para o café', restaurante: 'Pausa do pessoal', policia: 'Troca de turno', policia_esp: 'Troca de turno', sondas: 'Pausa de turno', cantina: 'Hora do almoço', salao: 'Hora de dançar' };
     const id = curPlace().theme, name = NAMES[id] || 'Pausa geral'; let n = 0;
     sim.ents.forEach(e => { if (e.item || e.veh || e.dying || e.state !== 'idle' || (e.hold > now)) return; if (Math.random() > .75) return; e.timer = 99; n++; const s = courtStop({ at: e.at, y: e.y }, e, rnd(8, 13)); startStops(e, [s]); });
     sim.bell = now; if (sim.onEvent) sim.onEvent(name, n);
@@ -4664,7 +4754,7 @@ const Sim = (() => {
   }
 
   /* ---------- carros do parque e visitantes ---------- */
-  function lotKinds() { const id = curPlace().theme; return id === 'hospital' ? ['car', 'car', 'van', 'ambulance'] : id === 'policia' ? ['police', 'car', 'police', 'moto'] : id === 'escola' ? ['car', 'van', 'van', 'car'] : ['car', 'car', 'van', 'moto']; }
+  function lotKinds() { const id = curPlace().theme; return id === 'hospital' ? ['car', 'car', 'van', 'ambulance'] : id === 'policia' || id === 'policia_esp' ? ['police', 'car', 'police', 'moto'] : id === 'sondas' ? ['van', 'car', 'van', 'bus'] : id === 'escola' ? ['car', 'van', 'van', 'car'] : ['car', 'car', 'van', 'moto']; }
   function newLot(bi, kind, state, now, i) {
     const b = sim.bays[bi], D = sim.D, c = { key: 'lot' + Math.random().toString(36).slice(2, 7), kind, col: pick(CARC), bayI: bi, state, v: 0, path: [], driver: kind !== 'ambulance' && kind !== 'police' && kind !== 'moto', vx: 0, vy: -1 };
     if (state === 'park') { c.x = b.x; c.y = b.y; c.until = now + rnd(10, 55) * 1000 + (i || 0) * 4000; c.visit = false; }
@@ -4792,7 +4882,7 @@ const Sim = (() => {
   function taxiDrop(a, p, now) { if (Math.random() < .6 || !sim.ring) return; const n = 1 + Math.floor(Math.random() * 2); for (let i = 0; i < n; i++) { const sex = Math.random() < .5 ? 'f' : 'm', age = rpick(['adulto', 'adulto', 'adulto', 'crianca', 'idoso']); const door = { x: p.wx + (p.wx < 0 ? .5 : -.5), y: a.y + .4 + i * .2 }; sPush({ key: 'st' + Math.random().toString(36).slice(2, 7), x: a.x + (p.wx < 0 ? 1.2 : -1.2), y: a.y + .3, look: streetLook('d' + Math.random(), sex, age), state: 'walk', sp: rnd(1.4, 1.9), pose: 'walk', path: [door, ...ringRoute(door)], leaveEnd: true, born: now + 0 }); } }
   const copSpots = D => [['g', D.gateX + 3.2, D.roadY - .8], ['tr', D.W + 1.7, -1.7], ['tl', -1.7, -1.7], ['bl', -1.7, D.roadY - .8], ['br', D.W + 1.7, D.roadY - .8]];
   function updCop(dt, now) {
-    if (sim.copOff) { sim.vis = sim.vis.filter(z => !z.cop); return; }
+    if (sim.copOff || isNight()) { sim.vis = sim.vis.filter(z => !z.cop); return; }
     const D = sim.D, all = sim.amb.concat(sim.lot).filter(c => !(c.state === 'park' && !(c.path && c.path.length)));
     copSpots(D).forEach(([id, px, py], n) => {
       let cop = sim.vis.find(z => z.cop === id);
@@ -4812,25 +4902,34 @@ const Sim = (() => {
       }
     });
   }
+  /* ---------- noite: a gente do bairro recolhe a casa; de manhã sai outra vez ---------- */
+  const hrNow = () => ((sim.clock % 24) + 24) % 24;
+  const isDusk = () => { const h = hrNow(); return h >= 20 || h < 5.5; };   /* começam a ir para casa */
+  const isNight = () => { const h = hrNow(); return h >= 21 || h < 5.5; };
+  const nearHome = (x, y) => { let b = null, bd = 1e9; for (const hm of sim.homes || []) { const d = Math.abs(hm.x - x) + Math.abs(hm.y - y) * .3; if (d < bd) { bd = d; b = hm; } } return b; };
+  const homePath = hm => [{ x: hm.x, y: hm.y - 1.9 }, { x: hm.x, y: hm.y }];
   function updStreet(dt, now) {
     if (!sim.stalls || sim.loading) return;
     /* vendedoras fixas */
-    sim.stalls.forEach(st => { const key = 'sell' + st.i; let v = sim.vis.find(z => z.key === key); if (!v) { v = sPush({ key, seller: true, x: st.sx, y: st.sy, look: streetLook(key, 'f', st.i === 2 ? 'idoso' : 'adulto', 'none'), state: 'seller', pose: 'talk', timer: rnd(3, 8), kind: st.kind, face: st.fx > st.sx ? 1 : -1 }); } v.x = st.sx; v.y = st.sy; v.vx = st.fx - st.sx; v.vy = st.fy - st.sy; });
+    if (isDusk() && sim.homes && sim.homes.length) for (const v of sim.vis) if (v.seller) { const hm = nearHome(v.x, v.y); Object.assign(v, { seller: false, homing: true, state: 'walk', pose: 'walk', sp: 1.4, path: homePath(hm), say: null, key: 'h' + v.key }); }
+    (isDusk() ? [] : sim.stalls).forEach(st => { const key = 'sell' + st.i; let v = sim.vis.find(z => z.key === key); if (!v) { v = sPush({ key, seller: true, x: st.sx, y: st.sy, look: streetLook(key, 'f', st.i === 2 ? 'idoso' : 'adulto', 'none'), state: 'seller', pose: 'talk', timer: rnd(3, 8), kind: st.kind, face: st.fx > st.sx ? 1 : -1 }); } v.x = st.sx; v.y = st.sy; v.vx = st.fx - st.sx; v.vy = st.fy - st.sy; });
     for (let i = sim.vis.length - 1; i >= 0; i--) if (sim.vis[i].seller && !sim.stalls.some(s => 'sell' + s.i === sim.vis[i].key)) sim.vis.splice(i, 1);
     /* agente de trânsito: vê quem está preso no engarrafamento e manda seguir */
     updCop(dt, now);
     /* zungueira que anda a vender */
-    if (!sim.vis.some(z => z.zung)) { const p = sim.ring[Math.floor(Math.random() * 4)]; sPush({ key: 'zung' + Math.random().toString(36).slice(2, 6), zung: true, x: p.x, y: p.y, look: streetLook('zung' + Math.random(), 'f', 'adulto', 'bandeja'), state: 'walk', pose: 'carry', sp: 1.3, path: ringRoute(p), timer: rnd(6, 11), kind: 'frutas' }); }
+    if (!isDusk() && !sim.vis.some(z => z.zung)) { const p = sim.ring[Math.floor(Math.random() * 4)]; sPush({ key: 'zung' + Math.random().toString(36).slice(2, 6), zung: true, x: p.x, y: p.y, look: streetLook('zung' + Math.random(), 'f', 'adulto', 'bandeja'), state: 'walk', pose: 'carry', sp: 1.3, path: ringRoute(p), timer: rnd(6, 11), kind: 'frutas' }); }
     /* novos clientes e passageiros */
     sim.stT = (sim.stT === undefined ? 2 : sim.stT) - dt;
-    if (sim.stT <= 0) { sim.stT = rnd(3, 8); const n = sim.vis.filter(z => z.street && !z.seller && !z.zung && !z.cop).length; if (n < 9) {
-      const r = Math.random(), sex = Math.random() < .5 ? 'f' : 'm', age = rpick(['adulto', 'adulto', 'adulto', 'adulto', 'crianca', 'idoso']), p0 = sim.ring[Math.floor(Math.random() * 4)], key = 'st' + Math.random().toString(36).slice(2, 7), look = streetLook(key, sex, age);
+    if (sim.stT <= 0 && !isDusk()) { sim.stT = hrNow() < 9 ? rnd(1.5, 4) : rnd(3, 8); const n = sim.vis.filter(z => z.street && !z.seller && !z.zung && !z.cop).length; if (n < 9) {
+      const r = Math.random(), sex = Math.random() < .5 ? 'f' : 'm', age = rpick(['adulto', 'adulto', 'adulto', 'adulto', 'crianca', 'idoso']), hmS = sim.homes && sim.homes.length && (hrNow() < 9 || Math.random() < .5) ? rpick(sim.homes) : null, p0 = hmS ? { x: hmS.x, y: hmS.y } : sim.ring[Math.floor(Math.random() * 4)], key = 'st' + Math.random().toString(36).slice(2, 7), look = streetLook(key, sex, age);
       if (r < .4 && sim.stalls.length) { const st = rpick(sim.stalls); sPush({ key, x: p0.x, y: p0.y, look, state: 'walk', sp: rnd(1.4, 1.9), pose: 'walk', path: ringRoute(p0, { x: st.fx, y: st.fy }), stall: st, buy: true }); }
       else if (r < .75 && sim.stops) { const p = rpick(sim.stops), q = sim.vis.filter(z => z.stop === p.id && z.state !== 'board'); if (q.length < 3) sPush({ key, x: p0.x, y: p0.y, look, state: 'walk', sp: rnd(1.4, 1.9), pose: 'walk', path: ringRoute(p0, { x: p.wx, y: p.wy + q.length * .9 }), stop: p.id, rider: true }); }
       else sPush({ key, x: p0.x, y: p0.y, look, state: 'walk', sp: rnd(1.4, 2.0), pose: 'walk', path: ringRoute(p0), leaveEnd: true }); } }
     for (let i = sim.vis.length - 1; i >= 0; i--) {
       const v = sim.vis[i]; if (!v.street) continue;
       if (v.cop) continue;
+      if (isDusk() && !v.homing && !v.seller && v.state !== 'board' && sim.homes && sim.homes.length) { const hm = nearHome(v.x, v.y); if (hm) { Object.assign(v, { homing: true, zung: false, buy: false, rider: false, leaveEnd: false, state: 'walk', pose: 'walk', sp: Math.max(v.sp || 1.5, 1.5), path: homePath(hm), say: null }); } }
+      if (v.homing) { v.pose = 'walk'; if (step(v, dt, v.sp || 1.5)) sim.vis.splice(i, 1); continue; }
       if (v.seller) { v.timer -= dt; v.pose = 'talk'; if (v.timer <= 0) { v.timer = rnd(5, 11); say(v, rpick(SELL_LINES[v.kind] || DEF.lines)); } continue; }
       if (v.state === 'walk') {
         v.pose = v.zung ? 'carry' : 'walk';
@@ -4896,12 +4995,50 @@ const Sim = (() => {
     const cx0 = D.x0 + D.rowW - 2, cy0 = D.courtT + 1.1;
     push(lp({ key: 'lf-cat', animal: true, kind: 'cat', fr: 0, x: cx0, y: cy0, state: 'sit', timer: 4, upd: (c, dt) => { if (c.state === 'sit') { c.fr = 0; c.timer -= dt; if (c.timer <= 0) { c.state = 'walk'; c.tx = cx0 + rnd(-3, 1); c.ty = cy0 + rnd(0, 2.5); } } else { const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy); if (d < .15) { c.state = 'sit'; c.timer = rnd(5, 12); } else { c.x += dx / d * 1.1 * dt; c.y += dy / d * 1.1 * dt; c.fr += dt * 7; c.flip = dx < 0; } } } }));
     for (let i = 0; i < 5; i++) push(lp({ key: 'lf-b' + i, animal: true, kind: 'bird', fr: 0, z: 0, x: D.plazaX + rnd(-4, 4), y: D.plazaY + rnd(-2, 2.5), state: 'peck', timer: rnd(1, 3), upd: (b, dt) => {
-      if (b.state === 'peck') { b.fr += dt * 2.4; b.timer -= dt; let scare = false; for (const e of sim.ents.values()) { if (e.item || e.veh || e.dying) continue; if (Math.hypot(e.x - b.x, (e.y - b.y) * 1.2) < 1.5) { scare = true; break; } } if (!scare) for (const v of sim.vis) if (Math.hypot(v.x - b.x, (v.y - b.y) * 1.2) < 1.5) { scare = true; break; } for (const l of sim.life) if (!l.animal && !l.ball && Math.hypot(l.x - b.x, (l.y - b.y) * 1.2) < 1.5) { scare = true; break; }
+      if (b.state === 'peck') { b.fr += dt * 2.4; b.timer -= dt; let scare = false; for (const e of sim.ents.values()) { if (e.item || e.veh || e.dying) continue; if (Math.hypot(e.x - b.x, (e.y - b.y) * 1.2) < 1.5) { scare = true; break; } } if (!scare) for (const v of sim.vis) if (Math.hypot(v.x - b.x, (v.y - b.y) * 1.2) < 1.5) { scare = true; break; } for (const l of sim.life) if (!l.animal && !l.ball && !l.hid && Math.hypot(l.x - b.x, (l.y - b.y) * 1.2) < 1.5) { scare = true; break; }
         if (scare) { b.state = 'fly'; b.q = 0; b.sx = b.x; b.sy = b.y; const a = rnd(0, 6.28), r = rnd(3, 6); b.tx = Math.max(D.x0, Math.min(D.x0 + D.rowW, D.plazaX + Math.cos(a) * r * 1.4)); b.ty = Math.max(D.courtT + .5, Math.min(D.courtB - .3, D.plazaY + Math.sin(a) * r * .5)); b.flip = b.tx < b.x; }
         else if (b.timer <= 0) { b.timer = rnd(1.5, 4); b.x += rnd(-.5, .5); b.y += rnd(-.3, .3); b.flip = Math.random() < .5; } }
       else { b.q += dt / 1.2; const q = Math.min(1, b.q); b.x = b.sx + (b.tx - b.sx) * q; b.y = b.sy + (b.ty - b.sy) * q; b.z = Math.sin(Math.PI * q) * 38; b.fr += dt * 16; if (q >= 1) { b.state = 'peck'; b.z = 0; b.timer = rnd(2, 5); } } } }));
   }
-  function updLife(dt, now) { if (sim.loading || !sim.ring || !sim.ring.length) return; if (!sim.life.length && !sim.lifeInit) { sim.lifeInit = true; try { seedLife(); } catch (err) { console.warn('life', err); } } for (const a of sim.life) { try { if (a.upd) a.upd(a, dt, now); } catch (err) { /* ignora */ } } }
+  function lifeHome(a, dt) {
+    if (a.animal) { if (a.kind === 'bird' || a.kind === 'cat') { a.hid = isNight(); return a.hid; } if (a.key === 'lf-dog') { const w = sim.life.find(z => z.key === 'lf-dogw'); a.hid = !!(w && w.hid); return a.hid; } return false; }
+    if (a.ball) { const k1 = sim.life.find(z => z.key === 'lf-k1'), k2 = sim.life.find(z => z.key === 'lf-k2'); a.hid = !!((k1 && k1.hs) || (k2 && k2.hs)); return a.hid; }
+    if (!sim.homes || !sim.homes.length) return false;
+    const h = hrNow(), gk = /^lf-(ca|cb)$/.test(a.key) ? 'chat' : /^lf-k[12]$/.test(a.key) ? 'kids' : a.key;
+    if (a.lh === undefined) { a.lh = 20 + (hash(gk) % 90) / 100; a.wake = 5.6 + (hash(gk + 'w') % 140) / 100; }
+    const should = h >= a.lh || h < a.wake;
+    if (!a.hs && a.lh !== undefined && a._first === undefined) { a._first = 1; if (isNight()) { const hm0 = nearHome(a.x, a.y); if (hm0) { a.hs = 'in'; a.hm = hm0; a.ox = a.x; a.oy = a.y; a.hid = true; return true; } } }
+    if (!a.hs) { if (!should) return false; const hm = nearHome(a.x, a.y); if (!hm) return false; a.hs = 'to'; a.hm = hm; a.ox = a.x; a.oy = a.y; a.path = homePath(hm); a.state = 'walk'; a.pose = 'walk'; a.sp = 1.5; }
+    if (a.hs === 'to') { a.pose = 'walk'; if (step(a, dt, a.sp)) { a.hs = 'in'; a.hid = true; } return true; }
+    if (a.hs === 'in') { if (should) return true; a.hid = false; a.x = a.hm.x; a.y = a.hm.y; a.hs = 'back'; a.path = [{ x: a.hm.x, y: a.hm.y - 1.9 }, { x: a.ox, y: a.oy }]; a.pose = 'walk'; a.sp = 1.5; return true; }
+    if (a.hs === 'back') { a.pose = 'walk'; if (step(a, dt, a.sp)) { a.hs = null; a.state = a.key === 'lf-sweep' || a.key === 'lf-gard' ? 'work' : a.state === 'walk' && !/jog|dogw/.test(a.key) ? 'idle' : a.state; a.timer = 2; a.sp = a.key === 'lf-jog' ? 3.0 : a.key === 'lf-dogw' ? 1.15 : a.key === 'lf-sweep' || a.key === 'lf-gard' ? 1.0 : a.sp; } return true; }
+    return false;
+  }
+  function updLife(dt, now) { if (sim.loading || !sim.ring || !sim.ring.length) return; if (!sim.life.length && !sim.lifeInit) { sim.lifeInit = true; try { seedLife(); } catch (err) { console.warn('life', err); } } for (const a of sim.life) { try { if (lifeHome(a, dt)) continue; if (a.upd) a.upd(a, dt, now); } catch (err) { /* ignora */ } } }
+  /* ---------- céu: avião a atravessar e helicóptero a patrulhar ---------- */
+  function updAir(dt) {
+    if (sim.loading) return; const D = sim.D, A = sim.air, th = curPlace().theme, pol = /^policia/.test(th);
+    sim.airT = (sim.airT === undefined ? rnd(5, 12) : sim.airT) - dt;
+    if (sim.airT <= 0) {
+      sim.airT = pol ? rnd(25, 45) : rnd(35, 75); const wantPlane = !pol && Math.random() < .45 && !A.some(a => a.kind === 'plane');
+      if (wantPlane) { const dir = Math.random() < .5 ? 1 : -1; A.push({ key: 'air' + Math.random().toString(36).slice(2, 6), kind: 'plane', x: dir > 0 ? -30 : D.W + 30, y: D.H * rnd(.1, .8), z: 175, vx: dir * rnd(6.5, 8.5), vy: rnd(-.25, .25), col: pick(['#f4f4f4', '#eef2f7', '#f6efe0']), tag: pick(['#e0332b', '#2f6fd0', '#1fa05a', '#ff8c1a']), born: performance.now() }); }
+      else if (!A.some(a => a.kind === 'heli')) {
+        const dir = Math.random() < .5 ? 1 : -1, ex = dir > 0 ? -12 : D.W + 12, ox = dir > 0 ? D.W + 14 : -14, W = D.W, H = D.H, ring = [{ x: W * .22, y: H * .28 }, { x: W * .78, y: H * .3 }, { x: W * .74, y: H * .78 }, { x: W * .26, y: H * .74 }], i0 = Math.floor(Math.random() * 4);
+        const wp = [{ x: ring[i0].x, y: ring[i0].y, hold: 0 }, { x: ring[(i0 + 1) % 4].x, y: ring[(i0 + 1) % 4].y, hold: rnd(4, 8) }, { x: ring[(i0 + 2) % 4].x, y: ring[(i0 + 2) % 4].y, hold: 0 }, { x: ring[(i0 + 3) % 4].x, y: ring[(i0 + 3) % 4].y, hold: rnd(3, 6) }, { x: ox, y: H * rnd(.2, .6), hold: 0, last: true }];
+        const col = th === 'hospital' ? '#f4f4f4' : pol ? '#1f2f66' : pick(['#e0332b', '#f4f4f4', '#2f6fd0', '#e0a020']);
+        A.push({ key: 'air' + Math.random().toString(36).slice(2, 6), kind: 'heli', x: ex, y: H * rnd(.2, .6), z: 84, vx: dir, vy: 0, wp, wi: 0, hold: 0, col, mark: th === 'hospital' ? 'cruz' : pol ? 'policia' : '', born: performance.now() });
+      }
+    }
+    for (let i = A.length - 1; i >= 0; i--) {
+      const a = A[i];
+      if (a.kind === 'plane') { a.x += a.vx * dt; a.y += a.vy * dt; if (a.x < -36 || a.x > D.W + 36) A.splice(i, 1); continue; }
+      const w = a.wp[a.wi]; if (!w) { A.splice(i, 1); continue; }
+      if (a.hold > 0) { a.hold -= dt; a.bob = Math.sin(performance.now() / 420) * 2; continue; }
+      const dx = w.x - a.x, dy = w.y - a.y, d = Math.hypot(dx, dy), sp = 4.2;
+      if (d < .4) { if (w.last) { A.splice(i, 1); continue; } a.hold = w.hold || 0; a.wi++; continue; }
+      a.vx = dx / d; a.vy = dy / d; a.x += a.vx * sp * dt; a.y += a.vy * sp * dt; a.bob = 0;
+    }
+  }
   function tick(now) {
     if (!sim.last) sim.last = now; let dt = Math.min(.06, (now - sim.last) / 1000); sim.last = now; if (dt <= 0) return dt; update(dt, now); return dt;
   }
@@ -4936,9 +5073,9 @@ const Sim = (() => {
     for (const [name, r] of sim.rooms) if (r.dying && now - r.dying > 800) sim.rooms.delete(name);
     sim.evT -= dt; if (sim.evT <= 0 && !sim.loading) { fireEvent(now); sim.evT = rnd(80, 120); }
     sim.ambT -= dt; if (sim.ambT <= 0) { spawnAmb(); sim.ambT = rnd(1.2, 3.4); }
-    updAmb(dt, now); separate(); separateLot(); updStreet(dt, now); updLife(dt, now);
+    updAmb(dt, now); separate(); separateLot(); updStreet(dt, now); updLife(dt, now); updAir(dt);
   }
-  function reset() { sim.rooms.clear(); sim.ents.clear(); sim.amb = []; sim.lot = []; sim.vis = []; sim.benches = []; sim.life = []; sim.lifeInit = false; sim.seeded = false; sim.loading = true; sim.last = 0; sim.evT = 35; sim.lotT = 10; }
+  function reset() { sim.rooms.clear(); sim.ents.clear(); sim.amb = []; sim.lot = []; sim.vis = []; sim.benches = []; sim.life = []; sim.air = []; sim.airT = undefined; sim.lifeInit = false; sim.seeded = false; sim.loading = true; sim.last = 0; sim.evT = 35; sim.lotT = 10; }
   return Object.assign(sim, { sync, tick, reset, carPrims, B, Cy, Sp, G, E, rnd, pick, say });
 })();
 
@@ -5095,7 +5232,7 @@ const World = (() => {
     for (const a of Sim.amb) dyn.push({ k: a.y + .9, a });
     for (const c of Sim.lot) dyn.push({ k: c.y + .9, a: c });
     for (const v of Sim.vis) dyn.push({ k: v.y, e: v, vis: true });
-    for (const l of Sim.life) dyn.push({ k: l.y + (l.ball ? .02 : 0), l });
+    for (const l of Sim.life) if (!l.hid) dyn.push({ k: l.y + (l.ball ? .02 : 0), l });
     dyn.sort((a, b) => a.k - b.k);
     const roomG = new Map(); for (const r of Sim.rooms.values()) roomG.set(r, grow(r, now));
     let si = 0; const S_ = cache, glows = []; let nPeople = 0;
@@ -5151,6 +5288,35 @@ const World = (() => {
     const drawStatic = q => { const g = q.r ? roomG.get(q.r) : 1; if (q.r && g <= 0) return; ctx.globalAlpha = q.r ? clamp(g * 1.6 - .3, 0, 1) : 1; const E = q.r && q.r.fl > 1 && q.r.vf > 0 ? q.r.vf * Sim.FH * T * KZ : 0; if (E) { ctx.save(); ctx.translate(0, -E); } prim(ctx, q.p, q.r ? g : 1); if (E) ctx.restore(); ctx.globalAlpha = 1; if (q.p.glow) glows.push(q.p); };
     for (const d of dyn) { while (si < S_.length && S_[si].k <= d.k) drawStatic(S_[si++]); drawDyn(d); }
     while (si < S_.length) drawStatic(S_[si++]);
+    /* aeronaves: sombra no chão + corpo no ar, por cima de tudo */
+    const drawAir = a => {
+      const gx = a.x * T, gy = SY(a.y, 0); if (gx < vx0 - 200 || gx > vx1 + 200 || gy - a.z > vy1 + 80 || gy - a.z < vy0 - 160) return;
+      const hr = Sim.clock, dark = hr >= 19 || hr < 6, blink = Math.floor(now / 500) % 2 === 0, face = a.kind === 'plane' ? (a.vx >= 0 ? 1 : -1) : (a._f = Math.abs(a.vx) > .15 ? (a.vx > 0 ? 1 : -1) : (a._f || 1));
+      const sw = a.kind === 'plane' ? 64 : 34, bob = a.bob || 0;
+      ctx.save(); ctx.globalAlpha = clamp(.3 - a.z / 900, .1, .26); PX.ell(ctx, gx, gy, sw, sw * .17, '#000'); ctx.restore();
+      ctx.save(); ctx.translate(Math.round(gx), Math.round(gy - a.z + bob)); ctx.scale(face, 1);
+      const O = '#0b1519', R = (x, y, w2, h2, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w2, h2); };
+      if (a.kind === 'plane') {
+        const poly = (pts, fill, stroke) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); } };
+        poly([[-6, -4], [-30, -34], [-18, -34], [16, -4]], sh(a.col, .88), O); poly([[-6, 4], [-30, 34], [-18, 34], [16, 4]], sh(a.col, .72), O);
+        poly([[-60, -3], [-76, -18], [-66, -18], [-48, -3]], sh(a.col, .9), O); poly([[-60, 3], [-76, 18], [-66, 18], [-48, 3]], sh(a.col, .75), O);
+        ctx.beginPath(); ctx.moveTo(-62, -7); ctx.lineTo(50, -7); ctx.quadraticCurveTo(78, 0, 50, 7); ctx.lineTo(-62, 7); ctx.closePath(); ctx.fillStyle = a.col; ctx.fill(); ctx.strokeStyle = O; ctx.lineWidth = 2; ctx.stroke();
+        R(-54, -1, 100, 2, a.tag); R(-70, -3, 12, 6, a.tag); for (let x = -34; x < 40; x += 7) R(x, -3, 3, 3, '#5f87a8'); R(52, -4, 8, 3, '#5f87a8');
+        PX.ell(ctx, -4, -22, 7, 4, '#3a424a'); PX.ell(ctx, -4, 22, 7, 4, '#2c3238');
+        if (dark || blink) { R(-31, -35, 3, 3, '#ff3b30'); R(-31, 33, 3, 3, '#2fe07a'); if (blink) R(-78, -1, 3, 3, '#ffffff'); }
+        if (dark) { ctx.globalAlpha = .35; PX.disc(ctx, -30, -34, 7, '#ff3b30'); PX.disc(ctx, -30, 34, 7, '#2fe07a'); ctx.globalAlpha = 1; }
+      } else {
+        R(-60, -3, 46, 5, a.col); R(-60, -3, 46, 1, sh(a.col, 1.2)); R(-66, -12, 6, 12, sh(a.col, .8)); R(-14, -12, 28, 18, a.col); R(-14, -12, 28, 3, sh(a.col, 1.2)); R(-14, 3, 28, 3, sh(a.col, .7));
+        R(8, -9, 8, 13, '#9fd3ea'); R(10, -7, 3, 5, '#d4effa'); R(-18, 10, 40, 2, '#1b1f24'); R(-12, 6, 2, 5, '#1b1f24'); R(12, 6, 2, 5, '#1b1f24');
+        if (a.mark === 'cruz') { R(-6, -7, 8, 2, '#e0332b'); R(-3, -10, 2, 8, '#e0332b'); } if (a.mark === 'policia') { R(-8, -14, 14, 3, blink ? '#e0332b' : '#2f6fd0'); R(-8, -14, 7, 3, blink ? '#2f6fd0' : '#e0332b'); }
+        ctx.strokeStyle = O; ctx.lineWidth = 2; ctx.strokeRect(-14, -12, 28, 18);
+        const ang = now / 38; ctx.save(); ctx.translate(0, -16); ctx.globalAlpha = .2; ctx.beginPath(); ctx.ellipse(0, 0, 56, 56 * K, 0, 0, 6.283); ctx.fillStyle = '#cfd8dc'; ctx.fill(); ctx.globalAlpha = .85; ctx.strokeStyle = '#1b1f24'; ctx.lineWidth = 3; for (let i = 0; i < 2; i++) { const q = ang + i * Math.PI; ctx.beginPath(); ctx.moveTo(-Math.cos(q) * 54, -Math.sin(q) * 54 * K); ctx.lineTo(Math.cos(q) * 54, Math.sin(q) * 54 * K); ctx.stroke(); } PX.disc(ctx, 0, 0, 4, '#2b2f36'); ctx.restore();
+        ctx.save(); ctx.translate(-64, -6); ctx.globalAlpha = .6; ctx.beginPath(); ctx.ellipse(0, 0, 3, 10 * Math.abs(Math.sin(now / 30)) + 2, 0, 0, 6.283); ctx.fillStyle = '#1b1f24'; ctx.fill(); ctx.restore();
+        if (dark && blink) { PX.disc(ctx, -66, -12, 3, '#ff3b30'); ctx.globalAlpha = .35; PX.disc(ctx, -66, -12, 8, '#ff3b30'); ctx.globalAlpha = 1; }
+      }
+      ctx.restore();
+    };
+    for (const a of Sim.air || []) drawAir(a);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx = mainCtx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = zz * dpr < .75; ctx.imageSmoothingQuality = 'low';
     ctx.drawImage(bcv, 0, 0, bw, bh, (ox - vx0) * zz, (oy - vy0) * zz, bw * zz, bh * zz);
     ctx.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, dpr * (W / 2 - cam.x * cam.z), dpr * (H / 2 - cam.y * cam.z));
