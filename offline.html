@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sem ligação · Palandus SQL</title><meta name="theme-color" content="#071a20">
+<style>
+:root{--bg:#071a20;--card:#0f2a33;--line:#1d4450;--fg:#e6faf8;--mut:#8fb3b8;--acc:#2dd4bf;--gold:#facc15}
+@media (prefers-color-scheme:light){:root{--bg:#eaf6f5;--card:#fff;--line:#b9d6d6;--fg:#0b2a30;--mut:#4d7479;--acc:#0f9d8d;--gold:#d49b00}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));text-align:center}
+h1{margin:0;font-size:24px}p{margin:0;color:var(--mut)}
+.box{width:100%;max-width:720px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;position:relative;touch-action:manipulation}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:10px;background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hint{font-size:13px;margin-top:8px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+a.b,button{font:700 15px system-ui,sans-serif;border-radius:12px;padding:12px 18px;border:2px solid var(--acc);cursor:pointer;text-decoration:none}
+button{background:var(--acc);color:#04221e}a.b{background:none;color:var(--acc)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f87171;margin-right:6px}.dot.on{background:#4ade80}
+</style></head>
+<body><main>
+<div><h1>Sem ligação à internet</h1><p><span class="dot" id="dot"></span><span id="st">A tentar ligar… joga enquanto esperas.</span></p></div>
+<div class="box"><canvas id="c" width="600" height="200" aria-label="Jogo: salta os obstáculos" tabindex="0"></canvas><p class="hint">Toca no ecrã ou prime <b>Espaço / ↑</b> para saltar · <b>↓</b> para baixar-te</p></div>
+<div class="row"><button onclick="location.href='/'">Tentar de novo</button><a class="b" href="/?app=1">Abrir a app mesmo assim</a></div>
+</main>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=600,H=200,GY=160,P=3;
+var CA=getComputedStyle(document.documentElement);
+var best=0;try{best=+localStorage.getItem('pal.dino.best')||0}catch(e){}
+function col(n){return CA.getPropertyValue(n).trim()||'#2dd4bf'}
+/* sprites 'pixel art' (cada letra = cor) */
+var SP={
+ run1:['..cccccc..','.cWWWWWWc.','.cWkWWkWc.','.cWWWWWWc.','.cccccccc.','.cAAAAAAc.','.cAAAAAAc.','.cAAAAAAc.','.cccccccc.','..cc..cc..','..cc......'],
+ run2:['..cccccc..','.cWWWWWWc.','.cWkWWkWc.','.cWWWWWWc.','.cccccccc.','.cAAAAAAc.','.cAAAAAAc.','.cAAAAAAc.','.cccccccc.','..cc..cc..','......cc..'],
+ duck:['..........','..cccccccc','.cWWWWWWWWc','.cWkWWWWkWc','.cWWWWWWWWc','.cccccccccc','.cAAAAAAAAc','.cccccccccc','..cc....cc.'],
+ dead:['..cccccc..','.cWWWWWWc.','.cWxWWxWc.','.cWWWWWWc.','.cccccccc.','.cAAAAAAc.','.cAAAAAAc.','.cAAAAAAc.','.cccccccc.','..cc..cc..','..cc..cc..'],
+ blk:['rrrrrr','rwwwwr','rwrrwr','rwrrwr','rwwwwr','rrrrrr'],
+ bird1:['....rr....','...rrrr...','.rrrrrrrr.','rrwrrrrrrr','..rrrrr...','.rr..rr...'],
+ bird2:['..........','.rrrrrrrr.','rrwrrrrrrr','.rrrrrrrr.','..rr..rr..','..........']
+};
+function pal(c){return {c:col('--acc'),W:'#e6faf8',k:'#04221e',A:'#14b8a6',r:'#ef4444',w:'#fecaca',x:'#ef4444',g:col('--gold')}[c]}
+function draw(s,x,y,sc){for(var j=0;j<s.length;j++)for(var i=0;i<s[j].length;i++){var ch=s[j][i];if(ch==='.')continue;g.fillStyle=pal(ch);g.fillRect(Math.round(x+i*sc),Math.round(y+j*sc),sc,sc)}}
+var st,t0,raf,over,started;
+function reset(){st={y:0,vy:0,duck:false,spd:260,sc:0,obs:[],next:1.0,t:0,cl:[{x:90,y:30},{x:330,y:55},{x:520,y:25}]};over=false;started=false}
+reset();
+function jump(){if(over){if(performance.now()-over>350){reset();started=true}return}if(!started)started=true;if(st.y===0){st.vy=-560;}}
+addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();jump()}if(e.code==='ArrowDown'||e.code==='KeyS'){e.preventDefault();st.duck=true}});
+addEventListener('keyup',function(e){if(e.code==='ArrowDown'||e.code==='KeyS')st.duck=false});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();jump()});
+function spawn(){var r=Math.random(),sp=st.sc>250&&r>.65;
+ if(sp){var hi=Math.random()<.5;st.obs.push({k:'bird',x:W+20,w:30,h:18,y:hi?GY-52:GY-24})}
+ else{var n=1+Math.floor(Math.random()*3);st.obs.push({k:'blk',x:W+20,n:n,w:18*n+(n-1)*2,h:18,y:GY-18})}
+ st.next=(0.9+Math.random()*1.0)*(300/st.spd)*1.15+0.35}
+function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function step(dt){
+ st.t+=dt;st.spd=Math.min(620,260+st.sc*0.35);st.sc+=st.spd*dt*0.06;
+ if(st.y<0||st.vy<0){st.vy+=1700*dt;st.y+=st.vy*dt;if(st.y>=0){st.y=0;st.vy=0}}
+ if(st.duck&&st.y<0)st.vy+=1200*dt;
+ st.next-=dt;if(st.next<=0)spawn();
+ st.obs.forEach(function(o){o.x-=st.spd*dt});st.obs=st.obs.filter(function(o){return o.x+o.w>-10});
+ st.cl.forEach(function(c){c.x-=st.spd*dt*.12;if(c.x<-60){c.x=W+Math.random()*80;c.y=18+Math.random()*50}});
+ var duck=st.duck&&st.y===0,pw=duck?30:24,ph=duck?24:33;
+ var pl={x:46+4,y:GY-ph+st.y+1,w:pw-8,h:ph-4};
+ for(var i=0;i<st.obs.length;i++){var o=st.obs[i];if(hit(pl,{x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-6})){over=performance.now();if(st.sc>best){best=st.sc;try{localStorage.setItem('pal.dino.best',String(Math.floor(best)))}catch(e){}}break}}
+}
+function render(){
+ g.clearRect(0,0,W,H);
+ var night=Math.floor(st.sc/400)%2===1;g.fillStyle=night?'#0b1230':'transparent';if(night)g.fillRect(0,0,W,H);
+ g.fillStyle=col('--line');st.cl.forEach(function(c){g.fillRect(c.x,c.y,36,6);g.fillRect(c.x+8,c.y-6,20,6)});
+ g.fillStyle=col('--line');g.fillRect(0,GY,W,3);for(var i=0;i<30;i++){var gx=((i*47-st.t*st.spd*0.9)%W+W)%W;g.fillRect(gx,GY+8+(i%3)*6,6+(i%4)*3,2)}
+ var duck=st.duck&&st.y===0;
+ var spr=over?SP.dead:duck?SP.duck:(st.y<0?SP.run1:(Math.floor(st.t*10)%2?SP.run1:SP.run2));
+ var ph=spr.length*P;draw(spr,46,GY-ph+st.y+1,P);
+ st.obs.forEach(function(o){if(o.k==='blk'){for(var i=0;i<o.n;i++)draw(SP.blk,o.x+i*20,o.y,3)}else{draw(Math.floor(st.t*8)%2?SP.bird1:SP.bird2,o.x,o.y,3)}});
+ g.font='bold 14px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillStyle=col('--gold');g.fillText('HI '+pad(best)+'  '+pad(st.sc),W-12,22);
+ g.textAlign='center';g.fillStyle=col('--acc');
+ if(!started&&!over){g.fillText('Toca ou prime Espaço para começar',W/2,84)}
+ if(over){g.font='bold 20px ui-monospace,Menlo,monospace';g.fillStyle='#ef4444';g.fillText('DROP TABLE jogador;',W/2,76);g.font='13px ui-monospace,Menlo,monospace';g.fillStyle=col('--acc');g.fillText('toca para jogar outra vez',W/2,98)}
+}
+function pad(n){n=Math.floor(n)+'';while(n.length<5)n='0'+n;return n}
+var last=performance.now();
+function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(started&&!over)step(dt);else if(!started)st.t+=dt;render();raf=requestAnimationFrame(loop)}
+raf=requestAnimationFrame(loop);
+/* estado da ligação: volta sozinho à app quando a internet regressa */
+var dot=document.getElementById('dot'),tx=document.getElementById('st');
+function ping(){return fetch('/icons/favicon-32.png?p='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok}).catch(function(){return false})}
+function net(){ping().then(function(ok){dot.className='dot'+(ok?' on':'');tx.textContent=ok?'Ligação recuperada! A abrir…':'A tentar ligar… joga enquanto esperas.';if(ok)setTimeout(function(){location.replace('/')},1000)})}
+addEventListener('online',net);setInterval(net,8000);
+})();
+</script></body></html>
