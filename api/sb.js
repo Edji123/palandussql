@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
   if (origin) { let h = ''; try { h = new URL(origin).host; } catch (e) { /* inválido */ } if (h !== String(req.headers.host || '')) return send(res, 403, { msg: 'Origem não permitida.' }); }
   const raw = String(req.url || '/'); const q = raw.indexOf('?'); let path, qs = '';
   const sp = new URLSearchParams(q < 0 ? '' : raw.slice(q + 1));
-  if (sp.has('__p')) { path = sp.get('__p') || '/'; if (path[0] !== '/') path = '/' + path; sp.delete('__p'); const r = sp.toString(); qs = r ? '?' + r : ''; }
+  if (sp.has('__p')) { path = sp.get('__p') || '/'; if (path[0] !== '/') path = '/' + path; sp.delete('__p'); { const pv = sp.get('path'); if (pv !== null && ('/' + pv) === path) sp.delete('path'); } const r = sp.toString(); qs = r ? '?' + r : ''; }
   else { path = (q < 0 ? raw : raw.slice(0, q)).replace(/^\/api\/sb/, ''); qs = q < 0 ? '' : raw.slice(q); }
   let dec; try { dec = decodeURIComponent(path); } catch (e) { return send(res, 400, { msg: 'Pedido inválido.' }); }
   if (!ALLOW.test(path) || dec.indexOf('..') >= 0 || dec.indexOf('\\') >= 0 || /[\u0000-\u001f]/.test(dec) || DENY.some(r => r.test(dec))) return send(res, 403, { msg: 'Pedido não permitido.' });
