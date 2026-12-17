@@ -3756,7 +3756,8 @@ const PX = (() => {
   }
   const _sh = new Map();
   function shadowOf(k) { let v = _sh.get(k); if (!v) { v = document.createElement('canvas'); v.width = 20 * k + 3; v.height = 6 * k + 3; const q = v.getContext('2d'); ell(q, 10 * k + 1, 3 * k + 1, 10 * k, 3 * k, '#000'); _sh.set(k, v); } return v; }
-  return { person, ell, disc, thick, pat, tn, hi, lo, mix, spriteFor, SW, SH, GY, CX };
+  function reset() { for (const k in pats) delete pats[k]; for (const k in tiles) delete tiles[k]; cache.clear(); _sh.clear(); }
+  return { person, ell, disc, thick, pat, tn, hi, lo, mix, spriteFor, SW, SH, GY, CX, reset };
 })();
 
 function drawPerson(c, x, y, L, o) { PX.person(c, x, y, L, o); }
@@ -3768,6 +3769,7 @@ const PXO = (() => {
   const { tn, hi, lo, mix } = PX;
   const T = 32, K = .72, KZ = .85;
   const cache = new Map();
+  (window.__palReset = window.__palReset || []).push(() => cache.clear());
   function outline(c, w, h, strength) {
     const id = c.getImageData(0, 0, w, h), a = id.data, out = new Uint8ClampedArray(a); const A = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : a[(y * w + x) * 4 + 3];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -5162,6 +5164,13 @@ const World = (() => {
   api.zoom = f => { autoFit = false; camT.z = clamp(camT.z * f, .22, 2.8); };
   api.start = () => { if (running) return; running = true; resize(); raf = requestAnimationFrame(frame); };
   api.stop = () => { running = false; cancelAnimationFrame(raf); };
+  /* Ao voltar à app (separador em segundo plano), o Chrome do telemóvel pode apagar o conteúdo das telas escondidas:
+     refazemos o chão, as texturas e os desenhos em cache para não ficarem manchas em branco. */
+  let hiddenAt = 0;
+  const refreshAll = () => { try { PX.reset(); (window.__palReset || []).forEach(f => { try { f(); } catch (e) { /* ok */ } }); } catch (e) { /* ok */ } gK = null; gG = ''; bcv.width = 1; bcv.height = 1; gcv.width = 1; gcv.height = 1; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 1500) { hiddenAt = 0; refreshAll(); } });
+  window.addEventListener('pageshow', e => { if (e.persisted) refreshAll(); });
+  for (const c of [cv, bcv, gcv]) c.addEventListener('contextrestored', refreshAll);
   api.resize = resize;
 
   /* ---------- primitivas ---------- */
@@ -5209,6 +5218,7 @@ const World = (() => {
   const LIE = { ward: { dx: 4, dy: -18 }, cell: { dx: -13, dy: -20 } };
   const grow = (r, now) => r.dying ? clamp(1 - (now - r.dying) / 700, 0, 1) : RM ? 1 : (t => t * t * (3 - 2 * t))(clamp((now - r.born) / 900, 0, 1));
   const models = new Map();
+  (window.__palReset = window.__palReset || []).push(() => { shC.clear(); models.clear(); });
   function model(kind, col, f, orient, blink) { const k = kind + col + f + orient + blink; let m = models.get(k); if (!m) { m = Sim.carPrims(kind, col, f, orient, blink).map(p => { p.k = p.y + p.d; return p; }).sort((a, b) => a.k - b.k); models.set(k, m); } return m; }
   function drawVeh(c, kind, col, x, y, vx, vy, blink, alpha) {
     const orient = Math.abs(vx) >= Math.abs(vy) ? 'h' : 'v'; const f = orient === 'h' ? (vx < 0 ? -1 : 1) : (vy < 0 ? -1 : 1);
