@@ -11,7 +11,7 @@ const { Readable } = require('stream');
 const ALLOW = /^\/(rest|auth|storage)\/v1\//;
 const DENY = [/^\/auth\/v1\/admin(\/|$)/, /^\/rest\/v1\/rpc\/(auth_gate_|_proxy_)/, /^\/storage\/v1\/(s3|upload\/resumable)(\/|$)/];
 const PASS = ['authorization', 'content-type', 'accept', 'accept-language', 'prefer', 'range', 'content-profile', 'accept-profile', 'x-client-info', 'x-upsert', 'if-none-match', 'if-match', 'cache-control'];
-const OUT = ['content-type', 'content-range', 'content-length', 'cache-control', 'etag', 'accept-ranges', 'content-disposition', 'content-encoding', 'retry-after', 'location'];
+const OUT = ['content-type', 'content-range', 'cache-control', 'etag', 'accept-ranges', 'content-disposition', 'retry-after', 'location'];
 const MAXB = 4.4 * 1024 * 1024;
 
 const send = (res, code, obj, extra) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); for (const k in extra || {}) res.setHeader(k, extra[k]); res.end(JSON.stringify(obj)); };
