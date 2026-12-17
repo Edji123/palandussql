@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/sb/:path*",
+      "destination": "/api/sb?__p=/:path*"
+    },
+    {
       "source": "/server-core",
       "destination": "/server-core.html"
     }

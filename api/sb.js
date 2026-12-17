@@ -1,5 +1,5 @@
 /* Palandus — proxy seguro para o Supabase (Vercel Serverless Function)
-   Ficheiro: api/sb/[...path].js   (URL no site: /api/sb/...)
+   Ficheiro: api/sb.js   (URL no site: /api/sb/...)
    Variáveis de ambiente no Vercel (Settings > Environment Variables):
      SUPABASE_URL   https://xxxx.supabase.co
      SUPABASE_KEY   a chave pública (publishable/anon) — fica SÓ aqui, nunca no HTML
@@ -26,7 +26,10 @@ module.exports = async function handler(req, res) {
   if (!BASE || !KEY || SEC.length < 24) return send(res, 503, { msg: 'Servidor mal configurado.' });
   const origin = req.headers.origin;
   if (origin) { let h = ''; try { h = new URL(origin).host; } catch (e) { /* inválido */ } if (h !== String(req.headers.host || '')) return send(res, 403, { msg: 'Origem não permitida.' }); }
-  const raw = String(req.url || '/'); const q = raw.indexOf('?'); let path = (q < 0 ? raw : raw.slice(0, q)).replace(/^\/api\/sb/, ''); const qs = q < 0 ? '' : raw.slice(q);
+  const raw = String(req.url || '/'); const q = raw.indexOf('?'); let path, qs = '';
+  const sp = new URLSearchParams(q < 0 ? '' : raw.slice(q + 1));
+  if (sp.has('__p')) { path = sp.get('__p') || '/'; if (path[0] !== '/') path = '/' + path; sp.delete('__p'); const r = sp.toString(); qs = r ? '?' + r : ''; }
+  else { path = (q < 0 ? raw : raw.slice(0, q)).replace(/^\/api\/sb/, ''); qs = q < 0 ? '' : raw.slice(q); }
   let dec; try { dec = decodeURIComponent(path); } catch (e) { return send(res, 400, { msg: 'Pedido inválido.' }); }
   if (!ALLOW.test(path) || dec.indexOf('..') >= 0 || dec.indexOf('\\') >= 0 || /[\u0000-\u001f]/.test(dec) || DENY.some(r => r.test(dec))) return send(res, 403, { msg: 'Pedido não permitido.' });
   const method = String(req.method || 'GET').toUpperCase();
