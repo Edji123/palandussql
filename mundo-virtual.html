@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Mundo de Bolso</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
+<title>Hacker Virtual</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* layout: janela de jogo em ecrã inteiro; HUD sobre o mundo; painéis sobem de baixo; barra de 6 separadores */
-:root{color-scheme:dark;--ink:#0b1536;--panel:#12224f;--panel2:#1b3270;--line:#2f5bc0;--text:#f2f6ff;--mute:#a9bdee;--gold:#ffc857;--mint:#6fe0b5;--bad:#ff8b99;
---pix:'Pixelify Sans',ui-monospace,monospace;--body:'Nunito',system-ui,sans-serif}
+:root{color-scheme:dark;--ink:#020b06;--panel:#06140c;--panel2:#0c2217;--line:#1b7a44;--text:#c8ffd8;--mute:#6fae86;--gold:#39ff88;--mint:#6fe0b5;--bad:#ff5468;
+--pix:'Share Tech Mono',ui-monospace,monospace;--body:'Nunito',system-ui,sans-serif}
 html,body{height:100%}body{background:var(--ink);color:var(--text);font-family:var(--body);overflow:hidden}
 *{box-sizing:border-box}
 #app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
@@ -63,6 +63,26 @@ nav canvas{width:22px;height:22px;image-rendering:pixelated}
 #flight canvas{width:min(100%,360px);height:auto;max-height:calc(100% - 100px);aspect-ratio:2/3;object-fit:contain;image-rendering:pixelated;border:3px solid var(--line);border-radius:10px}
 #flight p{margin:0;text-align:center;font:700 15px var(--body)}
 #fade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s}
+
+/* ---- tema hacker ---- */
+#app::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,20,8,.16) 2px 3px),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);mix-blend-mode:multiply}
+body{font-family:var(--pix),ui-monospace,monospace}
+.chip,button{font-family:var(--pix),ui-monospace,monospace}
+button.pri{color:#02200f}
+#sheet.term{max-height:88%}
+.tm{display:flex;flex-direction:column;gap:6px;height:min(64vh,520px);min-height:260px}
+.tmhd{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font:700 13px var(--pix);color:var(--gold)}
+.tmhd b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmhd span{font-size:12px;color:var(--mute)}
+.tmbar{grid-column:1/-1;height:8px;border:1px solid var(--line);background:#010603}.tmbar u{display:block;height:100%;width:0;background:#39ff88;transition:width .4s}.tmbar u.mid{background:#ffcb2f}.tmbar u.hi{background:#ff5468;animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.tchips{display:flex;gap:5px;overflow-x:auto;flex:none;padding-bottom:2px}.tchips button{flex:none;font-size:12px;padding:4px 8px;border-radius:3px;background:#06200f;color:var(--gold)}
+.tout{flex:1;min-height:0;overflow-y:auto;background:#010603;border:2px solid var(--line);border-radius:4px;padding:8px;font:13px/1.45 var(--pix),ui-monospace,monospace;color:#7dffb0;text-shadow:0 0 6px rgba(57,255,136,.45);box-shadow:inset 0 0 26px rgba(0,60,25,.5)}
+.tl{white-space:pre-wrap;overflow-wrap:anywhere}.tl.ok{color:#39ff88}.tl.bad{color:#ff6b7d;text-shadow:0 0 6px rgba(255,84,104,.5)}.tl.warn{color:#ffcb2f}.tl.dim{color:#5c9a76}.tl.echo{color:#d8ffe5}
+.tf{display:flex;gap:6px;align-items:center;margin-top:2px}.tpr{color:#39ff88;white-space:nowrap;font-size:13px}
+.tf input{flex:1;min-width:0;width:auto;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:#d8ffe5;font:14px var(--pix),ui-monospace,monospace;padding:4px 2px;caret-color:#39ff88}
+.mailc{cursor:pointer}.mailc .mh{font-weight:700}.mailc .mb{white-space:pre-wrap;color:var(--text)}
+.okt{color:var(--gold)}.card .mh{font-weight:700;color:var(--gold)}
+#hud .chip{box-shadow:0 0 10px rgba(57,255,136,.18)}
 </style>
 <div id="app">
  <div id="stage">
@@ -107,10 +127,10 @@ function drawChar(g,x,y,look,pose,emo,t,face,talking){
 
 /* ---------- mundo ---------- */
 const ZONES={
- quarto:{n:'Quarto',r:[24,56,144,128]},biblioteca:{n:'Biblioteca',r:[168,56,120,128]},banho:{n:'Casa de banho',r:[288,56,104,128]},
- sala:{n:'Sala',r:[24,184,208,168]},escritorio:{n:'Escritório',r:[232,184,160,168]},
- cozinha:{n:'Cozinha',r:[24,352,136,160]},laboratorio:{n:'Laboratório',r:[160,352,120,160]},jogos:{n:'Área de jogos',r:[280,352,112,160]},
- jardim:{n:'Jardim',r:[0,512,280,136]},segredo:{n:'Recanto secreto',r:[288,528,128,104]},
+ quarto:{n:'Quarto-base',r:[24,56,144,128]},biblioteca:{n:'Arquivo',r:[168,56,120,128]},banho:{n:'Casa de banho',r:[288,56,104,128]},
+ sala:{n:'Sala',r:[24,184,208,168]},escritorio:{n:'Sala de operações',r:[232,184,160,168]},
+ cozinha:{n:'Cozinha',r:[24,352,136,160]},laboratorio:{n:'Laboratório de hardware',r:[160,352,120,160]},jogos:{n:'Sala de simulação',r:[280,352,112,160]},
+ jardim:{n:'Jardim',r:[0,512,280,136]},segredo:{n:'Bunker',r:[288,528,128,104]},
  rua:{n:'Rua',r:[0,648,288,72]},loja:{n:'Loja',r:[288,640,128,80]}};
 /* paredes: [x,y,w,h]; os intervalos são as portas */
 const WALLS=[
@@ -592,19 +612,19 @@ const CATS={pedido:'Pediste para guardar',perfil:'Sobre ti',gosta:'Gostas',naogo
 const LOOKS={skin:['#8d5534','#6b3d25','#b97a50','#dca077','#f2c6a0'],hair:['#1d1422','#4a2a1c','#a8522b','#e0b04a','#6a47c9','#2f9c8c'],shirt:['#22356e','#ffc857','#e4505f','#46b36f','#8d65d6','#f4efff'],pants:['#2b2f45','#33406b','#7a5c45','#3f7560']};
 const DECO={bed:['#2d55b8','#e4505f','#46b36f','#8d65d6']};
 
-const fresh=()=>({v:1,top:1,name:'Alexandre',look:{skin:'#8d5534',hair:'#1d1422',style:'afro',shirt:'#22356e',pants:'#2b2f45',top:'casaco',bottom:'calcas',shoes:'#f4f5fb',head:'',face:'',neck:'',back:''},deco:{bed:'#2d55b8'},
+const fresh=()=>({v:1,top:1,name:'Zero',sfx:true,hack:{m:0,done:{},flags:{},rep:0,cash:150,mail:[],chat:[],hint:{},unread:0,cunread:0,tab:'mail',run:null,wf:0},look:{skin:'#8d5534',hair:'#1d1422',style:'afro',shirt:'#0f2a1b',pants:'#15201a',top:'casaco',bottom:'calcas',shoes:'#f4f5fb',head:'',face:'',neck:'',back:''},deco:{bed:'#2d55b8'},
  pers:{curiosidade:4,energia:3,conversa:3},pos:[176,250],emo:'curiosidade',energy:80,bored:20,bond:0,secret:false,found:{},
  inv:{maca:2,flor:1},loose:[{k:'bola',x:176,y:628},{k:'livro',x:150,y:150}],
  school:{stats:{},review:[],lessons:0},work:{coins:0,right:0,tasks:0,shifts:0,owned:[]},travel:{trips:0,stamps:[]},mem:[],log:[],chat:[],learn:null,keepChat:false,voice:false,spont:true,lastSeen:Date.now(),savedAt:0});
 /* adapta um progresso da primeira versão sem perder memórias */
-let upgrade=function(j){const b=fresh();if(j.top)return Object.assign(b,j);
+let upgrade=function(j){const b=fresh();if(j.top){const r=Object.assign(b,j);r.hack=Object.assign(fresh().hack,j.hack||{});return r}
  for(const k of['mem','log','chat','learn','keepChat','voice','spont','pers','secret','bond','savedAt','lastSeen'])if(j[k]!==undefined)b[k]=j[k];
  if(j.name&&j.name!=='Kito')b.name=j.name;if(j.look)b.look=Object.assign(b.look,{skin:j.look.skin,hair:j.look.hair,style:j.look.style});return b};
 const _up=upgrade;upgrade=j=>{const s=_up(j);s.look=fixLook(Object.assign({},s.look));return s};
 let S=fresh(),dbDoc=null,sampleFn=null,storeState='local';
 
 /* ---------- armazenamento ---------- */
-const KEY='mundo-de-bolso-v1';
+const KEY='hacker-virtual-v1';
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)S=upgrade(j)}catch(e){}
 let saveT=0,writing=false,dirty=false,ready=false;
 function snapshot(){return Object.assign({},S,{chat:S.keepChat?S.chat.slice(-40):[]})}
@@ -806,7 +826,7 @@ function frame(now){const dt=Math.min((now-prev)/1000||0,.05);prev=now;T+=dt;
  if(cam.z>cam.nz*.62)for(const p of PEOPLE)if(p.bubble&&seen(p.x,p.y,20)){const tw=Math.ceil(ctx.measureText(p.bubble).width)+8,by=p.y-(isWater(p.x,p.y)?40:60);const bx=clamp(p.x,v.x+tw/2+2,v.x+v.w-tw/2-2);box(ctx,bx-tw/2,by-6,tw,11,'#fffaf0');ctx.fillStyle='#12224f';ctx.fillText(p.bubble,bx,by)}
  if(seen(521,1100,200)){box(ctx,483,1074,76,13,'#12224f');ctx.fillStyle='#fff';ctx.font='700 8px monospace';ctx.fillText('AZUL '+match.a+' - '+match.b+' VERM.',521,1081)}
  if(sleeping&&Math.random()<dt*1.5)parts.push({x:72+bedOff()[0],y:76+bedOff()[1],vx:6,vy:-10,life:2,kind:'z'});
- if(h>=19||h<6)R(ctx,0,0,WW,WH,'#0c0a353a');
+ R(ctx,0,0,WW,WH,(h>=19||h<6)?'#02100a6e':'#02100a48');
  parts=parts.filter(p=>(p.life-=dt)>0);
  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;const x=Math.round(p.x),y=Math.round(p.y);
   if(p.kind==='heart'){R(ctx,x-2,y,2,2,'#ff7a8a');R(ctx,x+1,y,2,2,'#ff7a8a');R(ctx,x-1,y+1,3,2,'#ff7a8a');R(ctx,x,y+3,1,1,'#ff7a8a')}
@@ -1353,7 +1373,7 @@ function drawRod(){if(panel!=='pesca'||!fish||A.path||Math.abs(A.x-1000)>12)retu
 
 /* ---------- autocarro (painel) ---------- */
 function renderBus(B){B.append(el('p','hint',A.riding?'Vai a bordo.':'Ele vai à paragem mais próxima, espera o autocarro e viaja até ao destino.'));for(const s of STOPS){B.append(btn('Ir de autocarro para: '+s.n,()=>{close();takeBus(s.id)},'pri'))}}
-const BUSY_PANELS=['aeroporto','eletrico','conversar','escola','trabalho','treino','pesca','feira','npc'];
+const BUSY_PANELS=['terminal','caixa','missoes','aeroporto','eletrico','conversar','escola','trabalho','treino','pesca','feira','npc'];
 function playCommand(t){const n=norm(t);if(/\?/.test(t)||n.split(/\s+/).length>10)return null;
  if(/\b(autocarro|onibus|bus)\b/.test(n)&&/^(por favor )?(vai|vamos|apanha|apanhar|pega|quero|toma)\b/.test(n)){const s=/compras|lojas/.test(n)?'lojas':/centro|escola|trabalho|praca/.test(n)?'centro':/casa/.test(n)?'casa':null;if(!s){open('autocarro');return'Para onde queres ir de autocarro?'}takeBus(s);return'Vamos de autocarro até: '+STOPS.find(x=>x.id===s).n+'.'}
  if(/^(por favor )?((vai|vamos|quero) (nadar|mergulhar)|nadar|mergulha)\b/.test(n)){goSwim();return'Vou dar um mergulho!'}
@@ -2115,20 +2135,23 @@ function card(...kids){const c=el('div','card');c.append(...kids.filter(Boolean)
 function row(...kids){const c=el('div','row');c.append(...kids);return c}
 function field(label,input){const l=el('label','',label);l.append(input);return l}
 function check(label,key,after){const l=el('label','check'),i=el('input');i.type='checkbox';i.id='opt-'+key;i.checked=!!S[key];i.onchange=()=>{S[key]=i.checked;save();after&&after()};l.append(i,document.createTextNode(label));return l}
-const NAV=[['mundo','Mundo'],['conversar','Conversar'],['memoria','Memória'],['personagem','Personagem'],['inventario','Inventário'],['config','Definições']];
-const ICON={mundo:['..XXXX..','.X.XX.X.','X..XX..X','XXXXXXXX','X..XX..X','X..XX..X','.X.XX.X.','..XXXX..'],conversar:['XXXXXXXX','X......X','X.X.X..X','X......X','XXXXXXXX','..XX....','..X.....','........'],memoria:['.XXXXXX.','.X....X.','.X.XX.X.','.X....X.','.X.XX.X.','.X....X.','.XXXXXX.','........'],personagem:['..XXXX..','..X..X..','..X..X..','..XXXX..','.XXXXXX.','XXXXXXXX','XXXXXXXX','........'],inventario:['..XXXX..','..X..X..','XXXXXXXX','X......X','X..XX..X','X......X','XXXXXXXX','........'],config:['...XX...','.XXXXXX.','.XX..XX.','XX....XX','XX....XX','.XX..XX.','.XXXXXX.','...XX...']};
-for(const[id,label]of NAV){const b=el('button');b.type='button';b.id='nav-'+id;const c=el('canvas');c.width=c.height=8;const g=c.getContext('2d');const paint=col=>ICON[id].forEach((r,y)=>[...r].forEach((v,x)=>v==='X'&&R(g,x,y,1,1,col)));paint({mundo:'#4dd6ff',conversar:'#e6f1ff',memoria:'#ff8fc4',personagem:'#9db4ff',inventario:'#ffab4d',config:'#c3c9f5'}[id]);b.append(c,document.createTextNode(label));b.onclick=()=>id==='mundo'?close():open(id);$('#nav').append(b)}
+const NAV=[['mundo','Mundo'],['terminal','Terminal'],['caixa','Caixa'],['missoes','Missões'],['personagem','Visual'],['config','Definições']];
+const ICON={terminal:['XXXXXXXX','X......X','X.X....X','X..X...X','X.X....X','X...XX.X','X......X','XXXXXXXX'],caixa:['XXXXXXXX','XX....XX','X.X..X.X','X..XX..X','X......X','X......X','XXXXXXXX','........'],missoes:['..XXXX..','.X....X.','X..XX..X','X.X..X.X','X.X..X.X','X..XX..X','.X....X.','..XXXX..'],mundo:['..XXXX..','.X.XX.X.','X..XX..X','XXXXXXXX','X..XX..X','X..XX..X','.X.XX.X.','..XXXX..'],conversar:['XXXXXXXX','X......X','X.X.X..X','X......X','XXXXXXXX','..XX....','..X.....','........'],memoria:['.XXXXXX.','.X....X.','.X.XX.X.','.X....X.','.X.XX.X.','.X....X.','.XXXXXX.','........'],personagem:['..XXXX..','..X..X..','..X..X..','..XXXX..','.XXXXXX.','XXXXXXXX','XXXXXXXX','........'],inventario:['..XXXX..','..X..X..','XXXXXXXX','X......X','X..XX..X','X......X','XXXXXXXX','........'],config:['...XX...','.XXXXXX.','.XX..XX.','XX....XX','XX....XX','.XX..XX.','.XXXXXX.','...XX...']};
+for(const[id,label]of NAV){const b=el('button');b.type='button';b.id='nav-'+id;const c=el('canvas');c.width=c.height=8;const g=c.getContext('2d');const paint=col=>ICON[id].forEach((r,y)=>[...r].forEach((v,x)=>v==='X'&&R(g,x,y,1,1,col)));paint({mundo:'#4dd6ff',terminal:'#39ff88',caixa:'#7fd4ff',missoes:'#ffb84d',conversar:'#e6f1ff',memoria:'#ff8fc4',personagem:'#9db4ff',inventario:'#ffab4d',config:'#c3c9f5'}[id]);b.append(c,document.createTextNode(label));b.onclick=()=>id==='mundo'?close():open(id);$('#nav').append(b)}
 function mark(){for(const[id]of NAV)$('#nav-'+id).setAttribute('aria-current',(panel||'mundo')===id)}
-function open(p){if(FLY)return;if(AO_ONLY[p]&&abroad()){toast(p==='autocarro'?'Aqui anda-se de '+abroad().ride.toLowerCase()+'.':AO_ONLY[p]);return}if(panel==='pesca'&&p!=='pesca')clearFish();if(panel==='escola'&&p!=='escola')leaveSeat();if(panel==='trabalho'&&p!=='trabalho')leaveDesk();panel=p;memEdit=null;confirmWipe='';$('#sheet').hidden=false;$('#quick').hidden=true;$('#sheet').classList.toggle('chat',p==='conversar');$('#sheet').classList.toggle('school',['escola','trabalho','loja','npc','feira','treino','pesca','autocarro','aeroporto','eletrico'].includes(p));if(p==='escola'&&lesson&&!lesson.done)sitInClass();if(p==='trabalho'&&shift&&!shift.done)sitAtDesk();render();mark();$('#body').scrollTop=p==='conversar'?1e6:0}
-function close(){if(panel==='pesca')clearFish();if(panel==='pesca'||panel==='treino'){if(!A.path||A.act.startsWith('a ir')){stopAll();setAct('em pausa');nextDecide=T+8}}if(panel==='npc'&&who)who.hold=T+3;if(panel==='escola')leaveSeat();if(panel==='trabalho')leaveDesk();panel=null;$('#sheet').hidden=true;$('#quick').hidden=false;mark()}
+function open(p){if(FLY)return;if(AO_ONLY[p]&&abroad()){toast(p==='autocarro'?'Aqui anda-se de '+abroad().ride.toLowerCase()+'.':AO_ONLY[p]);return}if(panel==='pesca'&&p!=='pesca')clearFish();if(panel==='escola'&&p!=='escola')leaveSeat();if(panel==='trabalho'&&p!=='trabalho')leaveDesk();if(panel==='terminal'&&p!=='terminal')leaveHack();$('#body').style.overflow='';panel=p;memEdit=null;confirmWipe='';$('#sheet').hidden=false;$('#quick').hidden=true;$('#sheet').classList.toggle('chat',p==='conversar');$('#sheet').classList.toggle('term',p==='terminal'||p==='caixa'||p==='missoes');if(p==='terminal')sitHack();$('#sheet').classList.toggle('school',['escola','trabalho','loja','npc','feira','treino','pesca','autocarro','aeroporto','eletrico'].includes(p));if(p==='escola'&&lesson&&!lesson.done)sitInClass();if(p==='trabalho'&&shift&&!shift.done)sitAtDesk();render();mark();$('#body').scrollTop=p==='conversar'?1e6:0}
+function close(){if(panel==='pesca')clearFish();if(panel==='pesca'||panel==='treino'){if(!A.path||A.act.startsWith('a ir')){stopAll();setAct('em pausa');nextDecide=T+8}}if(panel==='npc'&&who)who.hold=T+3;if(panel==='escola')leaveSeat();if(panel==='trabalho')leaveDesk();if(panel==='terminal')leaveHack();$('#body').style.overflow='';panel=null;$('#sheet').hidden=true;$('#quick').hidden=false;mark()}
 $('#close').onclick=close;$('#mapbtn').onclick=()=>open('mapa');
 let memEdit=null,memTab='aprendido',confirmWipe='';
 function render(){if(!panel)return;const B=$('#body'),top=B.scrollTop;B.textContent='';$('#foot').hidden=panel!=='conversar';
- const T_={conversar:'Conversar com '+S.name,memoria:'Memórias do personagem',personagem:'Personagem',inventario:'Inventário',config:'Definições',mapa:'Mapa do mundo',escola:'Escola',trabalho:'Trabalho',loja:'Loja',npc:'Conversa',feira:'Feira',treino:'Treino no ginásio',pesca:'Pesca',autocarro:'Autocarro',aeroporto:'Aeroporto',eletrico:abroad()?abroad().rideTitle:'Transporte'};$('#title').textContent=panel==='loja'?SHOPS[shopId][0]:panel==='npc'&&who?who.name:T_[panel];
+ const T_={terminal:'Terminal · Rede Sombra',caixa:'Caixa segura',missoes:'Operações',conversar:'Conversar com '+S.name,memoria:'Memórias do personagem',personagem:'Personagem',inventario:'Inventário',config:'Definições',mapa:'Mapa do mundo',escola:'Escola',trabalho:'Trabalho',loja:'Loja',npc:'Conversa',feira:'Feira',treino:'Treino no ginásio',pesca:'Pesca',autocarro:'Autocarro',aeroporto:'Aeroporto',eletrico:abroad()?abroad().rideTitle:'Transporte'};$('#title').textContent=panel==='loja'?SHOPS[shopId][0]:panel==='npc'&&who?who.name:T_[panel];
  if(panel==='conversar'){if(!S.chat.length)B.append(el('p','hint','Experimente: "guarda que a reunião é sexta às 10h", "o que te pedi para guardar?", "vai para a cozinha" ou "explora".'));for(const m of S.chat)B.append(el('div','msg'+(m.me?' me':''),m.text));requestAnimationFrame(()=>B.scrollTop=1e6);return}
  if(panel==='mapa'){B.append(el('p','hint','Agora: '+(abroad()?abroad().visit:routine().n)+'. Toque num lugar para ele ir até lá. Os números mostram as descobertas.'),btn('Avião: viajar para outro país',()=>open('aeroporto'),'pri'));
   for(const[title,list]of abroad()?abroad().map:[['Aeroporto',['aeroporto','pista']],['Casa',['quarto','sala','cozinha','banho','biblioteca','escritorio','laboratorio','jogos','jardim','segredo']],['Escola e trabalho',['aula','bibescola','patio','trabalho','reunioes']],['Cidade',['cafe','clinica','ginasio','cinema','praca','loja','mercado','rua','estacao']],['Rua das lojas',['boutique','barbearia','acessorios','padaria','livraria','gelataria','largo']],['Ar livre',['parque','campo','praia','mar','esplanada']]]){const g=el('div','grid');
    for(const r of list){if(r==='segredo'&&!S.secret)continue;const th=THINGS.filter(t=>t.z===r);const x=btn(ZONES[r].n+(th.length?' ('+th.filter(t=>S.found[t.id]).length+'/'+th.length+')':''),()=>{endClass();close();wake();A.tour=0;goZone(r)});x.setAttribute('aria-pressed',r===zoneAt(A.x,A.y));g.append(x)}B.append(card(el('small','',title),g))}}
+ if(panel==='terminal')renderTerm(B);
+ if(panel==='caixa')renderMail(B);
+ if(panel==='missoes')renderMiss(B);
  if(panel==='escola')renderSchool(B);
  if(panel==='trabalho')renderWork(B);
  if(panel==='loja')renderShop(B);
@@ -2162,12 +2185,168 @@ function renderMemory(B){const tabs=row();for(const[k,l]of[['aprendido','Aprendi
   B.append(card(el('p','',m.text),el('small','',CATS[m.cat]+', '+when(m.t)+(m.blocked?'. Bloqueada: não é usada nem enviada à IA.':'')),row(btn('Editar',()=>{memEdit=m.id;render()}),btn(m.blocked?'Desbloquear':'Bloquear',()=>{m.blocked=!m.blocked;save();render()}),btn('Apagar',()=>{S.mem=S.mem.filter(x=>x!==m);S.chat=[];save();render()},'dng'))))}
  if(S.mem.length)B.append(confirmWipe==='mem'?card(el('p','','Apagar todas as memórias, incluindo as bloqueadas, o histórico e a conversa?'),row(btn('Apagar todas',()=>{S.mem=[];S.log=[];S.chat=[];queue=[];confirmWipe='';save();render()},'dng'),btn('Cancelar',()=>{confirmWipe='';render()}))):btn('Limpar todas as memórias',()=>{confirmWipe='mem';render()},'dng'))}
 $('#foot').onsubmit=e=>{e.preventDefault();const i=$('#say'),v=i.value;if(busy)return;i.value='';converse(v)};
-for(const[l,t]of[['Conversar',null],['Viajar','voo'],['Aulas','aulas'],['Trabalhar','trabalho'],['Nadar','nadar'],['Futebol','futebol'],['Autocarro','autocarro'],['Pescar','pesca'],['Loja','loja'],['Explorar','explora'],['Dançar','dança'],['Estudar','estuda'],['Sentar','senta-te'],['Dormir','vai dormir']])$('#quick').append(btn(l,()=>{if(!t){open('conversar');return}if(t==='voo'){open('aeroporto');return}if(abroad()){if(t==='autocarro'){open('eletrico');return}if(t==='loja'){openShop(abroad().shop);return}if(t==='nadar'||t==='futebol'){toast('Isso fica em Angola');return}if(t==='vai dormir'){wake();A.tour=0;useThing(thing(bedId()),true);return}if(t==='estuda'){wake();useThing(thing(abroad().study),true);return}if(t==='senta-te'){wake();useThing(thing(abroad().sit),true);return}}if(t==='aulas'){open('escola');return}if(t==='nadar'){goSwim();return}if(t==='futebol'){playFootball();return}if(t==='autocarro'){open('autocarro');return}if(t==='pesca'){startFishing();return}if(t==='loja'){openShop('zefa');return}if(t==='trabalho'){open(t);if(t==='trabalho'){wake();sitAtDesk()}return}const r=command(t);if(r)say(r)}));
+for(const[l,t]of[['Terminal','__term'],['Caixa','__mail'],['Missões','__miss'],['Conversar',null],['Explorar','explora'],['Dançar','dança'],['Sentar','senta-te'],['Dormir','vai dormir']])$('#quick').append(btn(l,()=>{if(t==='__term'){open('terminal');return}if(t==='__mail'){open('caixa');return}if(t==='__miss'){open('missoes');return}if(!t){open('conversar');return}if(t==='voo'){open('aeroporto');return}if(abroad()){if(t==='autocarro'){open('eletrico');return}if(t==='loja'){openShop(abroad().shop);return}if(t==='nadar'||t==='futebol'){toast('Isso fica em Angola');return}if(t==='vai dormir'){wake();A.tour=0;useThing(thing(bedId()),true);return}if(t==='estuda'){wake();useThing(thing(abroad().study),true);return}if(t==='senta-te'){wake();useThing(thing(abroad().sit),true);return}}if(t==='aulas'){open('escola');return}if(t==='nadar'){goSwim();return}if(t==='futebol'){playFootball();return}if(t==='autocarro'){open('autocarro');return}if(t==='pesca'){startFishing();return}if(t==='loja'){openShop('zefa');return}if(t==='trabalho'){open(t);if(t==='trabalho'){wake();sitAtDesk()}return}const r=command(t);if(r)say(r)}));
 function syncQuick(){const away=abroad();for(const b of $('#quick').children){const l=b.dataset.l;b.hidden=!!away&&['Aulas','Trabalhar','Nadar','Futebol','Pescar','Estudar'].includes(l);if(l==='Autocarro')b.textContent=away?away.ride:l}}
 [...$('#quick').children].forEach(b=>b.dataset.l=b.textContent);syncQuick();
 $('#b-map').onclick=()=>open('mapa');$('#b-disc').onclick=()=>{open('memoria');memTab='descobertas';render()};$('#b-look').onclick=()=>open('personagem');$('#who').onclick=()=>open('personagem');
 $('#zoom').onclick=()=>{close();cam.free=0;setZoom(cam.overview?cam.nz:fitZ())};
 $('#find').onclick=()=>{close();cam.free=0;cam.x=A.x;cam.y=A.y;setZoom(cam.nz)};
+
+/*HACK:BEGIN*/
+/* ================= MODO HACKER (tudo simulado dentro do jogo; nada disto ataca sistemas reais) ================= */
+const hk=()=>S.hack;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const djb=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0')};
+const RANKS=[[0,'Novato'],[10,'Operador'],[25,'Infiltrado'],[50,'Fantasma'],[80,'Lenda']];
+const rankOf=()=>RANKS.reduce((a,r)=>hk().rep>=r[0]?r[1]:a,RANKS[0][1]);
+let AC=null;
+function beep(f=880,d=.07,v=.04,type='square'){if(!S.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const MY_IP='10.99.0.7';
+const WORDS=['angola','luanda','petroleo','kuanza2020','sonangol','123456','admin123','kwanza','benguela','password','qwerty','sombra','segredo','cabinda','petrolio'];
+const HOSTS={
+ '10.7.3.12':{name:'relay-teste',m:0,ports:[[22,'ssh','OpenSSH 6.6.1'],[80,'http','nginx 1.4.6'],[3306,'mysql','filtrado']],users:{guest:'guest'},
+  fs:{'/home/guest/LEIA-ME.txt':'Servidor de testes da Kuanza Petroleo.\nNao guardar nada importante aqui.\n- equipa TI',
+   '/home/guest/notas.txt':'lembrete: o admin do portal escolheu uma senha fraca outra vez.\nhash do admin: @H\nguardar no cofre ate sexta.'}},
+ '10.7.5.20':{name:'portal-kuanza',m:2,ports:[[80,'http','Apache 2.2.22'],[443,'https','Apache 2.2.22']],web:true,users:{},
+  fs:{'/relatorios/derrame_2026.txt':'CONFIDENCIAL\nPlataforma Kuanza-7: derrame de 4.200 barris na costa de Cabinda.\nA direcao ordenou ocultar os dados dos sensores e alterar o relatorio oficial.\nProva parcial 1/2.',
+   '/admin/dbaccess.txt':'acesso a base de dados (servidor 10.7.5.21)\nutilizador: dbadmin\nsenha: a mesma do portal antigo (ja a conheces)\nNAO PARTILHAR.'}},
+ '10.7.5.21':{name:'db-kuanza',m:3,ports:[[22,'ssh','OpenSSH 7.4'],[3306,'mysql','MariaDB 10.1']],users:{dbadmin:'kuanza2020'},
+  fs:{'/dados/auditoria.enc':'@ENC','/dados/LEIA-ME':'Pasta da auditoria interna. Ficheiro cifrado com o ID do auditor responsavel.'},
+  db:{funcionarios:{cols:['id','nome','cargo','dep'],rows:[[1021,'Paulo Neto','Engenheiro','Perfuracao'],[2210,'Ana Sebastiao','Contabilista','Financas'],[4471,'Teresa Mbala','Auditor','Conformidade'],[3305,'Joao Kiala','Tecnico','Sensores'],[5120,'Marta Gomes','Diretora','Administracao']]}}}
+};
+const ENC_PLAIN='AUDITORIA INTERNA - TERESA MBALA\nOs sensores da Kuanza-7 registaram o vazamento 6 horas antes do aviso oficial.\nA diretora Marta Gomes mandou apagar os registos e pagar o silencio dos tecnicos.\nProva parcial 2/2. Entrega isto a jornalista Zeca no ponto combinado.';
+const cipher=(txt,key)=>{let h=parseInt(djb(String(key)),16)||1,o='';for(const c of txt){h=(h*1103515245+12345)>>>0;o+=c==='\n'?'\n':String.fromCharCode(33+(h>>>16)%90)}return o};
+const MISSIONS=[
+ {id:'m1',t:'Primeiro contacto',limit:0,trace0:0,brief:'A Rede Sombra quer ver se sabes mexer no terminal. Aprende os comandos basicos e faz um mapeamento (scan) ao servidor de testes.',
+  need:[['help','Pedir ajuda no terminal'],['mail','Ler a caixa de entrada pelo terminal'],['scan','Mapear o servidor de testes (10.7.3.12)']],rep:2,cash:100,
+  hints:['Escreve "help" e depois "mail".','O endereco do servidor de testes esta no e-mail do Kota. Usa: scan 10.7.3.12']},
+ {id:'m2',t:'Chave fraca',limit:420,trace0:0,brief:'Entra no servidor de testes com a conta de visitante, procura o hash da senha do administrador e quebra-o com a wordlist.',
+  need:[['scan','Mapear o servidor'],['login','Entrar como visitante'],['notas','Ler as notas do servidor'],['crack','Quebrar o hash da senha']],rep:4,cash:150,
+  hints:['connect 10.7.3.12 guest guest','Dentro do servidor: ls e depois cat notas.txt (usa cd /home/guest se preciso).','crack <hash que apareceu nas notas>']},
+ {id:'m3',t:'Portal vulneravel',limit:360,trace0:10,brief:'O portal interno mostra a consulta SQL quando falha o login (erro de configuracao). Aprende como uma injecao de SQL funciona, entra como admin e recolhe a primeira prova.',
+  need:[['bypass','Entrar no portal sem saber a senha'],['derrame','Ler o relatorio do derrame'],['dbaccess','Ler os dados de acesso a base de dados']],rep:6,cash:200,
+  hints:['Escreve: web 10.7.5.20 e olha para a consulta que o portal mostra.','No campo utilizador tenta fechar a aspa e tornar a condicao sempre verdadeira: admin\' OR \'1\'=\'1','Depois de entrar: ls /relatorios e cat /admin/dbaccess.txt']},
+ {id:'m4',t:'A base de dados',limit:300,trace0:20,brief:'Entra na base de dados, descobre quem e o auditor e usa o ID dele para decifrar o ficheiro de auditoria.',
+  need:[['login','Entrar na base de dados'],['sql','Descobrir o auditor com uma consulta SQL'],['decrypt','Decifrar o ficheiro de auditoria']],rep:8,cash:250,
+  hints:['connect 10.7.5.21 dbadmin <senha que quebraste>','sql SELECT * FROM funcionarios WHERE cargo = \'Auditor\'','decrypt /dados/auditoria.enc <id do auditor>']},
+ {id:'m5',t:'Apagar rastos',limit:150,trace0:65,auto:'10.7.5.21',brief:'Soou um alarme interno. Ainda tens a sessao aberta: ve os registos, apaga as tuas pegadas e sai antes que o rastreio chegue aos 100%.',
+  need:[['logs','Ver os registos do servidor'],['wipe','Apagar as tuas pegadas'],['left','Terminar a sessao']],rep:12,cash:400,
+  hints:['logs','wipe logs','disconnect']}
+];
+const MAILS={
+ welcome:{from:'Kota <kota@sombra.onion>',subj:'Bem-vindo a Rede Sombra',body:'Zero,\n\nA Kuanza Petroleo esta a esconder um derrame em Cabinda. Tu vais ajudar-nos a provar isso, sem tocar em nada real fora desta rede de treino.\n\nPrimeiro treino: abre o Terminal, escreve "help" e depois "mail". Alvo de testes: 10.7.3.12 (porta 22 aberta).\n\nRegra 1: cada comando faz barulho. Se o rastreio chegar a 100%, perdemos a operacao.\n\n- Kota'},
+ m2:{from:'Kota <kota@sombra.onion>',subj:'Conta de visitante esquecida',body:'O servidor de testes ainda tem a conta guest com a senha guest. Entra, procura ficheiros de notas e traz-me o hash do admin.\n\nEnderecos: 10.7.3.12\nDica: "connect <ip> <utilizador> <senha>".\nTens 7 minutos.\n\n- Kota'},
+ m3:{from:'Kota <kota@sombra.onion>',subj:'O portal fala demais',body:'Boa. A senha do admin vem a calhar mais tarde, guarda-a.\n\nAgora o portal 10.7.5.20: quando o login falha, mostra a consulta SQL por debaixo. Isso e um erro grave: o texto que escreves e colado dentro da consulta sem protecao.\n\nUsa o comando "web 10.7.5.20" e pensa no que acontece se fechares a aspa do nome de utilizador.\n\n- Kota'},
+ m4:{from:'Zeca (jornalista) <zeca@proton.ao>',subj:'Preciso da segunda prova',body:'Com o relatorio do derrame ja tenho metade da historia. A outra metade esta numa auditoria cifrada na base de dados (10.7.5.21).\n\nO ficheiro usa como chave o ID do auditor. Consulta a tabela funcionarios.\n\n- Zeca'},
+ m5:{from:'Kota <kota@sombra.onion>',subj:'ALARME - sai ja',body:'Vi o alarme deles a disparar. Continuas ligado ao servidor!\n\nVe os registos (logs), apaga as tuas pegadas (wipe logs) e desliga (disconnect). Depressa.\n\n- Kota'},
+ fim:{from:'Kota <kota@sombra.onion>',subj:'Capitulo 1 concluido',body:'Zero, conseguiste. O Zeca ja tem as duas provas. Descansa: o capitulo 2 chega em breve.\n\nUma licao final: o portal so caiu porque colava texto do utilizador dentro do SQL. A defesa e usar consultas parametrizadas e nunca mostrar erros tecnicos ao publico.\n\n- Kota'}
+};
+const KOTA={
+ m1:'Pronto? Abre o Terminal e escreve help.',
+ m2:'O tempo corre. Visitante guest, senha guest.',
+ m3:'Lembra-te: aspas fechadas, condicao sempre verdadeira. Tenta no campo utilizador.',
+ bypass:'Isto chama-se injecao de SQL. Mostrou como um erro simples abre a porta. Em sistemas reais corrige-se com consultas parametrizadas.',
+ m4:'A tabela funcionarios tem tudo: procura o cargo Auditor.',
+ m5:'RASTREIO A SUBIR! logs, wipe logs, disconnect!',
+ done:'Missao cumprida. Bom trabalho, Zero.',
+ fail:'Perdeste esta. Respira e tenta de novo, Zero.'
+};
+const curM=()=>MISSIONS[hk().m]||null;
+const hasFlag=k=>!!hk().flags[(curM()?curM().id:'x')+'.'+k];
+function deliver(id){const h=hk();if(h.mail.some(m=>m.id===id)||!MAILS[id])return;h.mail.unshift(Object.assign({id,t:Date.now(),read:false},MAILS[id]));h.unread=(h.unread||0)+1;toast('Nova mensagem: '+MAILS[id].subj);beep(660,.09);beep(990,.09,.03);badge();if(panel==='caixa')render();save()}
+function kotaSay(text,who='kota'){const h=hk();h.chat.push({w:who,text,t:Date.now()});if(h.chat.length>80)h.chat.shift();if(panel!=='caixa'||hk().tab!=='chat'){h.cunread=(h.cunread||0)+1;badge()}else render();save()}
+function badge(){const b=$('#nav-caixa');if(!b)return;const n=(hk().unread||0)+(hk().cunread||0);b.lastChild.textContent='Caixa'+(n?' ('+n+')':'')}
+/* ----- terminal ----- */
+const TERM={lines:[],busy:false,ask:null,out:null,inp:null,booted:false};
+const SESS={ip:null,user:null,cwd:'/',web:false};
+let tickT=0;
+function pr(text,cls=''){const l={t:String(text),c:cls};TERM.lines.push(l);if(TERM.lines.length>400)TERM.lines.shift();if(TERM.out&&TERM.out.isConnected){TERM.out.insertBefore(lineEl(l),TERM.form);TERM.out.parentElement.scrollTop=1e9}}
+function lineEl(l){const d=el('div','tl'+(l.c?' '+l.c:''));d.textContent=l.t;return d}
+async function prs(lines,gap=70,cls=''){for(const l of lines){pr(l,cls);if(gap)await sleep(gap)}}
+function prompt(){const u=SESS.user||'zero',h=SESS.ip?HOSTS[SESS.ip].name:'sombra';return u+'@'+h+':'+(SESS.ip?SESS.cwd:'~')+'$'}
+function run(){return hk().run}
+function noise(n){const r=run();if(!r)return;r.trace=Math.min(100,r.trace+n);if(r.trace>=100)failMission('RASTREIO COMPLETO: a tua ligacao foi localizada.');else if(r.trace>=80&&!r.w80){r.w80=1;beep(220,.25,.06,'sawtooth');pr('[ALERTA] rastreio acima de 80%. Termina depressa.','bad')}else if(r.trace>=50&&!r.w50){r.w50=1;beep(330,.15,.05,'sawtooth');pr('[aviso] atividade suspeita detetada no alvo (rastreio 50%).','warn')}hdr()}
+function startRun(){const m=curM();if(!m||run())return;hk().run={m:m.id,deadline:m.limit?Date.now()+m.limit*1000:0,trace:m.trace0,w50:0,w80:0};if(m.auto){SESS.ip=m.auto;SESS.user='dbadmin';SESS.cwd='/dados'}save();startTick();hdr();pr('[OP] Operacao "'+m.t+'" iniciada.'+(m.limit?' Tempo: '+Math.round(m.limit/60*10)/10+' min.':''),'ok');if(m.auto)pr('[OP] Sessao ainda aberta em '+HOSTS[m.auto].name+' ('+m.auto+').','warn');beep(520,.08);if(panel==='missoes')render()}
+function endRun(){hk().run=null;clearInterval(tickT);tickT=0;hdr();if(panel==='missoes')render()}
+function failMission(why){const h=hk();pr('',''); pr('=== OPERACAO FALHADA ===','bad');pr(why,'bad');h.rep=Math.max(0,h.rep-2);for(const k of Object.keys(h.flags))if(k.startsWith(run()?run().m:'~'))delete h.flags[k];SESS.ip=null;SESS.user=null;SESS.cwd='/';SESS.web=false;TERM.ask=null;endRun();beep(180,.4,.07,'sawtooth');toast('Operacao falhada (-2 reputacao)');kotaSay(KOTA.fail);save();feel('tristeza')}
+function flag(k){const m=curM();if(!m||!m.need.some(n=>n[0]===k))return;const h=hk();h.flags[m.id+'.'+k]=1;if(m.need.every(n=>h.flags[m.id+'.'+n[0]]))winMission(m);else save()}
+function winMission(m){const h=hk();pr('',''); pr('=== OPERACAO CONCLUIDA: '+m.t+' ===','ok');pr('+'+m.rep+' reputacao  +'+m.cash+' creditos','ok');h.rep+=m.rep;h.cash+=m.cash;h.done[m.id]=Date.now();h.m++;endRun();SESS.ip=null;SESS.user=null;SESS.cwd='/';SESS.web=false;TERM.ask=null;beep(880,.08);beep(1320,.12);kotaSay(KOTA.done);log('Missao concluida: '+m.t);const nx=MISSIONS[h.m];if(nx){deliver(nx.id);kotaSay(KOTA[nx.id]||'')}else deliver('fim');feel('entusiasmo');say('Missao cumprida!',3);save();if(panel==='missoes')render()}
+function startTick(){clearInterval(tickT);tickT=setInterval(()=>{const r=run();if(!r){clearInterval(tickT);tickT=0;return}if(SESS.ip)r.trace=Math.min(100,r.trace+.12);if(r.deadline&&Date.now()>=r.deadline){failMission('Tempo esgotado: a equipa de seguranca fechou o acesso.');return}if(r.trace>=100){failMission('RASTREIO COMPLETO: a tua ligacao foi localizada.');return}hdr()},1000)}
+function hdr(){const e=$('#tmh');if(!e)return;const r=run(),m=curM();let t='sem operacao ativa';let tr=0;if(r){const left=r.deadline?Math.max(0,Math.round((r.deadline-Date.now())/1000)):0;t=(m?m.t:'')+(r.deadline?'  |  '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'):'');tr=Math.round(r.trace)}
+ e.textContent=t;const b=$('#tmb');if(b){b.style.width=tr+'%';b.className=tr>=80?'hi':tr>=50?'mid':''}const p=$('#tmp');if(p)p.textContent=r?'RASTREIO '+tr+'%':'LIMPO'}
+function reach(ip){const H=HOSTS[ip];if(!H)return false;const m=curM();const idx=H.m;return !!m&&(hk().m>=idx)&&!!run()||(hk().m>=idx&&ip==='10.7.3.12'&&hk().m===0)}
+const norm_=p=>{let parts=(p.startsWith('/')?p:(SESS.cwd+'/'+p)).split('/'),o=[];for(const s of parts){if(!s||s==='.')continue;if(s==='..')o.pop();else o.push(s)}return '/'+o.join('/')};
+function lsDir(H,dir){const pre=dir==='/'?'/':dir+'/',set=new Set();for(const f of Object.keys(H.fs))if(f.startsWith(pre))set.add(f.slice(pre.length).split('/')[0]+(f.slice(pre.length).includes('/')?'/':''));return [...set]}
+function findFile(H,p){if(H.fs[p]!==undefined)return p;const base=p.split('/').pop();return Object.keys(H.fs).find(f=>f.split('/').pop()===base&&p.indexOf('/',1)<0)||null}
+const needRun=()=>{if(!run()){pr('[!] Nenhuma operacao ativa. Abre Missoes e inicia, ou escreve: op start','warn');return true}return false};
+function sqlRun(H,q){const m=/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(.+?))?(?:\s+limit\s+(\d+))?\s*;?$/i.exec(q.trim());if(!m)return{err:'Erro de sintaxe. Usa: SELECT colunas FROM tabela [WHERE coluna = \'valor\'] [LIMIT n]'};const T=H.db[m[2].toLowerCase()];if(!T)return{err:'Tabela "'+m[2]+'" nao existe. Tabelas: '+Object.keys(H.db).join(', ')};
+ let cols=m[1].trim()==='*'?T.cols:m[1].split(',').map(s=>s.trim().toLowerCase());for(const c of cols)if(!T.cols.includes(c))return{err:'Coluna desconhecida: '+c+'. Colunas: '+T.cols.join(', ')};
+ let rows=T.rows;if(m[3]){const conds=m[3].split(/\s+and\s+/i).map(c=>/^(\w+)\s*(=|!=|<>|>=|<=|>|<|like)\s*(?:'([^']*)'|"([^"]*)"|(\d+))$/i.exec(c.trim()));if(conds.some(c=>!c))return{err:'Condicao WHERE invalida.'};for(const c of conds)if(!T.cols.includes(c[1].toLowerCase()))return{err:'Coluna desconhecida: '+c[1]};
+  rows=rows.filter(r=>conds.every(c=>{const v=r[T.cols.indexOf(c[1].toLowerCase())],x=c[3]!==undefined?c[3]:c[4]!==undefined?c[4]:Number(c[5]),op=c[2].toLowerCase();const a=typeof v==='number'?v:String(v).toLowerCase(),b=typeof x==='number'?x:String(x).toLowerCase();
+   if(op==='=')return a==b;if(op==='!='||op==='<>')return a!=b;if(op==='>')return a>b;if(op==='<')return a<b;if(op==='>=')return a>=b;if(op==='<=')return a<=b;if(op==='like'){const re=new RegExp('^'+String(b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*')+'$');return re.test(String(a))}return false}))}
+ if(m[4])rows=rows.slice(0,+m[4]);return{cols,rows:rows.map(r=>cols.map(c=>r[T.cols.indexOf(c)]))}}
+async function webLogin(ip){const H=HOSTS[ip];pr('Ligando a http://'+H.name+'.kuanza.ao ...');await sleep(500);pr('Pagina de login do portal interno (Kuanza Petroleo)','ok');
+ const attempt=async(u,p)=>{TERM.ask=null;TERM.busy=true;noise(7);const q="SELECT * FROM utilizadores WHERE nome='"+u+"' AND senha='"+p+"'";pr('[debug] '+q,'dim');await sleep(450);
+  const both=u+' '+p,inj=/'\s*or\s+'?(\w+)'?\s*=\s*'?\1/i.test(both)||/'\s*or\s+1\s*=\s*1/i.test(both)||/^\s*\w+\s*'\s*(--|#)/.test(u);
+  if(inj){pr('Login aceite: sessao como "admin" (a condicao ficou sempre verdadeira!)','ok');SESS.ip=ip;SESS.user='admin';SESS.cwd='/';SESS.web=true;flag('bypass');if(hk().flags['m3.bypass'])kotaSay(KOTA.bypass);pr('Dica: ls /relatorios  |  cat /admin/dbaccess.txt','dim')}
+  else{pr('Credenciais invalidas.','bad');hk().wf=(hk().wf||0)+1;if(hk().wf%3===0)pr('[aviso] varias falhas seguidas: o portal esta a registar o teu IP.','warn')}
+  TERM.busy=false;focusIn()};
+ TERM.ask={label:'Utilizador: ',cb:u=>{TERM.ask={label:'Palavra-passe: ',cb:p=>attempt(u,p)};focusIn()}};focusIn()}
+async function exec(line){const raw=line.trim();if(!raw)return;const a=raw.split(/\s+/),c=a[0].toLowerCase(),rest=raw.slice(a[0].length).trim();TERM.busy=true;
+ try{
+ if(c==='help'||c==='ajuda'){await prs(['Comandos:','mail          ler mensagens','op start      iniciar operacao','status        ver estado','scan <ip>     mapear portas','ping <ip>     testar alvo','connect <ip> <user> <senha>','web <ip>      login de portal','ls / cd / pwd / cat <ficheiro>','crack <hash>  quebrar hash','sql <consulta>  base de dados','decrypt <ficheiro> <chave>','logs / wipe logs','disconnect    sair do servidor','clear         limpar ecra'],25);flag('help')}
+ else if(c==='clear'||c==='cls'){TERM.lines=[];if(TERM.out){[...TERM.out.querySelectorAll('.tl')].forEach(x=>x.remove())}}
+ else if(c==='whoami'){pr(SESS.ip?SESS.user+' em '+HOSTS[SESS.ip].name:'zero (o teu terminal, IP '+MY_IP+', via Tor)')}
+ else if(c==='status'||c==='op'&&(a[1]==='status'||!a[1])){const r=run(),m=curM();pr('Rank: '+rankOf()+'  |  Reputacao: '+hk().rep+'  |  Creditos: '+hk().cash);pr(r?'Operacao: '+(m?m.t:'?')+'  |  Rastreio: '+Math.round(r.trace)+'%':'Sem operacao ativa'+(m?'. Proxima: '+m.t+' (op start)':'. Capitulo 1 concluido.'))}
+ else if(c==='op'&&a[1]==='start'){if(!curM())pr('Nao ha mais operacoes neste capitulo.','warn');else if(run())pr('Ja ha uma operacao ativa.','warn');else startRun()}
+ else if(c==='mail'){const h=hk();if(!h.mail.length)pr('Sem mensagens.');else{await prs(['Caixa de entrada ('+h.mail.length+'):'],0);for(const m of h.mail){pr('['+(m.read?' ':'*')+'] '+m.from+'  -  '+m.subj);m.read=true}pr('(abre o separador Caixa para ler tudo)','dim');h.unread=0;badge();save()}flag('mail')}
+ else if(c==='ping'){const ip=a[1];if(!ip){pr('Uso: ping <ip>','warn')}else if(!HOSTS[ip]||!reach(ip)){await prs(['A enviar pacotes para '+ip+'...','Sem resposta (100% perdidos).'],350)}else{for(let i=0;i<3;i++){pr('resposta de '+ip+': tempo='+(38+Math.floor(Math.random()*40))+'ms TTL=57');await sleep(300)}noise(1)}}
+ else if(c==='scan'){const ip=a[1];if(!ip)pr('Uso: scan <ip>','warn');else if(!HOSTS[ip]||!(hk().m>=HOSTS[ip].m)){await prs(['Scanning '+ip+' ...'],300);pr('Alvo desconhecido ou fora da operacao atual.','warn')}else if(HOSTS[ip].m>0&&needRun()){}else{const H=HOSTS[ip];pr('Iniciando varrimento de '+ip+' ('+H.name+')');for(const p of ['10%','35%','62%','90%','100%']){pr('  [###] '+p);await sleep(220)}pr('PORTA   ESTADO  SERVICO  VERSAO','ok');for(const p of H.ports)pr(String(p[0]).padEnd(8)+'aberta  '+p[1].padEnd(9)+p[2]);if(H.web)pr('Dica: este alvo tem portal web. Usa: web '+ip,'dim');noise(8);flag('scan')}}
+ else if(c==='connect'||c==='ssh'){const ip=a[1],u=a[2],p=a.slice(3).join(' ');if(!ip||!u){pr('Uso: connect <ip> <utilizador> <senha>','warn')}else if(!HOSTS[ip]||!reach(ip)&&!(ip==='10.7.3.12'&&hk().m>=1&&run())){pr('Ligacao recusada: alvo inacessivel'+(HOSTS[ip]&&!run()?' (inicia a operacao primeiro)':'')+'.','bad')}else if(SESS.ip)pr('Ja estas ligado. Usa disconnect primeiro.','warn');else{const H=HOSTS[ip];pr('A negociar ligacao SSH com '+ip+' ...');await sleep(600);if(H.users[u]===p&&p!==''){SESS.ip=ip;SESS.user=u;SESS.cwd=Object.keys(H.fs)[0]?'/'+Object.keys(H.fs)[0].split('/')[1]:'/';if(u==='guest')SESS.cwd='/home/guest';pr('Acesso concedido. Bem-vindo a '+H.name+' ('+H.name+' - Linux).','ok');noise(6);flag('login')}else{pr('Permissao negada (senha ou utilizador errado).','bad');noise(12)}}}
+ else if(c==='web'){const ip=a[1];if(!ip||!HOSTS[ip]||!HOSTS[ip].web)pr('Uso: web <ip do portal>. (ex.: o portal do alvo)','warn');else if(needRun()){}else if(hk().m<HOSTS[ip].m)pr('Alvo fora da operacao atual.','warn');else if(SESS.ip)pr('Ja estas ligado. Usa disconnect primeiro.','warn');else{TERM.busy=false;await webLogin(ip);return}}
+ else if(c==='disconnect'||c==='exit'||c==='logout'){if(!SESS.ip)pr('Nao estas ligado a nenhum servidor.','warn');else{pr('Ligacao com '+HOSTS[SESS.ip].name+' terminada.','ok');if(SESS.ip==='10.7.3.12'&&hasFlag('crack'));SESS.ip=null;SESS.user=null;SESS.cwd='/';SESS.web=false;flag('left')}}
+ else if(c==='pwd'){pr(SESS.ip?SESS.cwd:'/home/zero')}
+ else if(['ls','cd','cat','crack','sql','decrypt','logs','wipe'].includes(c)){
+  if(c==='crack'){const hs=a[1];if(!hs)pr('Uso: crack <hash>','warn');else if(needRun()){}else{pr('A carregar wordlist ('+WORDS.length+' palavras)...');await sleep(400);let found=null,i=0;for(const w of WORDS){i++;if(djb(w)===hs.toLowerCase()){found=w;break}}for(let k=1;k<=Math.min(i,6);k++){pr('  tentativa '+(Math.round(i*k/Math.min(i,6)))+'/'+WORDS.length);await sleep(160)}if(found){pr('HASH QUEBRADO: '+hs+' => '+found,'ok');noise(10);flag('crack')}else{pr('Nao encontrado na wordlist.','bad');noise(10)}}}
+  else if(!SESS.ip)pr('Este comando precisa de uma sessao aberta (connect ou web).','warn');
+  else{const H=HOSTS[SESS.ip];
+   if(c==='ls'){const d=a[1]?norm_(a[1]):SESS.cwd,l=lsDir(H,d);if(!l.length)pr('(vazio ou pasta inexistente)','dim');else pr(l.join('   '));noise(1)}
+   else if(c==='cd'){const d=a[1]?norm_(a[1]):'/';if(d==='/'||lsDir(H,d).length){SESS.cwd=d}else pr('cd: pasta nao existe','bad')}
+   else if(c==='cat'){if(!a[1])pr('Uso: cat <ficheiro>','warn');else{const f=findFile(H,norm_(a[1]));if(!f)pr('cat: ficheiro nao encontrado','bad');else{let t=H.fs[f];if(t==='@ENC')t=cipher(ENC_PLAIN,4471).slice(0,120)+'\n[ficheiro cifrado]';if(t.includes('@H'))t=t.replace('@H',djb('kuanza2020'));await prs(t.split('\n'),40);noise(1);const b=f.split('/').pop();if(b==='notas.txt')flag('notas');if(b==='derrame_2026.txt')flag('derrame');if(b==='dbaccess.txt')flag('dbaccess')}}}
+   else if(c==='sql'){if(!H.db)pr('Este servidor nao tem base de dados acessivel.','warn');else if(!rest)pr('Uso: sql SELECT * FROM funcionarios WHERE cargo = \'Auditor\'','warn');else{await sleep(350);const r=sqlRun(H,rest);if(r.err)pr(r.err,'bad');else{pr(r.cols.join(' | '),'ok');for(const w of r.rows)pr(w.join(' | '));pr('('+r.rows.length+' linha'+(r.rows.length===1?'':'s')+')','dim');if(r.rows.some(w=>String(w).includes('4471'))&&/auditor/i.test(rest))flag('sql')}noise(5)}}
+   else if(c==='decrypt'){const f=findFile(H,norm_(a[1]||'')),k=a[2];if(!f||!k)pr('Uso: decrypt <ficheiro> <chave>','warn');else if(H.fs[f]!=='@ENC')pr('Esse ficheiro nao esta cifrado.','warn');else{pr('A decifrar com a chave '+k+' ...');await sleep(700);if(String(k)==='4471'){await prs(ENC_PLAIN.split('\n'),90,'ok');noise(4);flag('decrypt')}else{pr('Chave errada. Resultado ilegivel:','bad');pr(cipher(ENC_PLAIN,k).slice(0,90),'dim');noise(8)}}}
+   else if(c==='logs'){await prs(['[auth] 10.99.0.7 login dbadmin  OK','[sql ] 10.99.0.7 SELECT * FROM funcionarios','[file] 10.99.0.7 read /dados/auditoria.enc','[ids ] ALERTA: acesso fora de horas (10.99.0.7)'],140);noise(2);flag('logs')}
+   else if(c==='wipe'){if(a[1]!=='logs')pr('Uso: wipe logs','warn');else if(SESS.user!=='dbadmin')pr('Sem permissao para apagar registos.','bad');else{pr('A apagar registos de 10.99.0.7 ...');for(const p of ['25%','60%','100%']){pr('  [###] '+p);await sleep(300)}pr('Registos limpos. Rastreio reduzido.','ok');const r=run();if(r)r.trace=Math.max(10,r.trace-40);hdr();flag('wipe')}}}}
+ else pr(c+': comando nao encontrado. Escreve help.','bad')}
+ catch(e){pr('Erro interno: '+e.message,'bad')}
+ TERM.busy=false;focusIn()}
+function focusIn(){const i=$('#tin');if(i){i.disabled=false;try{i.focus({preventScroll:true})}catch(e){}}const l=$('#tpr');if(l)l.textContent=TERM.ask?TERM.ask.label:prompt()}
+async function bootSeq(){TERM.busy=true;await prs(['SOMBRA OS 1.0  (terminal seguro)','[ok] kernel carregado','[ok] a abrir tunel Tor ... circuito de 3 saltos','[ok] IP mascarado: '+MY_IP,'[ok] ferramentas: scan, connect, crack, sql, decrypt','','Escreve "help" para ver os comandos.'],110,'dim');TERM.busy=false;focusIn()}
+function renderTerm(B){const w=el('div','tm'),hd=el('div','tmhd');const a=el('b','');a.id='tmh';const pn=el('span','');pn.id='tmp';const bar=el('div','tmbar'),bb=el('u');bb.id='tmb';bar.append(bb);hd.append(a,pn,bar);
+ const chips=el('div','tchips');for(const c of['help','mail','op start','status','scan ','connect ','ls','cat ','cd ','crack ','web ','sql ','decrypt ','logs','wipe logs','disconnect','clear']){const b=btn(c.trim(),()=>{const i=$('#tin');if(TERM.busy&&!TERM.ask)return;if(c.endsWith(' ')){i.value=c;i.focus()}else{termSubmit(c)}});chips.append(b)}
+ const out=el('div','tout'),form=el('form','tf'),pl=el('span','tpr');pl.id='tpr';const inp=el('input');inp.id='tin';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');inp.placeholder='escreve um comando';form.append(pl,inp);
+ TERM.out=out;TERM.form=form;form.onsubmit=e=>{e.preventDefault();const v=inp.value;inp.value='';termSubmit(v)};
+ for(const l of TERM.lines)out.append(lineEl(l));out.append(form);w.append(hd,chips,out);B.append(w);B.style.overflow='hidden';hdr();focusIn();
+ if(!TERM.booted){TERM.booted=true;bootSeq().then(()=>{if(curM()&&curM().id==='m1'&&!run())startRun()})}
+ requestAnimationFrame(()=>{out.scrollTop=1e9})}
+function termSubmit(v){v=String(v||'').trim();if(TERM.busy&&!TERM.ask)return;if(TERM.ask){const a=TERM.ask;pr(a.label+v,'echo');beep(1100,.03,.02);a.cb(v);return}if(!v)return;pr(prompt()+' '+v,'echo');beep(1100,.03,.02);exec(v)}
+/* ----- caixa e missoes ----- */
+function renderMail(B){const h=hk(),tabs=row();for(const[k,l]of[['mail','E-mails'+(h.unread?' ('+h.unread+')':'')],['chat','Chats'+(h.cunread?' ('+h.cunread+')':'')]]){const b=btn(l,()=>{h.tab=k;if(k==='chat')h.cunread=0;else h.unread=0;badge();save();render()});b.setAttribute('aria-pressed',(h.tab||'mail')===k);tabs.append(b)}B.append(tabs);
+ if((h.tab||'mail')==='mail'){if(!h.mail.length)B.append(el('p','hint','Sem mensagens.'));for(const m of h.mail){const c=card(el('p','mh',(m.read?'':'● ')+m.subj),el('small','',m.from));if(m.open||!m.read&&false){c.append(el('p','mb',m.body))}c.onclick=()=>{m.open=!m.open;m.read=true;badge();render()};c.classList.add('mailc');B.append(c)}}
+ else{h.cunread=0;badge();if(!h.chat.length)B.append(el('p','hint','O Kota ainda nao falou contigo. Inicia a primeira operacao.'));for(const m of h.chat)B.append(el('div','msg'+(m.w==='me'?' me':''),m.text));
+  const cost=20;B.append(btn('Pedir dica ao Kota (-'+cost+' creditos)',()=>{const m=curM();if(!m){toast('Sem operacao pendente');return}if(h.cash<cost){toast('Creditos insuficientes');return}const i=Math.min(h.hint[m.id]||0,m.hints.length-1);h.cash-=cost;h.hint[m.id]=(h.hint[m.id]||0)+1;kotaSay('Dica: '+m.hints[i]);save();render()},'pri'));B.append(el('small','','Creditos: '+h.cash));requestAnimationFrame(()=>B.scrollTop=1e6)}}
+function renderMiss(B){const h=hk(),m=curM();B.append(card(row(el('p','',rankOf().toUpperCase()),el('p','','Reputacao '+h.rep)),el('small','','Creditos: '+h.cash+'   |   Missoes concluidas: '+Object.keys(h.done).length+'/'+MISSIONS.length)));
+ if(m){const r=run(),c=card(el('p','mh','Operacao '+(hk().m+1)+': '+m.t),el('p','',m.brief));for(const[k,t]of m.need){const ok=hasFlag(k);c.append(el('small',ok?'okt':'',(ok?'[x] ':'[ ] ')+t))}
+  c.append(el('small','',m.limit?'Tempo limite: '+Math.round(m.limit/60*10)/10+' min. Rastreio inicial: '+m.trace0+'%.':'Sem limite de tempo.'));
+  if(!r)c.append(btn('Iniciar operacao',()=>{open('terminal');startRun()},'pri'));else c.append(row(btn('Ir ao terminal',()=>open('terminal'),'pri'),btn('Abandonar',()=>{pr('Operacao abandonada.','warn');hk().run=null;SESS.ip=null;SESS.user=null;SESS.cwd='/';SESS.web=false;TERM.ask=null;endRun();save();render()},'dng')));B.append(c)}
+ else B.append(card(el('p','mh','Capitulo 1 concluido'),el('p','','A Rede Sombra agradece. O capitulo 2 chega em breve.')));
+ B.append(el('small','','Missoes anteriores'));for(let i=0;i<MISSIONS.length;i++){const d=h.done[MISSIONS[i].id];B.append(card(row(el('p','',(d?'[x] ':i===hk().m?'[>] ':'[ ] ')+MISSIONS[i].t))))}}
+let hackGo=false;
+function sitHack(){if(abroad&&abroad())return;if(A.act==='a hackear')return;A.tour=0;stopAll();setAct('a ir para o computador');cam.free=0;walkTo(336,260,false,()=>{A.face='up';hold('type',7200,'a hackear')})}
+function leaveHack(){if(A.act==='a hackear'||A.act==='a ir para o computador'){stopAll();setAct('em pausa');nextDecide=T+12}}
+function openTerm(){open('terminal')}
+function hackInit(){const h=hk();if(!h.mail.length&&!h.done.m1){deliver('welcome');kotaSay('Zero, ja estas dentro? Abre o Terminal.')}badge();if(h.run){const r=h.run;if(r.deadline&&Date.now()>=r.deadline){h.run=null;h.rep=Math.max(0,h.rep-2);kotaSay('Perdeste a janela de tempo da operacao.')}else{startTick()}}}
+/*HACK:END*/
 
 /* ---------- arranque ---------- */
 async function boot(){
@@ -2177,7 +2356,7 @@ async function boot(){
   d.onPartial(({text})=>{$('#say').placeholder=text||'A ouvir...'});d.onFinal(({text})=>{converse(text)});
   d.onState(({state})=>{on=state!=='idle';m.textContent=on?'Parar':'Voz';if(!on)$('#say').placeholder='Escreva uma mensagem'});
   m.onclick=()=>{if(on){d.stop();return}try{window.speechSynthesis?.cancel()}catch(e){}d.start().catch(e=>{if(e?.code==='not_granted')m.hidden=true;toast('Não foi possível usar o microfone')})}});
- const start=()=>{resize();cam.x=A.x;cam.y=A.y;portrait();clock();hud();arrive();mark();requestAnimationFrame(frame)};
+ const start=()=>{hackInit();resize();cam.x=A.x;cam.y=A.y;portrait();clock();hud();arrive();mark();requestAnimationFrame(frame)};
  /* espera um pouco pela cópia na conta antes de começar */
  const load=(async()=>{const db=await use('db'),user=await use('user');if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/save/main');const snap=await ref.get();
   const data=snap&&snap.exists?(typeof snap.data==='function'?snap.data():snap.data):null;dbDoc=ref;storeState='conta';

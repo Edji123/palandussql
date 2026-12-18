@@ -9712,14 +9712,14 @@ const PhoneContacts = (() => {
   const U = Phone.util, I = U.I;
   const MV = {
     open(el) {
-      el.innerHTML = '<div class="mv"><iframe id="mvF" title="Mundo Virtual" src="mundo-virtual.html" allow="autoplay" loading="eager"></iframe><div class="mv-ld" id="mvL">A carregar o Mundo Virtual…</div></div>';
+      el.innerHTML = '<div class="mv"><iframe id="mvF" title="Hacker Virtual" src="mundo-virtual.html?v=h1" allow="autoplay" loading="eager"></iframe><div class="mv-ld" id="mvL">A abrir o terminal seguro…</div></div>';
       const f = el.querySelector('#mvF'), l = el.querySelector('#mvL');
       f.onload = () => { l.remove(); };
       setTimeout(() => { if (l.isConnected) l.innerHTML = 'Não consegui abrir o jogo.<br><small>Confirma que o ficheiro <b>mundo-virtual.html</b> está no GitHub, ao lado do index.html.</small>'; }, 8000);
     },
     back() { return false; }
   };
-  Phone.register({ id: 'mundovirtual', name: 'Mundo Virtual', color: '#1b3270', icon: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'), open: MV.open, back: MV.back });
+  Phone.register({ id: 'mundovirtual', name: 'Hacker', color: '#04170d', icon: I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>'), open: MV.open, back: MV.back });
 })();
 
 /* ===== App "Sub-redes" do telemóvel: calculadora IPv4 (CIDR/VLSM) que mostra o passo a passo, mais um treino. ===== */
