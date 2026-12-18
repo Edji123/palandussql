@@ -1298,6 +1298,30 @@ html[data-theme=light] #gate::after{opacity:.25}html[data-theme=light] #gate::be
 @media (max-width:420px){#gate{padding-left:14px;padding-right:14px}.gt-card{padding:22px 16px 18px}}
 @media (prefers-reduced-motion:reduce){.gt-logo,.gt-spin{animation:none}}
 
+/* ===== visual limpo (login e ecrã inicial): menos efeitos, mesma identidade ===== */
+#gate{background:var(--noite)}#gate::before,#gate::after{display:none}
+.gt-card{border:1px solid var(--painel2);border-radius:20px;box-shadow:none;padding:28px 22px 22px;max-width:380px}
+.gt-logo{width:56px;height:56px;padding:9px;border-radius:16px;box-shadow:none;animation:none;background:var(--luz)}
+.gt-card h1{font-size:24px;letter-spacing:0}
+.gt-chips{display:none}
+.gt-tabs{border:0;background:var(--noite);padding:3px;border-radius:12px}
+.gt-f input.gt-in{border-width:1.5px;border-radius:12px;background-color:var(--campo)}
+.gt-f input.gt-in:focus{box-shadow:none;border-color:var(--luz)}
+.gt-pw button{border-width:1.5px;border-radius:12px}
+.gt-go{border-bottom:0;border-radius:12px;min-height:50px;font-size:16px}
+.gt-go:active:not(:disabled){transform:scale(.98)}
+.gt-guest{border:0;background:none;color:var(--mudo);text-decoration:underline;font-size:14px}
+#home{color:#f6ecd6}
+.hsky,.hroad,.hc{display:none}
+.hlogo{display:block;animation:none}.hlogo::before{display:none}.hlogo svg{width:72px;height:72px;filter:none}
+.hkick{background:none;border:0;padding:0;color:rgba(246,236,214,.65);letter-spacing:.12em;font-weight:500}
+#home h1{text-shadow:none;font-weight:600;letter-spacing:-.01em}
+.hfeat span{background:rgba(255,255,255,.07);color:#f6ecd6;border:0;box-shadow:none}
+.hgo{background:var(--luz);color:#2a1a00;border:0;border-radius:12px;box-shadow:none;min-height:50px;padding:14px;text-shadow:none}
+.hgo:active{transform:scale(.98)}
+.hgrid button{background:rgba(255,255,255,.07);color:#f6ecd6;border:0;border-radius:14px;box-shadow:none}
+.habout{border:0;box-shadow:none}
+
 </style>
 <div id="app">
   <header id="top">
