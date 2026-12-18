@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Palandus"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>/* PWA: regista o service worker e trata do botão "Instalar app". Só no site principal. */
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a20"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Palandus"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>try{var _r=new URLSearchParams(location.search).get("ref");if(_r&&/^[A-Za-z0-9_-]{2,24}$/.test(_r))localStorage.setItem("palandus.ref",_r)}catch(e){}</script>
+<script>/* PWA: regista o service worker e trata do botão "Instalar app". Só no site principal. */
 (function () {
   let ev = null;
   const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
@@ -1414,7 +1415,7 @@ body.entry .hgrid,body.entry .hstat,body.entry .hlang,body.entry .hload,body.ent
     <div class="habout" id="hInfo" hidden></div>
     <p class="hstat" id="hStat"></p>
     <div class="hlang" id="hLang"></div>
-    <a class="hvenda" href="/vendas">Página de vendas</a>
+    
   </div>
 </div>
 
@@ -2797,7 +2798,7 @@ const Auth = (() => {
         const u = up ? await backend.register({ name, email, password: pw, role: first ? 'admin' : 'user' }) : await backend.login({ email, password: pw });
         if (NEED && u.role !== NEED) { try { await backend.logEvent('denied', email + ' (papel: ' + u.role + ')', u.access); } catch (e) { /* ok */ } try { await backend.logout(u); } catch (e) { /* ok */ } if (SERVER) await Guard.enter(PGUARD); throw new Error('Esta conta não tem permissão para este painel.'); }
         const s = Object.assign({ t: now() }, u); ls.set(SK, s);
-        try { await backend.logEvent(up ? 'signup' : 'login_ok', email, u.access); } catch (e) { /* ok */ }
+        try { let rf = ''; try { rf = String(localStorage.getItem('palandus.ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24); } catch (e) { /* ok */ } await backend.logEvent(up ? 'signup' : 'login_ok', email + (up && rf ? ' [ref:' + rf + ']' : ''), u.access); } catch (e) { /* ok */ }
         if (backend.server) { try { const p = await backend.pull(); if (p && typeof p === 'object') { const k = 'sqlverse.v2.' + u.id, cur = ls.get(k, null); if (!cur || (p._t || 0) > (cur._t || 0)) ls.set(k, p); } } catch (e) { /* ok */ } }
         location.reload();
       } catch (e) { busy = false; go.disabled = false; go.textContent = up ? (first ? 'Criar administrador' : 'Criar conta') : 'Entrar'; if (!up && !(e && e.message && /permiss/.test(e.message))) { try { backend.logEvent('login_fail', email + ' · ' + String(e && e.message || '').slice(0, 80)); if (PANEL && SERVER) Guard.enter(PGUARD); } catch (x) { /* ok */ } } fail(e.message || 'Não foi possível continuar.'); }

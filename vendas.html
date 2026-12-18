@@ -4,78 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Palandus SQL — Aprende SQL a brincar</title>
-<meta name="description" content="Simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa, cada comando muda o mundo.">
+<meta name="description" content="Simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa, cada comando muda o mundo. Planos e preços.">
 <meta name="theme-color" content="#071a20">
 <link rel="icon" href="/icons/icon-192.png">
 <style>
-:root{--bg:#071a20;--bg2:#0d2a33;--card:#12313b;--txt:#f6ecd6;--mut:#8fb0b5;--luz:#ffcb2f;--brasa:#ff6a2b;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#e8f1f2;--bg2:#d9e8ea;--card:#fff;--txt:#10303a;--mut:#4a6c73;--luz:#e0a400;color-scheme:light}}
+:root{--bg:#071a20;--bg2:#0d2a33;--card:#12313b;--txt:#f6ecd6;--mut:#8fb0b5;--luz:#ffcb2f;--brasa:#ff6a2b;--ok:#7fe3a1;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#e8f1f2;--bg2:#d9e8ea;--card:#fff;--txt:#10303a;--mut:#4a6c73;--luz:#e0a400;--ok:#1c8a4a;color-scheme:light}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.w{max-width:960px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-header{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 0 14px}
+.w{max-width:980px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 0 14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
-.brand i{width:32px;height:32px;border-radius:10px;background:var(--brasa);display:grid;place-items:center}
-.brand svg{width:20px;height:20px}
-.login{font-size:14px;font-weight:600;text-decoration:none;color:var(--luz)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;background:var(--luz);color:#2a1a00;font-weight:700;font-size:16px;text-decoration:none}
+.brand i{width:32px;height:32px;border-radius:10px;background:var(--brasa);display:grid;place-items:center}.brand svg{width:20px;height:20px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--mut);margin-left:16px}nav a.on{color:var(--luz)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;background:var(--luz);color:#2a1a00;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
 .btn.sec{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--txt) 30%,transparent)}
-.hero{padding:44px 0 36px;text-align:center}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+.hero{padding:40px 0 20px;text-align:center}
 .hero h1{margin:0 auto 14px;max-width:16em;font-size:clamp(32px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--luz)}
 .hero p{margin:0 auto 26px;max-width:34em;color:var(--mut);font-size:clamp(16px,2.4vw,19px)}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.sec2{padding:36px 0}.sec2 h2{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em}.sec2>.w>p{margin:0 0 22px;color:var(--mut)}
+.sec2{padding:36px 0}.sec2 h2{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em}.sec2>.w>p.l{margin:0 0 22px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.c{background:var(--card);border-radius:16px;padding:18px}.c b{display:block;font-size:26px;margin-bottom:6px}.c h3{margin:0 0 4px;font-size:17px}.c p{margin:0;color:var(--mut);font-size:15px}
-.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none}
+.c{background:var(--card);border-radius:16px;padding:18px}.c b.e{display:block;font-size:26px;margin-bottom:6px}.c h3{margin:0 0 4px;font-size:17px}.c p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none;margin:0}
 .steps li{counter-increment:s;background:var(--card);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--luz);color:#2a1a00;font-weight:800;display:grid;place-items:center}
 .steps b{display:block}.steps span{color:var(--mut);font-size:15px}
-pre{margin:0;background:#04100f;color:#bff5d4;border-radius:14px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:stretch}
+.pl{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.pl.top{box-shadow:0 0 0 2px var(--luz)}
+.pl .tag{position:absolute;top:-12px;left:20px;background:var(--luz);color:#2a1a00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.04em}
+.pl h3{margin:0;font-size:18px}.pl .pr{font-size:34px;font-weight:800;letter-spacing:-.02em}.pl .pr small{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0}
+.pl .al{color:var(--mut);font-size:14px;margin:-4px 0 0}
+.pl ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px;flex:1}.pl li{padding-left:24px;position:relative;font-size:15px}.pl li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.note{margin:16px 0 0;font-size:13px;color:var(--mut)}
 .band{background:var(--bg2);margin-top:20px;padding:44px 0;text-align:center}
 .band h2{margin:0 0 8px;font-size:clamp(24px,4.4vw,34px)}.band p{margin:0 0 22px;color:var(--mut)}
-footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:13px}
-footer a{margin:0 8px}
+pre{margin:0;background:#04100f;color:#bff5d4;border-radius:14px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:13px}footer a{margin:0 8px}
+
+.ph{position:relative;width:min(240px,62vw);aspect-ratio:390/844;flex:none;border-radius:13.5% / 6.3%;padding:3.6%;background:linear-gradient(145deg,#4a4d54,#1b1c20 40%,#34363c);box-shadow:0 0 0 1.5px #0b0b0d,0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1.5px #6b6e76}
+.ph::before,.ph::after{content:"";position:absolute;width:3px;background:#2a2b30;border-radius:2px}
+.ph::before{left:-3px;top:17%;height:6%;box-shadow:0 52px 0 #2a2b30,0 96px 0 #2a2b30}
+.ph::after{right:-3px;top:26%;height:11%}
+.scr{position:relative;width:100%;height:100%;border-radius:11% / 5.2%;overflow:hidden;background:#000}
+.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.isl{position:absolute;left:50%;top:1.6%;transform:translateX(-50%);width:29%;height:3.7%;background:#000;border-radius:99px;z-index:2}
+.hi{position:absolute;left:50%;bottom:1.2%;transform:translateX(-50%);width:34%;height:.55%;min-height:3px;background:#fff;opacity:.85;border-radius:99px;z-index:2}
+.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 26px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.gal figure{margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
+.gal figcaption{font-size:14px;color:var(--mut);text-align:center;max-width:220px}
+@media (min-width:900px){.gal{justify-content:center;flex-wrap:wrap;overflow:visible}}
 </style>
 </head>
-<body>
-<div class="w">
-  <header>
-    <a class="brand" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg></i>Palandus SQL</a>
-    <a class="login" href="/?entrar=1">Entrar</a>
-  </header>
-  <section class="hero">
-    <h1>Aprende SQL a <em>ver o mundo mudar</em></h1>
-    <p>Um simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa e cada comando muda a cidade à tua frente.</p>
-    <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Já tenho conta</a></div>
-  </section>
-</div>
+<body><div class="w"><header><a class="brand" href="/vendas"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg></i>Palandus SQL</a><nav><a href="/vendas" class="on">Vendas</a><a href="/afiliados">Afiliados</a><a href="/?entrar=1">Entrar</a></nav></header></div>
+<div class="w"><section class="hero">
+  <h1>Aprende SQL a <em>ver o mundo mudar</em></h1>
+  <p>Um simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa e cada comando muda a cidade à tua frente.</p>
+  <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="#planos">Ver planos</a></div>
+</section></div>
+<section class="sec2"><div class="w"><div class="gal" aria-label="Capturas de ecrã"><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/inicio.jpg" alt="Ecrã inicial" loading="lazy"></div><div class="hi"></div></div><figcaption>Ecrã inicial</figcaption></figure><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/mundo.jpg" alt="Boas-vindas" loading="lazy"></div><div class="hi"></div></div><figcaption>Boas-vindas</figcaption></figure><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/cidade.jpg" alt="Cidade com banco e polícia" loading="lazy"></div><div class="hi"></div></div><figcaption>Cidade com banco e polícia</figcaption></figure><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/terminal.jpg" alt="Terminal do Hacker Virtual" loading="lazy"></div><div class="hi"></div></div><figcaption>Terminal do Hacker Virtual</figcaption></figure><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/alvos.jpg" alt="Telemóveis dos NPCs" loading="lazy"></div><div class="hi"></div></div><figcaption>Telemóveis dos NPCs</figcaption></figure><figure><div class="ph"><div class="isl"></div><div class="scr"><img src="/shots/login.jpg" alt="Entrar ou criar conta" loading="lazy"></div><div class="hi"></div></div><figcaption>Entrar ou criar conta</figcaption></figure></div></div></section>
 <section class="sec2"><div class="w">
-  <h2>O que encontras</h2><p>Tudo dentro do mesmo app, no telemóvel ou no computador.</p>
+  <h2>O que encontras</h2><p class="l">Tudo dentro do mesmo app, no telemóvel ou no computador.</p>
   <div class="grid">
-    <div class="c"><b>🏥</b><h3>7 cenários reais</h3><p>Hospital, escola, banco e mais: cada lugar é uma base de dados para explorar.</p></div>
-    <div class="c"><b>🧑‍⚕️</b><h3>23 profissões</h3><p>Vê como as tabelas se ligam ao trabalho de cada profissão.</p></div>
-    <div class="c"><b>🎯</b><h3>Missões e pontos</h3><p>Desafios guiados, dicas e pontuação para subires de nível.</p></div>
-    <div class="c"><b>📴</b><h3>Funciona sem internet</h3><p>Instala no ecrã inicial e continua a treinar mesmo offline.</p></div>
+    <div class="c"><b class="e">🏥</b><h3>7 cenários reais</h3><p>Hospital, escola, banco e mais: cada lugar é uma base de dados para explorar.</p></div>
+    <div class="c"><b class="e">🧑‍⚕️</b><h3>23 profissões</h3><p>Vê como as tabelas se ligam ao trabalho de cada profissão.</p></div>
+    <div class="c"><b class="e">🎯</b><h3>Missões e pontos</h3><p>Desafios guiados, dicas e pontuação para subires de nível.</p></div>
+    <div class="c"><b class="e">📴</b><h3>Funciona sem internet</h3><p>Instala no ecrã inicial e continua a treinar mesmo offline.</p></div>
+    <div class="c"><b class="e">📱</b><h3>Telemóvel virtual</h3><p>Apps dentro do jogo, mensagens e amigos na Socializa.</p></div>
+    <div class="c"><b class="e">🕶️</b><h3>Hacker Virtual</h3><p>Um jogo de hacking fictício dentro da cidade: terminal, missões e alvos.</p></div>
   </div>
 </div></section>
 <section class="sec2"><div class="w">
-  <h2>Como funciona</h2><p>Escreves um comando e vês o resultado acontecer.</p>
+  <h2>Como funciona</h2><p class="l">Escreves um comando e vês o resultado acontecer.</p>
   <ol class="steps">
     <li><b>Escolhe um lugar</b><span>Abre o hospital, a escola ou outro cenário.</span></li>
     <li><b>Escreve o comando SQL</b><span>Por exemplo, procurar os pacientes de uma sala.</span></li>
     <li><b>Vê o mundo obedecer</b><span>As pessoas aparecem, mudam ou saem da sala conforme o teu comando.</span></li>
   </ol>
-  <div style="height:16px"></div>
-  <pre>SELECT * FROM pacientes
+  <div style="height:16px"></div><pre>SELECT * FROM pacientes
 WHERE sala = 'Urgência';</pre>
 </div></section>
-<section class="band"><div class="w">
-  <h2>Pronto para começar?</h2><p>Entra ou cria a tua conta e abre o primeiro cenário.</p>
-  <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Entrar</a></div>
+<section class="sec2" id="planos"><div class="w">
+  <h2>Planos e preços</h2><p class="l">Começa de graça e passa para o plano completo quando quiseres.</p>
+  <div class="plans" id="plans"></div>
+  <p class="note" id="pnote"></p>
 </div></section>
-<footer><a href="/">Voltar ao início</a></footer>
-</body>
-</html>
+<section class="band"><div class="w">
+  <h2>Pronto para começar?</h2><p>Cria a tua conta e abre o primeiro cenário.</p>
+  <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Já tenho conta</a></div>
+</div></section>
+<footer><a href="/afiliados">Programa de afiliados</a></footer>
+<script>
+/* ===== EDITAR AQUI: planos e preços (valores de partida) ===== */
+var MOEDA='Kz';function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+var PLANOS=[
+ {nome:'Grátis',preco:0,per:'',desc:'Para experimentar.',itens:['Conta com progresso guardado','Cenários iniciais','Missões básicas','Funciona sem internet'],btn:'Começar grátis',link:'/?entrar=1&criar=1'},
+ {nome:'Completo',preco:2500,per:'/mês',alt:'ou 20.000 Kz por ano',desc:'Tudo do app, sem limites.',itens:['Todos os 7 cenários e 23 profissões','Missões e pontos completos','Telemóvel virtual e Socializa','Hacker Virtual completo','Sem anúncios'],btn:'Escolher Completo',link:'/?entrar=1&criar=1',top:true},
+ {nome:'Escolas e turmas',preco:null,per:'',desc:'Para professores e instituições.',itens:['Vários alunos com a mesma conta de turma','Apoio na configuração','Preço por turma, a combinar'],btn:'Criar conta',link:'/?entrar=1&criar=1'}
+];
+var NOTA='Preços em Kwanzas (Kz). Os valores e as condições podem mudar.';
+(function(){var h='';PLANOS.forEach(function(p){h+='<div class="pl'+(p.top?' top':'')+'">'+(p.top?'<span class="tag">MAIS ESCOLHIDO</span>':'')+'<h3>'+p.nome+'</h3><div class="pr">'+(p.preco===null?'A combinar':p.preco===0?'0 '+MOEDA:fmt(p.preco)+' '+MOEDA+'<small> '+p.per+'</small>')+'</div><p class="al">'+(p.alt||p.desc)+'</p><ul>'+p.itens.map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul><a class="btn'+(p.top?'':' sec')+'" href="'+p.link+'">'+p.btn+'</a></div>'});document.getElementById('plans').innerHTML=h;document.getElementById('pnote').textContent=NOTA})();
+</script>
+</body></html>
