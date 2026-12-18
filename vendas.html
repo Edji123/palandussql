@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Palandus SQL — Aprende SQL a brincar</title>
+<meta name="description" content="Simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa, cada comando muda o mundo.">
+<meta name="theme-color" content="#071a20">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+:root{--bg:#071a20;--bg2:#0d2a33;--card:#12313b;--txt:#f6ecd6;--mut:#8fb0b5;--luz:#ffcb2f;--brasa:#ff6a2b;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#e8f1f2;--bg2:#d9e8ea;--card:#fff;--txt:#10303a;--mut:#4a6c73;--luz:#e0a400;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:960px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 0 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand i{width:32px;height:32px;border-radius:10px;background:var(--brasa);display:grid;place-items:center}
+.brand svg{width:20px;height:20px}
+.login{font-size:14px;font-weight:600;text-decoration:none;color:var(--luz)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;background:var(--luz);color:#2a1a00;font-weight:700;font-size:16px;text-decoration:none}
+.btn.sec{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--txt) 30%,transparent)}
+.hero{padding:44px 0 36px;text-align:center}
+.hero h1{margin:0 auto 14px;max-width:16em;font-size:clamp(32px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--luz)}
+.hero p{margin:0 auto 26px;max-width:34em;color:var(--mut);font-size:clamp(16px,2.4vw,19px)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sec2{padding:36px 0}.sec2 h2{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em}.sec2>.w>p{margin:0 0 22px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.c{background:var(--card);border-radius:16px;padding:18px}.c b{display:block;font-size:26px;margin-bottom:6px}.c h3{margin:0 0 4px;font-size:17px}.c p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--luz);color:#2a1a00;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--mut);font-size:15px}
+pre{margin:0;background:#04100f;color:#bff5d4;border-radius:14px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.band{background:var(--bg2);margin-top:20px;padding:44px 0;text-align:center}
+.band h2{margin:0 0 8px;font-size:clamp(24px,4.4vw,34px)}.band p{margin:0 0 22px;color:var(--mut)}
+footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:13px}
+footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <a class="brand" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg></i>Palandus SQL</a>
+    <a class="login" href="/?entrar=1">Entrar</a>
+  </header>
+  <section class="hero">
+    <h1>Aprende SQL a <em>ver o mundo mudar</em></h1>
+    <p>Um simulador visual de bases de dados: cada tabela é uma sala, cada linha é uma pessoa e cada comando muda a cidade à tua frente.</p>
+    <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Já tenho conta</a></div>
+  </section>
+</div>
+<section class="sec2"><div class="w">
+  <h2>O que encontras</h2><p>Tudo dentro do mesmo app, no telemóvel ou no computador.</p>
+  <div class="grid">
+    <div class="c"><b>🏥</b><h3>7 cenários reais</h3><p>Hospital, escola, banco e mais: cada lugar é uma base de dados para explorar.</p></div>
+    <div class="c"><b>🧑‍⚕️</b><h3>23 profissões</h3><p>Vê como as tabelas se ligam ao trabalho de cada profissão.</p></div>
+    <div class="c"><b>🎯</b><h3>Missões e pontos</h3><p>Desafios guiados, dicas e pontuação para subires de nível.</p></div>
+    <div class="c"><b>📴</b><h3>Funciona sem internet</h3><p>Instala no ecrã inicial e continua a treinar mesmo offline.</p></div>
+  </div>
+</div></section>
+<section class="sec2"><div class="w">
+  <h2>Como funciona</h2><p>Escreves um comando e vês o resultado acontecer.</p>
+  <ol class="steps">
+    <li><b>Escolhe um lugar</b><span>Abre o hospital, a escola ou outro cenário.</span></li>
+    <li><b>Escreve o comando SQL</b><span>Por exemplo, procurar os pacientes de uma sala.</span></li>
+    <li><b>Vê o mundo obedecer</b><span>As pessoas aparecem, mudam ou saem da sala conforme o teu comando.</span></li>
+  </ol>
+  <div style="height:16px"></div>
+  <pre>SELECT * FROM pacientes
+WHERE sala = 'Urgência';</pre>
+</div></section>
+<section class="band"><div class="w">
+  <h2>Pronto para começar?</h2><p>Entra ou cria a tua conta e abre o primeiro cenário.</p>
+  <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Entrar</a></div>
+</div></section>
+<footer><a href="/">Voltar ao início</a></footer>
+</body>
+</html>
