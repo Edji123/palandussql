@@ -9712,7 +9712,7 @@ const PhoneContacts = (() => {
   const U = Phone.util, I = U.I;
   const MV = {
     open(el) {
-      el.innerHTML = '<div class="mv"><iframe id="mvF" title="Hacker Virtual" src="mundo-virtual.html?v=h3" allow="autoplay" loading="eager"></iframe><div class="mv-ld" id="mvL">A abrir o terminal seguro…</div></div>';
+      el.innerHTML = '<div class="mv"><iframe id="mvF" title="Hacker Virtual" src="mundo-virtual.html?v=h4" allow="autoplay" loading="eager"></iframe><div class="mv-ld" id="mvL">A abrir o terminal seguro…</div></div>';
       const f = el.querySelector('#mvF'), l = el.querySelector('#mvL');
       f.onload = () => { l.remove(); };
       setTimeout(() => { if (l.isConnected) l.innerHTML = 'Não consegui abrir o jogo.<br><small>Confirma que o ficheiro <b>mundo-virtual.html</b> está no GitHub, ao lado do index.html.</small>'; }, 8000);

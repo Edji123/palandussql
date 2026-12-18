@@ -448,7 +448,7 @@ solid('bilheteira',[626,624,24,18],g=>{box(g,626,614,24,28,'#c4473f');box(g,630,
 solid('fonte',[734,598,46,28],(g,t)=>{disc(g,746,612,13,'#8d8a9e');disc(g,768,612,13,'#8d8a9e');box(g,746,599,22,26,'#8d8a9e');R(g,742,605,30,15,'#4aa8d8');R(g,755,590,4,22,'#c9d2e6');for(let i=0;i<8;i++){const q=(t+i/8)%1;R(g,757+(i%2?1:-1)*q*13,588-Math.sin(q*3.14)*9+q*18,2,2,'#dff6ff')}});
 solid('paragem',[900,596,64,18],g=>{box(g,896,580,72,9,'#2d55b8');R(g,900,589,3,25,'#c9d2e6');R(g,961,589,3,25,'#c9d2e6');box(g,910,602,44,6,'#c98d59');sign(g,985,590,'BUS','#c4473f');R(g,984,602,3,14,'#555078')});
 /* parque */
-[[40,858],[110,908],[290,858],[320,946],[52,1066],[118,1130],[290,1140],[240,880]].forEach(([x,y],i)=>solid('arvparque'+i,[x-6,y-10,12,10],(g,t)=>tree(g,x,y,t)));
+[[40,858],[320,946],[52,1066],[118,1130],[290,1140]].forEach(([x,y],i)=>solid('arvparque'+i,[x-6,y-10,12,10],(g,t)=>tree(g,x,y,t)));
 solid('coreto',[168,966,48,30],(g,t)=>{for(const x of[168,191,213])R(g,x,940,3,56,'#e8e4f0');box(g,164,932,56,12,'#c4473f');box(g,176,922,32,10,'#e4605a');R(g,191,914,2,8,'#ffc857');box(g,166,988,52,8,'#b57a4b')});
 solid('baloico',[252,1050,60,18],(g,t)=>{R(g,254,1024,3,44,'#e4505f');R(g,310,1024,3,44,'#e4505f');R(g,254,1024,59,3,'#e4505f');for(const[x,p]of[[268,0],[292,2]]){const s=Math.sin(t*2+p)*4;R(g,x+s,1027,1,26,'#555');R(g,x+10+s,1027,1,26,'#555');box(g,x-1+s,1053,13,3,'#ffc857')}});
 solid('escorrega',[40,1100,56,20],g=>{R(g,44,1082,3,38,'#555078');R(g,56,1082,3,38,'#555078');for(let y=1088;y<1118;y+=7)R(g,44,y,15,2,'#c9d2e6');box(g,42,1076,20,8,'#4d8fe0');for(let i=0;i<8;i++)box(g,62+i*4,1082+i*4,8,5,'#ffc857')});
@@ -818,7 +818,7 @@ function frame(now){const dt=Math.min((now-prev)/1000||0,.05);prev=now;T+=dt;
  const seen=(x,y,m=60)=>x>v.x-m&&x<v.x+v.w+m&&y>v.y-m&&y<v.y+v.h+m;
  for(const p of PEOPLE)if(seen(p.x,p.y))list.push({b:p.y,d:()=>drawPerson(p)});
  if(seen(521,1216,320)){for(const q of PLAYERS)list.push({b:q.y,d:()=>drawChar(ctx,q.x,q.y,q.look,q.moving?'run':'stand','entusiasmo',T+q.home[1],q.face,false)});list.push({b:ball.y,d:drawBall})}
- if(seen(bus.x,764,80))list.push({b:764,d:()=>drawBus(ctx)});CARS.forEach((c,i)=>{if(seen(c.x,788))list.push({b:788,d:()=>drawCar(ctx,c,i)})});
+ if(seen(bus.x,764,80))list.push({b:764,d:()=>drawBus(ctx)});CARS.forEach((c,i)=>{if(seen(c.x,788))list.push({b:788,d:()=>c.wreck?drawWreck(c):drawCar(ctx,c,i)})});
  for(const L of Object.values(LINES))if(seen(L.x,440,80))list.push({b:446,d:()=>L.draw(ctx,L)});
  list.sort((a,b)=>a.b-b.b).forEach(o=>o.d());drawRod();
  /* falas dos habitantes e placar */
@@ -1021,7 +1021,7 @@ function updateTraffic(dt){
    if(s){bus.stop=s;bus.wait=5;if(A.riding===s.id&&!A.onTram){A.riding=null;A.x=s.x+20;A.y=724;A.face='down';A.pose='stand';setAct('a descer do autocarro');hold('wave',2.5);feel('felicidade');say('Chegámos: '+s.n+'.',3.5);bus.wait=3}}}
   if(bus.x>AW+90)bus.x=-110}
  if(A.riding&&!A.onTram){A.x=bus.x;A.y=750}
- for(const c of CARS){const k=c.hk&&T<c.hk.until?c.hk.k:1;if(k!==1||!someoneAt(c.x-52,c.x-24,766,796))c.x-=c.v*k*dt;if(c.x<-60)c.x=AW+60+Math.random()*200;if(c.x>AW+140)c.x=-50}}
+ for(const c of CARS){if(c.wreck){if(Date.now()>c.wreck){c.wreck=0;c.hk=null;c.x=AW+80+Math.random()*200}continue}const k=c.hk&&T<c.hk.until?c.hk.k:1;if(k!==1||!someoneAt(c.x-52,c.x-24,766,796))c.x-=c.v*k*dt;if(c.x<-60)c.x=AW+60+Math.random()*200;if(c.x>AW+140)c.x=-50}}
 function drawBus(g){const x=Math.round(bus.x),y=764;R(g,x-52,y-2,104,5,'#00000045');box(g,x-52,y-44,104,38,'#2d7be0');R(g,x-52,y-20,104,6,'#ffc857');
  for(let i=0;i<5;i++)box(g,x-46+i*17,y-39,13,14,'#bfe6fa');box(g,x+40,y-39,10,28,'#14304a');R(g,x+50,y-14,3,5,'#ffe17a');
  for(const w of[-34,32]){disc(g,x+w,y-5,8,'#14101f');disc(g,x+w,y-5,3,'#c9d2e6')}g.font='700 8px monospace';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText('LUANDA BUS',x-8,y-11);
@@ -2396,7 +2396,7 @@ const SYM=['\u25B2','\u25C6','\u25CF','\u25A0'];
 const TG={id:null,acc:{},view:null,mg:null,carMsg:''};
 let mgTimers=[];
 function phoneOf(p){if(!p.ph){const h=hashStr(p.id),at=(a,o=0)=>a[(h+o*7)%a.length],others=PEOPLE.filter(q=>q!==p);
- p.ph={model:at(MODELS),bat:20+h%75,sec:1+h%3,secret:at(SECRETS,3),bal:2000+(h%90)*500,contacts:[0,1,2].map(i=>others.length?others[(h>>i)%others.length].name:'Mae'),msgs:[0,1,2,3].map(i=>MSGS[(h+i*5)%MSGS.length])}}return p.ph}
+ p.ph={model:at(MODELS),bat:20+h%75,sec:1+h%3,secret:at(SECRETS,3),bal:2000+(h%90)*500,contacts:[0,1,2].map(i=>others.length?others[(h>>>i)%others.length].name:'Mae'),msgs:[0,1,2,3].map(i=>MSGS[(h+i*5)%MSGS.length])}}return p.ph}
 const fmtKz=n=>Math.round(n).toLocaleString('pt-PT')+' Kz';
 const near_=(x,y,r)=>countryOf(A.x)===countryOf(x)&&Math.hypot(x-A.x,y-A.y)<=r;
 const dead=p=>p.phoneDead&&Date.now()<p.phoneDead;
@@ -2431,24 +2431,91 @@ function renderTargets(B){const h=hk();ensureContracts();
  const list=PEOPLE.filter(q=>countryOf(q.x)===countryOf(A.x)).map(q=>({q,d:Math.hypot(q.x-A.x,q.y-A.y)})).sort((a,b)=>a.d-b.d);
  const inR=list.filter(o=>o.d<=190),out=list.filter(o=>o.d>190).slice(0,3);
  B.append(el('small','','Telemoveis no alcance (190 m)'));if(!inR.length)B.append(el('p','hint','Nenhum telemovel ao alcance. Aproxima-te de alguem.'));
- for(const{q,d}of inR)B.append(card(row(el('p','mh',q.name),el('small','',Math.round(d)+' m')),el('small','',q.role+(dead(q)?'  |  telemovel destruido':'')),dead(q)?null:btn('Selecionar alvo',()=>{TG.id=q.id;TG.view=null;render()},'pri')));
+ for(const{q,d}of inR)B.append(card(row(el('p','mh',q.name),el('small','',Math.round(d)+' m')),el('small','',q.role+(dead(q)?'  |  telemovel destruido':'')+(q.frozen?'  |  parado':'')),dead(q)?null:btn('Selecionar alvo',()=>{TG.id=q.id;TG.view=null;render()},'pri')));
  if(out.length){B.append(el('small','','Mais afastados'));for(const{q,d}of out)B.append(card(row(el('p','',q.name),el('small','',Math.round(d)+' m')),btn('Aproximar',()=>{close();A.tour=0;wake();walkTo(q.x+22,q.y,false)})))}
  const cars=[...CARS.map((c,i)=>({c,n:'Carro automatico '+(i+1),x:c.x,y:788})),{c:bus,n:'Autocarro',x:bus.x,y:764}].filter(o=>near_(o.x,o.y,320));
  B.append(el('small','','Veiculos automaticos no alcance'));if(!cars.length)B.append(el('p','hint','Nenhum veiculo perto. Vai para a rua principal.'));
- for(const o of cars)B.append(card(el('p','mh',o.n),o.c===bus?row(btn('Parar 8 s',()=>carHack(bus,'stop'))):row(btn('Travar',()=>carHack(o.c,'stop')),btn('Acelerar',()=>carHack(o.c,'fast')),btn('Marcha atras',()=>carHack(o.c,'back')))));
+ for(const o of cars)B.append(card(el('p','mh',o.n),o.c===bus?row(btn('Parar 8 s',()=>carHack(bus,'stop'))):row(btn('Travar',()=>carHack(o.c,'stop')),btn('Acelerar',()=>carHack(o.c,'fast')),btn('Marcha atras',()=>carHack(o.c,'back')),btn('Explodir (-30%)',()=>carExplode(o.c),'dng'))));
  if(TG.carMsg)B.append(el('p','okt',TG.carMsg));
+ renderCity(B);
  B.append(el('small','','Contratos (Kota)'));for(const c of h.contracts)B.append(card(row(el('p','',contractText(c)),el('small','','+'+c.r+' cr'))));
  B.append(el('small','','Dossie: '+Object.keys(h.dos).length+' alvos investigados'))}
 function renderTarget(B,p){const h=hk(),ph=phoneOf(p),acc=(TG.acc[p.id]||0)>Date.now();
  B.append(card(row(el('p','mh',p.name),el('small','',p.role)),el('small','',ph.model+'  |  bateria '+ph.bat+'%  |  seguranca '+'*'.repeat(ph.sec)),btn('Voltar',()=>{TG.id=null;TG.view=null;render()})));
  if(!acc){B.append(btn('Invadir telemovel (-15% bateria)',()=>startMG(p),'pri'),el('p','hint','Minijogo: memoriza a sequencia de simbolos e repete-a. Quanto maior a seguranca, mais longa a sequencia.'));return}
  B.append(el('small','okt','Ligacao ativa (expira em '+Math.max(0,Math.round((TG.acc[p.id]-Date.now())/1000))+' s)'));
- const g=el('div','grid');g.append(btn('Ler mensagens (-8%)',()=>actMsgs(p)),btn('Contactos e historico (-6%)',()=>actInfo(p)),btn('Descobrir segredo (-12%)',()=>actSecret(p)),btn('Roubar creditos (-15%)',()=>actRob(p)),btn('Ver pela camara (-10%)',()=>actCam(p)),btn('Seguir no mapa (-5%)',()=>actTrack(p)));B.append(g,btn('Sobrecarregar bateria: explodir telemovel (-35%)',()=>actBoom(p),'dng'));
+ const g=el('div','grid');g.append(btn('Ler mensagens (-8%)',()=>actMsgs(p)),btn('Contactos e historico (-6%)',()=>actInfo(p)),btn('Descobrir segredo (-12%)',()=>actSecret(p)),btn('Roubar creditos (-15%)',()=>actRob(p)),btn('Ver pela camara (-10%)',()=>actCam(p)),btn('Seguir no mapa (-5%)',()=>actTrack(p)),btn(p.frozen?'Continuar a andar (-4%)':'Mandar parar (-6%)',()=>actFreeze(p)));B.append(g,btn('Sobrecarregar bateria: explodir telemovel (-35%)',()=>actBoom(p),'dng'));
  if(TG.view==='msgs')for(const m of ph.msgs)B.append(card(el('small','',m[0]),el('p','',m[1])));
  if(TG.view==='info')B.append(card(el('small','','Contactos'),el('p','',ph.contacts.join(', ')),el('small','','Ultima localizacao'),el('p','',(ZONES[zoneAt(p.x,p.y)]||{n:'rua'}).n),el('small','','Saldo da conta'),el('p','',fmtKz(ph.bal))));
  if(TG.view==='secret')B.append(card(el('small','','Segredo encontrado'),el('p','',ph.secret)));
  if(TG.view==='rob')B.append(card(el('p','',fmtKz(TG.last)+' desviados da conta. Recebeste '+TG.lastCr+' creditos.')));
  if(TG.view==='cam')B.append(card(el('small','','Camara frontal'),el('p','','Ve o ambiente: '+(TG.zone||'rua')+'. '+p.name+' esta a olhar para o ecra.')))}
+
+/* ===== CIDADE: banco, esquadra, assaltos, carros a explodir, NPCs parados (ficcao) ===== */
+const HEIST={on:false,t0:0,last:Date.now(),phase:'',copsAt:0,ret:0,rob:[],cops:[],paid:{}};
+const BANCO={x:56,y:812,w:104,h:56,door:[108,886]},ESQ={x:222,y:812,w:116,h:56,door:[280,886]};
+const RUN_PTS=[[620,800],[880,800],[1040,800],[1300,822],[200,1040],[560,1000]];
+solid('banco',[BANCO.x,BANCO.y,BANCO.w,BANCO.h],(g,t)=>{const bx=BANCO.x,by=BANCO.y-4,W=BANCO.w,H=BANCO.h+4;
+ R(g,bx-2,by+H-2,W+4,4,'#00000040');
+ box(g,bx,by+10,W,H-10,'#e8e0cc','#5a4a3a');
+ for(let i=0;i<10;i++)R(g,bx-4+i*2,by+i,W+8-i*4,1,i<2?'#8a7a5a':'#b8a888');
+ R(g,bx-4,by+10,W+8,4,'#8a7a5a');disc(g,bx+W/2,by+7,4,'#f4c542');
+ for(const cx of[bx+8,bx+30,bx+W-36,bx+W-14]){R(g,cx,by+18,6,H-26,'#fffaf0');R(g,cx+4,by+18,2,H-26,'#d8cfb8')}
+ sign(g,bx+W/2,by+16,'BANCO KUANZA','#1f6b3a');
+ box(g,bx+W/2-9,by+H-24,18,24,'#2a3b66');R(g,bx+W/2-1,by+H-24,2,24,'#f4c542');
+ R(g,bx-2,by+H-3,W+4,3,'#b9b6c6');
+ if(HEIST.on&&Math.floor(t*4)%2)disc(g,bx+W-7,by+3,3,'#ff3b3b');else disc(g,bx+W-7,by+3,3,'#5a2a2a')});
+solid('esquadra',[ESQ.x,ESQ.y,ESQ.w,ESQ.h],(g,t)=>{const bx=ESQ.x,by=ESQ.y-4,W=ESQ.w,H=ESQ.h+4;
+ R(g,bx-2,by+H-2,W+4,4,'#00000040');
+ box(g,bx,by+8,W,H-8,'#3a62b8','#14224a');
+ R(g,bx-3,by+4,W+6,6,'#1b2f66');R(g,bx-3,by+4,W+6,1,'#ffffff55');
+ const on=HEIST.on&&HEIST.cops.length;
+ R(g,bx+W/2-12,by-1,10,6,on&&Math.floor(t*5)%2?'#ff3b3b':'#6a2a3a');R(g,bx+W/2+2,by-1,10,6,on&&Math.floor(t*5)%2===0?'#3b8bff':'#2a3a6a');
+ sign(g,bx+W/2,by+14,'POLICIA','#14224a');
+ for(const wx of[bx+8,bx+W-30]){box(g,wx,by+30,22,14,'#ffe9a8','#14224a');R(g,wx+10,by+30,2,14,'#14224a')}
+ const sx=bx+W/2;R(g,sx-1,by+26,3,3,'#f4c542');R(g,sx-3,by+28,7,1,'#f4c542');R(g,sx-2,by+29,5,2,'#f4c542');
+ box(g,sx-9,by+H-24,18,24,'#14224a');R(g,sx-1,by+H-24,2,24,'#6f8fd8');
+ R(g,bx-2,by+H-3,W+4,3,'#b9b6c6')});
+P_(210,'gerente','Gerente Neusa','gerente do banco',{top:'camisa',shirt:'#f4efff',pants:'#2b2f45'},[[BANCO.door[0]-16,BANCO.door[1]],[BANCO.door[0]+16,BANCO.door[1]+6]],['O cofre e seguro. Julgo eu.','Hoje ha muito movimento no banco.'],14);
+P_(211,'agente_rui','Agente Rui','agente da policia',{top:'fato',shirt:'#1f3a8a',pants:'#1a2240',head:'bone'},[[ESQ.door[0]-16,ESQ.door[1]],[ESQ.door[0]+18,ESQ.door[1]+6]],['A cidade esta sob vigilancia.','Se vir algo suspeito, avise a esquadra.'],14);
+function mkActor(id,name,role,o,at,lines,speed){P_(300+PEOPLE.length,id,name,role,o,[at],lines,speed);const p=PEOPLE[PEOPLE.length-1];p.x=at[0];p.y=at[1];p.wait=999;p.hold=0;p.path=null;return p}
+function runTo(p,d){p.path=findPath(p.x,p.y,d[0],d[1]);if(p.path&&!p.path.length)p.path=null;p.wait=999}
+function startHeist(){if(HEIST.on)return false;const now=Date.now();Object.assign(HEIST,{on:true,t0:now,phase:'run',copsAt:now+2500,cops:[],paid:{}});
+ HEIST.rob=[0,1].map(i=>{const p=mkActor('ladrao'+i+'_'+now,['Zinga','Biriba'][i],'ladrao do banco',{top:'casaco',shirt:'#202020',pants:'#262626',head:'bone'},[BANCO.door[0]+(i?10:-10),BANCO.door[1]],['Larga-me!','Nao fui eu!'],60);
+  const ph=phoneOf(p);ph.bal=60000;ph.sec=2;ph.secret='Planeou este assalto ao banco ha semanas.';ph.msgs=[['Chefe','Entramos as 11h. Ninguem se mexe.'],['Chefe','Depois do banco, encontro no cais.'],['Mae','Filho, volta cedo hoje.'],['Desconhecido','Tens o saco do dinheiro?']];
+  p.bubble=i?'Corre, corre!':'Dinheiro! Corre!';p.until=T+4;runTo(p,RUN_PTS[(Math.floor(Math.random()*3)+i*3)%RUN_PTS.length]);return p});
+ toast('ALARME no Banco Kuanza! Assalto em curso');beep(700,.25,.06,'square');beep(500,.25,.06,'square');kotaSay('Alarme no banco. Dois ladroes fugiram a correr. A policia vem a caminho. Podes ajudar... ou aproveitar.');return true}
+function copsGo(){const now=Date.now();HEIST.cops=[0,1].map(i=>{const p=mkActor('policia'+i+'_'+now,['Agente Tavares','Agente Lopes'][i],'policia',{top:'fato',shirt:'#1f3a8a',pants:'#1a2240',head:'bone'},[ESQ.door[0]+(i?12:-12),ESQ.door[1]],['Parem! Policia!','Nao fujam!'],76);p.bubble='Policia! Parem!';p.until=T+4;return p});beep(880,.2,.05,'square');beep(660,.2,.05,'square')}
+function catchRob(r,c){r.caught=true;r.path=null;r.hold=T+1e9;r.bubble='Fui apanhado!';r.until=T+5;c.path=null;c.hold=T+2;c.bubble='Esta preso!';c.until=T+4;beep(300,.2,.06,'square');
+ const helped=r.frozen||r.helped||hk().dos[r.id];r.frozen=false;if(helped&&!HEIST.paid[r.id]){HEIST.paid[r.id]=1;hk().cash+=120;hk().rep+=1;toast('Ladrao preso! Recompensa anonima: +120 creditos, +1 reputacao');save()}else toast(r.name+' foi preso pela policia')}
+function endHeist(msg){const ac=[...HEIST.rob,...HEIST.cops];for(const p of ac){const i=PEOPLE.indexOf(p);if(i>=0)PEOPLE.splice(i,1);if(TG.id===p.id){TG.id=null;TG.view=null}delete TG.acc[p.id];if(typeof who!=='undefined'&&who===p){who=null;if(panel==='npc')close()}}
+ HEIST.on=false;HEIST.last=Date.now();HEIST.rob=[];HEIST.cops=[];HEIST.phase='';if(msg)toast(msg);if(panel==='alvos'&&!TG.mg)render()}
+function heistTick(){if(!HEIST.on)return;const now=Date.now();
+ if(HEIST.phase==='run'){
+  if(!HEIST.cops.length&&now>=HEIST.copsAt)copsGo();
+  for(const r of HEIST.rob){if(r.caught||r.gone||r.frozen||T<r.hold)continue;if(!r.path){const d=RUN_PTS[Math.floor(Math.random()*RUN_PTS.length)];runTo(r,d)}r.wait=999}
+  for(const c of HEIST.cops){if(c.frozen||T<c.hold)continue;const free=HEIST.rob.filter(r=>!r.caught&&!r.gone);if(!free.length)break;let t=free[0],bd=1e9;for(const r of free){const d=Math.hypot(r.x-c.x,r.y-c.y);if(d<bd){bd=d;t=r}}
+   if(bd<22)catchRob(t,c);else runTo(c,[t.x,t.y])}
+  const left=HEIST.rob.filter(r=>!r.caught&&!r.gone);
+  if(!left.length){HEIST.phase='return';HEIST.ret=now+14000;for(const p of[...HEIST.rob,...HEIST.cops]){p.hold=0;p.speed=26;p.bubble='';runTo(p,[ESQ.door[0]+(Math.random()*20-10),ESQ.door[1]])}}
+  else if(now-HEIST.t0>75000){for(const r of left){r.gone=true;const i=PEOPLE.indexOf(r);if(i>=0)PEOPLE.splice(i,1);if(TG.id===r.id){TG.id=null;TG.view=null}}toast('Os ladroes escaparam com o dinheiro!');HEIST.phase='return';HEIST.ret=now+8000;for(const c of HEIST.cops){c.speed=30;runTo(c,ESQ.door)}}}
+ else if(HEIST.phase==='return'&&now>HEIST.ret)endHeist('Esquadra: situacao resolvida. A cidade volta a calma.')}
+function actFreeze(p){const cost=p.frozen?4:6;if(!batUse(cost))return;if(p.frozen){p.frozen=false;p.hold=T;p.wait=1;p.bubble='Ja me posso mexer!';p.until=T+3}else{p.frozen=true;p.path=null;p.hold=T+1e9;p.helped=true;p.bubble='Nao me consigo mexer!';p.until=T+4;addHeat(3)}glitchAt(p.x,p.y);render()}
+function carExplode(c){if(!batUse(30))return;boom(c.x,788);boom(c.x+10,788);c.wreck=Date.now()+12000;c.hk={k:0,until:T+12};addHeat(30);const h=hk();if(!h.carBoom){h.carBoom=1;h.rep+=1}contractDone('car','car');
+ for(const q of PEOPLE)if(Math.hypot(q.x-c.x,q.y-788)<220){q.bubble='O carro explodiu!';q.until=T+3}TG.carMsg='BOOM! O carro explodiu (ficcao). Procurado sobe muito.';toast('BOOM! Carro automatico explodiu');render()}
+function drawWreck(c){const g=ctx,x=Math.round(c.x),y=788;R(g,x-26,y-1,52,4,'#00000060');box(g,x-26,y-17,52,12,'#2b2630');box(g,x-14,y-28,30,12,'#2b2630');R(g,x-11,y-26,11,9,'#14101f');R(g,x+3,y-26,10,9,'#14101f');for(const w of[-16,15]){disc(g,x+w,y-4,6,'#0c0a14');disc(g,x+w,y-4,2,'#555')}
+ for(let i=0;i<5;i++)R(g,x-12+i*6,y-36-((T*22+i*7)%12),3,6,i%2?'#ff9a2e':'#ffe17a')}
+setInterval(()=>{if(document.hidden)return;for(const c of CARS)if(c.wreck){parts.push({x:c.x+(Math.random()-.5)*30,y:766,vx:(Math.random()-.5)*14,vy:-12-Math.random()*14,life:1.4+Math.random(),kind:'smoke'});if(Math.random()<.3)parts.push({x:c.x+(Math.random()-.5)*20,y:770,vx:(Math.random()-.5)*20,vy:-24,life:.6,kind:'boom'})}
+ for(const p of PEOPLE)if(p.frozen&&p.hold<T+1e8){p.hold=T+1e9;p.path=null}},350);
+setInterval(heistTick,600);
+setInterval(()=>{if(document.hidden||HEIST.on||!S||!S.hack)return;if(Date.now()-HEIST.last>180000&&countryOf(A.x)==='ao'&&Math.hypot(A.x-BANCO.door[0],A.y-BANCO.door[1])<1500&&Math.random()<.35)startHeist()},45000);
+function heistHack(){if(HEIST.on){toast('Ja ha um assalto em curso');return}if(!batUse(20))return;addHeat(10);startHeist();render()}
+function followRob(){const r=HEIST.rob.find(x=>!x.gone&&!x.caught)||HEIST.rob[0];if(!r||!batUse(5))return;cam.free=T+10;cam.x=r.x;cam.y=r.y;addHeat(2);close();toast('A seguir '+r.name+' no mapa')}
+function radioPolicia(){if(!batUse(15))return;const h=hk();h.heat=Math.max(0,h.heat-30);if(HEIST.on)for(const c of HEIST.cops){c.hold=T+8;c.path=null;c.bubble='Sem sinal de radio!';c.until=T+5}glitchAt(ESQ.door[0],ESQ.door[1]-20);toast(HEIST.on?'Radio desviada: policias parados 8 s e Procurado -30%':'Radio da policia desviada: Procurado -30%');render()}
+function renderCity(B){const free=HEIST.rob.filter(r=>!r.caught&&!r.gone).length;
+ B.append(el('small','','Instituicoes'));
+ B.append(card(row(el('p','mh','Banco Kuanza'),el('small','',HEIST.on?'ASSALTO EM CURSO':'tudo calmo')),el('small','',HEIST.on?(HEIST.phase==='run'?free+' ladrao(oes) em fuga. Ve a policia a persegui-los.':'A policia leva os ladroes para a esquadra.'):'Fica no parque, junto a estrada. Hackear o alarme provoca um assalto.'),HEIST.on?(HEIST.phase==='run'&&free?btn('Seguir ladrao no mapa (-5%)',followRob):null):btn('Hackear alarme: provocar assalto (-20%)',heistHack,'dng')));
+ B.append(card(row(el('p','mh','Esquadra de Policia'),el('small','','ao lado do banco')),el('small','','Desvia a radio: baixa o Procurado em 30% e, num assalto, trava os policias 8 s.'),btn('Desviar radio da policia (-15%)',radioPolicia)))}
 
 /* ---------- arranque ---------- */
 async function boot(){
