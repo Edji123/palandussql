@@ -532,6 +532,7 @@ body.ph-open{overflow:hidden}
 .ph-sec{margin:10px 8px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pm)}
 .ph-e{margin:18px 14px;text-align:center;color:var(--pm);font-size:13px}
 .ms-c,.cl-r{display:flex;align-items:center;gap:10px;padding:9px 8px;border:0;background:none;color:var(--pt);border-radius:12px;text-align:left;font:inherit;cursor:pointer;width:100%;box-sizing:border-box}.ms-c:hover,.cl-r:hover{background:var(--pc)}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:none;background:#8a8f98;box-shadow:0 0 0 2px rgba(0,0,0,.25)}.pdot.on{background:#2fbf71;box-shadow:0 0 0 2px rgba(47,191,113,.3)}.pdot.off{background:#8a8f98}
 .ms-av{width:40px;height:40px;border-radius:50%;background:#2c5b66;display:grid;place-items:center;font-style:normal;font-weight:600;flex:none}.ms-av.npc{background:#c98a00}
 .ms-t{flex:1;min-width:0;display:flex;flex-direction:column}.ms-t b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms-t small{color:var(--pm);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-u{background:#1f9bff;color:#fff;border-radius:10px;font-style:normal;font-size:11px;padding:1px 7px}
@@ -2562,6 +2563,7 @@ const Auth = (() => {
       C.forEach(c => { if (c.status === 'ringing' && t - c.at > 35e3) { c.status = 'missed'; c.endedAt = t; ch = true; } else if (c.status === 'active' && [c.from, c.to].some(id => t - (c.pings[id] || 0) > 2e4)) { c.status = 'ended'; c.endedAt = t; ch = true; } });
       if (ch) ls.set(CK, C); return C;
     },
+    async presence(ids) { const t = now(), o = {}; this.all().forEach(u => { if (ids.includes(u.id)) o[u.id] = !!u.signedIn && !u.disabled && t - (u.lastSeen || 0) < 1e5; }); return o; },
     voice: false, async callSignal() {}, async callSignals() { return []; },
     async callStart(to) {
       const s = session(), t = this._live(to); if (!t || to === s.id) throw new Error('Não foi possível ligar.'); if (this._bl(to).includes(s.id)) throw new Error('Não foi possível ligar.'); if (this._bl(s.id).includes(to)) throw new Error('Desbloqueia este contacto para ligar.');
@@ -2721,6 +2723,7 @@ const Auth = (() => {
       async inbox() { const r = (await rpc('phone_inbox')) || { msgs: [], blocked: [] }; return { msgs: (r.msgs || []).map(m => ({ id: String(m.id), from: m.from_id, to: m.to_id, from_name: m.from_name, to_name: m.to_name, text: m.body, at: Date.parse(m.created_at), read: !!m.read })), blocked: r.blocked || [] }; },
       async markRead(peer) { await rpc('phone_mark_read', { peer }); }, async block(peer, flag) { await rpc('phone_block', { peer, flag: !!flag }); },
       async callStart(to) { await rpc('phone_call_start', { to_id: to }); },
+      async presence(ids) { return (await rpc('phone_presence', { ids })) || {}; },
       voice: true, async callSignal(id, kind, data) { await rpc('phone_call_signal', { cid: +id, k: kind, d: data }); }, async callSignals(id, after) { return (await rpc('phone_call_signals_get', { cid: +id, after_id: after || 0 })) || []; },
       async callState() { const c = await rpc('phone_call_state'); return c ? { id: String(c.id), status: c.status, incoming: !!c.incoming, peer: c.peer, peer_name: c.peer_name, at: Date.parse(c.created_at), answered_at: c.answered_at ? Date.parse(c.answered_at) : 0 } : null; },
       async callAnswer(id, accept) { await rpc('phone_call_answer', { cid: +id, accept: !!accept }); }, async callEnd(id) { await rpc('phone_call_end', { cid: +id }); },
@@ -8047,15 +8050,15 @@ const Phone = (() => {
       const d = D(), npcL = d.npc[d.npc.length - 1], cs = convs();
       el.innerHTML = '<div class="ph-h"><b>Mensagens</b><button class="ph-ib" id="msNew" aria-label="Nova conversa">+</button></div>' + note() + '<div class="ph-l">' +
         '<button class="ms-c" data-p="' + NPC.id + '"><i class="ms-av npc">P</i><span class="ms-t"><b>' + NPC.name + '</b><small class="notrans">' + esc(npcL ? npcL.text : 'Tira dúvidas de SQL comigo.') + '</small></span></button>' +
-        cs.map(c => '<button class="ms-c" data-p="' + esc(c.id) + '" data-n="' + esc(c.name || '') + '"><i class="ms-av">' + esc((c.name || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(c.name || '—') + '</b><small class="notrans">' + esc((c.last.from === me().id ? 'Tu: ' : '') + c.last.text) + '</small></span>' + (c.un ? '<em class="ms-u">' + c.un + '</em>' : '') + '</button>').join('') + '</div>';
+        cs.map(c => '<button class="ms-c" data-p="' + esc(c.id) + '" data-n="' + esc(c.name || '') + '"><i class="ms-av">' + esc((c.name || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + Pres.html(c.id) + esc(c.name || '—') + '</b><small class="notrans">' + esc((c.last.from === me().id ? 'Tu: ' : '') + c.last.text) + '</small></span>' + (c.un ? '<em class="ms-u">' + c.un + '</em>' : '') + '</button>').join('') + '</div>';
       $('#msNew', el).onclick = () => { view = 'new'; render(); };
       el.querySelectorAll('.ms-c').forEach(b => b.onclick = () => { peer = { id: b.dataset.p, name: b.dataset.p === NPC.id ? NPC.name : b.dataset.n }; view = 'chat'; render(); });
     },
     newc(el) {
       const d = D(), cts = Object.entries(d.contacts);
-      el.innerHTML = '<div class="ph-h"><b>Nova conversa</b></div>' + note() + '<label class="ph-s"><input id="phQ" type="search" maxlength="30" placeholder="Procurar pelo nome (2+ letras)" autocomplete="off"></label><div class="ph-l" id="phRes">' + (cts.length ? '<p class="ph-sec">Contactos</p>' + cts.map(([id, n]) => '<button class="ms-c" data-p="' + esc(id) + '" data-n="' + esc(n) + '"><i class="ms-av">' + esc(n[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(n) + '</b></span></button>').join('') : '<p class="ph-e">Escreve um nome para procurar.</p>') + '</div>';
+      el.innerHTML = '<div class="ph-h"><b>Nova conversa</b></div>' + note() + '<label class="ph-s"><input id="phQ" type="search" maxlength="30" placeholder="Procurar pelo nome (2+ letras)" autocomplete="off"></label><div class="ph-l" id="phRes">' + (cts.length ? '<p class="ph-sec">Contactos</p>' + cts.map(([id, n]) => '<button class="ms-c" data-p="' + esc(id) + '" data-n="' + esc(n) + '"><i class="ms-av">' + esc(n[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + Pres.html(id) + esc(n) + '</b></span></button>').join('') : '<p class="ph-e">Escreve um nome para procurar.</p>') + '</div>';
       const bind = () => el.querySelectorAll('.ms-c').forEach(b => b.onclick = () => { peer = { id: b.dataset.p, name: b.dataset.n }; view = 'chat'; render(); });
-      bind(); let tm = 0; $('#phQ', el).oninput = e => { clearTimeout(tm); const q = e.target.value.trim(); tm = setTimeout(async () => { if (q.length < 2) return; let r = []; try { r = await be().directory(q); } catch (x) { /* ok */ } $('#phRes', el).innerHTML = r.length ? r.map(u => '<button class="ms-c" data-p="' + esc(u.id) + '" data-n="' + esc(u.name) + '"><i class="ms-av">' + esc((u.name || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(u.name) + '</b></span></button>').join('') : '<p class="ph-e">Ninguém encontrado.</p>'; bind(); }, 250); };
+      bind(); let tm = 0; $('#phQ', el).oninput = e => { clearTimeout(tm); const q = e.target.value.trim(); tm = setTimeout(async () => { if (q.length < 2) return; let r = []; try { r = await be().directory(q); } catch (x) { /* ok */ } $('#phRes', el).innerHTML = r.length ? r.map(u => '<button class="ms-c" data-p="' + esc(u.id) + '" data-n="' + esc(u.name) + '"><i class="ms-av">' + esc((u.name || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + Pres.html(u.id) + esc(u.name) + '</b></span></button>').join('') : '<p class="ph-e">Ninguém encontrado.</p>'; bind(); Pres.refresh(); }, 250); };
     },
     report(el) {
       el.innerHTML = '<div class="ph-h"><button class="ph-ib" id="rpBk" aria-label="Voltar">‹</button><b>Denunciar <span class="notrans">' + esc(peer.name) + '</span></b></div><form class="rp-f" id="rpF"><p class="ph-note">A moderação vai ver as últimas 10 mensagens desta conversa para decidir. Denúncias falsas podem levar a sanções.</p>' +
@@ -8068,7 +8071,7 @@ const Phone = (() => {
       const npc = peer.id === NPC.id, blk = inbox.blocked.includes(peer.id), d = D();
       const list = npc ? d.npc.map(m => ({ mine: m.me, text: m.text, at: m.at })) : inbox.msgs.filter(m => m.from === peer.id || m.to === peer.id).map(m => ({ mine: m.from === me().id, text: m.text, at: m.at }));
       const keep = el.querySelector('#msIn') ? el.querySelector('#msIn').value : '';
-      el.innerHTML = '<div class="ph-h"><button class="ph-ib" id="msBk" aria-label="Voltar">‹</button><b class="notrans">' + esc(peer.name) + '</b>' + (npc ? '' : '<button class="ph-ib" id="msCall" aria-label="Ligar">' + I(PHONE) + '</button><button class="ph-ib" id="msRep" aria-label="Denunciar" title="Denunciar">⚑</button><button class="ph-ib" id="msBlk" aria-label=""' + (blk ? 'Desbloquear' : 'Bloquear') + '" title="' + (blk ? 'Desbloquear' : 'Bloquear') + '">' + (blk ? '🔓' : '🚫') + '</button>') + '</div>' +
+      el.innerHTML = '<div class="ph-h"><button class="ph-ib" id="msBk" aria-label="Voltar">‹</button><b class="notrans">' + (npc ? '' : Pres.html(peer.id)) + esc(peer.name) + '</b>' + (npc ? '' : '<button class="ph-ib" id="msCall" aria-label="Ligar">' + I(PHONE) + '</button><button class="ph-ib" id="msRep" aria-label="Denunciar" title="Denunciar">⚑</button><button class="ph-ib" id="msBlk" aria-label=""' + (blk ? 'Desbloquear' : 'Bloquear') + '" title="' + (blk ? 'Desbloquear' : 'Bloquear') + '">' + (blk ? '🔓' : '🚫') + '</button>') + '</div>' +
         '<div class="ms-chat" id="msChat">' + (list.length ? list.map(m => bub(m.mine, m.text, m.at)).join('') : '<p class="ph-e">Ainda sem mensagens. Diz olá!</p>') + '</div>' +
         (blk ? '<p class="ph-note">Contacto bloqueado. Desbloqueia para voltar a falar.</p>' : '<form class="ms-f" id="msF"><input id="msIn" type="text" maxlength="500" placeholder="Escreve uma mensagem" autocomplete="off"><button class="ms-send" aria-label="Enviar">➤</button></form>');
       const ch = $('#msChat', el); ch.scrollTop = ch.scrollHeight;
@@ -8085,6 +8088,17 @@ const Phone = (() => {
   };
 
 
+  /* ---- presença: ponto verde (online) / cinzento (offline) à frente do nome ---- */
+  const Pres = (() => {
+    const C = {}; let busy = false;
+    const html = id => '<i class="pdot ' + (C[id] ? 'on' : 'off') + '" data-pd="' + esc(id) + '" title="' + (C[id] ? 'Online' : 'Offline') + '"></i>';
+    const paint = () => document.querySelectorAll('#phone [data-pd]').forEach(e => { const on = !!C[e.dataset.pd]; e.classList.toggle('on', on); e.classList.toggle('off', !on); e.title = on ? 'Online' : 'Offline'; });
+    async function refresh() {
+      if (busy) return; const ids = [...new Set([...document.querySelectorAll('#phone [data-pd]')].map(e => e.dataset.pd))].filter(Boolean).slice(0, 60); if (!ids.length) return;
+      busy = true; try { const r = await be().presence(ids); ids.forEach(i => { C[i] = !!(r && r[i]); }); paint(); } catch (e) { /* ok */ } busy = false;
+    }
+    return { html, refresh, paint };
+  })();
   /* ---- voz da chamada (WebRTC; sinalização pelo servidor, em sondagem) ---- */
   const Voice = (() => {
     const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }];
@@ -8145,19 +8159,19 @@ const Phone = (() => {
       let ml = []; try { if (typeof PhoneContacts !== 'undefined') ml = await PhoneContacts.manualList(); } catch (e) { /* ok */ }
       if (!el.isConnected || !app || app.id !== 'calls') return;
       el.innerHTML = '<div class="ph-h"><b>Chamadas</b><button class="ph-ib" id="clAdd" aria-label="Novo contacto">+</button></div>' + note() + '<label class="ph-s"><input id="phQ" type="search" maxlength="30" placeholder="Procurar pessoa (2+ letras)" autocomplete="off"></label><div class="ph-l" id="phRes">' +
-        (cts.length ? '<p class="ph-sec">Contactos</p>' + cts.map(([id, n]) => row(id, n)).join('') : '') + (ml.length ? '<p class="ph-sec">Os meus contactos</p>' + ml.map(x => x.u ? row(x.u.id, x.m.name) : '<div class="cl-r"><i class="ms-av">' + esc((x.m.name || "?")[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(x.m.name) + '</b><small>' + esc(x.m.phone || x.m.pal) + ' · sem conta Palandus</small></span></div>').join('') : '') + (log.length ? '<p class="ph-sec">Recentes</p>' + log.slice(0, 15).map(c => '<div class="cl-r"><i class="cl-i ' + (c.status === 'ended' ? 'ok' : 'bad') + '" title="' + (c.dir === 'out' ? 'Feita' : 'Recebida') + '">' + (c.dir === 'out' ? '↗' : '↙') + '</i><span class="ms-t"><b class="notrans">' + esc(c.peer_name || '—') + '</b><small>' + LS[c.status] + (c.dur ? ' · ' + fmtD(c.dur) : '') + ' · ' + fmtH(c.at) + '</small></span><button class="cl-go" data-c="' + esc(c.peer) + '|' + esc(c.peer_name || '') + '" aria-label="Ligar">' + I(PHONE) + '</button></div>').join('') : '') + (!cts.length && !log.length ? '<p class="ph-e">Procura alguém pelo nome para ligar.</p>' : '') + '</div>';
+        (cts.length ? '<p class="ph-sec">Contactos</p>' + cts.map(([id, n]) => row(id, n)).join('') : '') + (ml.length ? '<p class="ph-sec">Os meus contactos</p>' + ml.map(x => x.u ? row(x.u.id, x.m.name) : '<div class="cl-r"><i class="ms-av">' + esc((x.m.name || "?")[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(x.m.name) + '</b><small>' + esc(x.m.phone || x.m.pal) + ' · sem conta Palandus</small></span></div>').join('') : '') + (log.length ? '<p class="ph-sec">Recentes</p>' + log.slice(0, 15).map(c => '<div class="cl-r"><i class="cl-i ' + (c.status === 'ended' ? 'ok' : 'bad') + '" title="' + (c.dir === 'out' ? 'Feita' : 'Recebida') + '">' + (c.dir === 'out' ? '↗' : '↙') + '</i><span class="ms-t"><b class="notrans">' + Pres.html(c.peer) + esc(c.peer_name || '—') + '</b><small>' + LS[c.status] + (c.dur ? ' · ' + fmtD(c.dur) : '') + ' · ' + fmtH(c.at) + '</small></span><button class="cl-go" data-c="' + esc(c.peer) + '|' + esc(c.peer_name || '') + '" aria-label="Ligar">' + I(PHONE) + '</button></div>').join('') : '') + (!cts.length && !log.length ? '<p class="ph-e">Procura alguém pelo nome para ligar.</p>' : '') + '</div>';
       const ad = $('#clAdd', el); if (ad) ad.onclick = () => { view = 'add'; render(); };
-      bind(el); let tm = 0; $('#phQ', el).oninput = e => { clearTimeout(tm); const q = e.target.value.trim(); tm = setTimeout(async () => { if (q.length < 2) return; let r = []; try { r = await be().directory(q); } catch (x) { /* ok */ } $('#phRes', el).innerHTML = r.length ? r.map(u => row(u.id, u.name)).join('') : '<p class="ph-e">Ninguém encontrado.</p>'; bind(el); }, 250); };
+      bind(el); let tm = 0; $('#phQ', el).oninput = e => { clearTimeout(tm); const q = e.target.value.trim(); tm = setTimeout(async () => { if (q.length < 2) return; let r = []; try { r = await be().directory(q); } catch (x) { /* ok */ } $('#phRes', el).innerHTML = r.length ? r.map(u => row(u.id, u.name)).join('') : '<p class="ph-e">Ninguém encontrado.</p>'; bind(el); Pres.refresh(); }, 250); };
     }
   };
-  const row = (id, n) => '<div class="cl-r"><i class="ms-av">' + esc((n || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(n) + '</b></span><button class="cl-go" data-c="' + esc(id) + '|' + esc(n) + '" aria-label="Ligar a ' + esc(n) + '">' + I(PHONE) + '</button></div>';
+  const row = (id, n) => '<div class="cl-r"><i class="ms-av">' + esc((n || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + Pres.html(id) + esc(n) + '</b></span><button class="cl-go" data-c="' + esc(id) + '|' + esc(n) + '" aria-label="Ligar a ' + esc(n) + '">' + I(PHONE) + '</button></div>';
   const bind = el => el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const [id, n] = b.dataset.c.split('|'); startCall(id, n); });
   async function startCall(id, name) { try { Voice.prepare(); await be().callStart(id); addContact(id, name); callMsg = ''; callMin = false; await tick(); } catch (e) { toast(e.message || 'Não foi possível ligar.', true); } }
 
   /* ---- ecrã de chamada ---- */
   function callView(el) {
     const c = callNow, act = c.status === 'active';
-    el.innerHTML = '<div class="pc"><div class="pc-av notrans">' + esc((c.peer_name || '?')[0].toUpperCase()) + '</div><b class="pc-n notrans">' + esc(c.peer_name || '—') + '</b><p class="pc-s" id="pcS">' + (act ? fmtD(Math.floor((Date.now() - c.answered_at) / 1000)) : c.incoming ? 'Chamada recebida…' : 'A chamar…') + '</p>' +
+    el.innerHTML = '<div class="pc"><div class="pc-av notrans">' + esc((c.peer_name || '?')[0].toUpperCase()) + '</div><b class="pc-n notrans">' + Pres.html(c.peer) + esc(c.peer_name || '—') + '</b><p class="pc-s" id="pcS">' + (act ? fmtD(Math.floor((Date.now() - c.answered_at) / 1000)) : c.incoming ? 'Chamada recebida…' : 'A chamar…') + '</p>' +
       (be().voice ? '<p class="ph-note" id="pcV">' + esc(act ? (Voice.state() || 'A ligar a voz…') : 'A voz liga quando atenderem.') + '</p>' : '<p class="ph-note">Voz indisponível em modo local (precisa do servidor).</p>') +
       '<div class="pc-b">' + (c.incoming && !act ? '<button class="pc-bt ok" id="pcOk" aria-label="Atender">' + I(PHONE) + '<span>Atender</span></button><button class="pc-bt no" id="pcNo" aria-label="Recusar">' + I(PHONE) + '<span>Recusar</span></button>' : (act && be().voice ? '<button class="pc-bt" id="pcMu" aria-label="Silenciar">' + I('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>') + '<span>' + (Voice.muted() ? 'Ativar mic' : 'Silenciar') + '</span></button>' : '') + '<button class="pc-bt no" id="pcNo" aria-label="Desligar">' + I(PHONE) + '<span>Desligar</span></button>') + '</div></div>';
     const mu = $('#pcMu', el); if (mu) mu.onclick = () => { const m = Voice.mute(); mu.querySelector('span').textContent = m ? 'Ativar mic' : 'Silenciar'; };
@@ -8195,6 +8209,7 @@ const Phone = (() => {
   function render() {
     if (!open) return; const scr = $p('#phScr'); if (!scr) return;
     $p('#phBack').style.visibility = app || (callNow && !callMin) ? 'visible' : 'hidden';
+    setTimeout(Pres.refresh, 30);
     if (callNow && !callMin) { document.querySelector('#phone .ph-dev')?.classList.remove('is-home'); callView(scr); return; }
     if (typeof PhoneLock !== 'undefined' && PhoneLock.locked()) { document.querySelector('#phone .ph-dev')?.classList.remove('is-home'); $p('#phBack').style.visibility = 'hidden'; return PhoneLock.screen(scr); }
     if (recents) { $p('#phBack').style.visibility = 'visible'; return recView(scr); }
@@ -8236,7 +8251,7 @@ const Phone = (() => {
     $p('#phHome').onclick = () => { if (callNow && !callMin) callMin = true; recents = false; app = null; view = 'list'; peer = null; render(); };
     $p('#phBack').onclick = () => { if (callNow && !callMin) { callMin = true; render(); return; } if (recents) { recents = false; render(); return; } if (app && app.back && app.back()) return; app = null; view = 'list'; peer = null; render(); };
     document.addEventListener('keydown', e => { if (!open) return; if (e.key === 'Escape' && !(app && app.id === 'calc')) { show(false); return; } if (app && app.id === 'calc' && !(callNow && !callMin) && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) calc.key(e); });
-    setInterval(clock, 20000); setInterval(tick, 3000); setTimeout(tick, 600);
+    setInterval(clock, 20000); setInterval(() => { if (open) Pres.refresh(); }, 15000); setInterval(tick, 3000); setTimeout(tick, 600);
     window.addEventListener('storage', e => { if (e.key && /sqlverse\.(calls|msgs)/.test(e.key)) tick(); });
   }
   return API;
@@ -10154,11 +10169,12 @@ const Socializa = (() => {
   }
   const feedHtml = () => composer() + (feed.length ? feed.map(p => postHtml(p)).join('') : '<div class="sz-empty"><b>Ainda não há publicações.</b><br>Escreve a primeira ou adiciona amigos no separador Amigos.</div>');
 
+  const sdot = f => '<i class="pdot ' + (f.online ? 'on' : 'off') + '" title="' + (f.online ? 'Online' : 'Offline') + '"></i>';
   const online = f => f.online ? '<small class="sz-ok">● online</small>' : f.seen ? '<small>visto há ' + ago(f.seen) + '</small>' : '';
   function chatsHtml() {
     if (peer) return threadHtml();
     const l = fr.filter(f => f.st === 'ok'); if (!l.length) return '<div class="sz-empty"><b>Sem conversas.</b><br>Adiciona um amigo no separador Amigos para começar.</div>';
-    return '<div class="sz-card sz-list">' + l.map(f => '<button class="sz-c" data-chat="' + ESC(f.id) + '">' + avHtml(f.id, f.name, 50, f.online) + '<span class="sz-ct"><b class="notrans">' + ESC(f.name) + vb(f.verified) + '</b><small class="' + (+f.unread ? 'new' : '') + '">' + (f.last_body ? (f.last_mine ? 'Tu: ' : '') + ESC(String(f.last_body).slice(0, 55)) : 'Diz olá 👋') + '</small></span><span class="sz-cr">' + (f.ts ? '<small>' + ago(f.ts) + '</small>' : '') + (+f.unread ? '<em>' + f.unread + '</em>' : '') + '</span></button>').join('') + '</div>';
+    return '<div class="sz-card sz-list">' + l.map(f => '<button class="sz-c" data-chat="' + ESC(f.id) + '">' + avHtml(f.id, f.name, 50, f.online) + '<span class="sz-ct"><b class="notrans">' + sdot(f) + ESC(f.name) + vb(f.verified) + '</b><small class="' + (+f.unread ? 'new' : '') + '">' + (f.last_body ? (f.last_mine ? 'Tu: ' : '') + ESC(String(f.last_body).slice(0, 55)) : 'Diz olá 👋') + '</small></span><span class="sz-cr">' + (f.ts ? '<small>' + ago(f.ts) + '</small>' : '') + (+f.unread ? '<em>' + f.unread + '</em>' : '') + '</span></button>').join('') + '</div>';
   }
   function msgsHtml() {
     if (!msgs.length) return '<div class="sz-empty">Ainda não há mensagens. Diz olá! 👋</div>';
@@ -10170,7 +10186,7 @@ const Socializa = (() => {
   }
   function threadHtml() {
     const f = fr.find(x => x.id === peer) || { name: '' };
-    return '<div class="sz-card sz-chat"><div class="sz-th"><button class="sz-bk" id="szBack" aria-label="Voltar">‹</button>' + avHtml(peer, f.name, 40, f.online) + '<div class="sz-tn"><b class="notrans" data-prof="' + ESC(peer) + '">' + ESC(f.name) + vb(f.verified) + '</b>' + online(f) + '</div></div><div class="sz-msgs" id="szMsgs">' + msgsHtml() + '</div>' +
+    return '<div class="sz-card sz-chat"><div class="sz-th"><button class="sz-bk" id="szBack" aria-label="Voltar">‹</button>' + avHtml(peer, f.name, 40, f.online) + '<div class="sz-tn"><b class="notrans" data-prof="' + ESC(peer) + '">' + sdot(f) + ESC(f.name) + vb(f.verified) + '</b>' + online(f) + '</div></div><div class="sz-msgs" id="szMsgs">' + msgsHtml() + '</div>' +
       '<div class="sz-qk">' + ['👍', '😂', '❤️', '🙏', '👋'].map(e => '<button data-qk="' + e + '">' + e + '</button>').join('') + '</div><div class="sz-row sz-send"><input class="sz-in" id="szMi" maxlength="1000" placeholder="Escreve uma mensagem…" autocomplete="off"><button class="sz-btn round" id="szSend" aria-label="Enviar">➤</button></div></div>';
   }
   function peopleHtml() {

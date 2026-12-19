@@ -38,3 +38,15 @@ revoke all on function public.phone_call_signal(bigint, text, jsonb) from public
 revoke all on function public.phone_call_signals_get(bigint, bigint) from public, anon;
 grant execute on function public.phone_call_signal(bigint, text, jsonb) to authenticated;
 grant execute on function public.phone_call_signals_get(bigint, bigint) to authenticated;
+
+-- update20: presença (online = batimento nos últimos 100 s) para o ponto verde/cinzento no telemóvel
+create or replace function public.phone_presence(ids uuid[])
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'sem permissão' using errcode = '42501'; end if;
+  if ids is null or array_length(ids, 1) is null then return '{}'::json; end if;
+  return coalesce((select json_object_agg(p.id::text, (p.signed_in and not p.disabled and p.last_seen > now() - interval '100 seconds'))
+    from public.profiles p where p.id = any (ids[1:60])), '{}'::json);
+end $$;
+revoke all on function public.phone_presence(uuid[]) from public, anon;
+grant execute on function public.phone_presence(uuid[]) to authenticated;
