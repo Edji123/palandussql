@@ -2562,6 +2562,7 @@ const Auth = (() => {
       C.forEach(c => { if (c.status === 'ringing' && t - c.at > 35e3) { c.status = 'missed'; c.endedAt = t; ch = true; } else if (c.status === 'active' && [c.from, c.to].some(id => t - (c.pings[id] || 0) > 2e4)) { c.status = 'ended'; c.endedAt = t; ch = true; } });
       if (ch) ls.set(CK, C); return C;
     },
+    voice: false, async callSignal() {}, async callSignals() { return []; },
     async callStart(to) {
       const s = session(), t = this._live(to); if (!t || to === s.id) throw new Error('Não foi possível ligar.'); if (this._bl(to).includes(s.id)) throw new Error('Não foi possível ligar.'); if (this._bl(s.id).includes(to)) throw new Error('Desbloqueia este contacto para ligar.');
       const C = this._sweep(); if (C.some(c => (c.status === 'ringing' || c.status === 'active') && [c.from, c.to].some(id => id === s.id || id === to))) throw new Error('Linha ocupada.');
@@ -2720,6 +2721,7 @@ const Auth = (() => {
       async inbox() { const r = (await rpc('phone_inbox')) || { msgs: [], blocked: [] }; return { msgs: (r.msgs || []).map(m => ({ id: String(m.id), from: m.from_id, to: m.to_id, from_name: m.from_name, to_name: m.to_name, text: m.body, at: Date.parse(m.created_at), read: !!m.read })), blocked: r.blocked || [] }; },
       async markRead(peer) { await rpc('phone_mark_read', { peer }); }, async block(peer, flag) { await rpc('phone_block', { peer, flag: !!flag }); },
       async callStart(to) { await rpc('phone_call_start', { to_id: to }); },
+      voice: true, async callSignal(id, kind, data) { await rpc('phone_call_signal', { cid: +id, k: kind, d: data }); }, async callSignals(id, after) { return (await rpc('phone_call_signals_get', { cid: +id, after_id: after || 0 })) || []; },
       async callState() { const c = await rpc('phone_call_state'); return c ? { id: String(c.id), status: c.status, incoming: !!c.incoming, peer: c.peer, peer_name: c.peer_name, at: Date.parse(c.created_at), answered_at: c.answered_at ? Date.parse(c.answered_at) : 0 } : null; },
       async callAnswer(id, accept) { await rpc('phone_call_answer', { cid: +id, accept: !!accept }); }, async callEnd(id) { await rpc('phone_call_end', { cid: +id }); },
       async callLog() { return ((await rpc('phone_call_log')) || []).map(c => ({ id: String(c.id), peer: c.peer, peer_name: c.peer_name, dir: c.dir, status: c.status, at: Date.parse(c.created_at), dur: c.dur || 0 })); },
@@ -8082,6 +8084,56 @@ const Phone = (() => {
     }
   };
 
+
+  /* ---- voz da chamada (WebRTC; sinalização pelo servidor, em sondagem) ---- */
+  const Voice = (() => {
+    const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }];
+    let pc = null, cid = null, stream = null, pre = null, aud = null, timer = 0, last = 0, queue = [], haveRemote = false, st = '', muted = false, offered = false, gone = false;
+    const say = t => { st = t; const e = document.getElementById('pcV'); if (e) e.textContent = t; };
+    const supported = () => !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    /* chamado num toque do utilizador (ligar/atender) para pedir o microfone */
+    function prepare() {
+      if (!be().voice || !supported() || pre) return pre;
+      pre = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(s => { stream = s; return s; }).catch(() => { stream = null; return null; });
+      return pre;
+    }
+    function release() { clearInterval(timer); timer = 0; if (pc) { try { pc.ontrack = pc.onicecandidate = pc.onconnectionstatechange = null; pc.close(); } catch (e) { /* ok */ } } pc = null; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; pre = null; if (aud) { aud.srcObject = null; aud.remove(); aud = null; } cid = null; queue = []; haveRemote = false; offered = false; last = 0; muted = false; st = ''; }
+    async function flush() { while (queue.length && pc && haveRemote) { const c = queue.shift(); try { await pc.addIceCandidate(c); } catch (e) { /* ok */ } } }
+    async function poll() {
+      if (!pc || gone) return; const id = cid;
+      let L = []; try { L = await be().callSignals(id, last); } catch (e) { return; }
+      if (!pc || cid !== id) return;
+      for (const g of L) {
+        last = Math.max(last, +g.id || 0);
+        try {
+          if (g.kind === 'offer' && !pc.remoteDescription) { await pc.setRemoteDescription(g.data); haveRemote = true; const a = await pc.createAnswer(); await pc.setLocalDescription(a); await be().callSignal(id, 'answer', { type: a.type, sdp: a.sdp }); await flush(); }
+          else if (g.kind === 'answer' && !haveRemote) { await pc.setRemoteDescription(g.data); haveRemote = true; await flush(); }
+          else if (g.kind === 'ice') { if (haveRemote) await pc.addIceCandidate(g.data); else queue.push(g.data); }
+        } catch (e) { /* sinal inválido: ignora */ }
+      }
+    }
+    async function start(c) {
+      if (pc || !be().voice) return; if (!supported()) return say('Este navegador não suporta voz.');
+      cid = c.id; gone = false; say('A ligar a voz…');
+      if (!pre) prepare(); await pre; if (cid !== c.id) return;
+      pc = new RTCPeerConnection({ iceServers: ICE });
+      if (stream) stream.getAudioTracks().forEach(t => { t.enabled = !muted; pc.addTrack(t, stream); }); else if (!c.incoming) pc.addTransceiver('audio', { direction: 'recvonly' });
+      aud = document.createElement('audio'); aud.autoplay = true; aud.setAttribute('playsinline', ''); aud.style.display = 'none'; document.body.appendChild(aud);
+      pc.ontrack = e => { aud.srcObject = e.streams[0] || new MediaStream([e.track]); const p = aud.play(); if (p && p.catch) p.catch(() => say('Toca no ecrã para ouvir.')); };
+      pc.onicecandidate = e => { if (e.candidate) be().callSignal(c.id, 'ice', e.candidate.toJSON()).catch(() => { /* ok */ }); };
+      pc.onconnectionstatechange = () => { const s = pc && pc.connectionState; if (s === 'connected') say(stream ? 'Voz ligada' : 'Voz ligada (sem o teu microfone)'); else if (s === 'failed') say('Não foi possível ligar a voz (rede bloqueada).'); else if (s === 'disconnected') say('A voz perdeu-se…'); };
+      timer = setInterval(poll, 800);
+      if (!c.incoming && !offered) { offered = true; try { const o = await pc.createOffer({ offerToReceiveAudio: true }); await pc.setLocalDescription(o); await be().callSignal(c.id, 'offer', { type: o.type, sdp: o.sdp }); } catch (e) { say('Falhou a preparar a voz.'); } }
+      else if (!stream) say('Voz ligada sem microfone: só ouves.');
+    }
+    return {
+      prepare, start, release, state: () => st, on: id => !!pc && cid === id,
+      sync(c) { if (c && c.status === 'active') { if (!pc && cid !== c.id) start(c); } else if (pc || cid || stream) release(); },
+      mute() { muted = !muted; if (stream) stream.getAudioTracks().forEach(t => { t.enabled = !muted; }); return muted; }, muted: () => muted,
+      unlock() { if (aud) { const p = aud.play(); if (p && p.catch) p.catch(() => { /* ok */ }); } }
+    };
+  })();
+
   /* ---- Chamadas ---- */
   const LS = { ended: 'Atendida', missed: 'Sem resposta', cancelled: 'Cancelada', declined: 'Recusada' };
   const Calls = {
@@ -8100,16 +8152,18 @@ const Phone = (() => {
   };
   const row = (id, n) => '<div class="cl-r"><i class="ms-av">' + esc((n || '?')[0].toUpperCase()) + '</i><span class="ms-t"><b class="notrans">' + esc(n) + '</b></span><button class="cl-go" data-c="' + esc(id) + '|' + esc(n) + '" aria-label="Ligar a ' + esc(n) + '">' + I(PHONE) + '</button></div>';
   const bind = el => el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const [id, n] = b.dataset.c.split('|'); startCall(id, n); });
-  async function startCall(id, name) { try { await be().callStart(id); addContact(id, name); callMsg = ''; callMin = false; await tick(); } catch (e) { toast(e.message || 'Não foi possível ligar.', true); } }
+  async function startCall(id, name) { try { Voice.prepare(); await be().callStart(id); addContact(id, name); callMsg = ''; callMin = false; await tick(); } catch (e) { toast(e.message || 'Não foi possível ligar.', true); } }
 
   /* ---- ecrã de chamada ---- */
   function callView(el) {
     const c = callNow, act = c.status === 'active';
     el.innerHTML = '<div class="pc"><div class="pc-av notrans">' + esc((c.peer_name || '?')[0].toUpperCase()) + '</div><b class="pc-n notrans">' + esc(c.peer_name || '—') + '</b><p class="pc-s" id="pcS">' + (act ? fmtD(Math.floor((Date.now() - c.answered_at) / 1000)) : c.incoming ? 'Chamada recebida…' : 'A chamar…') + '</p>' +
-      '<p class="ph-note">Versão inicial: o toque e a ligação funcionam, a voz ainda não.</p>' +
-      '<div class="pc-b">' + (c.incoming && !act ? '<button class="pc-bt ok" id="pcOk" aria-label="Atender">' + I(PHONE) + '<span>Atender</span></button><button class="pc-bt no" id="pcNo" aria-label="Recusar">' + I(PHONE) + '<span>Recusar</span></button>' : '<button class="pc-bt no" id="pcNo" aria-label="Desligar">' + I(PHONE) + '<span>Desligar</span></button>') + '</div></div>';
+      (be().voice ? '<p class="ph-note" id="pcV">' + esc(act ? (Voice.state() || 'A ligar a voz…') : 'A voz liga quando atenderem.') + '</p>' : '<p class="ph-note">Voz indisponível em modo local (precisa do servidor).</p>') +
+      '<div class="pc-b">' + (c.incoming && !act ? '<button class="pc-bt ok" id="pcOk" aria-label="Atender">' + I(PHONE) + '<span>Atender</span></button><button class="pc-bt no" id="pcNo" aria-label="Recusar">' + I(PHONE) + '<span>Recusar</span></button>' : (act && be().voice ? '<button class="pc-bt" id="pcMu" aria-label="Silenciar">' + I('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>') + '<span>' + (Voice.muted() ? 'Ativar mic' : 'Silenciar') + '</span></button>' : '') + '<button class="pc-bt no" id="pcNo" aria-label="Desligar">' + I(PHONE) + '<span>Desligar</span></button>') + '</div></div>';
+    const mu = $('#pcMu', el); if (mu) mu.onclick = () => { const m = Voice.mute(); mu.querySelector('span').textContent = m ? 'Ativar mic' : 'Silenciar'; };
+    el.onclick = () => Voice.unlock();
     const ok = $('#pcOk', el), no = $('#pcNo', el), id = c.id;
-    if (ok) ok.onclick = async () => { try { await be().callAnswer(id, true); } catch (e) { toast(e.message || 'Falhou.', true); } tick(); };
+    if (ok) ok.onclick = async () => { try { Voice.prepare(); await be().callAnswer(id, true); } catch (e) { toast(e.message || 'Falhou.', true); } tick(); };
     no.onclick = async () => { try { if (c.incoming && !act) await be().callAnswer(id, false); else await be().callEnd(id); } catch (e) { /* ok */ } tick(); };
   }
 
@@ -8161,7 +8215,7 @@ const Phone = (() => {
       if (c && (!was || was.id !== c.id || was.incoming !== c.incoming)) { callMin = false; t0 = Date.now(); if (c.incoming && !open) show(true); else render(); ring(); }
       else if (c && was && was.status !== c.status) { ring(); render(); }
       else if (!c && was) { clearInterval(ringT); let dur = was.status === 'active' && was.answered_at ? Math.floor((Date.now() - was.answered_at) / 1000) : 0; toast(was.status === 'active' ? 'Chamada terminada · ' + fmtD(dur) : was.incoming ? 'Chamada perdida de ' + (was.peer_name || '') : 'Sem resposta.'); callMin = false; if (open) render(); }
-      prevCall = c || null;
+      prevCall = c || null; Voice.sync(c);
       if (!c || open) { /* nada */ }
       if (n++ % (open ? 1 : 3) === 0) { const before = unread(), sig = inbox.msgs.length; await refresh(); if (open && app && app.id === 'msgs' && inbox.msgs.length !== sig && !(document.activeElement && document.activeElement.id === 'msIn' && document.activeElement.value)) render(); else if (unread() > before && !open) { /* o selo basta */ } }
       if (callNow && callNow.status === 'active' && !callMin) { const s = $('#pcS'); if (s) s.textContent = fmtD(Math.floor((Date.now() - callNow.answered_at) / 1000)); }
