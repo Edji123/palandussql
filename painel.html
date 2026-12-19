@@ -5400,7 +5400,7 @@ let admOK = true;
 const LOGT = { sql: 'SQL', erro: 'Erro SQL', 'sistema': 'Sistema', lugar: 'Lugar', nav: 'Navegação', 'missão': 'Missão', conquista: 'Conquista', 'nível': 'Nível', criar: 'Criação', admin: 'Admin', 'sessão': 'Sessão' };
 let admTimer = 0; let admTab = 'users', admFilter = 'todos', admQ = '', admConfirm = '';
 const fmtT = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
-const ADM_TABS = [['users', 'Utilizadores'], ['pedidos', 'Pedidos'], ['denuncias', 'Denúncias'], ['sugestoes', 'Sugestões'], ['publicidade', 'Publicidade'], ['telemovel', 'Telemóvel'], ['pagamentos', 'Pagamentos'], ['escolas', 'Escolas'], ['telas', 'Imagens das telas'], ['mensagens', 'Mensagens'], ['marketplace', 'Marketplace'], ['ingles', 'Inglês TI'], ['roleta', 'Roleta'], ['lojas', 'Lojas FastEntrega'], ['letras', 'Letras denunciadas'], ['registo', 'Registo local'], ['sistema', 'Registos do sistema'], ['conteudo', 'Conteúdo'], ['jogo', 'Jogo'], ['termos', 'Termos e serviços'], ['lugares', 'Lugares padrão'], ['publicar', 'Publicar'], ['ajuda', 'Como funciona']];
+const ADM_TABS = [['users', 'Utilizadores'], ['pedidos', 'Pedidos'], ['denuncias', 'Denúncias'], ['sugestoes', 'Sugestões'], ['publicidade', 'Publicidade'], ['telemovel', 'Telemóvel'], ['pagamentos', 'Pagamentos'], ['escolas', 'Escolas'], ['telas', 'Imagens das telas'], ['mensagens', 'Mensagens'], ['marketplace', 'Marketplace'], ['ingles', 'Inglês TI'], ['roleta', 'Roleta'], ['lojas', 'Lojas FastEntrega'], ['letras', 'Letras denunciadas'], ['registo', 'Registo local'], ['sistema', 'Registos do sistema'], ['conteudo', 'Conteúdo'], ['jogo', 'Jogo'], ['termos', 'Termos e serviços'], ['vendas', 'Vendas e afiliados'], ['lugares', 'Lugares padrão'], ['publicar', 'Publicar'], ['ajuda', 'Como funciona']];
 const admHead = () => '<div class="row" style="justify-content:space-between;align-items:center"><h2>Painel do criador</h2><button class="btn sec sm" id="admOut">Terminar sessão</button></div>';
 const admTabs = () => '<div class="chips" style="margin:6px 0;flex-wrap:wrap;overflow:visible">' + ADM_TABS.map(([k, n]) => '<button class="chip' + (admTab === k ? ' on' : '') + '" data-at="' + k + '">' + n + (k === 'pedidos' && admPend ? ' (' + admPend + ')' : '') + (k === 'mensagens' && StaffChat.count() ? ' (' + StaffChat.count() + ')' : '') + '</button>').join('') + '</div>';
 const bindAdmTabs = pg => { $$('[data-at]', pg).forEach(b => b.onclick = () => { admTab = b.dataset.at; renderAdmin(); }); const o = $('#admOut'); if (o) o.onclick = () => { log('admin', 'Sessão do painel terminada'); Auth.out(); }; };
@@ -5417,7 +5417,7 @@ function renderAdmin() {
   if (admTab === 'marketplace') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmMarket.open($('#admContent'), true); return; }
   if (admTab === 'ingles') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmEng.open($('#admContent')); return; }
   if (admTab === 'letras') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmLyr.open($('#admContent')); return; }
-  if (admTab === 'sistema' || admTab === 'termos' || admTab === 'lugares') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmSite[{ sistema: 'logs', termos: 'terms', lugares: 'places' }[admTab]]($('#admContent')); return; }
+  if (admTab === 'sistema' || admTab === 'termos' || admTab === 'lugares' || admTab === 'vendas') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmSite[{ sistema: 'logs', termos: 'terms', lugares: 'places', vendas: 'sales' }[admTab]]($('#admContent')); return; }
   if (admTab === 'lojas') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmFast.open($('#admContent')); return; }
   if (admTab === 'roleta') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmWheel.open($('#admContent')); return; }
   if (admTab === 'telas') { pg.innerHTML = admHead() + admTabs() + '<div id="admContent"></div>'; bindAdmTabs(pg); AdmEdu.screens($('#admContent')); return; }
@@ -8025,7 +8025,7 @@ const AdmUsers = (() => {
   }
 
   /* ---- publicar conteúdo para o site ---- */
-  const pack = () => ({ v: 1, t: Date.now(), content: S.content || {}, gameUnits: Array.isArray(S.gameUnits) ? S.gameUnits : [], ads: Array.isArray(S.ads) ? S.ads : [], places: S.dplaces || {}, terms: S.terms || {} });
+  const pack = () => ({ v: 1, t: Date.now(), content: S.content || {}, gameUnits: Array.isArray(S.gameUnits) ? S.gameUnits : [], ads: Array.isArray(S.ads) ? S.ads : [], places: S.dplaces || {}, terms: S.terms || {}, sales: S.sales && typeof S.sales === 'object' ? S.sales : undefined });
   /* publica sozinho (com servidor): anúncios, termos e lugares ficam no ar logo ao guardar; o site vê a mudança em segundos */
   let ptm = 0;
   function auto(msg) { if (!Auth.server) return Promise.resolve(false); clearTimeout(ptm); return new Promise(res => { ptm = setTimeout(async () => { try { await be().putContent(pack()); log('admin', 'Conteúdo publicado'); toast(msg || 'Publicado: os utilizadores veem em segundos.'); res(true); } catch (e) { toast((e.message || 'Falhou') + ' — vai a “Publicar” e tenta de novo.', true); res(false); } }, 400); }); }
@@ -8037,7 +8037,7 @@ const AdmUsers = (() => {
       '<div class="row" style="margin-top:10px"><button class="btn sec sm" id="apCopy">Copiar pacote (JSON)</button></div><details class="ga-det"><summary>Carregar um pacote</summary><textarea class="in" id="apIn" rows="4" placeholder="Cola aqui um pacote JSON"></textarea><div class="row"><button class="btn sec sm" id="apLoad">Carregar neste painel</button></div><p class="ga-bad" id="apErr"></p></details><textarea class="in" id="apOut" hidden readonly rows="5"></textarea>';
     const pb = $('#apPub', el); if (pb) pb.onclick = async () => { pb.disabled = true; try { await be().putContent(pack()); log('admin', 'Conteúdo publicado'); toast('Publicado!'); } catch (e) { toast(e.message || 'Falhou.', true); } pb.disabled = false; };
     $('#apCopy', el).onclick = () => { const t = JSON.stringify(pack()), o = $('#apOut', el); o.hidden = false; o.value = t; o.select(); try { navigator.clipboard.writeText(t).then(() => toast('Copiado.'), () => toast('Seleciona e copia.')); } catch (e) { toast('Seleciona e copia.'); } };
-    $('#apLoad', el).onclick = () => { const er = $('#apErr', el); er.textContent = ''; try { const j = JSON.parse($('#apIn', el).value); if (!j || typeof j !== 'object' || (!j.content && !j.gameUnits && !j.ads)) throw 0; if (j.content && typeof j.content === 'object') S.content = j.content; if (Array.isArray(j.gameUnits)) S.gameUnits = j.gameUnits; if (Array.isArray(j.ads)) S.ads = j.ads; if (j.places && typeof j.places === 'object') S.dplaces = j.places; if (j.terms && typeof j.terms === 'object') S.terms = j.terms; save(); applyContent(); applyPlaces(); log('admin', 'Pacote carregado'); toast('Pacote carregado.'); publish(el); } catch (e) { er.textContent = 'Pacote inválido.'; } };
+    $('#apLoad', el).onclick = () => { const er = $('#apErr', el); er.textContent = ''; try { const j = JSON.parse($('#apIn', el).value); if (!j || typeof j !== 'object' || (!j.content && !j.gameUnits && !j.ads)) throw 0; if (j.content && typeof j.content === 'object') S.content = j.content; if (Array.isArray(j.gameUnits)) S.gameUnits = j.gameUnits; if (Array.isArray(j.ads)) S.ads = j.ads; if (j.places && typeof j.places === 'object') S.dplaces = j.places; if (j.terms && typeof j.terms === 'object') S.terms = j.terms; if (j.sales && typeof j.sales === 'object') S.sales = j.sales; save(); applyContent(); applyPlaces(); log('admin', 'Pacote carregado'); toast('Pacote carregado.'); publish(el); } catch (e) { er.textContent = 'Pacote inválido.'; } };
   }
   return { open, publish, auto, pack };
 })();
@@ -8561,6 +8561,56 @@ const AdmSite = (() => {
     });
     $$('[data-tdef]', box).forEach(b => b.onclick = () => { const k = b.dataset.tdef; delete T[k]; T.upd = Date.now(); save(); log('admin', 'Termos repostos: ' + k); after('Reposto. Vai a “Publicar” para enviares.', 'Texto original reposto e publicado.'); terms(box); });
   }
+
+  /* ---------- vendas e afiliados (páginas /vendas e /afiliados) ---------- */
+  const SALES_DEF = { moeda: 'Kz', nota: 'Preços em Kwanzas (Kz). Os valores e as condições podem mudar.',
+    planos: [
+      { nome: 'Grátis', preco: 0, per: '', alt: '', desc: 'Para experimentar.', itens: ['Conta com progresso guardado', 'Cenários iniciais', 'Missões básicas', 'Funciona sem internet'], btn: 'Começar grátis', top: false },
+      { nome: 'Completo', preco: 2500, per: '/mês', alt: 'ou 20.000 Kz por ano', desc: 'Tudo do app, sem limites.', itens: ['Todos os 7 cenários e 23 profissões', 'Missões e pontos completos', 'Telemóvel virtual e Socializa', 'Hacker Virtual completo', 'Sem anúncios'], btn: 'Escolher Completo', top: true },
+      { nome: 'Escolas e turmas', preco: null, per: '', alt: '', desc: 'Para professores e instituições.', itens: ['Vários alunos com a mesma conta de turma', 'Apoio na configuração', 'Preço por turma, a combinar'], btn: 'Criar conta', top: false }],
+    contacto: { titulo: 'Fala connosco', texto: 'Dúvidas, escolas, pagamentos ou parcerias? Contacta-nos (dados fictícios, serão alterados).', whatsapp: '+244 900 000 000', tel: '+244 900 000 000', email: 'ola@exemplo.ao', endereco: 'Rua Exemplo, 123, Luanda, Angola', horario: 'Seg–Sex, 8h–17h', instagram: '@palandus.exemplo', facebook: 'facebook.com/palandus.exemplo' },
+    afil: { preco: 2500, pagamento: 'Pagamento das comissões todo o mês, por transferência ou Multicaixa Express (a definir).', niveis: [{ nome: 'Bronze', min: 1, de: '1 a 9 pessoas', pct: 15, top: false }, { nome: 'Prata', min: 10, de: '10 a 49 pessoas', pct: 20, top: true }, { nome: 'Ouro', min: 50, de: '50 ou mais pessoas', pct: 25, top: false }] } };
+  const CT_FIELDS = [['titulo', 'Título'], ['texto', 'Texto'], ['whatsapp', 'WhatsApp'], ['tel', 'Telefone'], ['email', 'E-mail'], ['endereco', 'Endereço'], ['horario', 'Horário'], ['instagram', 'Instagram'], ['facebook', 'Facebook']];
+  function salesCfg() {
+    const s = S.sales && typeof S.sales === 'object' ? S.sales : {}, d = JSON.parse(JSON.stringify(SALES_DEF));
+    if (typeof s.moeda === 'string' && s.moeda) d.moeda = s.moeda; if (typeof s.nota === 'string') d.nota = s.nota;
+    if (Array.isArray(s.planos) && s.planos.length) d.planos = s.planos;
+    if (s.contacto && typeof s.contacto === 'object') CT_FIELDS.forEach(([k]) => { if (typeof s.contacto[k] === 'string') d.contacto[k] = s.contacto[k]; });
+    if (s.afil && typeof s.afil === 'object') { if (s.afil.preco > 0) d.afil.preco = +s.afil.preco; if (typeof s.afil.pagamento === 'string') d.afil.pagamento = s.afil.pagamento; if (Array.isArray(s.afil.niveis) && s.afil.niveis.length) d.afil.niveis = s.afil.niveis; }
+    return d;
+  }
+  function sales(box, draft) {
+    const c = draft || salesCfg(), I = (id, v, ph, ex) => '<input class="in" id="' + id + '" value="' + esc(v == null ? '' : v) + '" placeholder="' + esc(ph || '') + '" ' + (ex || '') + '>';
+    box.innerHTML = '<p class="lead">Edita aqui os preços, planos, contactos e comissões das páginas públicas <b>/vendas</b> e <b>/afiliados</b>.' + (Auth.server ? ' Ao guardar, ficam no ar logo.' : ' Sem servidor, vai a <b>Publicar</b> depois de guardar.') + '</p>' +
+      '<div class="box"><h3>Geral</h3><label class="lead">Moeda</label>' + I('sv_moeda', c.moeda, 'Kz', 'maxlength="8"') + '<label class="lead">Nota por baixo dos planos</label>' + I('sv_nota', c.nota, '', 'maxlength="300"') + '</div>' +
+      '<h3>Planos e preços</h3>' + c.planos.map((p, i) => '<div class="box" data-pl="' + i + '"><div class="row"><b>Plano ' + (i + 1) + '</b><button class="btn sec sm" data-pdel="' + i + '" type="button">Remover</button></div>' +
+        '<label class="lead">Nome</label>' + I('sv_n' + i, p.nome, '', 'maxlength="40"') + '<label class="lead">Preço (número; deixa vazio para “A combinar”)</label>' + I('sv_p' + i, p.preco === null ? '' : p.preco, '2500', 'inputmode="numeric"') +
+        '<label class="lead">Período (ex.: /mês)</label>' + I('sv_r' + i, p.per, '/mês', 'maxlength="20"') + '<label class="lead">Linha por baixo do preço (ex.: ou 20.000 Kz por ano)</label>' + I('sv_a' + i, p.alt || p.desc, '', 'maxlength="120"') +
+        '<label class="lead">Vantagens (uma por linha)</label><textarea class="in" id="sv_i' + i + '" rows="5" maxlength="800">' + esc((p.itens || []).join('\n')) + '</textarea>' +
+        '<label class="lead">Texto do botão</label>' + I('sv_b' + i, p.btn, '', 'maxlength="40"') + '<label class="lead"><input type="checkbox" id="sv_t' + i + '"' + (p.top ? ' checked' : '') + '> Destacar como “Mais escolhido”</label></div>').join('') +
+      '<div class="row"><button class="btn sec sm" id="svAddP" type="button">+ Adicionar plano</button></div>' +
+      '<h3>Contactos (aparecem nas duas páginas)</h3><div class="box">' + CT_FIELDS.map(([k, n]) => '<label class="lead">' + n + '</label>' + I('sv_c_' + k, c.contacto[k], '', 'maxlength="200"')).join('') + '<p class="lead">Deixa um campo vazio para ele não aparecer.</p></div>' +
+      '<h3>Afiliados</h3><div class="box"><label class="lead">Preço de referência (para o simulador de ganhos)</label>' + I('sv_ap', c.afil.preco, '2500', 'inputmode="numeric"') + '<label class="lead">Texto sobre pagamento das comissões</label>' + I('sv_apg', c.afil.pagamento, '', 'maxlength="300"') + '</div>' +
+      c.afil.niveis.map((n, i) => '<div class="box"><div class="row"><b>Nível ' + (i + 1) + '</b><button class="btn sec sm" data-ndel="' + i + '" type="button">Remover</button></div><label class="lead">Nome</label>' + I('sv_nn' + i, n.nome, '', 'maxlength="30"') + '<label class="lead">A partir de quantas pessoas</label>' + I('sv_nm' + i, n.min, '1', 'inputmode="numeric"') + '<label class="lead">Descrição (ex.: 10 a 49 pessoas)</label>' + I('sv_nd' + i, n.de, '', 'maxlength="60"') + '<label class="lead">Comissão (%)</label>' + I('sv_np' + i, n.pct, '15', 'inputmode="decimal"') + '<label class="lead"><input type="checkbox" id="sv_nt' + i + '"' + (n.top ? ' checked' : '') + '> Destacar</label></div>').join('') +
+      '<div class="row"><button class="btn sec sm" id="svAddN" type="button">+ Adicionar nível</button></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="svSave" type="button">Guardar</button><button class="btn sec sm" id="svDef" type="button">Repor valores de partida</button></div>';
+    const v = id => { const e = $('#' + id, box); return e ? e.value.trim() : ''; }, num = x => (x === '' || isNaN(+x.replace(',', '.')) ? null : +x.replace(',', '.'));
+    const read = () => ({
+      moeda: v('sv_moeda') || 'Kz', nota: v('sv_nota'),
+      planos: c.planos.map((_, i) => ({ nome: v('sv_n' + i), preco: num(v('sv_p' + i)), per: v('sv_r' + i), alt: v('sv_a' + i), desc: '', itens: $('#sv_i' + i, box).value.split('\n').map(x => x.trim()).filter(Boolean), btn: v('sv_b' + i) || 'Criar conta', top: $('#sv_t' + i, box).checked })),
+      contacto: Object.fromEntries(CT_FIELDS.map(([k]) => [k, v('sv_c_' + k)])),
+      afil: { preco: num(v('sv_ap')) || 2500, pagamento: v('sv_apg'), niveis: c.afil.niveis.map((_, i) => ({ nome: v('sv_nn' + i), min: Math.max(1, Math.round(num(v('sv_nm' + i)) || 1)), de: v('sv_nd' + i), pct: Math.min(100, Math.max(0, num(v('sv_np' + i)) || 0)), top: $('#sv_nt' + i, box).checked })) }
+    });
+    $('#svAddP', box).onclick = () => { const d = read(); d.planos.push({ nome: 'Novo plano', preco: 0, per: '/mês', alt: '', desc: '', itens: [], btn: 'Criar conta', top: false }); sales(box, d); };
+    $('#svAddN', box).onclick = () => { const d = read(); d.afil.niveis.push({ nome: 'Novo nível', min: 100, de: '100 ou mais pessoas', pct: 30, top: false }); sales(box, d); };
+    $$('[data-pdel]', box).forEach(b => b.onclick = () => { const d = read(); if (d.planos.length < 2) return toast('Tem de existir pelo menos um plano.', true); d.planos.splice(+b.dataset.pdel, 1); sales(box, d); });
+    $$('[data-ndel]', box).forEach(b => b.onclick = () => { const d = read(); if (d.afil.niveis.length < 2) return toast('Tem de existir pelo menos um nível.', true); d.afil.niveis.splice(+b.dataset.ndel, 1); sales(box, d); });
+    $('#svDef', box).onclick = () => { S.sales = undefined; delete S.sales; save(); log('admin', 'Vendas: valores repostos'); after('Repostos. Vai a “Publicar” para enviares.', 'Valores de partida repostos e publicados.'); sales(box); };
+    $('#svSave', box).onclick = () => {
+      const d = read(); if (d.planos.some(p => !p.nome)) return toast('Cada plano precisa de um nome.', true); if (d.afil.niveis.some(n => !n.nome)) return toast('Cada nível precisa de um nome.', true);
+      d.afil.niveis.sort((a, b) => a.min - b.min); S.sales = d; save(); log('admin', 'Vendas e afiliados atualizados'); after('Guardado. Vai a “Publicar” para enviares.', 'Vendas e afiliados publicados: já estão no ar.'); sales(box);
+    };
+  }
   /* ---------- lugares padrão ---------- */
   const D = () => { if (!S.dplaces || typeof S.dplaces !== 'object') S.dplaces = {}; if (!S.dplaces.over || typeof S.dplaces.over !== 'object') S.dplaces.over = {}; if (!Array.isArray(S.dplaces.extra)) S.dplaces.extra = []; return S.dplaces; };
   const check = script => {
@@ -8625,7 +8675,7 @@ const AdmSite = (() => {
     ipCard(box.querySelector('#ipCard'));
     SysLogs.open(box.querySelector('#logBox'), { sources: [['', 'Tudo'], ['site', 'Site'], ['painel', 'Painel admin'], ['moderador', 'Moderador'], ['servercore', 'Server Core'], ['servidor', 'Servidor']], load: q => Auth.logs(q).then(r => r.filter(x => x.src !== 'porta')) });
   }
-  return { terms, places, logs };
+  return { terms, places, logs, sales };
 })();
 
 /* ===== arranque do painel do criador (só na compilação do painel) ===== */

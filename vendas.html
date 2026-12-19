@@ -44,6 +44,7 @@ nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--mut);margi
 .band{background:var(--bg2);margin-top:20px;padding:44px 0;text-align:center}
 .band h2{margin:0 0 8px;font-size:clamp(24px,4.4vw,34px)}.band p{margin:0 0 22px;color:var(--mut)}
 pre{margin:0;background:#04100f;color:#bff5d4;border-radius:14px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.ct{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none;min-width:0;overflow-wrap:anywhere}.ct b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ct span{font-size:16px;font-weight:600}a.ct:hover{box-shadow:0 0 0 2px var(--luz)}
 footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:13px}footer a{margin:0 8px}
 
 .ph{position:relative;width:min(240px,62vw);aspect-ratio:390/844;flex:none;border-radius:13.5% / 6.3%;padding:3.6%;background:linear-gradient(145deg,#4a4d54,#1b1c20 40%,#34363c);box-shadow:0 0 0 1.5px #0b0b0d,0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1.5px #6b6e76}
@@ -93,20 +94,16 @@ WHERE sala = 'Urgência';</pre>
   <div class="plans" id="plans"></div>
   <p class="note" id="pnote"></p>
 </div></section>
+<section class="sec2" id="contacto"><div class="w" id="ctbox"></div></section>
 <section class="band"><div class="w">
   <h2>Pronto para começar?</h2><p>Cria a tua conta e abre o primeiro cenário.</p>
   <div class="cta"><a class="btn" href="/?entrar=1&criar=1">Criar conta</a><a class="btn sec" href="/?entrar=1">Já tenho conta</a></div>
 </div></section>
 <footer><a href="/afiliados">Programa de afiliados</a></footer>
+<script src="/sales.js"></script>
 <script>
-/* ===== EDITAR AQUI: planos e preços (valores de partida) ===== */
-var MOEDA='Kz';function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-var PLANOS=[
- {nome:'Grátis',preco:0,per:'',desc:'Para experimentar.',itens:['Conta com progresso guardado','Cenários iniciais','Missões básicas','Funciona sem internet'],btn:'Começar grátis',link:'/?entrar=1&criar=1'},
- {nome:'Completo',preco:2500,per:'/mês',alt:'ou 20.000 Kz por ano',desc:'Tudo do app, sem limites.',itens:['Todos os 7 cenários e 23 profissões','Missões e pontos completos','Telemóvel virtual e Socializa','Hacker Virtual completo','Sem anúncios'],btn:'Escolher Completo',link:'/?entrar=1&criar=1',top:true},
- {nome:'Escolas e turmas',preco:null,per:'',desc:'Para professores e instituições.',itens:['Vários alunos com a mesma conta de turma','Apoio na configuração','Preço por turma, a combinar'],btn:'Criar conta',link:'/?entrar=1&criar=1'}
-];
-var NOTA='Preços em Kwanzas (Kz). Os valores e as condições podem mudar.';
-(function(){var h='';PLANOS.forEach(function(p){h+='<div class="pl'+(p.top?' top':'')+'">'+(p.top?'<span class="tag">MAIS ESCOLHIDO</span>':'')+'<h3>'+p.nome+'</h3><div class="pr">'+(p.preco===null?'A combinar':p.preco===0?'0 '+MOEDA:fmt(p.preco)+' '+MOEDA+'<small> '+p.per+'</small>')+'</div><p class="al">'+(p.alt||p.desc)+'</p><ul>'+p.itens.map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul><a class="btn'+(p.top?'':' sec')+'" href="'+p.link+'">'+p.btn+'</a></div>'});document.getElementById('plans').innerHTML=h;document.getElementById('pnote').textContent=NOTA})();
+/* Valores de partida em /sales.js; o administrador altera-os no painel (Vendas e afiliados). */
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+SALES.load(function(C){var MOEDA=C.moeda,E=SALES.esc,h='';C.planos.forEach(function(p){h+='<div class="pl'+(p.top?' top':'')+'">'+(p.top?'<span class="tag">MAIS ESCOLHIDO</span>':'')+'<h3>'+E(p.nome)+'</h3><div class="pr">'+(p.preco===null?'A combinar':p.preco===0?'0 '+E(MOEDA):fmt(p.preco)+' '+E(MOEDA)+'<small> '+E(p.per)+'</small>')+'</div><p class="al">'+E(p.alt||p.desc)+'</p><ul>'+p.itens.map(function(i){return'<li>'+E(i)+'</li>'}).join('')+'</ul><a class="btn'+(p.top?'':' sec')+'" href="/?entrar=1&criar=1">'+E(p.btn)+'</a></div>'});document.getElementById('plans').innerHTML=h;document.getElementById('pnote').textContent=C.nota;document.getElementById('ctbox').innerHTML=SALES.contactHTML(C.contacto)});
 </script>
 </body></html>

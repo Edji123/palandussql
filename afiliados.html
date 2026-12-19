@@ -44,6 +44,7 @@ nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--mut);margi
 .band{background:var(--bg2);margin-top:20px;padding:44px 0;text-align:center}
 .band h2{margin:0 0 8px;font-size:clamp(24px,4.4vw,34px)}.band p{margin:0 0 22px;color:var(--mut)}
 pre{margin:0;background:#04100f;color:#bff5d4;border-radius:14px;padding:16px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.ct{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none;min-width:0;overflow-wrap:anywhere}.ct b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.ct span{font-size:16px;font-weight:600}a.ct:hover{box-shadow:0 0 0 2px var(--luz)}
 footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:13px}footer a{margin:0 8px}
 </style>
 </head>
@@ -75,6 +76,7 @@ footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;co
 <section class="sec2"><div class="w">
   <h2>Comissões</h2><p class="l">Quanto mais pessoas trazes, maior a percentagem.</p>
   <div class="plans" id="niv"></div>
+  <p class="note" id="pagto"></p>
 </div></section>
 <section class="sec2" id="ganhos"><div class="w">
   <h2>Simula os teus ganhos</h2><p class="l">Uma estimativa mensal com o plano Completo.</p>
@@ -92,18 +94,19 @@ footer{padding:26px 0 max(26px,env(safe-area-inset-bottom));text-align:center;co
     <div class="c"><h3>Para professores</h3><p id="m2">Encontrei um simulador visual de bases de dados que torna as aulas de SQL muito mais fáceis de entender:</p></div>
   </div>
 </div></section>
+<section class="sec2" id="contacto"><div class="w" id="ctbox"></div></section>
 <section class="band"><div class="w">
   <h2>Pronto para divulgar?</h2><p>Gera o teu link e começa hoje.</p>
   <div class="cta"><a class="btn" href="#link">Gerar o meu link</a><a class="btn sec" href="/vendas">Ver a página de vendas</a></div>
 </div></section>
 <footer><a href="/vendas">Página de vendas</a></footer>
+<script src="/sales.js"></script>
 <script>
-/* ===== EDITAR AQUI: comissões (valores de partida) ===== */
-var NIVEIS=[{nome:'Bronze',de:'1 a 9 pessoas',pct:15},{nome:'Prata',de:'10 a 49 pessoas',pct:20,top:true},{nome:'Ouro',de:'50 ou mais pessoas',pct:25}];
-var PRECO=2500,MOEDA='Kz',ORIGEM=location.origin;function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-function pct(n){return n>=50?25:n>=10?20:15}
-document.getElementById('niv').innerHTML=NIVEIS.map(function(x){return'<div class="pl'+(x.top?' top':'')+'"><h3>'+x.nome+'</h3><div class="pr">'+x.pct+'%<small> de comissão</small></div><p class="al">'+x.de+'</p></div>'}).join('');
-var n=document.getElementById('n');function sim(){var q=+n.value,p=pct(q),g=Math.round(q*PRECO*p/100);document.getElementById('nv').textContent=q;document.getElementById('res').textContent=fmt(g)+' '+MOEDA+' / mês';document.getElementById('rn').textContent=q+' pessoas × '+fmt(PRECO)+' '+MOEDA+' × '+p+'% (nível '+NIVEIS[p===25?2:p===20?1:0].nome+'). Estimativa, não é garantia de ganhos.'}n.oninput=sim;sim();
+/* Valores de partida em /sales.js; o administrador altera-os no painel (Vendas e afiliados). */
+var NIVEIS=[],PRECO=2500,MOEDA='Kz',ORIGEM=location.origin;function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function nivel(n){var r=NIVEIS[0];NIVEIS.forEach(function(x){if(n>=x.min)r=x});return r}
+var n=document.getElementById('n');function sim(){var q=+n.value,L=nivel(q),p=L.pct,g=Math.round(q*PRECO*p/100);document.getElementById('nv').textContent=q;document.getElementById('res').textContent=fmt(g)+' '+MOEDA+' / mês';document.getElementById('rn').textContent=q+' pessoas × '+fmt(PRECO)+' '+MOEDA+' × '+p+'% (nível '+L.nome+'). Estimativa, não é garantia de ganhos.'}n.oninput=sim;
+SALES.load(function(C){var E=SALES.esc;NIVEIS=C.afil.niveis;PRECO=C.afil.preco;MOEDA=C.moeda;document.getElementById('niv').innerHTML=NIVEIS.map(function(x){return'<div class="pl'+(x.top?' top':'')+'"><h3>'+E(x.nome)+'</h3><div class="pr">'+x.pct+'%<small> de comissão</small></div><p class="al">'+E(x.de)+'</p></div>'}).join('');var pg=document.getElementById('pagto');if(pg)pg.textContent=C.afil.pagamento;document.getElementById('ctbox').innerHTML=SALES.contactHTML(C.contacto);sim()});
 var cod=document.getElementById('cod'),lk=document.getElementById('lk'),cp=document.getElementById('cp'),wa=document.getElementById('wa'),cur='';
 function up(){var c=cod.value.replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);if(c!==cod.value)cod.value=c;cur=c.length>=2?ORIGEM+'/?ref='+c:'';lk.textContent=cur||'Escreve o código acima (mínimo 2 caracteres).';wa.href=cur?'https://wa.me/?text='+encodeURIComponent('Aprende SQL a brincar no Palandus SQL: '+cur):'#';try{if(c)localStorage.setItem('palandus.affcode',c)}catch(e){}}
 cod.oninput=up;try{cod.value=localStorage.getItem('palandus.affcode')||''}catch(e){}up();
