@@ -2726,8 +2726,9 @@ const Auth = (() => {
       async reelUpload(blob) {
         const s = ls.get(SK, null); if (!s || !s.id) throw new Error('Sessão terminada.');
         const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', path = s.id + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + ext;
-        let r; try { r = await fetch(U + '/storage/v1/object/reels/' + path, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + await tok(), 'Content-Type': (blob.type || 'video/webm').split(';')[0], 'x-upsert': 'false' }, body: blob }); } catch (e) { throw new Error('Sem ligação ao servidor.'); }
-        if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) { /* ok */ } throw new Error(r.status === 413 ? 'Vídeo demasiado grande (máx. 4 MB).' : tr(m) || 'Falha no envio (' + r.status + ').'); }
+        const mt = (blob.type || 'video/webm').split(';')[0], fd = new FormData(); fd.append('cacheControl', '3600'); fd.append('', new File([blob], path.split('/').pop(), { type: mt }));
+        let r; try { r = await fetch(U + '/storage/v1/object/reels/' + path, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + await tok(), 'x-upsert': 'false' }, body: fd }); } catch (e) { throw new Error('Sem ligação ao servidor.'); }
+        if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.message || j.msg || j.error || ''; } catch (e) { /* ok */ } throw new Error(r.status === 413 ? 'Vídeo demasiado grande (máx. 4 MB).' : 'Falha no envio (' + r.status + '): ' + (m ? (tr(m) || m) : 'sem detalhe') + ' [' + mt + ', ' + (blob.size / 1024 | 0) + ' KB]'); }
         return path;
       },
       async reelRemove(path) { try { await fetch(U + '/storage/v1/object/reels/' + path, { method: 'DELETE', headers: { apikey: K, Authorization: 'Bearer ' + await tok() } }); } catch (e) { /* ok */ } },
