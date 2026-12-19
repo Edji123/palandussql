@@ -10495,7 +10495,7 @@ const Socializa = (() => {
   }
 
   function wireX(b) {
-    b.querySelectorAll('[data-st]').forEach(x => x.onclick = () => { if (x.dataset.st === 'add') storyCreator(); else storyViewer(x.dataset.u); });
+    b.querySelectorAll('[data-st]').forEach(x => x.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); if (x.dataset.st === 'add') storyCreator(); else storyViewer(x.dataset.u); }, true));
     if (view === 'reels') wireReels(b);
   }
   function wire(b) {
