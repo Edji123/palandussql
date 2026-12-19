@@ -30,7 +30,8 @@
   function stopStream(s) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ok */ } }
 
   /* ficheiro do telemóvel -> clipe leve (reproduz em tempo real e regrava a 480 px) */
-  function transcode(file, onProg) {
+  function transcode(file, onProg, vbps) {
+    vbps = vbps || 650000;
     return new Promise(function (ok, no) {
       if (!supported()) return no(new Error('Este navegador não consegue preparar vídeos. Usa a gravação pela câmara.'));
       var url = URL.createObjectURL(file), v = document.createElement('video'), cleaned = false;
@@ -46,16 +47,16 @@
         cv.width = Math.max(2, Math.round(v.videoWidth * s / 2) * 2); cv.height = Math.max(2, Math.round(v.videoHeight * s / 2) * 2);
         var out = cv.captureStream(24), hasAudio = false;
         try { var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); var src = ac.createMediaElementSource(v), dst = ac.createMediaStreamDestination(); src.connect(dst); dst.stream.getAudioTracks().forEach(function (t) { out.addTrack(t); hasAudio = true; }); if (ac.state === 'suspended') ac.resume(); } catch (e) { /* sem áudio */ }
-        try { rec = new MediaRecorder(out, mime ? { mimeType: mime, videoBitsPerSecond: 650000, audioBitsPerSecond: 56000 } : { videoBitsPerSecond: 650000 }); } catch (e) { return fail('Não consegui preparar o vídeo.'); }
+        try { rec = new MediaRecorder(out, mime ? { mimeType: mime, videoBitsPerSecond: vbps, audioBitsPerSecond: 56000 } : { videoBitsPerSecond: vbps }); } catch (e) { return fail('Não consegui preparar o vídeo.'); }
         rec.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); };
-        rec.onstop = function () { var b = mk(ch, rec.mimeType || mime); clean(); ok({ blob: b, dur: Math.max(1, Math.round(dur)), audio: hasAudio }); };
+        rec.onstop = function () { var b = mk(ch, rec.mimeType || mime); clean(); ok({ blob: b, dur: Math.max(1, Math.round(dur)), audio: hasAudio, cut: isFinite(v.duration) && v.duration > MAXS + 0.5, full: isFinite(v.duration) ? v.duration : 0 }); };
         v.currentTime = 0;
         var go = function () { rec.start(500); t0 = performance.now(); loop(); };
         var p = v.play(); if (p && p.then) p.then(go, function () { v.muted = true; v.play().then(go, function () { fail('O navegador bloqueou a leitura do vídeo. Toca outra vez.'); }); }); else go();
       };
       function loop() {
         cx.drawImage(v, 0, 0, cv.width, cv.height);
-        var el = (performance.now() - t0) / 1000; if (onProg) onProg(Math.min(1, el / dur));
+        var el = (performance.now() - t0) / 1000; if (el > 3 && v.currentTime < 0.05) { if (rec.state !== 'inactive') rec.stop(); return; } if (onProg) onProg(Math.min(1, el / dur));
         if (v.ended || el >= dur || v.currentTime >= dur) { if (rec.state !== 'inactive') rec.stop(); return; }
         raf = requestAnimationFrame(loop);
       }

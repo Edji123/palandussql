@@ -10490,7 +10490,7 @@ const Socializa = (() => {
     const head2 = t => '<div class="zc-h"><button class="zv-x" data-k="x" aria-label="Fechar">✕</button><b>' + t + '</b><span></span></div>';
     const bindX = () => { const x = bx.querySelector('[data-k=x]'); if (x) x.onclick = () => { if (!busy) closeOv(); }; };
     function choose() {
-      bx.innerHTML = head2('Novo reel') + '<p class="zc-n">Vídeos verticais até <b>20 segundos</b>. São comprimidos no teu telemóvel antes de enviar.</p>' +
+      bx.innerHTML = head2('Novo reel') + '<p class="zc-n">Vídeos verticais até <b>20 segundos</b> (se for mais longo, corto os primeiros 20 s). São comprimidos no teu telemóvel antes de enviar.</p>' +
         (RM && RM.canRecord() ? '<button class="sz-btn" data-k="rec">🎥 Gravar agora</button>' : '') +
         (RM && RM.supported() ? '<label class="sz-btn sec">📁 Escolher vídeo da galeria<input type="file" id="rcF" accept="video/*" hidden></label>' : '') +
         (!RM || (!RM.canRecord() && !RM.supported()) ? '<p class="sz-empty">Este navegador não consegue gravar nem preparar vídeos. Experimenta o Chrome ou o Safari atualizado.</p>' : '');
@@ -10508,7 +10508,14 @@ const Socializa = (() => {
     }
     async function fromFile(fl) {
       bx.innerHTML = head2('A preparar…') + '<p class="zc-n" id="rcP">A comprimir o vídeo (demora o mesmo tempo que o clipe, até 20 s)…</p><div class="zx-pb"><i id="rcPi"></i></div>'; busy = true;
-      try { const x = await RM.transcode(fl, p => { const i = bx.querySelector('#rcPi'); if (i) i.style.width = Math.round(p * 100) + '%'; }); blob = x.blob; dur = x.dur; busy = false; review(); }
+      try {
+        const pg = p => { const i = bx.querySelector('#rcPi'); if (i) i.style.width = Math.round(p * 100) + '%'; };
+        let x = await RM.transcode(fl, pg, 650000), n = 0;
+        while (RM.tooBig(x.blob) && n < 2) { n++; const t = bx.querySelector('#rcP'); if (t) t.textContent = 'Ficou grande — a comprimir mais…'; x = await RM.transcode(fl, pg, n === 1 ? 380000 : 220000); }
+        blob = x.blob; dur = x.dur; busy = false;
+        if (x.cut) tst('O vídeo tinha ' + Math.round(x.full) + ' s — cortei os primeiros ' + RM.MAXS + ' s.');
+        review();
+      }
       catch (e) { busy = false; tst(e.message || 'Não consegui preparar o vídeo.', true); choose(); }
     }
     function review() {
